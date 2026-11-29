@@ -84,6 +84,7 @@ const std::vector<ListColumnInfo> StockList::LIST_INFO = {
     { LIST_ID_PRICEDATE,      true, _n("Price Date"),           _WH, _FL, true, false },
     { LIST_ID_COMMISSION,     true, _n("Commission"),           _WH, _FR, true, false },
     { LIST_ID_NOTES,          true, _n("Notes"),                _WH, _FL, true, true },
+    { LIST_ID_CURRENCY,       true, _n("Currency"),             _WH, _FL, true, false },
 };
 
 StockList::StockList(
@@ -197,73 +198,68 @@ void StockList::onMouseRightClick(wxMouseEvent& event)
 wxString StockList::OnGetItemText(long item, long col_nr) const
 {
     int col_id = getColId_Nr(static_cast<int>(col_nr));
+    const StockData& stock_d = m_stock_a[item];
+    const CurrencyData* currency_n = getStockCurrency(stock_d);
+
     switch (col_id) {
     case LIST_ID_ID:
-        return wxString::Format("%lld", m_stock_a[item].m_id).Trim();
+        return wxString::Format("%lld", stock_d.m_id).Trim();
     case LIST_ID_DATE:
-        return mmGetDateTimeForDisplay(m_stock_a[item].m_purchase_date.isoDate());
+        return mmGetDateTimeForDisplay(stock_d.m_purchase_date.isoDate());
     case LIST_ID_NAME:
-        return m_stock_a[item].m_name;
+        return stock_d.m_name;
     case LIST_ID_SYMBOL:
-        return m_stock_a[item].m_symbol;
+        return stock_d.m_symbol;
     case LIST_ID_NUMBER: {
-        int precision = m_stock_a[item].m_num_shares == floor(m_stock_a[item].m_num_shares)
-            ? 0
-            : 4;
+        int precision = stock_d.m_num_shares == floor(stock_d.m_num_shares) ? 0 : 4;
         return CurrencyModel::instance().toString(
-            m_stock_a[item].m_num_shares,
-            w_panel->m_currency_n, precision
+            stock_d.m_num_shares, currency_n, precision
         );
     }
     case LIST_ID_PRICE:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].m_purchase_price,
-            w_panel->m_currency_n, 4
+            stock_d.m_purchase_price, currency_n, 4
         );
     case LIST_ID_VALUE:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].m_purchase_value,
-            w_panel->m_currency_n
+            stock_d.m_purchase_value, currency_n
         );
     case LIST_ID_REAL_GAIN_LOSS:
         return CurrencyModel::instance().toString(
-            getRealGainLoss(m_stock_a[item]),
-            w_panel->m_currency_n
+            getRealGainLoss(stock_d), currency_n
         );
     case LIST_ID_GAIN_LOSS:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].current_gain(),
-            w_panel->m_currency_n
+            stock_d.current_gain(), currency_n
         );
     case LIST_ID_CURRENT:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].m_current_price,
-            w_panel->m_currency_n, 4
+            stock_d.m_current_price, currency_n, 4
         );
     case LIST_ID_CURRVALUE:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].current_value(),
-            w_panel->m_currency_n
+            stock_d.current_value(), currency_n
         );
     case LIST_ID_PRICEDATE:
         return mmGetDateTimeForDisplay(
-            StockModel::instance().find_last_hist_date(m_stock_a[item]).isoDate()
+            StockModel::instance().find_last_hist_date(stock_d).isoDate()
         );
     case LIST_ID_COMMISSION:
         return CurrencyModel::instance().toString(
-            m_stock_a[item].m_commission,
-            w_panel->m_currency_n
+            stock_d.m_commission, currency_n
         );
     case LIST_ID_NOTES: {
-        wxString full_notes = m_stock_a[item].m_notes;
+        wxString full_notes = stock_d.m_notes;
         full_notes.Replace("\n", " ");
         if (AttachmentModel::instance().find_ref_c(
-            StockModel::s_ref_type, m_stock_a[item].m_id
+            StockModel::s_ref_type, stock_d.m_id
         )) {
             full_notes.Prepend(mmAttachment::getMarker());
         }
         return full_notes;
     }
+    case LIST_ID_CURRENCY:
+        return currency_n ? currency_n->m_symbol : wxString();
     default:
         return wxEmptyString;
     }
@@ -272,6 +268,22 @@ wxString StockList::OnGetItemText(long item, long col_nr) const
 double StockList::getRealGainLoss(const StockData& stock_d)
 {
     return StockModel::instance().calculate_realized_gain(stock_d);
+}
+
+// Return the currency of the account which holds the stock.
+// In the portfolio view each row belongs to a different account, therefore
+// the value cannot be formatted with the panel's currency.
+const CurrencyData* StockList::getStockCurrency(const StockData& stock_d) const
+{
+    if (w_panel->m_account_id > -1)
+        return w_panel->m_currency_n;
+
+    const AccountData* account_n = AccountModel::instance().get_idN_data_n(
+        stock_d.m_account_id_n
+    );
+    return account_n
+        ? AccountModel::instance().get_data_currency_p(*account_n)
+        : CurrencyModel::instance().get_base_data_n();
 }
 
 void StockList::onListItemSelected(wxListEvent& event)
@@ -521,13 +533,10 @@ int StockList::initVirtualListControl(int64 trx_id)
                 StockCol::WHERE_NUMSHARES(w_panel->getFilter() ? OP_GT : OP_GE, 0.0)
             );
         }
-        // create summary
         else {
             m_stock_a = StockModel::instance().find_data_a(
                 StockCol::WHERE_NUMSHARES(w_panel->getFilter() ? OP_GT : OP_GE, 0.0)
             );
-            if (!m_stock_a.empty())
-                createSummary();
         }
     }
     else {
@@ -538,16 +547,19 @@ int StockList::initVirtualListControl(int64 trx_id)
                 StockCol::WHERE_STOCKNAME(OP_LK, w_panel->m_name_filter_value)
             );
         }
-        // create summary
         else {
             m_stock_a = StockModel::instance().find_data_a(
                 StockCol::WHERE_NUMSHARES(w_panel->getFilter() ? OP_GT : OP_GE, 0.0),
                 StockCol::WHERE_STOCKNAME(OP_LK, w_panel->m_name_filter_value)
             );
-            if (!m_stock_a.empty())
-                createSummary();
         }
     }
+
+    // The portfolio view shows one row per stock investment (LOT), so the
+    // rows are not merged per symbol. Only the summary is aggregated, in the
+    // base currency.
+    if (w_panel->m_account_id == -1)
+        createSummary();
 
     w_panel->updateHeader();
     sortList();
@@ -631,6 +643,13 @@ void StockList::sortList()
     case StockList::LIST_ID_NOTES:
         std::stable_sort(m_stock_a.begin(), m_stock_a.end(), StockData::SorterByNOTES());
         break;
+    case StockList::LIST_ID_CURRENCY:
+        std::stable_sort(m_stock_a.begin(), m_stock_a.end(),
+            [this](const StockData& x, const StockData& y) {
+                return getStockCurrency(x)->m_symbol < getStockCurrency(y)->m_symbol;
+            }
+        );
+        break;
     default:
         break;
     }
@@ -639,43 +658,22 @@ void StockList::sortList()
         std::reverse(m_stock_a.begin(), m_stock_a.end());
 }
 
+// Aggregate the portfolio values in the base currency.
+// Each stock investment belongs to an account with its own currency,
+// so the values must be converted before they are summed up.
 void StockList::createSummary()
 {
-    StockModel::DataA stock_a;
-    StockData prev_stock_d;
-    wxString prev_symbol = "";
     m_invest_value = 0;
     m_market_value = 0;
 
-    std::sort(m_stock_a.begin(), m_stock_a.end());
-    std::stable_sort(m_stock_a.begin(), m_stock_a.end(), StockData::SorterBySYMBOL());
-
-    for (StockData stock_d : m_stock_a) {
-        if (stock_d.m_symbol != prev_symbol) {
-            if (!prev_symbol.IsEmpty()) {
-                // FIXME: m_purchase_value includes m_commission here
-                prev_stock_d.m_purchase_price = (
-                    prev_stock_d.m_purchase_value - prev_stock_d.m_commission
-                ) / prev_stock_d.m_num_shares;
-                stock_a.push_back(prev_stock_d);
-            }
-            prev_symbol = stock_d.m_symbol;
-            prev_stock_d = stock_d;
-        }
-        else {
-            prev_stock_d.m_num_shares     += stock_d.m_num_shares;
-            prev_stock_d.m_purchase_value += stock_d.m_purchase_value;
-            prev_stock_d.m_commission     += stock_d.m_commission;
-            prev_stock_d.m_notes          += (prev_stock_d.m_notes.IsEmpty() ? "" : " - ") + stock_d.m_notes;
-        }
-        // FIXME: m_purchase_value does not include m_commission here
-        m_invest_value += stock_d.m_purchase_value + stock_d.m_commission;
-        m_market_value += stock_d.m_current_price * stock_d.m_num_shares;
-
+    for (const StockData& stock_d : m_stock_a) {
+        const CurrencyData* currency_n = getStockCurrency(stock_d);
+        double conv_rate = CurrencyHistoryModel::instance().get_id_date_rate(
+            currency_n ? currency_n->m_id : -1
+        );
+        m_invest_value += stock_d.m_purchase_value * conv_rate;
+        m_market_value += stock_d.current_value() * conv_rate;
     }
-    stock_a.push_back(prev_stock_d);
-
-    m_stock_a = stock_a;
 }
 
 void StockList::getInvestmentBalance(double& invest_value, double& market_value)
@@ -713,12 +711,16 @@ wxString StockList::getStockInfo(int selectedIndex, bool with_symbol) const
     // cur_v  : current value
     // diff_v : value difference (including commission)
 
+    const CurrencyData* currency_n = getStockCurrency(stock_d);
+
     // Selected share
     double stock_pur_n  = stock_d.m_num_shares;
     double stock_pur_p  = stock_d.m_purchase_price;
     double stock_cur_p  = stock_d.m_current_price;
     double stock_diff_p = stock_cur_p - stock_pur_p;
-    double stock_gain_p = (stock_cur_p / stock_pur_p - 1.0) * 100.0;
+    double stock_gain_p = (stock_pur_p != 0.0)
+        ? (stock_cur_p / stock_pur_p - 1.0) * 100.0
+        : 0.0;
     double stock_pur_v  = stock_d.m_purchase_value;
     double stock_cur_v  = stock_pur_n * stock_cur_p;
     double stock_diff_v = stock_cur_v - stock_pur_v;
@@ -727,43 +729,50 @@ wxString StockList::getStockInfo(int selectedIndex, bool with_symbol) const
     if (stock_pur_n - static_cast<long>(stock_pur_n) != 0.0)
         stock_pur_n_str = wxString::Format("%.4f", stock_pur_n);
     const wxString& stock_pur_p_str = CurrencyModel::instance().toCurrency(
-        stock_pur_p, w_panel->m_currency_n, 4
+        stock_pur_p, currency_n, 4
     );
     const wxString& stock_cur_p_str = CurrencyModel::instance().toCurrency(
-        stock_cur_p, w_panel->m_currency_n, 4
+        stock_cur_p, currency_n, 4
     );
     const wxString& stock_diff_p_str = CurrencyModel::instance().toCurrency(
-        stock_diff_p, w_panel->m_currency_n, 4
+        stock_diff_p, currency_n, 4
     );
     const wxString& stock_gain_p_str = (stock_d.m_purchase_price != 0.0)
         ? wxString::Format("(%s %%)",
             CurrencyModel::instance().toStringNoFormatting(stock_gain_p, nullptr, 2)
         ) : "";
 
-    // Summary for selected symbol
+    // Summary for selected symbol and account.
+    // Stocks in other accounts may use another currency and must not be mixed.
     int    symbol_pur_m = 0;
     double symbol_pur_n = 0;
     double symbol_pur_v = 0;
     for (const auto& symbol_stock_d: StockModel::instance().find_data_a(
         StockCol::WHERE_SYMBOL(OP_EQ, stock_d.m_symbol)
     )) {
+        if (symbol_stock_d.m_account_id_n != stock_d.m_account_id_n)
+            continue;
         symbol_pur_m += 1;
         symbol_pur_n += symbol_stock_d.m_num_shares;
         symbol_pur_v += symbol_stock_d.m_purchase_value;
     }
-    double symbol_pur_q  = symbol_pur_v / symbol_pur_n;
+    double symbol_pur_q  = (symbol_pur_n != 0.0) ? symbol_pur_v / symbol_pur_n : 0.0;
     double symbol_cur_p  = stock_cur_p;
     double symbol_diff_q = symbol_cur_p - symbol_pur_q;
-    double symbol_gain_q = (symbol_cur_p / symbol_pur_q - 1.0) * 100.0;
+    double symbol_gain_q = (symbol_pur_q != 0.0)
+        ? (symbol_cur_p / symbol_pur_q - 1.0) * 100.0
+        : 0.0;
     double symbol_diff_v = symbol_diff_q * symbol_pur_n;
 
     wxString symbol_pur_n_str = wxString::Format("%i", static_cast<int>(symbol_pur_n));
     if (symbol_pur_n - static_cast<long>(symbol_pur_n) != 0.0)
         symbol_pur_n_str = wxString::Format("%.4f", symbol_pur_n);
     const wxString& symbol_pur_q_str = CurrencyModel::instance().toCurrency(
-        symbol_pur_q, w_panel->m_currency_n, 4
+        symbol_pur_q, currency_n, 4
     );
-    const wxString& symbol_diff_q_str = CurrencyModel::instance().toCurrency(symbol_diff_q);
+    const wxString& symbol_diff_q_str = CurrencyModel::instance().toCurrency(
+        symbol_diff_q, currency_n
+    );
 
     wxString miniInfo = "";
     if (stock_d.m_symbol != "")
@@ -772,20 +781,20 @@ wxString StockList::getStockInfo(int selectedIndex, bool with_symbol) const
     w_panel->w_details_short->SetLabelText(miniInfo);
 
     // Selected share info
-    wxString info_str = wxString::Format("This Account: |%s - %s| = %s, %s * %s = %s %s\n",
+    wxString info_str = wxString::Format("This Investment: |%s - %s| = %s, %s * %s = %s %s\n",
         stock_cur_p_str, stock_pur_p_str, stock_diff_p_str,
         stock_diff_p_str, stock_pur_n_str,
         // CHECK: stock_diff_v includes commission; all other do not include commission
-        CurrencyModel::instance().toCurrency(stock_diff_v, w_panel->m_currency_n),
+        CurrencyModel::instance().toCurrency(stock_diff_v, currency_n),
         stock_gain_p_str
     );
 
-    // Summary for selected symbol
+    // Summary for selected symbol in the same account
     if (with_symbol && symbol_pur_m > 1) {
-        info_str += wxString::Format("All Accounts: |%s - %s| = %s, %s * %s = %s ( %s %% )\n%s",
+        info_str += wxString::Format("All Lots: |%s - %s| = %s, %s * %s = %s ( %s %% )\n%s",
             stock_cur_p_str, symbol_pur_q_str, symbol_diff_q_str,
             symbol_diff_q_str, symbol_pur_n_str,
-            CurrencyModel::instance().toCurrency(symbol_diff_v),
+            CurrencyModel::instance().toCurrency(symbol_diff_v, currency_n),
             CurrencyModel::instance().toStringNoFormatting(symbol_gain_q, nullptr, 2),
             OnGetItemText(selectedIndex, static_cast<long>(LIST_ID_NOTES))
         );

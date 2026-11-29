@@ -54,6 +54,7 @@ public:
         LIST_ID_PRICEDATE,
         LIST_ID_COMMISSION,
         LIST_ID_NOTES,
+        LIST_ID_CURRENCY,
         LIST_ID_size, // number of columns
     };
 
@@ -62,8 +63,8 @@ private:
 
     StockModel::DataA m_stock_a;
     long m_select_n = -1;
-    double m_invest_value;
-    double m_market_value;
+    double m_invest_value = 0;
+    double m_market_value = 0;
 
     StockPanel* w_panel;
     wxSharedPtr<wxListItemAttr> w_loss_attr1;  // Style for loss
@@ -95,6 +96,7 @@ public:
 private:
     static int  col_sort() { return LIST_ID_DATE; }
     static auto getRealGainLoss(const StockData& stock_d) -> double;
+    auto getStockCurrency(const StockData& stock_d) const -> const CurrencyData*;
 
     void sortList();
     void createSummary();
