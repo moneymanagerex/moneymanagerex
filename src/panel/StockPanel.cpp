@@ -723,13 +723,14 @@ void StockPanel::call_dialog(int selectedIndex)
 
 void StockPanel::displayAccountDetails(int64 account_id)
 {
-
     m_account_id = account_id;
 
-    if (m_account_id > -1){
-        const AccountData* account_n = AccountModel::instance().get_idN_data_n(m_account_id);
-        m_currency_n = AccountModel::instance().get_data_currency_p(*account_n);
-    }
+    const AccountData* account_n = (m_account_id > -1)
+        ? AccountModel::instance().get_idN_data_n(m_account_id)
+        : nullptr;
+    m_currency_n = account_n
+        ? AccountModel::instance().get_data_currency_p(*account_n)
+        : CurrencyModel::instance().get_base_data_n();
 
     enableEditDeleteButtons(false);
     w_list->initVirtualListControl();
