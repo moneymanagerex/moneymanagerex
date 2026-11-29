@@ -4,6 +4,7 @@ Released: 2026-11-19
 
 Features:
 * #8530 v1.9.5 will only support MacOS 12 and above
+* #8621 basic support of PocketBase
 
 Bugfixes:
 * #8605 Crash when creating a new DB or opening a 2nd DB
