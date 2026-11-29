@@ -130,13 +130,14 @@ webkitgtk and wxGTK3 (with webview support). They can be build from
 OS X / macOS
 ------------
 
-Download Drag'N'Drop package from [GitHub Releases][GitHubDL] for OS X 10.10
-Yosemite, OS X 10.11 El Capitan, or macOS 10.12 Sierra.
+Download the Drag'N'Drop package (`.dmg`) from [GitHub Releases][GitHubDL].
+MMEX 1.9.5 and later require macOS 12 or newer.
 
 > Use unstable pre-release version (*alpha*, *beta*, *rc*) at your risk
 > (work on your database copies!) to check or test newly added functions.
 
-> TODO: describe next installation steps
+Open the downloaded `.dmg` file and drag the MMEX application into the
+`Applications` folder.
 
 [BUILD.md]: BUILD.md
 [Windows]: #microsoft-windows
