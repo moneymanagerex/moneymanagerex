@@ -332,10 +332,6 @@ void NetworkPref::OnPocketBaseLogin(wxCommandEvent&)
     while (base.EndsWith("/")) base.RemoveLast();
     SettingModel::instance().saveString("POCKETBASE_URL", base);
     SettingModel::instance().saveString("POCKETBASE_EMAIL", m_pocketbase_email->GetValue().Trim(false).Trim());
-    if (!base.StartsWith("https://") && !base.StartsWith("http://localhost") && !base.StartsWith("http://127.0.0.1")) {
-        m_pocketbase_status->SetLabel("Use HTTPS for remote PocketBase instances.");
-        return;
-    }
     const wxString token = SettingModel::instance().getString("POCKETBASE_TOKEN", "");
     m_pocketbase_auth_check = !token.empty() && m_pocketbase_password->GetValue().empty();
     const wxString endpoint = base + (m_pocketbase_auth_check
