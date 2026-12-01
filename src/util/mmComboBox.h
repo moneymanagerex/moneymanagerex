@@ -2,7 +2,7 @@
  Copyright (C) 2014 Nikolay Akimov
  Copyright (C) 2014 Gabriele-V
  Copyright (C) 2022 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -27,7 +27,7 @@
 
 class mmComboBox : public wxComboBox
 {
-    wxDECLARE_EVENT_TABLE();
+    //wxDECLARE_EVENT_TABLE();
 
 protected:
     bool m_is_initialized;
@@ -52,11 +52,16 @@ public:
 
 protected:
     void onSetFocus(    wxFocusEvent&   event);
-    void onDropDown(    wxCommandEvent& );
+    void onKillFocus(   wxFocusEvent&   event);
+    void onDropDown(    wxCommandEvent& event);
     void onTextUpdated( wxCommandEvent& event);
     void onKeyPressed(  wxKeyEvent&     event);
+
+private:
+    void initAutocomplete();
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCurrency : public mmComboBox
 {
 public:
@@ -89,11 +94,13 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCategory : public mmComboBox
 {
 private:
     int64 m_cat_id;
     bool m_only_active;
+    bool m_showCategoryManager;
     std::map<wxString, int64> m_fullname_id_m;
 
 public:
@@ -103,16 +110,19 @@ public:
         wxSize size = wxDefaultSize,
         int64 cat_id = -1,
         bool only_active = false,
-        bool fillComboBox = true
+        bool fillComboBox = true,
+        bool showCategoryManager = false
     );
 
 protected:
     virtual void init() override;
+    void onKeyPressed(  wxKeyEvent&     event);
 
 public:
     int64 mmGetCategoryId() const;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxPayee : public mmComboBox
 {
 private:
@@ -132,6 +142,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxUsedPayee : public mmComboBox
 {
 public:
