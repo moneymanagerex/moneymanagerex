@@ -69,10 +69,13 @@ public:
 private:
     auto getTextWeek() -> wxStaticText*;
     auto getSpinButton() -> wxSpinButton*;
+    void incOrDecDays(int day);
+    void setWeekDay();
 
 // -- event handlers
 
 private:
-    void onDateChanged(wxDateEvent& event);
-    void onDateSpin(wxSpinEvent&);
+    void onDateChanged(wxDateEvent&  event);
+    void onDateSpin(   wxSpinEvent&  event);
+    void onCharHook(   wxKeyEvent&   event);
 };

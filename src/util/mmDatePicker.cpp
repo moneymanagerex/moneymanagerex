@@ -51,15 +51,17 @@ mmDatePicker::mmDatePicker(
     setValue(m_dateTime);
     w_date_picker->Bind(wxEVT_DATE_CHANGED, &mmDatePicker::onDateChanged, this);
     sizer->Add(w_date_picker, g_flagsH);
+
+    // Global:
+    Bind(wxEVT_CHAR_HOOK, &mmDatePicker::onCharHook, this);
 }
 
 mmDatePicker::~mmDatePicker()
 {
-    // CHECK: wrong condition?
-    if (!w_weekday_text)
+    /*if (w_weekday_text)    // necessary
         delete w_weekday_text;
-    if (!w_spin_btn)
-        delete w_spin_btn;
+    if (w_spin_btn)
+        delete w_spin_btn;*/
 }
 
 // -- override
@@ -214,12 +216,7 @@ void mmDatePicker::onDateChanged(wxDateEvent& event)
         );
     else
         m_dateTime = w_date_picker->GetValue();
-
-    if (w_weekday_text) {
-        w_weekday_text->SetLabelText(wxGetTranslation(
-            m_dateTime.GetEnglishWeekDayName(m_dateTime.GetWeekDay())
-        ));
-    }
+    setWeekDay();
 
     event.SetDate(m_dateTime);
     event.Skip();
@@ -236,4 +233,60 @@ void mmDatePicker::onDateSpin(wxSpinEvent&)
     wxDateEvent evt(this, GetValue(), wxEVT_DATE_CHANGED);
     GetEventHandler()->AddPendingEvent(evt);
     w_spin_btn->SetValue(0);
+}
+
+void mmDatePicker::onCharHook(wxKeyEvent& event)
+{
+    if (w_date_picker->HasFocus()) {
+        if (event.AltDown()) { //Evaluate ALT + '...' combinations
+            switch (event.GetKeyCode()) {
+                case 43:               // 'ALT' + '+'
+                case WXK_RIGHT:        // 'ALT' + '→'
+                case WXK_NUMPAD_RIGHT :
+                    incOrDecDays(1);
+                    return;
+                case 45:                // 'ALT' + '-'
+                case WXK_LEFT:          // 'ALT' + '←'
+                case WXK_NUMPAD_LEFT :
+                    incOrDecDays(-1);
+                    return;
+                case WXK_DOWN:
+                case WXK_NUMPAD_DOWN:
+                    incOrDecDays(7);
+                    return;
+                case WXK_UP:
+                case WXK_NUMPAD_UP:
+                    incOrDecDays(-7);
+                    return;
+            }
+        }
+#ifdef __LINUX__
+        else if (event.GetKeyCode() == WXK_ESCAPE) { // Close with 'esc'
+            wxKeyEvent escEvent(wxEVT_KEY_DOWN);
+            escEvent.m_keyCode = WXK_ESCAPE;
+            wxPostEvent(w_date_picker, escEvent);
+            return;
+        }
+#endif
+    }
+    event.Skip();
+}
+
+// Private
+void mmDatePicker::incOrDecDays(int days)
+{
+    if (m_dateTime.IsValid()) {
+        m_dateTime += wxDateSpan(0,0,0,days);
+        w_date_picker->SetValue(m_dateTime);
+        setWeekDay();
+    }
+}
+
+void mmDatePicker::setWeekDay()
+{
+    if (w_weekday_text) {
+        w_weekday_text->SetLabelText(wxGetTranslation(
+            m_dateTime.GetEnglishWeekDayName(m_dateTime.GetWeekDay())
+        ));
+    }
 }
