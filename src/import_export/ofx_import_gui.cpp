@@ -1080,16 +1080,61 @@ void mmOFXImportDialog::loadRegexMappings()
     }
 }
 
-static wxString SplitOFXTagLines(wxString content)
+static wxXmlNode* FindOFXChild(wxXmlNode* parent, const wxString& name)
 {
-    content.Replace("\r\n", "\n");
-    content.Replace("\r", "\n");
-    const wxRegEx comments(R"(<!--([^-]|-[^-])*-->)");
-    comments.ReplaceAll(&content, "");
-    // OFX 1.x fields may omit their end tag and share a line with the next tag.
-    const wxRegEx tagStart(R"((</?[[:alpha:]_]))");
-    tagStart.ReplaceAll(&content, "\n\\1");
-    return content;
+    for (auto* child = parent ? parent->GetChildren() : nullptr; child; child = child->GetNext()) {
+        if (child->GetType() == wxXML_ELEMENT_NODE && child->GetName().IsSameAs(name, false))
+            return child;
+    }
+    return nullptr;
+}
+
+static wxXmlNode* LoadOFXStatement(const wxString& filePath, wxXmlDocument& doc);
+
+static wxArrayString SplitOFXTagLines(const wxString& content)
+{
+    // OFX 1.x may omit field end tags. Text inside CDATA is never a tag boundary.
+    wxArrayString lines;
+    wxString line;
+    size_t start = 0;
+    while (true) {
+        const size_t pos = content.find_first_of("<\r\n", start);
+        if (pos == wxString::npos) {
+            line += content.Mid(start);
+            break;
+        }
+        line += content.Mid(start, pos - start);
+        const wxChar boundary = content[pos];
+        if (boundary == '<') {
+            const bool comment = content.Mid(pos, 4) == "<!--";
+            const bool cdata = content.Mid(pos, 9) == "<![CDATA[";
+            const bool instruction = content.Mid(pos, 2) == "<?";
+            if (comment || cdata || instruction) {
+                const size_t openerLength = comment ? 4 : cdata ? 9 : 2;
+                const wxString endMarker = comment ? "-->" : cdata ? "]]>" : "?>";
+                const size_t end = content.find(endMarker, pos + openerLength);
+                if (end == wxString::npos) {
+                    line += content.Mid(pos);
+                    break;
+                }
+                start = end + endMarker.size();
+                if (!comment)
+                    line += content.Mid(pos, start - pos);
+                continue;
+            }
+        }
+
+        if (!line.empty()) {
+            lines.Add(line);
+            line.clear();
+        }
+        if (boundary == '<')
+            line += boundary;
+        start = pos + 1;
+    }
+    if (!line.empty())
+        lines.Add(line);
+    return lines;
 }
 
 void mmOFXImportDialog::OnBrowse(wxCommandEvent& /*event*/)
@@ -1106,37 +1151,12 @@ void mmOFXImportDialog::OnBrowse(wxCommandEvent& /*event*/)
         fileNameCtrl_->SetInsertionPoint(pos);
         fileNameCtrl_->ShowPosition(pos); // Ensure the view scrolls to this position
 
-        wxFile file(dlg.GetPath());
-        if (!file.IsOpened()) {
-            wxLogError("Failed to open OFX file: %s", dlg.GetPath());
-            return;
-        }
-        wxString fileContent;
-        wxFileOffset length = file.Length();
-        wxCharBuffer buffer(length);
-        file.Read(buffer.data(), length);
-        fileContent = wxString::FromUTF8(buffer.data(), length);
-        file.Close();
-
-        wxLogDebug("OFX file content (first 500 chars): %s", fileContent.Left(500));
-
+        wxXmlDocument doc;
+        auto* statement = LoadOFXStatement(dlg.GetPath(), doc);
+        auto* account = FindOFXChild(statement, "BANKACCTFROM");
         wxString acctId;
-        wxStringTokenizer tokenizer(SplitOFXTagLines(fileContent), "\n");
-        while (tokenizer.HasMoreTokens()) {
-            wxString currentLine = tokenizer.GetNextToken().Trim().Trim(false);
-            wxLogDebug("Processing line: %s", currentLine);
-            if (currentLine.StartsWith("<ACCTID>")) {
-                acctId = currentLine.AfterFirst('>').BeforeFirst('<');
-                acctId.Trim(true).Trim(false);
-                if (!acctId.IsEmpty()) {
-                    wxLogDebug("Found ACCTID: '%s'", acctId);
-                    break;
-                }
-                else {
-                    wxLogWarning("Empty ACCTID found in line: %s", currentLine);
-                }
-            }
-        }
+        if (const auto* accountId = FindOFXChild(account, "ACCTID"))
+            acctId = accountId->GetNodeContent().Trim().Trim(false);
 
         if (acctId.IsEmpty()) {
             wxLogWarning("No ACCTID found in OFX file: %s", dlg.GetPath());
@@ -1248,15 +1268,12 @@ void mmOFXImportDialog::OnImport(wxCommandEvent& /*event*/)
     EndModal(wxID_OK);
 }
 
-bool mmOFXImportDialog::ParseOFX(
-    const wxString& filePath,
-    std::vector<OFXImportResult>& importResults,
-    OFXImportStats& stats
-) {
+static wxXmlNode* LoadOFXStatement(const wxString& filePath, wxXmlDocument& doc)
+{
     wxFile file(filePath);
     if (!file.IsOpened()) {
         wxLogError("Failed to open OFX file: %s", filePath);
-        return false;
+        return nullptr;
     }
 
     wxString fileContent;
@@ -1268,28 +1285,27 @@ bool mmOFXImportDialog::ParseOFX(
 
     wxLogDebug("Raw OFX content (first 500 chars): %s", fileContent.Left(500));
 
-    // Preprocess OFX content
-    wxString xmlContent = SplitOFXTagLines(fileContent);
-
-    // Remove SGML header
-    int ofxStart = xmlContent.Find("<OFX>");
-    if (ofxStart == wxNOT_FOUND) {
-        wxLogError("No <OFX> tag found in file: %s", filePath);
-        return false;
-    }
-    xmlContent = xmlContent.Mid(ofxStart);
-
     // Build a well-formed XML string
     wxString newXmlContent = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
-    wxStringTokenizer tokenizer(xmlContent, "\n");
     wxArrayString openTags; // Stack to track open tags
+    bool foundRoot = false;
 
-    while (tokenizer.HasMoreTokens()) {
-        wxString currentLine = tokenizer.GetNextToken().Trim().Trim(false);
+    for (wxString currentLine : SplitOFXTagLines(fileContent)) {
+        currentLine.Trim().Trim(false);
+        if (!foundRoot) {
+            if (!currentLine.StartsWith("<OFX>"))
+                continue;
+            foundRoot = true;
+        }
         if (currentLine.IsEmpty())
             continue;
 
         wxLogDebug("Processing line: %s", currentLine);
+
+        if (currentLine.StartsWith("<![CDATA[") || currentLine.StartsWith("<?")) {
+            newXmlContent << currentLine << "\n";
+            continue;
+        }
 
         // Closing tag
         if (currentLine.StartsWith("</")) {
@@ -1332,6 +1348,11 @@ bool mmOFXImportDialog::ParseOFX(
         }
     }
 
+    if (!foundRoot) {
+        wxLogError("No <OFX> tag found in file: %s", filePath);
+        return nullptr;
+    }
+
     // Close any remaining open tags
     for (int i = openTags.GetCount() - 1; i >= 0; --i) {
         wxString tag = openTags[i];
@@ -1342,18 +1363,14 @@ bool mmOFXImportDialog::ParseOFX(
     wxLogDebug("Preprocessed XML content (first 1000 chars): %s", newXmlContent.Left(1000));
 
     // Parse with wxXmlDocument
-    wxXmlDocument doc;
     wxStringInputStream input(newXmlContent);
     if (!doc.Load(input)) {
         wxLogError("Failed to parse preprocessed OFX XML content from file: %s", filePath);
-        return false;
+        return nullptr;
     }
 
+    // Preprocessing starts at the <OFX> element, and Load rejects a malformed root.
     wxXmlNode* root = doc.GetRoot();
-    if (!root || root->GetName() != "OFX") {
-        wxLogError("No <OFX> root element found after preprocessing in file: %s", filePath);
-        return false;
-    }
 
     // Debug the XML tree
     wxXmlNode* child = root->GetChildren();
@@ -1367,47 +1384,35 @@ bool mmOFXImportDialog::ParseOFX(
     }
     wxLogDebug("All children of <OFX>: %s", foundTags);
 
-    wxXmlNode* bankmsgs = root->GetChildren();
-    while (bankmsgs) {
-        if (bankmsgs->GetType() == wxXML_ELEMENT_NODE && bankmsgs->GetName().Upper() == "BANKMSGSRSV1")
-            break;
-        bankmsgs = bankmsgs->GetNext();
-    }
+    auto* bankmsgs = FindOFXChild(root, "BANKMSGSRSV1");
     if (!bankmsgs) {
         wxLogError("No <BANKMSGSRSV1> element found in file: %s", filePath);
-        return false;
+        return nullptr;
     }
 
-    wxXmlNode* stmttrnrs = bankmsgs->GetChildren();
-    while (stmttrnrs) {
-        if (stmttrnrs->GetType() == wxXML_ELEMENT_NODE && stmttrnrs->GetName().Upper() == "STMTTRNRS")
-            break;
-        stmttrnrs = stmttrnrs->GetNext();
-    }
+    auto* stmttrnrs = FindOFXChild(bankmsgs, "STMTTRNRS");
     if (!stmttrnrs) {
         wxLogError("No <STMTTRNRS> element found in file: %s", filePath);
-        return false;
+        return nullptr;
     }
 
-    wxXmlNode* stmtrs = stmttrnrs->GetChildren();
-    while (stmtrs) {
-        if (stmtrs->GetType() == wxXML_ELEMENT_NODE && stmtrs->GetName().Upper() == "STMTRS")
-            break;
-        stmtrs = stmtrs->GetNext();
-    }
-    if (!stmtrs) {
+    auto* statement = FindOFXChild(stmttrnrs, "STMTRS");
+    if (!statement)
         wxLogError("No <STMTRS> element found in file: %s", filePath);
-        return false;
-    }
+    return statement;
+}
 
-    wxXmlNode* banktranlist = stmtrs->GetChildren();
-    while (banktranlist) {
-        if (banktranlist->GetType() == wxXML_ELEMENT_NODE &&
-            banktranlist->GetName().Upper() == "BANKTRANLIST"
-        )
-            break;
-        banktranlist = banktranlist->GetNext();
-    }
+bool mmOFXImportDialog::ParseOFX(
+    const wxString& filePath,
+    std::vector<OFXImportResult>& importResults,
+    OFXImportStats& stats
+) {
+    wxXmlDocument doc;
+    auto* statement = LoadOFXStatement(filePath, doc);
+    if (!statement)
+        return false;
+
+    auto* banktranlist = FindOFXChild(statement, "BANKTRANLIST");
     if (!banktranlist) {
         wxLogError("No <BANKTRANLIST> element found in file: %s", filePath);
         return false;
