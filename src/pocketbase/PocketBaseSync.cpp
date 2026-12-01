@@ -26,6 +26,9 @@
 #include <string>
 #include <vector>
 #include <functional>
+#include <chrono>
+#include <cmath>
+#include <limits>
 
 namespace {
 bool PocketBaseValuesEqual(const rapidjson::Value& lhs, const rapidjson::Value& rhs) {
@@ -47,7 +50,25 @@ size_t PocketBaseWrite(char* data, size_t size, size_t count, void* context) {
     return size * count;
 }
 
-void configurePocketBaseTransfer(CURL* curl, curl_slist* headers, std::string& response, long timeoutSeconds)
+struct TransferProgress {
+    const PocketBaseSyncOptions& options;
+    wxString message;
+    std::chrono::steady_clock::time_point next;
+};
+
+int reportTransferProgress(void* context, curl_off_t, curl_off_t, curl_off_t, curl_off_t)
+{
+    auto& progress = *static_cast<TransferProgress*>(context);
+    const auto now = std::chrono::steady_clock::now();
+    if (progress.options.progress && now >= progress.next) {
+        progress.next = now + std::chrono::milliseconds(250);
+        progress.options.progress(progress.message);
+    }
+    return 0;
+}
+
+void configurePocketBaseTransfer(CURL* curl, curl_slist* headers, std::string& response,
+    long timeoutSeconds, TransferProgress* progress = nullptr)
 {
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, PocketBaseWrite);
@@ -56,50 +77,107 @@ void configurePocketBaseTransfer(CURL* curl, curl_slist* headers, std::string& r
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, timeoutSeconds);
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 2L);
+    curl_easy_setopt(curl, CURLOPT_NOPROGRESS, progress ? 0L : 1L);
+    if (progress) {
+        curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, reportTransferProgress);
+        curl_easy_setopt(curl, CURLOPT_XFERINFODATA, progress);
+    }
 }
 
 bool fetchPocketBaseCollection(const wxString& base, const wxString& token,
-    const char* collection, std::vector<std::string>& records, wxString& error)
+    const char* collection, std::vector<std::string>& records, wxString& error,
+    const PocketBaseSyncOptions& options, const wxString& filter = wxString())
 {
     const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-    for (int page = 1; ; ++page) {
-        CURL* curl = curl_easy_init();
-        if (!curl) {
-            error = "Could not initialize HTTP client.";
+    CURL* curl = curl_easy_init();
+    if (!curl) {
+        error = "Could not initialize HTTP client.";
+        return false;
+    }
+    struct curl_slist* headers = nullptr;
+    headers = curl_slist_append(headers, auth.c_str());
+    wxString filterQuery;
+    if (!filter.empty()) {
+        const auto text = filter.utf8_string();
+        char* escaped = curl_easy_escape(curl, text.data(), static_cast<int>(text.length()));
+        if (!escaped) {
+            error = "Could not encode PocketBase filter.";
+            curl_slist_free_all(headers);
+            curl_easy_cleanup(curl);
             return false;
         }
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, auth.c_str());
+        filterQuery = "&filter=" + wxString::FromUTF8(escaped);
+        curl_free(escaped);
+    }
+    for (int page = 1; ; ++page) {
         std::string response;
         long status = 0;
-        const auto url = (base + wxString::Format("/api/collections/%s/records?perPage=500&page=%d", collection, page)).utf8_string();
+        const auto url = (base + wxString::Format("/api/collections/%s/records?perPage=500&sort=id&page=%d", collection, page) + filterQuery).utf8_string();
         curl_easy_setopt(curl, CURLOPT_URL, url.data());
-        configurePocketBaseTransfer(curl, headers, response, 60L);
+        TransferProgress progress{options, wxString::Format(_t("Downloading %s, page %d"), wxString::FromUTF8(collection), page), {}};
+        configurePocketBaseTransfer(curl, headers, response, 60L, &progress);
         const CURLcode rc = curl_easy_perform(curl);
         curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        curl_slist_free_all(headers);
-        curl_easy_cleanup(curl);
         if (rc != CURLE_OK || status < 200 || status >= 300) {
             error = rc != CURLE_OK
                 ? wxString::Format("%s list request failed: %s", collection, curl_easy_strerror(rc))
                 : wxString::Format("%s list request failed (%ld): %s", collection, status, response);
+            curl_slist_free_all(headers);
+            curl_easy_cleanup(curl);
             return false;
         }
         rapidjson::Document list;
         list.Parse(response.c_str());
         if (list.HasParseError() || !list.IsObject() || !list.HasMember("items") || !list["items"].IsArray()
-            || !list.HasMember("totalPages") || !list["totalPages"].IsInt()) {
+            || !list.HasMember("totalPages") || !list["totalPages"].IsInt()
+            || list["totalPages"].GetInt() < 0) {
             error = wxString::Format("PocketBase returned an invalid %s list.", collection);
+            curl_slist_free_all(headers);
+            curl_easy_cleanup(curl);
             return false;
         }
         for (const auto& item : list["items"].GetArray()) {
-            if (!item.IsObject()) continue;
+            if (!item.IsObject()) {
+                error = wxString::Format("PocketBase returned an invalid %s record.", collection);
+                curl_slist_free_all(headers);
+                curl_easy_cleanup(curl);
+                return false;
+            }
             rapidjson::StringBuffer copy;
             rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
             item.Accept(writer);
             records.emplace_back(copy.GetString(), copy.GetSize());
         }
         if (page >= list["totalPages"].GetInt()) break;
+    }
+    curl_slist_free_all(headers);
+    curl_easy_cleanup(curl);
+    return true;
+}
+
+bool loadPocketBaseRecords(const wxString& base, const wxString& token,
+    const char* collection, const char* key,
+    std::map<long long, std::pair<wxString, std::string>>& remote, wxString& error,
+    const PocketBaseSyncOptions& options, const wxString& filter = wxString())
+{
+    std::vector<std::string> records;
+    if (!fetchPocketBaseCollection(base, token, collection, records, error, options, filter))
+        return false;
+    for (const auto& json : records) {
+        rapidjson::Document record;
+        record.Parse(json.c_str());
+        if (record.HasParseError() || !record.IsObject() || !record.HasMember(key)
+            || !record[key].IsInt64() || record[key].GetInt64() <= 0
+            || !record.HasMember("id") || !record["id"].IsString()
+            || record["id"].GetStringLength() == 0) {
+            error = wxString::Format("PocketBase returned an invalid %s record.", collection);
+            return false;
+        }
+        if (!remote.emplace(record[key].GetInt64(),
+                std::make_pair(wxString::FromUTF8(record["id"].GetString()), json)).second) {
+            error = wxString::Format("PocketBase contains duplicate %s keys in %s.", key, collection);
+            return false;
+        }
     }
     return true;
 }
@@ -117,8 +195,79 @@ wxString pocketBaseString(const rapidjson::Value& record, const char* field)
         ? wxString::FromUTF8(record[field].GetString()) : wxString();
 }
 
+bool decodeCurrency(const rapidjson::Value& record, int64 id, CurrencyData& currency, bool strict = false)
+{
+    if (!record.IsObject()) return false;
+    currency.id(id);
+    currency.m_name = pocketBaseString(record, "CURRENCYNAME");
+    currency.m_symbol = pocketBaseString(record, "CURRENCY_SYMBOL");
+    currency.m_type = CurrencyType(pocketBaseString(record, "CURRENCY_TYPE"));
+    currency.m_prefix_symbol = pocketBaseString(record, "PFX_SYMBOL");
+    currency.m_suffix_symbol = pocketBaseString(record, "SFX_SYMBOL");
+    currency.m_decimal_point = pocketBaseString(record, "DECIMAL_POINT");
+    currency.m_group_separator = pocketBaseString(record, "GROUP_SEPARATOR");
+    currency.m_unit_name = pocketBaseString(record, "UNIT_NAME");
+    currency.m_cent_name = pocketBaseString(record, "CENT_NAME");
+    currency.m_scale = record.HasMember("SCALE") && record["SCALE"].IsInt64() ? record["SCALE"].GetInt64() : 100;
+    currency.m_base_conv_rate = record.HasMember("BASECONVRATE") && record["BASECONVRATE"].IsNumber() ? record["BASECONVRATE"].GetDouble() : 1.0;
+    if (!strict) return true;
+    if (currency.m_name.empty() || currency.m_symbol.empty()) return false;
+    rapidjson::Document roundTrip;
+    const auto json = currency.to_json().utf8_string();
+    roundTrip.Parse(json.data());
+    return !roundTrip.HasParseError() && PocketBaseRecordEqual(roundTrip, record);
+}
+
+bool decodeAccount(const rapidjson::Value& record, int64 id, AccountData& account)
+{
+    const auto dateIsValid = [](const wxString& date, bool optional) {
+        if (date.empty()) return optional;
+        wxDateTime parsed;
+        return date.length() == 10 && parsed.ParseISODate(date) && parsed.FormatISODate() == date;
+    };
+    const auto number = [&record](const char* field) {
+        return record.HasMember(field) && record[field].IsNumber() ? record[field].GetDouble() : 0.0;
+    };
+    const auto openDate = pocketBaseString(record, "INITIALDATE");
+    const auto statementDate = pocketBaseString(record, "STATEMENTDATE");
+    const auto paymentDate = pocketBaseString(record, "PAYMENTDUEDATE");
+    const auto status = pocketBaseString(record, "STATUS");
+    const auto favorite = pocketBaseString(record, "FAVORITEACCT");
+    const auto currencyId = pocketBaseInteger(record, "CURRENCYID");
+    if (pocketBaseString(record, "ACCOUNTNAME").empty()
+        || pocketBaseString(record, "ACCOUNTTYPE").empty()
+        || (status != "Open" && status != "Closed")
+        || (favorite != "TRUE" && favorite != "FALSE")
+        || !dateIsValid(openDate, false) || !dateIsValid(statementDate, true)
+        || !dateIsValid(paymentDate, true) || currencyId <= 0
+        || CurrencyModel::instance().find_data_a(CurrencyCol::WHERE_CURRENCYID(OP_EQ, currencyId)).empty())
+        return false;
+    account.id(id);
+    account.m_name = pocketBaseString(record, "ACCOUNTNAME");
+    account.m_type_ = pocketBaseString(record, "ACCOUNTTYPE");
+    account.m_currency_id = currencyId;
+    account.m_status = AccountStatus(status);
+    account.m_favorite = AccountFavorite(favorite);
+    account.m_num = pocketBaseString(record, "ACCOUNTNUM");
+    account.m_notes = pocketBaseString(record, "NOTES");
+    account.m_held_at = pocketBaseString(record, "HELDAT");
+    account.m_website = pocketBaseString(record, "WEBSITE");
+    account.m_contact_info = pocketBaseString(record, "CONTACTINFO");
+    account.m_access_info = pocketBaseString(record, "ACCESSINFO");
+    account.m_open_date = mmDate(openDate);
+    account.m_open_balance = number("INITIALBAL");
+    account.m_stmt_locked = pocketBaseInteger(record, "STATEMENTLOCKED", 0) != 0;
+    account.m_stmt_date_n = mmDateN(statementDate);
+    account.m_min_balance = number("MINIMUMBALANCE");
+    account.m_credit_limit = number("CREDITLIMIT");
+    account.m_interest_rate = number("INTERESTRATE");
+    account.m_payment_due_date_n = mmDateN(paymentDate);
+    account.m_min_payment = number("MINIMUMPAYMENT");
+    return true;
+}
+
 void normalizeTransactionRecord(rapidjson::Value& record, rapidjson::Document::AllocatorType& allocator,
-    bool compareDateOnly = true)
+    bool forComparison = true)
 {
     const auto setNull = [&record](const char* field) {
         if (record.HasMember(field)) record[field].SetNull();
@@ -130,9 +279,10 @@ void normalizeTransactionRecord(rapidjson::Value& record, rapidjson::Document::A
     nullWhenUnset("TOACCOUNTID");
     nullWhenUnset("CATEGID");
     nullWhenUnset("FOLLOWUPID");
-    if (record.HasMember("COLOR") && record["COLOR"].IsNumber() && record["COLOR"].GetDouble() == -1)
+    if (record.HasMember("COLOR") && record["COLOR"].IsNumber()
+        && (record["COLOR"].GetDouble() == -1 || record["COLOR"].GetDouble() == 0))
         setNull("COLOR");
-    if (record.HasMember("TRANSCODE") && record["TRANSCODE"].IsString()
+    if (forComparison && record.HasMember("TRANSCODE") && record["TRANSCODE"].IsString()
         && std::string(record["TRANSCODE"].GetString()) != "Transfer") setNull("TOTRANSAMOUNT");
 
     for (const char* field : {"STATUS", "TRANSACTIONNUMBER", "NOTES", "LASTUPDATEDTIME", "DELETEDTIME"}) {
@@ -147,10 +297,13 @@ void normalizeTransactionRecord(rapidjson::Value& record, rapidjson::Document::A
             record[field].SetString(timestamp.c_str(), static_cast<rapidjson::SizeType>(timestamp.size()), allocator);
         }
     }
-    if (compareDateOnly && record.HasMember("TRANSDATE") && record["TRANSDATE"].IsString()) {
+    if (forComparison && record.HasMember("TRANSDATE") && record["TRANSDATE"].IsString()) {
         std::string date(record["TRANSDATE"].GetString());
-        if (date.size() > 10) {
-            date.resize(10);
+        if (date.size() == 10) {
+            date += "T12:00:00";
+            record["TRANSDATE"].SetString(date.c_str(), static_cast<rapidjson::SizeType>(date.size()), allocator);
+        } else if (date.size() > 10 && date[10] == ' ') {
+            date[10] = 'T';
             record["TRANSDATE"].SetString(date.c_str(), static_cast<rapidjson::SizeType>(date.size()), allocator);
         }
     }
@@ -173,73 +326,319 @@ bool supportedTransaction(const rapidjson::Value& record)
         && (status.empty() || status == "R" || status == "V" || status == "F" || status == "D");
 }
 
-bool postPocketBaseRecord(const wxString& base, const wxString& token,
-    const char* collection, const wxString& payload, wxString& error)
+bool decodeTransaction(const rapidjson::Value& record, int64 id, TrxData& transaction,
+    const std::set<int64>& accounts, const std::set<int64>& payees, const std::set<int64>& categories)
 {
-    CURL* curl = curl_easy_init();
-    if (!curl) {
-        error = "Could not initialize HTTP client.";
+    const auto validDateTime = [](wxString value, bool optional, bool dateOnly) {
+        if (value.empty()) return optional;
+        if (value.length() == 10 && dateOnly) {
+            wxDateTime date;
+            return date.ParseISODate(value) && date.FormatISODate() == value;
+        }
+        if (value.length() != 19) return false;
+        if (value[10] == ' ') value[10] = 'T';
+        wxDateTime datetime;
+        return datetime.ParseISOCombined(value) && datetime.FormatISOCombined('T') == value;
+    };
+    if (!record.IsObject() || !supportedTransaction(record)) return false;
+    wxString date = pocketBaseString(record, "TRANSDATE");
+    wxString updated = pocketBaseString(record, "LASTUPDATEDTIME");
+    wxString deleted = pocketBaseString(record, "DELETEDTIME");
+    if (!validDateTime(date, false, true) || !validDateTime(updated, true, false)
+        || !validDateTime(deleted, true, false)) return false;
+    if (date.length() > 10 && date[10] == ' ') date[10] = 'T';
+    if (updated.length() > 10 && updated[10] == ' ') updated[10] = 'T';
+    if (deleted.length() > 10 && deleted[10] == ' ') deleted[10] = 'T';
+    transaction.id(id);
+    transaction.m_account_id = pocketBaseInteger(record, "ACCOUNTID");
+    transaction.m_to_account_id_n = pocketBaseInteger(record, "TOACCOUNTID");
+    transaction.m_payee_id_n = pocketBaseInteger(record, "PAYEEID");
+    transaction.m_category_id_n = pocketBaseInteger(record, "CATEGID");
+    transaction.m_type = TrxType(pocketBaseString(record, "TRANSCODE"));
+    transaction.m_status = TrxStatus(pocketBaseString(record, "STATUS"));
+    transaction.m_amount = record.HasMember("TRANSAMOUNT") && record["TRANSAMOUNT"].IsNumber()
+        ? record["TRANSAMOUNT"].GetDouble() : 0.0;
+    transaction.m_to_amount = record.HasMember("TOTRANSAMOUNT") && record["TOTRANSAMOUNT"].IsNumber()
+        ? record["TOTRANSAMOUNT"].GetDouble() : 0.0;
+    transaction.m_number = pocketBaseString(record, "TRANSACTIONNUMBER");
+    transaction.m_notes = pocketBaseString(record, "NOTES");
+    transaction.m_datetime = mmDateTime(date);
+    transaction.m_updated_utc_n = mmDateTimeN(updated);
+    transaction.m_deleted_utc_n = mmDateTimeN(deleted);
+    transaction.m_followup_id = pocketBaseInteger(record, "FOLLOWUPID");
+    transaction.m_color = pocketBaseInteger(record, "COLOR");
+    return transaction.m_account_id > 0 && accounts.count(transaction.m_account_id)
+        && (transaction.m_type != TrxType(TrxType::e_transfer)
+            || (transaction.m_to_account_id_n > 0 && transaction.m_to_account_id_n != transaction.m_account_id
+                && accounts.count(transaction.m_to_account_id_n)))
+        && (transaction.m_payee_id_n <= 0 || payees.count(transaction.m_payee_id_n))
+        && (transaction.m_category_id_n <= 0 || categories.count(transaction.m_category_id_n));
+}
+
+bool transactionRepresentable(const TrxData& transaction, const rapidjson::Value& remote)
+{
+    rapidjson::Document roundTrip, copy;
+    const auto json = transaction.to_json().utf8_string();
+    roundTrip.Parse(json.data());
+    if (roundTrip.HasParseError() || !roundTrip.IsObject() || !remote.IsObject()) return false;
+    copy.CopyFrom(remote, copy.GetAllocator());
+    normalizeTransactionRecord(roundTrip, roundTrip.GetAllocator());
+    normalizeTransactionRecord(copy, copy.GetAllocator());
+    return PocketBaseRecordEqual(roundTrip, copy);
+}
+
+class PocketBaseWriter
+{
+public:
+    PocketBaseWriter(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
+        : m_base(base), m_options(options), m_curl(curl_easy_init())
+    {
+        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
+        m_headers = curl_slist_append(m_headers, "Content-Type: application/json");
+        if (m_headers) {
+            auto* headers = curl_slist_append(m_headers, auth.c_str());
+            if (headers) m_headers = headers;
+            else {
+                curl_slist_free_all(m_headers);
+                m_headers = nullptr;
+            }
+        }
+    }
+    PocketBaseWriter(const PocketBaseWriter&) = delete;
+    PocketBaseWriter& operator=(const PocketBaseWriter&) = delete;
+    ~PocketBaseWriter()
+    {
+        if (m_curl) curl_easy_cleanup(m_curl);
+        curl_slist_free_all(m_headers);
+    }
+
+    bool post(const char* collection, const wxString& payload, wxString& error)
+    {
+        if (!m_curl || !m_headers) {
+            error = "Could not initialize HTTP client.";
+            return false;
+        }
+        std::string response;
+        long status = 0;
+        const auto url = (m_base + wxString::Format("/api/collections/%s/records", collection)).utf8_string();
+        const auto body = payload.utf8_string();
+        TransferProgress progress{m_options, wxString::Format(_t("Uploading %s"), wxString::FromUTF8(collection)), {}};
+        configurePocketBaseTransfer(m_curl, m_headers, response, 30L, &progress);
+        curl_easy_setopt(m_curl, CURLOPT_URL, url.data());
+        curl_easy_setopt(m_curl, CURLOPT_CUSTOMREQUEST, nullptr);
+        curl_easy_setopt(m_curl, CURLOPT_POST, 1L);
+        curl_easy_setopt(m_curl, CURLOPT_POSTFIELDS, body.data());
+        curl_easy_setopt(m_curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
+        const CURLcode rc = curl_easy_perform(m_curl);
+        curl_easy_getinfo(m_curl, CURLINFO_RESPONSE_CODE, &status);
+        if (rc == CURLE_OK && status >= 200 && status < 300) return true;
+        error = rc != CURLE_OK
+            ? wxString::Format("%s upload transport error: %s", collection, curl_easy_strerror(rc))
+            : wxString::Format("%s upload failed (%ld): %s", collection, status, response);
         return false;
     }
-    const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-    struct curl_slist* headers = nullptr;
-    headers = curl_slist_append(headers, "Content-Type: application/json");
-    headers = curl_slist_append(headers, auth.c_str());
-    std::string response;
-    long status = 0;
-    const wxString url = base + wxString::Format("/api/collections/%s/records", collection);
-    const auto urlUtf8 = url.utf8_string();
-    const auto body = payload.utf8_string();
-    configurePocketBaseTransfer(curl, headers, response, 30L);
-    curl_easy_setopt(curl, CURLOPT_URL, urlUtf8.data());
-    curl_easy_setopt(curl, CURLOPT_POST, 1L);
-    curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-    curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-    const CURLcode rc = curl_easy_perform(curl);
-    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-    curl_slist_free_all(headers);
-    curl_easy_cleanup(curl);
-    if (rc == CURLE_OK && status >= 200 && status < 300)
+
+    bool get(const char* collection, const wxString& id, std::string& response, wxString& error)
+    {
+        return recordRequest(collection, id, nullptr, response, error);
+    }
+
+    bool patch(const char* collection, const wxString& id, const wxString& payload, wxString& error)
+    {
+        std::string response;
+        return recordRequest(collection, id, &payload, response, error);
+    }
+
+    bool batch(const wxString& payload, size_t count, wxString& error)
+    {
+        if (!m_curl || !m_headers) {
+            error = "Could not initialize HTTP client.";
+            return false;
+        }
+        std::string response;
+        const auto url = (m_base + "/api/batch").utf8_string();
+        const auto body = payload.utf8_string();
+        TransferProgress progress{m_options, _t("Uploading split transaction"), {}};
+        configurePocketBaseTransfer(m_curl, m_headers, response, 60L, &progress);
+        curl_easy_setopt(m_curl, CURLOPT_URL, url.data());
+        curl_easy_setopt(m_curl, CURLOPT_CUSTOMREQUEST, nullptr);
+        curl_easy_setopt(m_curl, CURLOPT_POST, 1L);
+        curl_easy_setopt(m_curl, CURLOPT_POSTFIELDS, body.data());
+        curl_easy_setopt(m_curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
+        const auto rc = curl_easy_perform(m_curl);
+        long status = 0;
+        curl_easy_getinfo(m_curl, CURLINFO_RESPONSE_CODE, &status);
+        if (rc != CURLE_OK) {
+            error = wxString::Format("Split transaction batch transport error: %s. Its outcome is unknown; check both sides before retrying.", curl_easy_strerror(rc));
+            return false;
+        }
+        if (status < 200 || status >= 300) {
+            error = wxString::Format("Split transaction batch failed (%ld): %s. Ensure the PocketBase administrator enabled the batch API and its request limit is sufficient.", status, response);
+            return false;
+        }
+        rapidjson::Document result;
+        result.Parse(response.c_str());
+        if (result.HasParseError() || !result.IsArray() || result.Size() != count) {
+            error = "PocketBase returned an invalid batch response. Check both sides before retrying.";
+            return false;
+        }
+        for (const auto& item : result.GetArray()) {
+            if (!item.IsObject() || !item.HasMember("status") || !item["status"].IsInt()
+                || item["status"].GetInt() < 200 || item["status"].GetInt() >= 300) {
+                error = "PocketBase returned an unsuccessful batch response. Check both sides before retrying.";
+                return false;
+            }
+        }
         return true;
-    error = rc != CURLE_OK
-        ? wxString::Format("%s upload transport error: %s", collection, curl_easy_strerror(rc))
-        : wxString::Format("%s upload failed (%ld): %s", collection, status, response);
-    return false;
+    }
+
+private:
+    bool recordRequest(const char* collection, const wxString& id, const wxString* payload,
+        std::string& response, wxString& error)
+    {
+        if (!m_curl || !m_headers) {
+            error = "Could not initialize HTTP client.";
+            return false;
+        }
+        const auto idUtf8 = id.utf8_string();
+        char* escapedId = curl_easy_escape(m_curl, idUtf8.data(), static_cast<int>(idUtf8.length()));
+        if (!escapedId) {
+            error = "Could not encode PocketBase record ID.";
+            return false;
+        }
+        const wxString recordUrl = m_base + wxString::Format("/api/collections/%s/records/", collection)
+            + wxString::FromUTF8(escapedId);
+        curl_free(escapedId);
+        const auto url = recordUrl.utf8_string();
+        TransferProgress progress{m_options, wxString::Format(_t("Checking %s"), wxString::FromUTF8(collection)), {}};
+        configurePocketBaseTransfer(m_curl, m_headers, response, 30L, &progress);
+        curl_easy_setopt(m_curl, CURLOPT_URL, url.data());
+        wxScopedCharBuffer body;
+        if (payload) {
+            body = payload->utf8_str();
+            curl_easy_setopt(m_curl, CURLOPT_CUSTOMREQUEST, "PATCH");
+            curl_easy_setopt(m_curl, CURLOPT_POSTFIELDS, body.data());
+            curl_easy_setopt(m_curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
+        } else {
+            curl_easy_setopt(m_curl, CURLOPT_CUSTOMREQUEST, nullptr);
+            curl_easy_setopt(m_curl, CURLOPT_HTTPGET, 1L);
+        }
+        const CURLcode rc = curl_easy_perform(m_curl);
+        long status = 0;
+        curl_easy_getinfo(m_curl, CURLINFO_RESPONSE_CODE, &status);
+        if (rc == CURLE_OK && status >= 200 && status < 300) return true;
+        error = rc != CURLE_OK
+            ? wxString::Format("%s record request failed: %s", collection, curl_easy_strerror(rc))
+            : wxString::Format("%s record request failed (%ld): %s", collection, status, response);
+        return false;
+    }
+
+    wxString m_base;
+    const PocketBaseSyncOptions& m_options;
+    CURL* m_curl;
+    curl_slist* m_headers = nullptr;
+};
+
+enum class ConflictResult { Resolved, Skipped, Failed };
+
+template<typename Data, typename Model, typename Decode, typename ValidateLocal>
+ConflictResult resolveRecordConflict(const char* collection, const wxString& keyName,
+    const Data& local, const std::pair<wxString, std::string>& remote,
+    Model& model, Decode decode, ValidateLocal validateLocal, PocketBaseWriter& writer,
+    const PocketBaseSyncOptions& options, wxString& error,
+    const wxString& uploadPayload = wxString(),
+    const std::function<bool(const Data&, const rapidjson::Value&)>& representable = {})
+{
+    rapidjson::Document remoteRecord;
+    remoteRecord.Parse(remote.second.c_str());
+    if (remoteRecord.HasParseError() || !remoteRecord.IsObject() || !options.resolveConflict)
+        return ConflictResult::Skipped;
+
+    const wxString payload = local.to_json();
+    const auto choice = options.resolveConflict(wxString::FromUTF8(collection),
+        wxString::Format("%lld", local.id().GetValue()), payload, wxString::FromUTF8(remote.second.c_str()));
+    if (choice == PocketBaseConflictChoice::Skip)
+        return ConflictResult::Skipped;
+
+    Data replacement;
+    if (choice == PocketBaseConflictChoice::Local) {
+        if (!validateLocal(local)) {
+            if (error.empty()) error = wxString::Format("The local %s record cannot be safely applied to PocketBase.", collection);
+            return ConflictResult::Failed;
+        }
+    } else {
+        if (!decode(remoteRecord, local.id(), replacement)) {
+            if (error.empty()) error = wxString::Format("The remote %s record cannot be safely applied locally.", collection);
+            return ConflictResult::Failed;
+        }
+        const auto json = replacement.to_json().utf8_string();
+        rapidjson::Document roundTrip;
+        roundTrip.Parse(json.data());
+        if (roundTrip.HasParseError()
+            || (representable ? !representable(replacement, remoteRecord)
+                              : !PocketBaseRecordEqual(roundTrip, remoteRecord))) {
+            error = wxString::Format("The remote %s record cannot be safely converted.", collection);
+            return ConflictResult::Failed;
+        }
+    }
+
+    std::string currentJson;
+    if (!writer.get(collection, remote.first, currentJson, error))
+        return ConflictResult::Failed;
+    rapidjson::Document currentRemote;
+    currentRemote.Parse(currentJson.c_str());
+    const auto currentLocal = model.find_data_a(TableClause::WHERE<int64>(keyName, OP_EQ, local.id()));
+    if (currentRemote.HasParseError() || currentRemote != remoteRecord
+        || currentLocal.size() != 1 || !currentLocal.front().equals(&local)) {
+        error = wxString::Format("%s changed while resolving the conflict. Sync again.", collection);
+        return ConflictResult::Failed;
+    }
+
+    if (choice == PocketBaseConflictChoice::Local) {
+        if (!writer.patch(collection, remote.first, uploadPayload.empty() ? payload : uploadPayload, error))
+            return ConflictResult::Failed;
+    } else {
+        if (!model.update_data_n(replacement)) {
+            error = wxString::Format("Could not update the local %s record.", collection);
+            return ConflictResult::Failed;
+        }
+    }
+    return ConflictResult::Resolved;
 }
 
 template<typename Data, typename Model, typename Decode>
 bool syncPortfolioCollection(const wxString& base, const wxString& token,
     const char* collection, const char* keyField, const std::vector<Data>& local,
-    Model& model, Decode decode, PocketBaseSyncResult& result, wxString& error)
+    Model& model, Decode decode, PocketBaseSyncResult& result, wxString& error,
+    const PocketBaseSyncOptions& options, bool resolveConflicts = false)
 {
-    std::vector<std::string> records;
-    if (!fetchPocketBaseCollection(base, token, collection, records, error))
+    std::map<long long, std::pair<wxString, std::string>> remote;
+    if (!loadPocketBaseRecords(base, token, collection, keyField, remote, error, options))
         return false;
-    std::map<int64, std::string> remote;
-    for (const auto& json : records) {
-        rapidjson::Document record;
-        record.Parse(json.c_str());
-        const int64 id = pocketBaseInteger(record, keyField);
-        if (record.HasParseError() || !record.IsObject() || id <= 0) {
-            ++result.conflicts;
-            continue;
-        }
-        remote[id] = json;
-    }
     std::set<int64> localIds;
     for (const auto& row : local) localIds.insert(row.id());
-    for (const auto& [id, json] : remote) {
+    for (const auto& [id, item] : remote) {
         if (localIds.count(id)) continue;
         rapidjson::Document record;
-        record.Parse(json.c_str());
+        record.Parse(item.second.c_str());
         Data row;
         if (!decode(record, id, row)) {
             ++result.conflicts;
             continue;
         }
+        if (resolveConflicts) {
+            rapidjson::Document roundTrip;
+            const auto payload = row.to_json().utf8_string();
+            roundTrip.Parse(payload.data());
+            if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record)) {
+                ++result.conflicts;
+                continue;
+            }
+        }
         if (model.import_data_n(row, id)) ++result.imported;
         else ++result.conflicts;
     }
+    PocketBaseWriter writer(base, token, options);
     for (const auto& row : local) {
         const auto payload = row.to_json().utf8_string();
         rapidjson::Document localRecord;
@@ -248,15 +647,22 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
             ++result.conflicts;
             continue;
         }
-        const auto found = remote.find(row.id());
+        const auto found = remote.find(row.id().GetValue());
         if (found != remote.end()) {
             rapidjson::Document remoteRecord;
-            remoteRecord.Parse(found->second.c_str());
+            remoteRecord.Parse(found->second.second.c_str());
             if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) ++result.unchanged;
-            else ++result.conflicts;
+            else if (!resolveConflicts) ++result.conflicts;
+            else {
+                const auto outcome = resolveRecordConflict(collection, wxString::FromUTF8(keyField),
+                    row, found->second, model, decode, [](const Data&) { return true; }, writer, options, error);
+                if (outcome == ConflictResult::Resolved) ++result.updated;
+                else if (outcome == ConflictResult::Skipped) ++result.conflicts;
+                else return false;
+            }
             continue;
         }
-        if (!postPocketBaseRecord(base, token, collection, wxString::FromUTF8(payload.data()), error))
+        if (!writer.post(collection, wxString::FromUTF8(payload.data()), error))
             return false;
         ++result.created;
     }
@@ -264,7 +670,7 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
 }
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -275,51 +681,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
     size_t created = 0, updated = 0, skipped = 0, conflicts = 0, imported = 0;
     bool failed = false;
     std::map<long long, std::pair<wxString, std::string>> remoteRecords;
-    {
-        CURL* curl = curl_easy_init();
-        std::string response;
-        long status = 0;
-        struct curl_slist* headers = nullptr;
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        headers = curl_slist_append(headers, auth.c_str());
-        const auto url = (base + "/api/collections/CURRENCYFORMATS_V1/records?perPage=500&page=1").utf8_string();
-        if (!curl) {
-            result.message = "Could not initialize HTTP client.";
-            failed = true;
-        } else {
-            curl_easy_setopt(curl, CURLOPT_URL, url.data());
-            configurePocketBaseTransfer(curl, headers, response, 30L);
-            const CURLcode rc = curl_easy_perform(curl);
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-            if (rc != CURLE_OK || status < 200 || status >= 300) {
-                result.message = rc != CURLE_OK
-                    ? "Currency list request failed: " + wxString::FromUTF8(curl_easy_strerror(rc))
-                    : wxString::Format("Currency list request failed (%ld): %s", status, response);
-                failed = true;
-            } else {
-                rapidjson::Document list; list.Parse(response.c_str());
-                if (list.HasParseError() || !list.IsObject() || !list.HasMember("items") || !list["items"].IsArray()) {
-                    result.message = "PocketBase returned an invalid currency list.";
-                    failed = true;
-                } else {
-                    for (const auto& item : list["items"].GetArray()) {
-                        if (item.IsObject() && item.HasMember("CURRENCYID") && item["CURRENCYID"].IsInt64()
-                            && item.HasMember("id") && item["id"].IsString()) {
-                            rapidjson::StringBuffer copy;
-                            rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
-                            item.Accept(writer);
-                            remoteRecords[item["CURRENCYID"].GetInt64()] = {
-                                wxString::FromUTF8(item["id"].GetString()),
-                                std::string(copy.GetString(), copy.GetSize())
-                            };
-                        }
-                    }
-                }
-            }
-            curl_slist_free_all(headers);
-            curl_easy_cleanup(curl);
-        }
-    }
+    if (!loadPocketBaseRecords(base, token, "CURRENCYFORMATS_V1", "CURRENCYID", remoteRecords, result.message, options))
+        return result;
     std::set<long long> localIds;
     for (const auto& currency : currencies) localIds.insert(currency.id().GetValue());
     for (const auto& [businessId, remote] : remoteRecords) {
@@ -328,22 +691,11 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
         record.Parse(remote.second.c_str());
         if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
         CurrencyData currency;
-        currency.id(businessId);
-        auto str = [&record](const char* key) { return record.HasMember(key) && record[key].IsString() ? wxString::FromUTF8(record[key].GetString()) : wxString(); };
-        currency.m_name = str("CURRENCYNAME");
-        currency.m_symbol = str("CURRENCY_SYMBOL");
-        currency.m_type = CurrencyType(str("CURRENCY_TYPE"));
-        currency.m_prefix_symbol = str("PFX_SYMBOL");
-        currency.m_suffix_symbol = str("SFX_SYMBOL");
-        currency.m_decimal_point = str("DECIMAL_POINT");
-        currency.m_group_separator = str("GROUP_SEPARATOR");
-        currency.m_unit_name = str("UNIT_NAME");
-        currency.m_cent_name = str("CENT_NAME");
-        currency.m_scale = record.HasMember("SCALE") && record["SCALE"].IsInt64() ? record["SCALE"].GetInt64() : 100;
-        currency.m_base_conv_rate = record.HasMember("BASECONVRATE") && record["BASECONVRATE"].IsNumber() ? record["BASECONVRATE"].GetDouble() : 1.0;
+        if (!decodeCurrency(record, businessId, currency)) { ++conflicts; continue; }
         if (CurrencyModel::instance().import_data_n(currency, businessId)) ++imported;
         else ++conflicts;
     }
+    PocketBaseWriter writer(base, token, options);
     for (const auto& currency : currencies) {
         if (failed) break;
         const wxString payload = currency.to_json();
@@ -352,54 +704,76 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(currency.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        wxString recordId = exists ? foundRecord->second.first : "";
+        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
-            if (!localRecord.HasParseError() && !remoteRecord.HasParseError()) {
-                if (PocketBaseRecordEqual(localRecord, remoteRecord)) ++skipped;
-                else ++conflicts;
+            if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                ++skipped;
                 continue;
             }
+            if (remoteRecord.HasParseError() || !remoteRecord.IsObject() || !options.resolveConflict) {
+                ++conflicts;
+                continue;
+            }
+            const auto choice = options.resolveConflict("CURRENCYFORMATS_V1",
+                wxString::Format("%lld", currency.id().GetValue()), payload,
+                wxString::FromUTF8(foundRecord->second.second.c_str()));
+            if (choice == PocketBaseConflictChoice::Skip) {
+                ++conflicts;
+                continue;
+            }
+            std::string currentJson;
+            if (!writer.get("CURRENCYFORMATS_V1", foundRecord->second.first, currentJson, result.message)) {
+                failed = true;
+                break;
+            }
+            rapidjson::Document currentRemote;
+            currentRemote.Parse(currentJson.c_str());
+            const auto currentLocal = CurrencyModel::instance().find_data_a(
+                CurrencyCol::WHERE_CURRENCYID(OP_EQ, currency.id()));
+            if (currentRemote.HasParseError() || currentRemote != remoteRecord
+                || currentLocal.size() != 1 || !currentLocal.front().equals(&currency)) {
+                result.message = "Currency changed while resolving the conflict. Sync again.";
+                failed = true;
+                break;
+            }
+            if (choice == PocketBaseConflictChoice::Local) {
+                if (!writer.patch("CURRENCYFORMATS_V1", foundRecord->second.first, payload, result.message)) {
+                    failed = true;
+                    break;
+                }
+            } else {
+                CurrencyData replacement;
+                if (!decodeCurrency(remoteRecord, currency.id(), replacement, true)) {
+                    result.message = "The remote currency cannot be safely converted. The conflict was not resolved.";
+                    failed = true;
+                    break;
+                }
+                if (!CurrencyModel::instance().update_data_n(replacement)) {
+                    result.message = "Could not update the local currency. The conflict was not resolved.";
+                    failed = true;
+                    break;
+                }
+            }
+            ++updated;
+            continue;
         }
-
-        CURL* curl = curl_easy_init();
-        if (!curl) { result.message = "Could not initialize HTTP client."; failed = true; break; }
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        std::string response;
-        long status = 0;
-        configurePocketBaseTransfer(curl, headers, response, 20L);
-        const wxString method = recordId.empty() ? "POST" : "PATCH";
-        wxString writeUrl = base + "/api/collections/CURRENCYFORMATS_V1/records";
-        if (!recordId.empty()) writeUrl += "/" + recordId;
-        const auto url = writeUrl.utf8_string();
-        const auto body = payload.utf8_string();
-        curl_easy_setopt(curl, CURLOPT_URL, url.data());
-        curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, method.utf8_string().data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-        CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Currency upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc)) + " (" + wxString::FromUTF8(url.data()) + ")"
-                : wxString::Format("Currency upload failed (%ld): %s", status, response);
-            failed = true;
-            curl_slist_free_all(headers); curl_easy_cleanup(curl); break;
-        }
-        if (recordId.empty()) ++created; else ++updated;
-        curl_slist_free_all(headers); curl_easy_cleanup(curl);
+        if (!writer.post("CURRENCYFORMATS_V1", payload, result.message)) { failed = true; break; }
+        ++created;
     }
     if (!failed) result.message = wxString::Format("Currency sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu conflicts.", imported, created, updated, skipped, conflicts);
+    result.imported = imported;
+    result.created = created;
+    result.updated = updated;
+    result.unchanged = skipped;
+    result.conflicts = conflicts;
     result.ok = !failed;
     return result;
 }
 
 
-PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -410,51 +784,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
     size_t created = 0, updated = 0, skipped = 0, conflicts = 0, imported = 0;
     bool failed = false;
     std::map<long long, std::pair<wxString, std::string>> remoteRecords;
-    {
-        CURL* curl = curl_easy_init();
-        std::string response;
-        long status = 0;
-        struct curl_slist* headers = nullptr;
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        headers = curl_slist_append(headers, auth.c_str());
-        const auto url = (base + "/api/collections/ACCOUNTLIST_V1/records?perPage=500&page=1").utf8_string();
-        if (!curl) {
-            result.message = "Could not initialize HTTP client.";
-            failed = true;
-        } else {
-            curl_easy_setopt(curl, CURLOPT_URL, url.data());
-            configurePocketBaseTransfer(curl, headers, response, 30L);
-            const CURLcode rc = curl_easy_perform(curl);
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-            if (rc != CURLE_OK || status < 200 || status >= 300) {
-                result.message = rc != CURLE_OK
-                    ? "Account list request failed: " + wxString::FromUTF8(curl_easy_strerror(rc))
-                    : wxString::Format("Account list request failed (%ld): %s", status, response);
-                failed = true;
-            } else {
-                rapidjson::Document list; list.Parse(response.c_str());
-                if (list.HasParseError() || !list.IsObject() || !list.HasMember("items") || !list["items"].IsArray()) {
-                    result.message = "PocketBase returned an invalid account list.";
-                    failed = true;
-                } else {
-                    for (const auto& item : list["items"].GetArray()) {
-                        if (item.IsObject() && item.HasMember("ACCOUNTID") && item["ACCOUNTID"].IsInt64()
-                            && item.HasMember("id") && item["id"].IsString()) {
-                            rapidjson::StringBuffer copy;
-                            rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
-                            item.Accept(writer);
-                            remoteRecords[item["ACCOUNTID"].GetInt64()] = {
-                                wxString::FromUTF8(item["id"].GetString()),
-                                std::string(copy.GetString(), copy.GetSize())
-                            };
-                        }
-                    }
-                }
-            }
-            curl_slist_free_all(headers);
-            curl_easy_cleanup(curl);
-        }
-    }
+    if (!loadPocketBaseRecords(base, token, "ACCOUNTLIST_V1", "ACCOUNTID", remoteRecords, result.message, options))
+        return result;
     std::set<long long> localAccountIds;
     for (const auto& account : accounts) localAccountIds.insert(account.id().GetValue());
     for (const auto& [businessId, remote] : remoteRecords) {
@@ -462,42 +793,35 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
         if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
-        const auto integer = [&record](const char* key, int64 fallback = 0) -> int64 {
-            return record.HasMember(key) && record[key].IsInt64() ? int64(record[key].GetInt64()) : fallback;
-        };
-        const auto number = [&record](const char* key) -> double {
-            return record.HasMember(key) && record[key].IsNumber() ? record[key].GetDouble() : 0.0;
-        };
-        const auto string = [&record](const char* key) -> wxString {
-            return record.HasMember(key) && record[key].IsString() ? wxString::FromUTF8(record[key].GetString()) : wxString();
-        };
-        const int64 currencyId = integer("CURRENCYID", -1);
-        if (currencyId <= 0 || !CurrencyModel::instance().get_idN_data_n(currencyId)) { ++conflicts; continue; }
         AccountData account;
-        account.id(businessId);
-        account.m_name = string("ACCOUNTNAME");
-        account.m_type_ = string("ACCOUNTTYPE");
-        account.m_currency_id = currencyId;
-        account.m_status = AccountStatus(string("STATUS"));
-        account.m_favorite = AccountFavorite(string("FAVORITEACCT"));
-        account.m_num = string("ACCOUNTNUM");
-        account.m_notes = string("NOTES");
-        account.m_held_at = string("HELDAT");
-        account.m_website = string("WEBSITE");
-        account.m_contact_info = string("CONTACTINFO");
-        account.m_access_info = string("ACCESSINFO");
-        account.m_open_date = mmDate(string("INITIALDATE"));
-        account.m_open_balance = number("INITIALBAL");
-        account.m_stmt_locked = integer("STATEMENTLOCKED") != 0;
-        account.m_stmt_date_n = mmDateN(string("STATEMENTDATE"));
-        account.m_min_balance = number("MINIMUMBALANCE");
-        account.m_credit_limit = number("CREDITLIMIT");
-        account.m_interest_rate = number("INTERESTRATE");
-        account.m_payment_due_date_n = mmDateN(string("PAYMENTDUEDATE"));
-        account.m_min_payment = number("MINIMUMPAYMENT");
+        if (!decodeAccount(record, businessId, account)) { ++conflicts; continue; }
+        rapidjson::Document roundTrip;
+        const auto json = account.to_json().utf8_string();
+        roundTrip.Parse(json.data());
+        if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record)) { ++conflicts; continue; }
         if (AccountModel::instance().import_data_n(account, businessId)) ++imported;
         else ++conflicts;
     }
+    PocketBaseWriter writer(base, token, options);
+    const auto currencyMatches = [&](int64 currencyId) {
+        std::map<long long, std::pair<wxString, std::string>> remoteCurrencies;
+        if (!loadPocketBaseRecords(base, token, "CURRENCYFORMATS_V1", "CURRENCYID",
+                remoteCurrencies, result.message, options,
+                wxString::Format("CURRENCYID = %lld", currencyId.GetValue()))) return false;
+        const auto localCurrencies = CurrencyModel::instance().find_data_a(
+            CurrencyCol::WHERE_CURRENCYID(OP_EQ, currencyId));
+        const auto found = remoteCurrencies.find(currencyId.GetValue());
+        if (localCurrencies.size() == 1 && found != remoteCurrencies.end()) {
+            rapidjson::Document localCurrency, remoteCurrency;
+            const auto json = localCurrencies.front().to_json().utf8_string();
+            localCurrency.Parse(json.data());
+            remoteCurrency.Parse(found->second.second.c_str());
+            if (!localCurrency.HasParseError() && !remoteCurrency.HasParseError()
+                && PocketBaseRecordEqual(localCurrency, remoteCurrency)) return true;
+        }
+        result.message = "The account's currency is missing or differs between local and PocketBase. Sync currencies first.";
+        return false;
+    };
     for (const auto& account : accounts) {
         if (failed) break;
         const wxString payload = account.to_json();
@@ -506,54 +830,41 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(account.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        wxString recordId = exists ? foundRecord->second.first : "";
+        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
-            if (!localRecord.HasParseError() && !remoteRecord.HasParseError()) {
-                if (PocketBaseRecordEqual(localRecord, remoteRecord)) ++skipped;
-                else ++conflicts;
+            if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                ++skipped;
                 continue;
             }
+            const auto outcome = resolveRecordConflict("ACCOUNTLIST_V1", AccountCol::NAME_ACCOUNTID,
+                account, foundRecord->second, AccountModel::instance(),
+                [&currencyMatches](const rapidjson::Value& record, int64 id, AccountData& replacement) {
+                    return decodeAccount(record, id, replacement) && currencyMatches(replacement.m_currency_id);
+                },
+                [&currencyMatches](const AccountData& local) { return currencyMatches(local.m_currency_id); },
+                writer, options, result.message);
+            if (outcome == ConflictResult::Resolved) ++updated;
+            else if (outcome == ConflictResult::Skipped) ++conflicts;
+            else { failed = true; break; }
+            continue;
         }
-
-        CURL* curl = curl_easy_init();
-        if (!curl) { result.message = "Could not initialize HTTP client."; failed = true; break; }
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        std::string response;
-        long status = 0;
-        configurePocketBaseTransfer(curl, headers, response, 20L);
-        const wxString method = recordId.empty() ? "POST" : "PATCH";
-        wxString writeUrl = base + "/api/collections/ACCOUNTLIST_V1/records";
-        if (!recordId.empty()) writeUrl += "/" + recordId;
-        const auto url = writeUrl.utf8_string();
-        const auto body = payload.utf8_string();
-        curl_easy_setopt(curl, CURLOPT_URL, url.data());
-        curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, method.utf8_string().data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-        CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Account upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc)) + " (" + wxString::FromUTF8(url.data()) + ")"
-                : wxString::Format("Account upload failed (%ld): %s", status, response);
-            failed = true;
-            curl_slist_free_all(headers); curl_easy_cleanup(curl); break;
-        }
-        if (recordId.empty()) ++created; else ++updated;
-        curl_slist_free_all(headers); curl_easy_cleanup(curl);
+        if (!writer.post("ACCOUNTLIST_V1", payload, result.message)) { failed = true; break; }
+        ++created;
     }
     if (!failed) result.message = wxString::Format("Account sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu conflicts.", imported, created, updated, skipped, conflicts);
+    result.imported = imported;
+    result.created = created;
+    result.updated = updated;
+    result.unchanged = skipped;
+    result.conflicts = conflicts;
     result.ok = !failed;
     return result;
 }
 
 
-PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -564,51 +875,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
     size_t created = 0, updated = 0, skipped = 0, conflicts = 0, imported = 0;
     bool failed = false;
     std::map<long long, std::pair<wxString, std::string>> remoteRecords;
-    {
-        CURL* curl = curl_easy_init();
-        std::string response;
-        long status = 0;
-        struct curl_slist* headers = nullptr;
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        headers = curl_slist_append(headers, auth.c_str());
-        const auto url = (base + "/api/collections/CATEGORY_V1/records?perPage=500&page=1").utf8_string();
-        if (!curl) {
-            result.message = "Could not initialize HTTP client.";
-            failed = true;
-        } else {
-            curl_easy_setopt(curl, CURLOPT_URL, url.data());
-            configurePocketBaseTransfer(curl, headers, response, 30L);
-            const CURLcode rc = curl_easy_perform(curl);
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-            if (rc != CURLE_OK || status < 200 || status >= 300) {
-                result.message = rc != CURLE_OK
-                    ? "Category list request failed: " + wxString::FromUTF8(curl_easy_strerror(rc))
-                    : wxString::Format("Category list request failed (%ld): %s", status, response);
-                failed = true;
-            } else {
-                rapidjson::Document list; list.Parse(response.c_str());
-                if (list.HasParseError() || !list.IsObject() || !list.HasMember("items") || !list["items"].IsArray()) {
-                    result.message = "PocketBase returned an invalid category list.";
-                    failed = true;
-                } else {
-                    for (const auto& item : list["items"].GetArray()) {
-                        if (item.IsObject() && item.HasMember("CATEGID") && item["CATEGID"].IsInt64()
-                            && item.HasMember("id") && item["id"].IsString()) {
-                            rapidjson::StringBuffer copy;
-                            rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
-                            item.Accept(writer);
-                            remoteRecords[item["CATEGID"].GetInt64()] = {
-                                wxString::FromUTF8(item["id"].GetString()),
-                                std::string(copy.GetString(), copy.GetSize())
-                            };
-                        }
-                    }
-                }
-            }
-            curl_slist_free_all(headers);
-            curl_easy_cleanup(curl);
-        }
-    }
+    if (!loadPocketBaseRecords(base, token, "CATEGORY_V1", "CATEGID", remoteRecords, result.message, options))
+        return result;
     std::set<long long> localIds;
     for (const auto& category : categories) localIds.insert(category.id().GetValue());
     for (const auto& [businessId, remote] : remoteRecords) {
@@ -626,6 +894,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
         if (CategoryModel::instance().import_data_n(category, businessId)) ++imported;
         else ++conflicts;
     }
+    PocketBaseWriter writer(base, token, options);
     for (const auto& category : categories) {
         if (failed) break;
         const wxString payload = category.to_json();
@@ -634,54 +903,79 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(category.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        wxString recordId = exists ? foundRecord->second.first : "";
+        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
-            if (!localRecord.HasParseError() && !remoteRecord.HasParseError()) {
-                if (PocketBaseRecordEqual(localRecord, remoteRecord)) ++skipped;
-                else ++conflicts;
+            if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                ++skipped;
                 continue;
             }
+            const auto outcome = resolveRecordConflict("CATEGORY_V1", CategoryCol::NAME_CATEGID,
+                category, foundRecord->second, CategoryModel::instance(),
+                [](const rapidjson::Value& record, int64 id, CategoryData& replacement) {
+                    replacement.id(id);
+                    replacement.m_name = pocketBaseString(record, "CATEGNAME");
+                    replacement.m_active = pocketBaseInteger(record, "ACTIVE", 1) != 0;
+                    replacement.m_parent_id_n = pocketBaseInteger(record, "PARENTID");
+                    if (replacement.m_name.empty()) return false;
+                    std::map<int64, int64> parents;
+                    for (const auto& item : CategoryModel::instance().find_data_a())
+                        parents.emplace(item.id(), item.m_parent_id_n);
+                    std::set<int64> visited;
+                    int64 parent = replacement.m_parent_id_n;
+                    while (parent > 0) {
+                        if (parent == id || !visited.insert(parent).second) return false;
+                        const auto found = parents.find(parent);
+                        if (found == parents.end()) return false;
+                        parent = found->second;
+                    }
+                    return true;
+                },
+                [&remoteRecords](const CategoryData& replacement) {
+                    std::set<int64> visited;
+                    int64 parent = replacement.m_parent_id_n;
+                    while (parent > 0) {
+                        if (parent == replacement.id() || !visited.insert(parent).second) return false;
+                        const auto found = remoteRecords.find(parent.GetValue());
+                        if (found == remoteRecords.end()) return false;
+                        rapidjson::Document record;
+                        record.Parse(found->second.second.c_str());
+                        if (record.HasParseError() || !record.IsObject()
+                            || !record.HasMember("PARENTID") || !record["PARENTID"].IsInt64()) return false;
+                        parent = record["PARENTID"].GetInt64();
+                    }
+                    return true;
+                }, writer, options, result.message);
+            if (outcome == ConflictResult::Resolved) {
+                ++updated;
+                std::string currentJson;
+                if (!writer.get("CATEGORY_V1", foundRecord->second.first, currentJson, result.message)) {
+                    failed = true;
+                    break;
+                }
+                foundRecord->second.second = std::move(currentJson);
+            }
+            else if (outcome == ConflictResult::Skipped) ++conflicts;
+            else { failed = true; break; }
+            continue;
         }
-
-        CURL* curl = curl_easy_init();
-        if (!curl) { result.message = "Could not initialize HTTP client."; failed = true; break; }
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        std::string response;
-        long status = 0;
-        configurePocketBaseTransfer(curl, headers, response, 20L);
-        const wxString method = recordId.empty() ? "POST" : "PATCH";
-        wxString writeUrl = base + "/api/collections/CATEGORY_V1/records";
-        if (!recordId.empty()) writeUrl += "/" + recordId;
-        const auto url = writeUrl.utf8_string();
-        const auto body = payload.utf8_string();
-        curl_easy_setopt(curl, CURLOPT_URL, url.data());
-        curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, method.utf8_string().data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-        CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Category upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc)) + " (" + wxString::FromUTF8(url.data()) + ")"
-                : wxString::Format("Category upload failed (%ld): %s", status, response);
-            failed = true;
-            curl_slist_free_all(headers); curl_easy_cleanup(curl); break;
-        }
-        if (recordId.empty()) ++created; else ++updated;
-        curl_slist_free_all(headers); curl_easy_cleanup(curl);
+        if (!writer.post("CATEGORY_V1", payload, result.message)) { failed = true; break; }
+        ++created;
+        remoteRecords.emplace(category.id().GetValue(), std::make_pair(wxString(), std::string(payloadUtf8.data())));
     }
     if (!failed) result.message = wxString::Format("Category sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu conflicts.", imported, created, updated, skipped, conflicts);
+    result.imported = imported;
+    result.created = created;
+    result.updated = updated;
+    result.unchanged = skipped;
+    result.conflicts = conflicts;
     result.ok = !failed;
     return result;
 }
 
 
-PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -692,51 +986,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
     size_t created = 0, updated = 0, skipped = 0, conflicts = 0, imported = 0;
     bool failed = false;
     std::map<long long, std::pair<wxString, std::string>> remoteRecords;
-    {
-        CURL* curl = curl_easy_init();
-        std::string response;
-        long status = 0;
-        struct curl_slist* headers = nullptr;
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        headers = curl_slist_append(headers, auth.c_str());
-        const auto url = (base + "/api/collections/PAYEE_V1/records?perPage=500&page=1").utf8_string();
-        if (!curl) {
-            result.message = "Could not initialize HTTP client.";
-            failed = true;
-        } else {
-            curl_easy_setopt(curl, CURLOPT_URL, url.data());
-            configurePocketBaseTransfer(curl, headers, response, 30L);
-            const CURLcode rc = curl_easy_perform(curl);
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-            if (rc != CURLE_OK || status < 200 || status >= 300) {
-                result.message = rc != CURLE_OK
-                    ? "Payee list request failed: " + wxString::FromUTF8(curl_easy_strerror(rc))
-                    : wxString::Format("Payee list request failed (%ld): %s", status, response);
-                failed = true;
-            } else {
-                rapidjson::Document list; list.Parse(response.c_str());
-                if (list.HasParseError() || !list.IsObject() || !list.HasMember("items") || !list["items"].IsArray()) {
-                    result.message = "PocketBase returned an invalid payee list.";
-                    failed = true;
-                } else {
-                    for (const auto& item : list["items"].GetArray()) {
-                        if (item.IsObject() && item.HasMember("PAYEEID") && item["PAYEEID"].IsInt64()
-                            && item.HasMember("id") && item["id"].IsString()) {
-                            rapidjson::StringBuffer copy;
-                            rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
-                            item.Accept(writer);
-                            remoteRecords[item["PAYEEID"].GetInt64()] = {
-                                wxString::FromUTF8(item["id"].GetString()),
-                                std::string(copy.GetString(), copy.GetSize())
-                            };
-                        }
-                    }
-                }
-            }
-            curl_slist_free_all(headers);
-            curl_easy_cleanup(curl);
-        }
-    }
+    if (!loadPocketBaseRecords(base, token, "PAYEE_V1", "PAYEEID", remoteRecords, result.message, options))
+        return result;
     std::set<long long> localIds;
     for (const auto& payee : payees) localIds.insert(payee.id().GetValue());
     for (const auto& [businessId, remote] : remoteRecords) {
@@ -757,6 +1008,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
         if (PayeeModel::instance().import_data_n(payee, businessId)) ++imported;
         else ++conflicts;
     }
+    PocketBaseWriter writer(base, token, options);
     for (const auto& payee : payees) {
         if (failed) break;
         const wxString payload = payee.to_json();
@@ -765,53 +1017,50 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(payee.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        wxString recordId = exists ? foundRecord->second.first : "";
+        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
-            if (!localRecord.HasParseError() && !remoteRecord.HasParseError()) {
-                if (PocketBaseRecordEqual(localRecord, remoteRecord)) ++skipped;
-                else ++conflicts;
+            if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                ++skipped;
                 continue;
             }
+            const auto outcome = resolveRecordConflict("PAYEE_V1", PayeeCol::NAME_PAYEEID,
+                payee, foundRecord->second, PayeeModel::instance(),
+                [](const rapidjson::Value& record, int64 id, PayeeData& replacement) {
+                    replacement.id(id);
+                    replacement.m_name = pocketBaseString(record, "PAYEENAME");
+                    replacement.m_number = pocketBaseString(record, "NUMBER");
+                    replacement.m_website = pocketBaseString(record, "WEBSITE");
+                    replacement.m_notes = pocketBaseString(record, "NOTES");
+                    replacement.m_pattern = pocketBaseString(record, "PATTERN");
+                    replacement.m_active = pocketBaseInteger(record, "ACTIVE", 1) != 0;
+                    replacement.m_category_id_n = pocketBaseInteger(record, "CATEGID");
+                    return !replacement.m_name.empty()
+                        && (replacement.m_category_id_n <= 0
+                            || !CategoryModel::instance().find_data_a(
+                                CategoryCol::WHERE_CATEGID(OP_EQ, replacement.m_category_id_n)).empty());
+                },
+                [](const PayeeData&) { return true; }, writer, options, result.message);
+            if (outcome == ConflictResult::Resolved) ++updated;
+            else if (outcome == ConflictResult::Skipped) ++conflicts;
+            else { failed = true; break; }
+            continue;
         }
-
-        CURL* curl = curl_easy_init();
-        if (!curl) { result.message = "Could not initialize HTTP client."; failed = true; break; }
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        std::string response;
-        long status = 0;
-        configurePocketBaseTransfer(curl, headers, response, 20L);
-        const wxString method = recordId.empty() ? "POST" : "PATCH";
-        wxString writeUrl = base + "/api/collections/PAYEE_V1/records";
-        if (!recordId.empty()) writeUrl += "/" + recordId;
-        const auto url = writeUrl.utf8_string();
-        const auto body = payload.utf8_string();
-        curl_easy_setopt(curl, CURLOPT_URL, url.data());
-        curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, method.utf8_string().data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-        CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Payee upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc)) + " (" + wxString::FromUTF8(url.data()) + ")"
-                : wxString::Format("Payee upload failed (%ld): %s", status, response);
-            failed = true;
-            curl_slist_free_all(headers); curl_easy_cleanup(curl); break;
-        }
-        if (recordId.empty()) ++created; else ++updated;
-        curl_slist_free_all(headers); curl_easy_cleanup(curl);
+        if (!writer.post("PAYEE_V1", payload, result.message)) { failed = true; break; }
+        ++created;
     }
     if (!failed) result.message = wxString::Format("Payee sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu conflicts.", imported, created, updated, skipped, conflicts);
+    result.imported = imported;
+    result.created = created;
+    result.updated = updated;
+    result.unchanged = skipped;
+    result.conflicts = conflicts;
     result.ok = !failed;
     return result;
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -822,7 +1071,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, con
     std::map<int64, std::pair<wxString, std::string>> remote;
     std::vector<std::string> records;
     wxString error;
-    if (!fetchPocketBaseCollection(base, token, "ASSETS_V1", records, error)) {
+    if (!fetchPocketBaseCollection(base, token, "ASSETS_V1", records, error, options)) {
         result.message = error;
         return result;
     }
@@ -831,14 +1080,18 @@ PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, con
         record.Parse(json.c_str());
         if (record.HasParseError() || !record.IsObject() || !record.HasMember("id")
             || !record["id"].IsString() || pocketBaseInteger(record, "ASSETID") <= 0) {
-            ++result.conflicts;
-            continue;
+            result.message = "PocketBase returned an invalid ASSETS_V1 record.";
+            return result;
         }
         rapidjson::StringBuffer copy;
         rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
         record.Accept(writer);
-        remote[pocketBaseInteger(record, "ASSETID")] = {
-            wxString::FromUTF8(record["id"].GetString()), std::string(copy.GetString(), copy.GetSize())};
+        if (!remote.emplace(pocketBaseInteger(record, "ASSETID"),
+                std::make_pair(wxString::FromUTF8(record["id"].GetString()),
+                    std::string(copy.GetString(), copy.GetSize()))).second) {
+            result.message = "PocketBase contains duplicate ASSETID keys in ASSETS_V1.";
+            return result;
+        }
     }
     std::set<int64> localIds, currencies;
     for (const auto& item : local) localIds.insert(item.m_id);
@@ -874,6 +1127,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, con
         else ++result.conflicts;
     }
     bool failed = false;
+    PocketBaseWriter writer(base, token, options);
     for (const auto& asset : local) {
         const auto found = remote.find(asset.m_id);
         const wxString payload = asset.to_json();
@@ -888,29 +1142,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, con
             else ++result.conflicts;
             continue;
         }
-        CURL* curl = curl_easy_init();
-        if (!curl) { result.message = "Could not initialize HTTP client."; failed = true; break; }
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        std::string response;
-        long status = 0;
-        const wxString url = base + "/api/collections/ASSETS_V1/records";
-        const auto urlUtf8 = url.utf8_string();
-        configurePocketBaseTransfer(curl, headers, response, 30L);
-        curl_easy_setopt(curl, CURLOPT_URL, urlUtf8.data());
-        curl_easy_setopt(curl, CURLOPT_POST, 1L);
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.data());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(body.length()));
-        const CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        curl_slist_free_all(headers);
-        curl_easy_cleanup(curl);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Asset upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc))
-                : wxString::Format("Asset upload failed (%ld): %s", status, response);
+        if (!writer.post("ASSETS_V1", payload, result.message)) {
             failed = true;
             break;
         }
@@ -922,7 +1154,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAssets(const wxString& base, con
     return result;
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncStocks(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncStocks(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) { result.message = "Sign in before syncing stocks."; return result; }
@@ -948,14 +1180,14 @@ PocketBaseSyncResult PocketBaseSyncService::syncStocks(const wxString& base, con
             stock.m_purchase_value = record.HasMember("VALUE") && record["VALUE"].IsNumber() ? record["VALUE"].GetDouble() : 0.0;
             stock.m_commission = record.HasMember("COMMISSION") && record["COMMISSION"].IsNumber() ? record["COMMISSION"].GetDouble() : 0.0;
             return true;
-        }, result, error);
+        }, result, error, options);
     result.ok = ok;
     if (ok) result.message = wxString::Format("Stock sync complete: %zu downloaded, %zu created, %zu unchanged, %zu conflicts.", result.imported, result.created, result.unchanged, result.conflicts);
     else result.message = error;
     return result;
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncStockHistory(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncStockHistory(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) { result.message = "Sign in before syncing stock price history."; return result; }
@@ -967,25 +1199,100 @@ PocketBaseSyncResult PocketBaseSyncService::syncStockHistory(const wxString& bas
             history.m_symbol = pocketBaseString(record, "SYMBOL");
             const auto date = pocketBaseString(record, "DATE");
             wxDateTime parsed;
-            if (history.m_symbol.empty() || !parsed.ParseISODate(date.BeforeFirst('T'))
+            if (history.m_symbol.empty() || date.length() != 10
+                || !parsed.ParseISODate(date) || parsed.FormatISODate() != date
                 || !record.HasMember("VALUE") || !record["VALUE"].IsNumber()) return false;
             history.m_date = mmDate(date);
             history.m_price = record["VALUE"].GetDouble();
             history.m_update_type = UpdateType::from_code(
                 static_cast<int>(pocketBaseInteger(record, "UPDTYPE", 0).GetValue()));
             return true;
-        }, result, error);
+        }, result, error, options, true);
     result.ok = ok;
-    if (ok) result.message = wxString::Format("Stock price history sync complete: %zu downloaded, %zu created, %zu unchanged, %zu conflicts.", result.imported, result.created, result.unchanged, result.conflicts);
+    if (ok) result.message = wxString::Format("Stock price history sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu conflicts.", result.imported, result.created, result.updated, result.unchanged, result.conflicts);
     else result.message = error;
     return result;
 }
 
 namespace {
-PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& token,
-    bool includeInvestmentTransactions);
+struct RemoteSplit
+{
+    TrxSplitData data;
+    wxString recordId;
+    std::string json;
+};
 
-PocketBaseSyncResult syncInvestmentTransactionLinks(const wxString& base, const wxString& token)
+using SplitRows = std::map<int64, TrxSplitData>;
+using RemoteSplitRows = std::map<int64, RemoteSplit>;
+
+bool decodeSplit(const rapidjson::Value& record, TrxSplitData& split)
+{
+    if (!record.IsObject() || !record.HasMember("SPLITTRANSID") || !record["SPLITTRANSID"].IsInt64()
+        || !record.HasMember("TRANSID") || !record["TRANSID"].IsInt64()
+        || !record.HasMember("CATEGID") || !record["CATEGID"].IsInt64()
+        || !record.HasMember("SPLITTRANSAMOUNT") || !record["SPLITTRANSAMOUNT"].IsNumber()
+        || !record.HasMember("NOTES") || !record["NOTES"].IsString()) return false;
+    split.m_id = record["SPLITTRANSID"].GetInt64();
+    split.m_trx_id = record["TRANSID"].GetInt64();
+    split.m_category_id = record["CATEGID"].GetInt64();
+    split.m_amount = record["SPLITTRANSAMOUNT"].GetDouble();
+    split.m_notes = pocketBaseString(record, "NOTES");
+    return split.m_id > 0 && split.m_trx_id > 0 && split.m_category_id > 0
+        && std::isfinite(split.m_amount);
+}
+
+bool splitTotalMatches(const TrxData& transaction, const SplitRows& splits)
+{
+    if (splits.empty()) return true;
+    double total = 0.0;
+    double magnitude = 0.0;
+    for (const auto& entry : splits) {
+        total += entry.second.m_amount;
+        magnitude += std::abs(entry.second.m_amount);
+    }
+    return std::isfinite(total) && std::isfinite(magnitude) && std::isfinite(transaction.m_amount)
+        && std::abs(total - transaction.m_amount)
+            <= 1e-8 + std::numeric_limits<double>::epsilon()
+                * static_cast<double>(splits.size() + 1) * magnitude;
+}
+
+bool addBatchRequest(rapidjson::Document& batch, const char* method, const char* collection,
+    const wxString& id, const wxString& body, wxString& error)
+{
+    for (const auto ch : id) {
+        if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
+            || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-')) {
+            error = "PocketBase returned an invalid record ID.";
+            return false;
+        }
+    }
+    auto& allocator = batch.GetAllocator();
+    rapidjson::Value request(rapidjson::kObjectType);
+    request.AddMember("method", rapidjson::Value(method, allocator), allocator);
+    wxString path = wxString::Format("/api/collections/%s/records", collection);
+    if (!id.empty()) path += "/" + id;
+    const auto pathUtf8 = path.utf8_string();
+    request.AddMember("url", rapidjson::Value(pathUtf8.data(), allocator), allocator);
+    if (!body.empty()) {
+        rapidjson::Document value;
+        const auto text = body.utf8_string();
+        value.Parse(text.data());
+        if (value.HasParseError() || !value.IsObject()) {
+            error = "Could not serialize split transaction batch.";
+            return false;
+        }
+        rapidjson::Value copy;
+        copy.CopyFrom(value, allocator);
+        request.AddMember("body", copy, allocator);
+    }
+    batch["requests"].PushBack(request, allocator);
+    return true;
+}
+
+PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& token,
+    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options);
+
+PocketBaseSyncResult syncInvestmentTransactionLinks(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     wxString error;
@@ -1003,14 +1310,14 @@ PocketBaseSyncResult syncInvestmentTransactionLinks(const wxString& base, const 
             const bool validRef = (link.m_ref_type.id_n() == RefTypeN::e_asset && assetIds.count(link.m_ref_id))
                 || (link.m_ref_type.id_n() == RefTypeN::e_stock && stockIds.count(link.m_ref_id));
             return transactionIds.count(link.m_trx_id) && validRef;
-        }, result, error);
+        }, result, error, options);
     result.ok = ok;
     if (ok) result.message = wxString::Format("Investment transaction links synced: %zu downloaded, %zu created, %zu unchanged, %zu conflicts.", result.imported, result.created, result.unchanged, result.conflicts);
     else result.message = error;
     return result;
 }
 
-PocketBaseSyncResult syncInvestmentShareDetails(const wxString& base, const wxString& token)
+PocketBaseSyncResult syncInvestmentShareDetails(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     wxString error;
@@ -1027,7 +1334,7 @@ PocketBaseSyncResult syncInvestmentShareDetails(const wxString& base, const wxSt
             share.m_commission = record.HasMember("SHARECOMMISSION") && record["SHARECOMMISSION"].IsNumber() ? record["SHARECOMMISSION"].GetDouble() : 0.0;
             share.m_lot = pocketBaseString(record, "SHARELOT");
             return true;
-        }, result, error);
+        }, result, error, options);
     result.ok = ok;
     if (ok) result.message = wxString::Format("Investment share details synced: %zu downloaded, %zu created, %zu unchanged, %zu conflicts.", result.imported, result.created, result.unchanged, result.conflicts);
     else result.message = error;
@@ -1035,11 +1342,11 @@ PocketBaseSyncResult syncInvestmentShareDetails(const wxString& base, const wxSt
 }
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult total;
     if (token.empty()) { total.message = "Sign in before syncing investments."; return total; }
-    const std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&)>> steps{
+    const std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&, const PocketBaseSyncOptions&)>> steps{
         {"currencies", &PocketBaseSyncService::syncCurrencies},
         {"accounts", &PocketBaseSyncService::syncAccounts},
         {"categories", &PocketBaseSyncService::syncCategories},
@@ -1049,40 +1356,42 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
         {"stock price history", &PocketBaseSyncService::syncStockHistory}
     };
     for (const auto& [name, sync] : steps) {
-        auto result = sync(base, token);
+        auto result = sync(base, token, options);
         total.imported += result.imported;
         total.created += result.created;
+        total.updated += result.updated;
         total.unchanged += result.unchanged;
         total.skipped += result.skipped;
         total.conflicts += result.conflicts;
-        if (!result.ok) {
+        if (!result.ok || result.conflicts) {
             total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
             return total;
         }
     }
-    for (const auto& [name, sync] : std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&)>>{
-        {"investment transactions", [](const wxString& instance, const wxString& auth) { return syncTransactionsImpl(instance, auth, true); }},
+    for (const auto& [name, sync] : std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&, const PocketBaseSyncOptions&)>>{
+        {"investment transactions", [](const wxString& instance, const wxString& auth, const PocketBaseSyncOptions& opts) { return syncTransactionsImpl(instance, auth, true, opts); }},
         {"investment transaction links", &syncInvestmentTransactionLinks},
         {"investment share details", &syncInvestmentShareDetails}}) {
-        auto result = sync(base, token);
+        auto result = sync(base, token, options);
         total.imported += result.imported;
         total.created += result.created;
+        total.updated += result.updated;
         total.unchanged += result.unchanged;
         total.skipped += result.skipped;
         total.conflicts += result.conflicts;
-        if (!result.ok) {
+        if (!result.ok || result.conflicts || result.skipped) {
             total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
             return total;
         }
     }
     total.ok = true;
-    total.message = wxString::Format("Investment sync complete: %zu downloaded, %zu created, %zu unchanged, %zu skipped, %zu conflicts.", total.imported, total.created, total.unchanged, total.skipped, total.conflicts);
+    total.message = wxString::Format("Investment sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped, %zu conflicts.", total.imported, total.created, total.updated, total.unchanged, total.skipped, total.conflicts);
     return total;
 }
 
 namespace {
 PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& token,
-    bool includeInvestmentTransactions)
+    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -1094,11 +1403,17 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     std::set<int64> localIds, localAccounts, localCategories, localPayees;
     std::set<int64> localUnsupported, localLinked, localEligibleInvestment, localInvalidLinks;
     std::set<int64> localStocksLinked, localShares;
+    std::map<int64, SplitRows> localSplitGroups;
+    std::map<int64, int64> localSplitOwners;
     for (const auto& transaction : transactions) localIds.insert(transaction.m_id);
     for (const auto& account : AccountModel::instance().find_data_a()) localAccounts.insert(account.m_id);
     for (const auto& category : CategoryModel::instance().find_data_a()) localCategories.insert(category.m_id);
     for (const auto& payee : PayeeModel::instance().find_data_a()) localPayees.insert(payee.m_id);
-    for (const auto& split : TrxSplitModel::instance().find_data_a()) localUnsupported.insert(split.m_trx_id);
+    for (const auto& split : TrxSplitModel::instance().find_data_a()) {
+        localUnsupported.insert(split.m_trx_id);
+        localSplitGroups[split.m_trx_id].emplace(split.id(), split);
+        localSplitOwners.emplace(split.id(), split.m_trx_id);
+    }
     std::set<int64> localAssetIds, localStockIds;
     for (const auto& asset : AssetModel::instance().find_data_a()) localAssetIds.insert(asset.m_id);
     for (const auto& stock : StockModel::instance().find_data_a()) localStockIds.insert(stock.m_id);
@@ -1124,7 +1439,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     for (const auto& [collection, records] : std::vector<std::pair<const char*, std::vector<std::string>*>>{
         {"CHECKINGACCOUNT_V1", &transactionRecords}, {"SPLITTRANSACTIONS_V1", &splitRecords},
         {"TRANSLINK_V1", &linkRecords}, {"SHAREINFO_V1", &shareRecords}}) {
-        if (!fetchPocketBaseCollection(base, token, collection, *records, error)) {
+        if (!fetchPocketBaseCollection(base, token, collection, *records, error, options)) {
             result.message = error;
             return result;
         }
@@ -1132,12 +1447,23 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
 
     std::set<int64> remoteUnsupported, remoteLinked, remoteEligibleInvestment, remoteInvalidLinks;
     std::set<int64> remoteStocksLinked, remoteShares, assetIds, stockIds;
+    std::map<int64, RemoteSplitRows> remoteSplitGroups;
+    std::map<int64, int64> remoteSplitOwners;
     for (const auto& asset : AssetModel::instance().find_data_a()) assetIds.insert(asset.m_id);
     for (const auto& stock : StockModel::instance().find_data_a()) stockIds.insert(stock.m_id);
     for (const auto& json : splitRecords) {
         rapidjson::Document record; record.Parse(json.c_str());
-        const int64 id = pocketBaseInteger(record, "TRANSID");
-        if (id > 0) remoteUnsupported.insert(id);
+        TrxSplitData split;
+        if (record.HasParseError() || !decodeSplit(record, split)
+            || !record.HasMember("id") || !record["id"].IsString()
+            || record["id"].GetStringLength() == 0
+            || !remoteSplitOwners.emplace(split.id(), split.m_trx_id).second) {
+            result.message = "PocketBase contains an invalid or duplicate split transaction record.";
+            return result;
+        }
+        remoteUnsupported.insert(split.m_trx_id);
+        remoteSplitGroups[split.m_trx_id].emplace(split.id(), RemoteSplit{
+            split, wxString::FromUTF8(record["id"].GetString()), json});
     }
     for (const auto& json : linkRecords) {
         rapidjson::Document record; record.Parse(json.c_str());
@@ -1165,28 +1491,109 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     }
 
     std::map<int64, std::pair<wxString, std::string>> remoteByBusinessId;
-    size_t conflicts = 0, skipped = 0, imported = 0, created = 0, unchanged = 0;
+    size_t conflicts = 0, skipped = 0, imported = 0, created = 0, updated = 0, unchanged = 0;
     for (const auto& json : transactionRecords) {
         rapidjson::Document record;
         record.Parse(json.c_str());
         if (record.HasParseError() || !record.IsObject()
             || !record.HasMember("id") || !record["id"].IsString()) {
-            ++conflicts;
-            continue;
+            result.message = "PocketBase returned an invalid CHECKINGACCOUNT_V1 record.";
+            return result;
         }
         const int64 businessId = pocketBaseInteger(record, "TRANSID");
         if (businessId <= 0) {
-            ++conflicts;
-            continue;
+            result.message = "PocketBase returned an invalid CHECKINGACCOUNT_V1 record.";
+            return result;
         }
         rapidjson::StringBuffer copy;
         rapidjson::Writer<rapidjson::StringBuffer> writer(copy);
         record.Accept(writer);
-        remoteByBusinessId[businessId] = {wxString::FromUTF8(record["id"].GetString()), std::string(copy.GetString(), copy.GetSize())};
+        if (!remoteByBusinessId.emplace(businessId,
+                std::make_pair(wxString::FromUTF8(record["id"].GetString()),
+                    std::string(copy.GetString(), copy.GetSize()))).second) {
+            result.message = "PocketBase contains duplicate TRANSID keys in CHECKINGACCOUNT_V1.";
+            return result;
+        }
     }
 
+    std::map<long long, std::pair<wxString, std::string>> remoteAccounts, remoteCurrencies, remotePayees, remoteCategories;
+    std::map<int64, bool> accountMatchesCache, currencyMatchesCache, payeeMatchesCache, categoryMatchesCache;
+    bool dependenciesLoaded = false;
+    bool failed = false;
+    const auto loadDependencies = [&]() {
+        if (dependenciesLoaded) return true;
+        if (!loadPocketBaseRecords(base, token, "ACCOUNTLIST_V1", "ACCOUNTID", remoteAccounts, result.message, options)
+            || !loadPocketBaseRecords(base, token, "CURRENCYFORMATS_V1", "CURRENCYID", remoteCurrencies, result.message, options)
+            || !loadPocketBaseRecords(base, token, "PAYEE_V1", "PAYEEID", remotePayees, result.message, options)
+            || !loadPocketBaseRecords(base, token, "CATEGORY_V1", "CATEGID", remoteCategories, result.message, options))
+            return false;
+        dependenciesLoaded = true;
+        return true;
+    };
+    const auto matchesSnapshot = [](const auto& local, const auto& remote, int64 id) {
+        const auto found = remote.find(id.GetValue());
+        if (local.size() != 1 || found == remote.end()) return false;
+        rapidjson::Document left, right;
+        const auto json = local.front().to_json().utf8_string();
+        left.Parse(json.data());
+        right.Parse(found->second.second.c_str());
+        return !left.HasParseError() && !right.HasParseError() && PocketBaseRecordEqual(left, right);
+    };
+    const auto categoryMatchesSnapshot = [&](int64 id) {
+        std::set<int64> visited;
+        while (id > 0) {
+            const auto cached = categoryMatchesCache.find(id);
+            if (cached != categoryMatchesCache.end()) return cached->second;
+            if (!visited.insert(id).second) return false;
+            const auto local = CategoryModel::instance().find_data_a(CategoryCol::WHERE_CATEGID(OP_EQ, id));
+            if (!matchesSnapshot(local, remoteCategories, id)) {
+                for (const auto& item : visited) categoryMatchesCache[item] = false;
+                return false;
+            }
+            id = local.front().m_parent_id_n;
+        }
+        for (const auto& item : visited) categoryMatchesCache[item] = true;
+        return true;
+    };
+    const auto accountMatchesSnapshot = [&](int64 id) {
+        const auto cached = accountMatchesCache.find(id);
+        if (cached != accountMatchesCache.end()) return cached->second;
+        const auto local = AccountModel::instance().find_data_a(AccountCol::WHERE_ACCOUNTID(OP_EQ, id));
+        bool matches = matchesSnapshot(local, remoteAccounts, id);
+        if (matches) {
+            const int64 currencyId = local.front().m_currency_id;
+            const auto currencyCached = currencyMatchesCache.find(currencyId);
+            if (currencyCached != currencyMatchesCache.end()) matches = currencyCached->second;
+            else {
+                matches = currencyId > 0 && matchesSnapshot(CurrencyModel::instance().find_data_a(
+                    CurrencyCol::WHERE_CURRENCYID(OP_EQ, currencyId)), remoteCurrencies, currencyId);
+                currencyMatchesCache[currencyId] = matches;
+            }
+        }
+        accountMatchesCache[id] = matches;
+        return matches;
+    };
+    const auto referencesMatchSnapshot = [&](const TrxData& transaction) {
+        bool matches = accountMatchesSnapshot(transaction.m_account_id)
+            && (transaction.m_type != TrxType(TrxType::e_transfer)
+                || accountMatchesSnapshot(transaction.m_to_account_id_n))
+            && categoryMatchesSnapshot(transaction.m_category_id_n);
+        if (matches && transaction.m_payee_id_n > 0) {
+            const auto cached = payeeMatchesCache.find(transaction.m_payee_id_n);
+            if (cached != payeeMatchesCache.end()) matches = cached->second;
+            else {
+                const auto local = PayeeModel::instance().find_data_a(
+                    PayeeCol::WHERE_PAYEEID(OP_EQ, transaction.m_payee_id_n));
+                matches = matchesSnapshot(local, remotePayees, transaction.m_payee_id_n)
+                    && categoryMatchesSnapshot(local.front().m_category_id_n);
+                payeeMatchesCache[transaction.m_payee_id_n] = matches;
+            }
+        }
+        return matches;
+    };
     for (const auto& [businessId, remote] : remoteByBusinessId) {
         if (localIds.count(businessId)) continue;
+        if (remoteSplitGroups.count(businessId) || localSplitGroups.count(businessId)) continue;
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
         if (remoteUnsupported.count(businessId) || !supportedTransaction(record)) {
@@ -1194,48 +1601,385 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
             continue;
         }
         TrxData transaction;
-        transaction.m_id = businessId;
-        transaction.m_account_id = pocketBaseInteger(record, "ACCOUNTID");
-        transaction.m_to_account_id_n = pocketBaseInteger(record, "TOACCOUNTID");
-        transaction.m_payee_id_n = pocketBaseInteger(record, "PAYEEID");
-        transaction.m_category_id_n = pocketBaseInteger(record, "CATEGID");
-        transaction.m_type = TrxType(pocketBaseString(record, "TRANSCODE"));
-        transaction.m_status = TrxStatus(pocketBaseString(record, "STATUS"));
-        transaction.m_amount = record.HasMember("TRANSAMOUNT") && record["TRANSAMOUNT"].IsNumber()
-            ? record["TRANSAMOUNT"].GetDouble() : 0.0;
-        transaction.m_to_amount = record.HasMember("TOTRANSAMOUNT") && record["TOTRANSAMOUNT"].IsNumber()
-            ? record["TOTRANSAMOUNT"].GetDouble() : 0.0;
-        transaction.m_number = pocketBaseString(record, "TRANSACTIONNUMBER");
-        transaction.m_notes = pocketBaseString(record, "NOTES");
-        const wxString transactionDate = pocketBaseString(record, "TRANSDATE");
-        wxDateTime parsedDate;
-        const bool validDate = parsedDate.ParseISODate(transactionDate.BeforeFirst('T'));
-        transaction.m_datetime = mmDateTime(transactionDate);
-        wxString updatedTime = pocketBaseString(record, "LASTUPDATEDTIME");
-        wxString deletedTime = pocketBaseString(record, "DELETEDTIME");
-        if (updatedTime.length() > 10 && updatedTime[10] == ' ') updatedTime[10] = 'T';
-        if (deletedTime.length() > 10 && deletedTime[10] == ' ') deletedTime[10] = 'T';
-        transaction.m_updated_utc_n = mmDateTimeN(updatedTime);
-        transaction.m_deleted_utc_n = mmDateTimeN(deletedTime);
-        transaction.m_followup_id = pocketBaseInteger(record, "FOLLOWUPID");
-        transaction.m_color = pocketBaseInteger(record, "COLOR");
-
-        const bool validAccounts = transaction.m_account_id > 0 && localAccounts.count(transaction.m_account_id)
-            && (transaction.m_type != TrxType(TrxType::e_transfer)
-                || (transaction.m_to_account_id_n > 0 && transaction.m_to_account_id_n != transaction.m_account_id
-                    && localAccounts.count(transaction.m_to_account_id_n)));
-        const bool validPayee = transaction.m_payee_id_n <= 0 || localPayees.count(transaction.m_payee_id_n);
-        const bool validCategory = transaction.m_category_id_n <= 0 || localCategories.count(transaction.m_category_id_n);
-        if (!validAccounts || !validPayee || !validCategory || !validDate) {
+        if (!decodeTransaction(record, businessId, transaction, localAccounts, localPayees, localCategories)
+            || !transactionRepresentable(transaction, record)) {
             ++conflicts;
             continue;
         }
+        if (!loadDependencies()) { failed = true; break; }
+        if (!referencesMatchSnapshot(transaction)) { ++conflicts; continue; }
         if (TrxModel::instance().import_data_n(transaction, businessId)) ++imported;
         else ++conflicts;
     }
 
-    bool failed = false;
+    PocketBaseWriter writer(base, token, options);
+    const auto referencesMatch = [&](const TrxData& transaction, const SplitRows& selectedSplits, bool allowSplits) {
+        if ((!allowSplits && TrxSplitModel::instance().find_count(TrxSplitCol::WHERE_TRANSID(OP_EQ, transaction.id())))
+            || TrxLinkModel::instance().find_count(TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()))
+            || TrxShareModel::instance().find_count(TrxShareCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()))) {
+            result.message = "This transaction has split or investment details and cannot be resolved independently.";
+            return false;
+        }
+        for (const auto& entry : std::vector<std::pair<const char*, const char*>>{
+            {"SPLITTRANSACTIONS_V1", "TRANSID"}, {"TRANSLINK_V1", "CHECKINGACCOUNTID"},
+            {"SHAREINFO_V1", "CHECKINGACCOUNTID"}}) {
+            if (allowSplits && std::string(entry.first) == "SPLITTRANSACTIONS_V1") continue;
+            std::vector<std::string> records;
+            const auto filter = wxString::Format("%s = %lld", entry.second, transaction.id().GetValue());
+            if (!fetchPocketBaseCollection(base, token, entry.first, records, result.message, options, filter)) return false;
+            for (const auto& json : records) {
+                rapidjson::Document record;
+                record.Parse(json.c_str());
+                if (record.HasParseError() || !record.IsObject() || !record.HasMember(entry.second)
+                    || !record[entry.second].IsInt64() || record[entry.second].GetInt64() <= 0) {
+                    result.message = wxString::Format("PocketBase returned an invalid %s reference.", entry.first);
+                    return false;
+                }
+                if (record[entry.second].GetInt64() == transaction.id().GetValue()) {
+                    result.message = "This transaction has remote split or investment details and cannot be resolved independently.";
+                    return false;
+                }
+            }
+        }
+        const auto matches = [&](const auto& local, const char* collection, const char* key, int64 id) {
+            if (local.size() != 1) return false;
+            std::map<long long, std::pair<wxString, std::string>> remote;
+            const auto filter = wxString::Format("%s = %lld", key, id.GetValue());
+            if (!loadPocketBaseRecords(base, token, collection, key, remote, result.message, options, filter))
+                return false;
+            const auto found = remote.find(id.GetValue());
+            if (found == remote.end()) return false;
+            rapidjson::Document left, right;
+            const auto json = local.front().to_json().utf8_string();
+            left.Parse(json.data());
+            right.Parse(found->second.second.c_str());
+            return !left.HasParseError() && !right.HasParseError() && PocketBaseRecordEqual(left, right);
+        };
+        const auto categoryMatches = [&](int64 id) {
+            std::set<int64> visited;
+            while (id > 0) {
+                if (!visited.insert(id).second) return false;
+                const auto local = CategoryModel::instance().find_data_a(CategoryCol::WHERE_CATEGID(OP_EQ, id));
+                if (!matches(local, "CATEGORY_V1", "CATEGID", id)) return false;
+                id = local.front().m_parent_id_n;
+            }
+            return true;
+        };
+        const auto accountMatches = [&](int64 id) {
+            const auto local = AccountModel::instance().find_data_a(AccountCol::WHERE_ACCOUNTID(OP_EQ, id));
+            if (!matches(local, "ACCOUNTLIST_V1", "ACCOUNTID", id)) return false;
+            const int64 currencyId = local.front().m_currency_id;
+            return currencyId > 0 && matches(CurrencyModel::instance().find_data_a(
+                CurrencyCol::WHERE_CURRENCYID(OP_EQ, currencyId)), "CURRENCYFORMATS_V1", "CURRENCYID", currencyId);
+        };
+        bool valid = accountMatches(transaction.m_account_id)
+            && (transaction.m_type != TrxType(TrxType::e_transfer)
+                || accountMatches(transaction.m_to_account_id_n))
+            && categoryMatches(transaction.m_category_id_n);
+        if (valid && transaction.m_payee_id_n > 0) {
+            const auto local = PayeeModel::instance().find_data_a(PayeeCol::WHERE_PAYEEID(OP_EQ, transaction.m_payee_id_n));
+            valid = matches(local, "PAYEE_V1", "PAYEEID", transaction.m_payee_id_n)
+                && categoryMatches(local.front().m_category_id_n);
+        }
+        for (const auto& entry : selectedSplits) {
+            if (valid) valid = categoryMatches(entry.second.m_category_id);
+        }
+        if (!valid && result.message.empty())
+            result.message = "A referenced account, currency, payee or category is missing or differs between local and PocketBase. Sync those records first.";
+        return valid;
+    };
+
+    std::map<int64, TrxData> localTransactions;
+    for (const auto& transaction : transactions) localTransactions.emplace(transaction.id(), transaction);
+    std::set<int64> splitTransactionIds;
+    for (const auto& entry : localSplitGroups) splitTransactionIds.insert(entry.first);
+    for (const auto& entry : remoteSplitGroups) splitTransactionIds.insert(entry.first);
+    for (const auto& id : splitTransactionIds) {
+        if (failed) break;
+        if (localLinked.count(id) || remoteLinked.count(id) || localShares.count(id) || remoteShares.count(id)) {
+            ++skipped;
+            continue;
+        }
+        const auto localParent = localTransactions.find(id);
+        const auto remoteParent = remoteByBusinessId.find(id);
+        const bool hasLocal = localParent != localTransactions.end();
+        const bool hasRemote = remoteParent != remoteByBusinessId.end();
+        const auto localGroup = localSplitGroups[id];
+        const auto remoteGroup = remoteSplitGroups[id];
+        if ((!hasLocal && !localGroup.empty()) || (!hasRemote && !remoteGroup.empty())
+            || (!hasLocal && !hasRemote)) {
+            ++conflicts;
+            continue;
+        }
+
+        TrxData remoteTransaction;
+        SplitRows remoteRows;
+        rapidjson::Document remoteRecord;
+        if (hasRemote) {
+            remoteRecord.Parse(remoteParent->second.second.c_str());
+            if (remoteRecord.HasParseError()
+                || !decodeTransaction(remoteRecord, id, remoteTransaction, localAccounts, localPayees, localCategories)
+                || !transactionRepresentable(remoteTransaction, remoteRecord)) {
+                ++conflicts;
+                continue;
+            }
+        }
+        for (const auto& entry : remoteGroup) remoteRows.emplace(entry.first, entry.second.data);
+        if ((hasLocal && (!supportedTransaction(localParent->second)
+                || !splitTotalMatches(localParent->second, localGroup)))
+            || (hasRemote && !splitTotalMatches(remoteTransaction, remoteRows))) {
+            ++conflicts;
+            continue;
+        }
+        bool same = hasLocal && hasRemote && localGroup.size() == remoteRows.size();
+        if (same) {
+            rapidjson::Document localRecord, remoteComparison;
+            const auto payload = localParent->second.to_json().utf8_string();
+            localRecord.Parse(payload.data());
+            remoteComparison.CopyFrom(remoteRecord, remoteComparison.GetAllocator());
+            if (localRecord.HasParseError()) same = false;
+            else {
+                normalizeTransactionRecord(localRecord, localRecord.GetAllocator());
+                normalizeTransactionRecord(remoteComparison, remoteComparison.GetAllocator());
+                same = PocketBaseRecordEqual(localRecord, remoteComparison);
+            }
+            for (const auto& entry : localGroup) {
+                const auto found = remoteRows.find(entry.first);
+                if (found == remoteRows.end() || !entry.second.equals(&found->second)) same = false;
+            }
+        }
+        if (same) { ++unchanged; continue; }
+
+        PocketBaseConflictChoice choice = hasLocal ? PocketBaseConflictChoice::Local : PocketBaseConflictChoice::Remote;
+        if (hasLocal && hasRemote) {
+            if (!options.resolveConflict) { ++conflicts; continue; }
+            wxString localDisplay = localParent->second.to_json() + "\n\nSplit details:\n";
+            wxString remoteDisplay = wxString::FromUTF8(remoteParent->second.second.c_str()) + "\n\nSplit details:\n";
+            for (const auto& entry : localGroup) localDisplay += entry.second.to_json() + "\n";
+            for (const auto& entry : remoteGroup) remoteDisplay += wxString::FromUTF8(entry.second.json.c_str()) + "\n";
+            choice = options.resolveConflict("CHECKINGACCOUNT_V1_SPLIT_GROUP",
+                wxString::Format("%lld", id.GetValue()), localDisplay, remoteDisplay);
+            if (choice == PocketBaseConflictChoice::Skip) { ++conflicts; continue; }
+        }
+        const auto& selectedTransaction = choice == PocketBaseConflictChoice::Local ? localParent->second : remoteTransaction;
+        const auto& selectedSplits = choice == PocketBaseConflictChoice::Local ? localGroup : remoteRows;
+        if (!loadDependencies()) { failed = true; break; }
+        if (!referencesMatchSnapshot(selectedTransaction)) {
+            result.message = "A split transaction references records that do not match on both sides. Sync its dependencies first.";
+            failed = true;
+            break;
+        }
+        bool validCategories = true;
+        for (const auto& entry : selectedSplits) {
+            if (entry.first <= 0 || entry.second.m_trx_id != id || entry.second.m_category_id <= 0
+                || !std::isfinite(entry.second.m_amount)
+                || !categoryMatchesSnapshot(entry.second.m_category_id)) validCategories = false;
+            const auto& otherOwners = choice == PocketBaseConflictChoice::Local ? remoteSplitOwners : localSplitOwners;
+            const auto found = otherOwners.find(entry.first);
+            if (found != otherOwners.end() && found->second != id) validCategories = false;
+        }
+        if (!validCategories) {
+            result.message = "A split category differs between sides, or a split ID belongs to another transaction.";
+            failed = true;
+            break;
+        }
+        if (!referencesMatch(selectedTransaction, selectedSplits, true)) { failed = true; break; }
+
+        if (choice == PocketBaseConflictChoice::Local) {
+            for (const auto& entry : remoteGroup) {
+                if (localGroup.count(entry.first)) continue;
+                std::vector<std::string> tags;
+                const auto filter = wxString::Format("REFTYPE = \"TransactionSplit\" && REFID = %lld", entry.first.GetValue());
+                if (!fetchPocketBaseCollection(base, token, "TAGLINK_V1", tags, result.message, options, filter)) {
+                    failed = true;
+                    break;
+                }
+                if (!tags.empty()) {
+                    result.message = "A remote split to be removed has tags. Remove or reassign its tags before resolving.";
+                    failed = true;
+                    break;
+                }
+            }
+        }
+        if (failed) break;
+
+        std::map<long long, std::pair<wxString, std::string>> currentRemoteParents, currentRemoteSplits;
+        if (!loadPocketBaseRecords(base, token, "CHECKINGACCOUNT_V1", "TRANSID", currentRemoteParents,
+                result.message, options, wxString::Format("TRANSID = %lld", id.GetValue()))
+            || !loadPocketBaseRecords(base, token, "SPLITTRANSACTIONS_V1", "SPLITTRANSID", currentRemoteSplits,
+                result.message, options, wxString::Format("TRANSID = %lld", id.GetValue()))) {
+            failed = true;
+            break;
+        }
+        bool unchangedRemote = hasRemote ? currentRemoteParents.size() == 1 && currentRemoteParents.count(id.GetValue())
+                                         : currentRemoteParents.empty();
+        if (unchangedRemote && hasRemote) {
+            rapidjson::Document current;
+            current.Parse(currentRemoteParents.at(id.GetValue()).second.c_str());
+            unchangedRemote = !current.HasParseError() && current == remoteRecord;
+        }
+        unchangedRemote = unchangedRemote && currentRemoteSplits.size() == remoteGroup.size();
+        for (const auto& entry : remoteGroup) {
+            const auto found = currentRemoteSplits.find(entry.first.GetValue());
+            if (found == currentRemoteSplits.end() || found->second.first != entry.second.recordId) {
+                unchangedRemote = false;
+                continue;
+            }
+            rapidjson::Document before, after;
+            before.Parse(entry.second.json.c_str());
+            after.Parse(found->second.second.c_str());
+            if (before.HasParseError() || after.HasParseError() || before != after) unchangedRemote = false;
+        }
+        if (!unchangedRemote) {
+            result.message = "The transaction or its split details changed during synchronization. Sync again.";
+            failed = true;
+            break;
+        }
+
+        for (const auto& entry : selectedSplits) {
+            if (choice == PocketBaseConflictChoice::Local && !remoteGroup.count(entry.first)) {
+                std::map<long long, std::pair<wxString, std::string>> existing;
+                if (!loadPocketBaseRecords(base, token, "SPLITTRANSACTIONS_V1", "SPLITTRANSID", existing,
+                        result.message, options, wxString::Format("SPLITTRANSID = %lld", entry.first.GetValue()))) {
+                    failed = true;
+                    break;
+                }
+                if (!existing.empty()) {
+                    result.message = "A split ID now exists on PocketBase. Sync again.";
+                    failed = true;
+                    break;
+                }
+            } else if (choice == PocketBaseConflictChoice::Remote && !localGroup.count(entry.first)
+                && !TrxSplitModel::instance().find_data_a(TrxSplitCol::WHERE_SPLITTRANSID(OP_EQ, entry.first)).empty()) {
+                result.message = "A split ID now exists locally. Sync again.";
+                failed = true;
+                break;
+            }
+        }
+        if (failed) break;
+        const auto currentParent = TrxModel::instance().find_data_a(TrxCol::WHERE_TRANSID(OP_EQ, id));
+        const auto currentSplits = TrxSplitModel::instance().find_data_a(TrxSplitCol::WHERE_TRANSID(OP_EQ, id));
+        bool unchangedLocal = hasLocal ? currentParent.size() == 1 && currentParent.front().equals(&localParent->second)
+                                       : currentParent.empty();
+        unchangedLocal = unchangedLocal && currentSplits.size() == localGroup.size();
+        for (const auto& split : currentSplits) {
+            const auto found = localGroup.find(split.id());
+            if (found == localGroup.end() || !split.equals(&found->second)) unchangedLocal = false;
+        }
+        if (!unchangedLocal) {
+            result.message = "The local transaction or its split details changed during synchronization. Sync again.";
+            failed = true;
+            break;
+        }
+        if (TrxLinkModel::instance().find_count(TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, id))
+            || TrxShareModel::instance().find_count(TrxShareCol::WHERE_CHECKINGACCOUNTID(OP_EQ, id))) {
+            result.message = "The local transaction acquired investment details during synchronization. Sync again.";
+            failed = true;
+            break;
+        }
+        if (choice == PocketBaseConflictChoice::Remote) {
+            for (const auto& entry : localGroup) {
+                if (!remoteRows.count(entry.first)
+                    && TagLinkModel::instance().find_count(
+                        TagLinkCol::WHERE_REFTYPE(OP_EQ, TrxSplitModel::s_ref_type.key_n()),
+                        TagLinkCol::WHERE_REFID(OP_EQ, entry.first))) {
+                    result.message = "A local split to be removed has tags. Remove or reassign its tags before resolving.";
+                    failed = true;
+                    break;
+                }
+            }
+            if (failed) break;
+        }
+
+        if (choice == PocketBaseConflictChoice::Local) {
+            rapidjson::Document batch;
+            batch.SetObject();
+            batch.AddMember("requests", rapidjson::Value(rapidjson::kArrayType), batch.GetAllocator());
+            rapidjson::Document payload;
+            const auto text = selectedTransaction.to_json().utf8_string();
+            payload.Parse(text.data());
+            normalizeTransactionRecord(payload, payload.GetAllocator(), false);
+            rapidjson::StringBuffer buffer;
+            rapidjson::Writer<rapidjson::StringBuffer> jsonWriter(buffer);
+            payload.Accept(jsonWriter);
+            if (!addBatchRequest(batch, hasRemote ? "PATCH" : "POST", "CHECKINGACCOUNT_V1",
+                    hasRemote ? remoteParent->second.first : wxString(), wxString::FromUTF8(buffer.GetString()), result.message)) {
+                failed = true;
+                break;
+            }
+            for (const auto& entry : selectedSplits) {
+                const auto found = remoteGroup.find(entry.first);
+                if (!addBatchRequest(batch, found == remoteGroup.end() ? "POST" : "PATCH", "SPLITTRANSACTIONS_V1",
+                        found == remoteGroup.end() ? wxString() : found->second.recordId, entry.second.to_json(), result.message)) {
+                    failed = true;
+                    break;
+                }
+            }
+            for (const auto& entry : remoteGroup) {
+                if (!selectedSplits.count(entry.first)
+                    && !addBatchRequest(batch, "DELETE", "SPLITTRANSACTIONS_V1", entry.second.recordId, "", result.message)) {
+                    failed = true;
+                    break;
+                }
+            }
+            if (failed) break;
+            rapidjson::StringBuffer batchBuffer;
+            rapidjson::Writer<rapidjson::StringBuffer> batchWriter(batchBuffer);
+            batch.Accept(batchWriter);
+            if (!writer.batch(wxString::FromUTF8(batchBuffer.GetString()), batch["requests"].Size(), result.message)) {
+                failed = true;
+                break;
+            }
+            if (hasRemote) ++updated; else ++created;
+        } else {
+            auto& model = TrxModel::instance();
+            auto& splits = TrxSplitModel::instance();
+            const wxString savepoint = "MMEX_POCKETBASE_SPLIT";
+            bool saved = false;
+            bool savepointActive = false;
+            try {
+                model.db_savepoint(savepoint);
+                savepointActive = true;
+                TrxData replacement = selectedTransaction;
+                saved = hasLocal ? model.update_data_n(replacement) : model.import_data_n(replacement, id);
+                for (const auto& entry : localGroup) {
+                    if (saved && !selectedSplits.count(entry.first)) saved = splits.unsafe_remove_id(entry.first);
+                }
+                for (const auto& entry : selectedSplits) {
+                    if (!saved) break;
+                    TrxSplitData split = entry.second;
+                    saved = localGroup.count(entry.first) ? splits.update_data_n(split) : splits.import_data_n(split, entry.first);
+                }
+                if (!saved) model.db_rollback(savepoint);
+                model.db_release_savepoint(savepoint);
+                savepointActive = false;
+            } catch (const wxSQLite3Exception& e) {
+                result.message = wxString::Format("Could not save split transaction: %s", e.GetMessage());
+                if (savepointActive) {
+                    try {
+                        model.db_rollback(savepoint);
+                        model.db_release_savepoint(savepoint);
+                    } catch (const wxSQLite3Exception& rollbackError) {
+                        result.message += wxString::Format(" Rollback failed: %s. Check the local database.", rollbackError.GetMessage());
+                    }
+                }
+                saved = false;
+                failed = true;
+            }
+            if (!saved || failed) {
+                model.reset_cache();
+                splits.reset_cache();
+                if (result.message.empty()) result.message = "Could not save the split transaction; local changes were rolled back.";
+                failed = true;
+                break;
+            }
+            if (hasLocal) ++updated; else ++imported;
+        }
+    }
+
     for (const auto& transaction : transactions) {
+        if (failed) break;
+        if (localSplitGroups.count(transaction.id()) || remoteSplitGroups.count(transaction.id())) continue;
         if (localUnsupported.count(transaction.m_id) || !supportedTransaction(transaction)) {
             ++skipped;
             continue;
@@ -1266,6 +2010,13 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
             continue;
         }
         normalizeTransactionRecord(localRecord, localRecord.GetAllocator());
+        rapidjson::Document uploadRecord;
+        uploadRecord.Parse(payloadUtf8.data());
+        normalizeTransactionRecord(uploadRecord, uploadRecord.GetAllocator(), false);
+        rapidjson::StringBuffer bodyBuffer;
+        rapidjson::Writer<rapidjson::StringBuffer> bodyWriter(bodyBuffer);
+        uploadRecord.Accept(bodyWriter);
+        const wxString uploadPayload = wxString::FromUTF8(bodyBuffer.GetString());
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(found->second.second.c_str());
@@ -1274,47 +2025,37 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 continue;
             }
             normalizeTransactionRecord(remoteRecord, remoteRecord.GetAllocator());
-            if (PocketBaseRecordEqual(localRecord, remoteRecord)) ++unchanged;
-            else ++conflicts;
+            if (PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                ++unchanged;
+                continue;
+            }
+            if (localLinked.count(transaction.m_id) || localShares.count(transaction.m_id)
+                || remoteLinked.count(transaction.m_id) || remoteShares.count(transaction.m_id)) {
+                ++skipped;
+                continue;
+            }
+            const auto outcome = resolveRecordConflict<TrxData>("CHECKINGACCOUNT_V1", TrxCol::NAME_TRANSID,
+                transaction, found->second, TrxModel::instance(),
+                [&](const rapidjson::Value& record, int64 id, TrxData& replacement) {
+                    std::set<int64> accounts, payees, categories;
+                    for (const auto& item : AccountModel::instance().find_data_a()) accounts.insert(item.id());
+                    for (const auto& item : PayeeModel::instance().find_data_a()) payees.insert(item.id());
+                    for (const auto& item : CategoryModel::instance().find_data_a()) categories.insert(item.id());
+                    return decodeTransaction(record, id, replacement, accounts, payees, categories)
+                        && referencesMatch(replacement, {}, false);
+                }, [&](const TrxData& candidate) { return referencesMatch(candidate, {}, false); },
+                writer, options, result.message, uploadPayload,
+                std::function<bool(const TrxData&, const rapidjson::Value&)>(transactionRepresentable));
+            if (outcome == ConflictResult::Resolved) ++updated;
+            else if (outcome == ConflictResult::Skipped) ++conflicts;
+            else { failed = true; break; }
             continue;
         }
 
-        rapidjson::Document uploadRecord;
-        uploadRecord.Parse(payloadUtf8.data());
-        normalizeTransactionRecord(uploadRecord, uploadRecord.GetAllocator(), false);
-        rapidjson::StringBuffer bodyBuffer;
-        rapidjson::Writer<rapidjson::StringBuffer> bodyWriter(bodyBuffer);
-        uploadRecord.Accept(bodyWriter);
-        const wxString url = base + "/api/collections/CHECKINGACCOUNT_V1/records";
-        const auto urlUtf8 = url.utf8_string();
-        const auto auth = std::string("Authorization: ") + token.utf8_string().data();
-        struct curl_slist* headers = nullptr;
-        headers = curl_slist_append(headers, "Content-Type: application/json");
-        headers = curl_slist_append(headers, auth.c_str());
-        CURL* curl = curl_easy_init();
-        if (!curl) {
-            curl_slist_free_all(headers);
-            result.message = "Could not initialize HTTP client.";
-            failed = true;
-            break;
-        }
-        std::string response;
-        long status = 0;
-        configurePocketBaseTransfer(curl, headers, response, 30L);
-        curl_easy_setopt(curl, CURLOPT_URL, urlUtf8.data());
-        curl_easy_setopt(curl, CURLOPT_POST, 1L);
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, bodyBuffer.GetString());
-        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(bodyBuffer.GetSize()));
-        const CURLcode rc = curl_easy_perform(curl);
-        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-        curl_slist_free_all(headers);
-        curl_easy_cleanup(curl);
-        if (rc != CURLE_OK || status < 200 || status >= 300) {
-            result.message = rc != CURLE_OK
-                ? "Transaction upload transport error: " + wxString::FromUTF8(curl_easy_strerror(rc)) + " (" + url + ")"
-                : wxString::Format("Transaction upload failed (%ld): %s", status, response);
-            if (rc == CURLE_OK && transaction.m_amount == 0.0
-                && response.find("TRANSAMOUNT") != std::string::npos) {
+        if (!loadDependencies()) { failed = true; break; }
+        if (!referencesMatchSnapshot(transaction)) { ++conflicts; continue; }
+        if (!writer.post("CHECKINGACCOUNT_V1", uploadPayload, result.message)) {
+            if (transaction.m_amount == 0.0 && result.message.Contains("TRANSAMOUNT")) {
                 result.message = "PocketBase rejected a zero-value transaction: CHECKINGACCOUNT_V1.TRANSAMOUNT is marked Required, which rejects zero. Make this Number field optional in PocketBase and retry. The schema import files have been corrected.";
             }
             failed = true;
@@ -1324,11 +2065,12 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     }
 
     if (!failed) {
-        result.message = wxString::Format("Transaction sync complete: %zu downloaded, %zu created, %zu unchanged, %zu skipped (unsupported or investment-linked), %zu conflicts.",
-            imported, created, unchanged, skipped, conflicts);
+        result.message = wxString::Format("Transaction sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped (unsupported or investment-linked), %zu conflicts.",
+            imported, created, updated, unchanged, skipped, conflicts);
     }
     result.imported = imported;
     result.created = created;
+    result.updated = updated;
     result.unchanged = unchanged;
     result.skipped = skipped;
     result.conflicts = conflicts;
@@ -1337,7 +2079,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
 }
 }
 
-PocketBaseSyncResult PocketBaseSyncService::syncTransactions(const wxString& base, const wxString& token)
+PocketBaseSyncResult PocketBaseSyncService::syncTransactions(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
-    return syncTransactionsImpl(base, token, false);
+    return syncTransactionsImpl(base, token, false, options);
 }

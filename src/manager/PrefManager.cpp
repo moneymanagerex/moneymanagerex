@@ -33,12 +33,13 @@
 #include "pref/DashboardPref.h"
 #include "pref/GeneralPref.h"
 #include "pref/NetworkPref.h"
+#include "pref/PocketBasePref.h"
 #include "pref/OtherPref.h"
 #include "pref/TrxPref.h"
 #include "pref/ViewPref.h"
 
 static const wxArrayString s_pagetitle = {
-    _n("General"), _n("View"), _n("Dashboard"), _n("Transactions"), _n("Attachments"), _n("Network"), _n("Other")
+    _n("General"), _n("View"), _n("Dashboard"), _n("Transactions"), _n("Attachments"), _n("Network"), _n("PocketBase"), _n("Other")
 };
 
 wxIMPLEMENT_DYNAMIC_CLASS(PrefManager, wxDialog)
@@ -92,6 +93,7 @@ void PrefManager::CreateControls()
     images.push_back(mmImage::bitmapBundle(mmImage::png::NEW_TRX, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::ATTACHMENTS, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::NETWORK, iconSize));
+    images.push_back(mmImage::bitmapBundle(mmImage::png::NETWORK, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::OTHERS, iconSize));
 
     wxBoxSizer* mainDialogSizer = new wxBoxSizer(wxVERTICAL);
@@ -135,6 +137,8 @@ void PrefManager::CreateControls()
     Network Panel
     **********************************************************************************************/
     m_panel_list.push_back(new NetworkPref(m_listbook));
+
+    m_panel_list.push_back(new PocketBasePref(m_listbook));
 
     /*********************************************************************************************
     Others Panel

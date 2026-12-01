@@ -439,8 +439,10 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     pref/GeneralPref.cpp
     pref/GeneralPref.h
     pref/NetworkPref.cpp
-    pocketbase/PocketBaseSync.cpp
     pref/NetworkPref.h
+    pref/PocketBasePref.cpp
+    pref/PocketBasePref.h
+    pocketbase/PocketBaseSync.cpp
     pref/OtherPref.cpp
     pref/OtherPref.h
     pref/TrxPref.cpp
