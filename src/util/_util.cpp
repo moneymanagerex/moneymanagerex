@@ -1962,3 +1962,37 @@ wxChar ExtractHotkeyChar(const wxString& input, wxChar defaultChar)
         ? keyPart[0]
         : defaultChar;
 }
+
+// ------ Debug -----
+
+void DumpWindowTree(wxWindow* window, int depth)
+{
+    if (!window)
+        return;
+
+    if (depth == 0) {
+        wxLogDebug(wxString("===== Window TREE ===\n")
+                 + wxString("                  (F: Focused, S: Shown, E: Enabled)\n")
+                 + wxString("                 | Classname                       |   ID   | F | S | E |\n")
+                 + wxString("                 +---------------------------------+--------+---+---+---+"));
+    }
+    wxString classname = window->GetClassInfo()->GetClassName();
+    int len2 = 30 - depth *2 - classname.Length();
+    wxLogDebug("| %*s%s %*s | %6d | %d | %d | %d | %s",
+        depth * 2, "",
+        window->GetClassInfo()->GetClassName(),
+        len2, "",
+        window->GetId(),
+        window->IsFocusable(),
+        window->IsShown(),
+        window->IsEnabled(),
+        window->GetName()
+    );
+
+    for (wxWindowList::compatibility_iterator node = window->GetChildren().GetFirst();
+         node;
+         node = node->GetNext())
+    {
+        DumpWindowTree(node->GetData(), depth + 1);
+    }
+}
