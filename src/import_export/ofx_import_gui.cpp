@@ -1093,7 +1093,7 @@ static wxXmlNode* LoadOFXStatement(const wxString& filePath, wxXmlDocument& doc)
 
 static wxArrayString SplitOFXTagLines(const wxString& content)
 {
-    // OFX 1.x may omit field end tags. Text inside CDATA is never a tag boundary.
+    // OFX 1.x may omit field end tags. Preserve comments, CDATA and processing instructions.
     wxArrayString lines;
     wxString line;
     size_t start = 0;
@@ -1118,8 +1118,7 @@ static wxArrayString SplitOFXTagLines(const wxString& content)
                     break;
                 }
                 start = end + endMarker.size();
-                if (!comment)
-                    line += content.Mid(pos, start - pos);
+                line += content.Mid(pos, start - pos);
                 continue;
             }
         }
@@ -1302,7 +1301,7 @@ static wxXmlNode* LoadOFXStatement(const wxString& filePath, wxXmlDocument& doc)
 
         wxLogDebug("Processing line: %s", currentLine);
 
-        if (currentLine.StartsWith("<![CDATA[") || currentLine.StartsWith("<?")) {
+        if (currentLine.StartsWith("<!--") || currentLine.StartsWith("<![CDATA[") || currentLine.StartsWith("<?")) {
             newXmlContent << currentLine << "\n";
             continue;
         }
