@@ -1080,6 +1080,18 @@ void mmOFXImportDialog::loadRegexMappings()
     }
 }
 
+static wxString SplitOFXTagLines(wxString content)
+{
+    content.Replace("\r\n", "\n");
+    content.Replace("\r", "\n");
+    const wxRegEx comments(R"(<!--([^-]|-[^-])*-->)");
+    comments.ReplaceAll(&content, "");
+    // OFX 1.x fields may omit their end tag and share a line with the next tag.
+    const wxRegEx tagStart(R"((</?[[:alpha:]_]))");
+    tagStart.ReplaceAll(&content, "\n\\1");
+    return content;
+}
+
 void mmOFXImportDialog::OnBrowse(wxCommandEvent& /*event*/)
 {
     wxFileDialog dlg(this,
@@ -1108,11 +1120,8 @@ void mmOFXImportDialog::OnBrowse(wxCommandEvent& /*event*/)
 
         wxLogDebug("OFX file content (first 500 chars): %s", fileContent.Left(500));
 
-        wxString xmlContent = fileContent;
-        xmlContent.Replace("\r\n", "\n");
-        xmlContent.Replace("\r", "\n");
         wxString acctId;
-        wxStringTokenizer tokenizer(xmlContent, "\n");
+        wxStringTokenizer tokenizer(SplitOFXTagLines(fileContent), "\n");
         while (tokenizer.HasMoreTokens()) {
             wxString currentLine = tokenizer.GetNextToken().Trim().Trim(false);
             wxLogDebug("Processing line: %s", currentLine);
@@ -1260,9 +1269,7 @@ bool mmOFXImportDialog::ParseOFX(
     wxLogDebug("Raw OFX content (first 500 chars): %s", fileContent.Left(500));
 
     // Preprocess OFX content
-    wxString xmlContent = fileContent;
-    xmlContent.Replace("\r\n", "\n");
-    xmlContent.Replace("\r", "\n");
+    wxString xmlContent = SplitOFXTagLines(fileContent);
 
     // Remove SGML header
     int ofxStart = xmlContent.Find("<OFX>");
