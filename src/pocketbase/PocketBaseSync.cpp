@@ -495,7 +495,7 @@ public:
         std::string response;
         const auto url = (m_base + "/api/batch").utf8_string();
         const auto body = payload.utf8_string();
-        TransferProgress progress{m_options, _t("Uploading split transaction"), {}};
+        TransferProgress progress{m_options, _t("Uploading transaction group"), {}};
         configurePocketBaseTransfer(m_curl, m_headers, response, 60L, &progress);
         curl_easy_setopt(m_curl, CURLOPT_URL, url.data());
         curl_easy_setopt(m_curl, CURLOPT_CUSTOMREQUEST, nullptr);
@@ -506,11 +506,11 @@ public:
         long status = 0;
         curl_easy_getinfo(m_curl, CURLINFO_RESPONSE_CODE, &status);
         if (rc != CURLE_OK) {
-            error = wxString::Format("Split transaction batch transport error: %s. Its outcome is unknown; check both sides before retrying.", curl_easy_strerror(rc));
+            error = wxString::Format("Transaction group batch transport error: %s. Its outcome is unknown; check both sides before retrying.", curl_easy_strerror(rc));
             return false;
         }
         if (status < 200 || status >= 300) {
-            error = wxString::Format("Split transaction batch failed (%ld): %s. Ensure the PocketBase administrator enabled the batch API and its request limit is sufficient.", status, response);
+            error = wxString::Format("Transaction group batch failed (%ld): %s. Ensure the PocketBase administrator enabled the batch API and its request limit is sufficient.", status, response);
             return false;
         }
         rapidjson::Document result;
@@ -1795,16 +1795,226 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
 
     std::map<int64, TrxData> localTransactions;
     for (const auto& transaction : transactions) localTransactions.emplace(transaction.id(), transaction);
+    std::set<int64> handledInvestmentTransactions, handledCommissionGroups;
+    if (includeInvestmentTransactions) {
+        for (const auto& transaction : transactions) {
+            if (failed) break;
+            if (!shareCommissionTransactions.count(transaction.id())
+                || !localStocksLinked.count(transaction.id()) || localInvalidLinks.count(transaction.id()))
+                continue;
+            const auto links = TrxLinkModel::instance().find_data_a(
+                TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
+            const auto shares = TrxShareModel::instance().find_data_a(
+                TrxShareCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
+            if (links.size() != 1 || shares.size() != 1 || links.front().m_ref_type.id_n() != RefTypeN::e_stock)
+                continue;
+            const auto& link = links.front();
+            const auto& share = shares.front();
+            const auto splitGroup = localSplitGroups.find(share.id());
+            if (splitGroup == localSplitGroups.end() || splitGroup->second.empty()
+                || localSplitGroups.count(transaction.id())
+                || remoteSplitGroups.count(transaction.id()) || localIds.count(share.id())
+                || remoteByBusinessId.count(share.id())
+                || !supportedTransaction(transaction)
+                || !validTransactionAccounts(transaction, localAccounts, true)
+                || (transaction.m_payee_id_n > 0 && !localPayees.count(transaction.m_payee_id_n))
+                || (transaction.m_category_id_n > 0 && !localCategories.count(transaction.m_category_id_n)))
+                continue;
+            TrxData commissionTotal = transaction;
+            commissionTotal.m_amount = share.m_commission;
+            if (!std::isfinite(share.m_number) || !std::isfinite(share.m_price)
+                || !std::isfinite(share.m_commission) || !splitTotalMatches(commissionTotal, splitGroup->second))
+                continue;
+            bool validSplits = true;
+            for (const auto& [splitId, split] : splitGroup->second) {
+                if (splitId <= 0 || split.m_trx_id != share.id() || split.m_category_id <= 0
+                    || !std::isfinite(split.m_amount)) validSplits = false;
+            }
+            if (!validSplits) continue;
+
+            const auto remoteParent = remoteByBusinessId.find(transaction.id());
+            if (remoteParent != remoteByBusinessId.end()) {
+                rapidjson::Document localRecord, remoteRecord;
+                const auto json = transaction.to_json().utf8_string();
+                localRecord.Parse(json.data());
+                remoteRecord.Parse(remoteParent->second.second.c_str());
+                if (localRecord.HasParseError() || remoteRecord.HasParseError()
+                    || !localRecord.IsObject() || !remoteRecord.IsObject()) continue;
+                normalizeTransactionRecord(localRecord, localRecord.GetAllocator());
+                normalizeTransactionRecord(remoteRecord, remoteRecord.GetAllocator());
+                if (!PocketBaseRecordEqual(localRecord, remoteRecord)) continue;
+            }
+            if (remoteParent != remoteByBusinessId.end()
+                && remoteLinked.count(transaction.id()) && remoteShares.count(transaction.id())
+                && remoteSplitGroups.count(share.id())) {
+                std::map<long long, std::pair<wxString, std::string>> remoteLinks, remoteShareRows;
+                const auto filter = wxString::Format("CHECKINGACCOUNTID = %lld", transaction.id().GetValue());
+                if (!loadPocketBaseRecords(base, token, "TRANSLINK_V1", "TRANSLINKID", remoteLinks, result.message, options, filter)
+                    || !loadPocketBaseRecords(base, token, "SHAREINFO_V1", "SHAREINFOID", remoteShareRows, result.message, options, filter)) {
+                    failed = true;
+                    break;
+                }
+                bool equal = remoteLinks.size() == 1 && remoteShareRows.size() == 1
+                    && matchesSnapshot(links, remoteLinks, link.id())
+                    && matchesSnapshot(shares, remoteShareRows, share.id())
+                    && remoteSplitGroups.at(share.id()).size() == splitGroup->second.size();
+                for (const auto& [splitId, split] : splitGroup->second) {
+                    const auto found = remoteSplitGroups.at(share.id()).find(splitId);
+                    if (found == remoteSplitGroups.at(share.id()).end()) {
+                        equal = false;
+                        continue;
+                    }
+                    rapidjson::Document left, right;
+                    const auto json = split.to_json().utf8_string();
+                    left.Parse(json.data());
+                    right.Parse(found->second.json.c_str());
+                    if (left.HasParseError() || right.HasParseError() || !PocketBaseRecordEqual(left, right))
+                        equal = false;
+                }
+                if (equal) {
+                    handledInvestmentTransactions.insert(transaction.id());
+                    handledCommissionGroups.insert(share.id());
+                    ++unchanged;
+                }
+                continue;
+            }
+            if (remoteSplitGroups.count(share.id()) || remoteLinked.count(transaction.id())
+                || remoteShares.count(transaction.id()) || remoteShareIds.count(share.id()))
+                continue;
+            for (const auto& [splitId, split] : splitGroup->second) {
+                if (remoteSplitOwners.count(splitId)) validSplits = false;
+            }
+            if (!validSplits) continue;
+            if (!loadDependencies()) { failed = true; break; }
+            if (!referencesMatchSnapshot(transaction)) continue;
+            for (const auto& [splitId, split] : splitGroup->second) {
+                if (!categoryMatchesSnapshot(split.m_category_id)) validSplits = false;
+            }
+            if (!validSplits) continue;
+            std::map<long long, std::pair<wxString, std::string>> remoteStock;
+            if (!loadPocketBaseRecords(base, token, "STOCK_V1", "STOCKID", remoteStock, result.message,
+                    options, wxString::Format("STOCKID = %lld", link.m_ref_id.GetValue()))) {
+                failed = true;
+                break;
+            }
+            const auto stock = StockModel::instance().find_data_a(StockCol::WHERE_STOCKID(OP_EQ, link.m_ref_id));
+            if (!matchesSnapshot(stock, remoteStock, link.m_ref_id)) continue;
+
+            const auto remoteEmpty = [&](const char* collection, const char* key, const wxString& filter) {
+                std::map<long long, std::pair<wxString, std::string>> records;
+                if (!loadPocketBaseRecords(base, token, collection, key, records, result.message, options, filter)) {
+                    failed = true;
+                    return false;
+                }
+                return records.empty();
+            };
+            const auto byTransaction = wxString::Format("CHECKINGACCOUNTID = %lld", transaction.id().GetValue());
+            if (!remoteEmpty("TRANSLINK_V1", "TRANSLINKID", byTransaction)
+                || !remoteEmpty("TRANSLINK_V1", "TRANSLINKID", wxString::Format("TRANSLINKID = %lld", link.id().GetValue()))
+                || !remoteEmpty("SHAREINFO_V1", "SHAREINFOID", byTransaction)
+                || !remoteEmpty("SHAREINFO_V1", "SHAREINFOID", wxString::Format("SHAREINFOID = %lld", share.id().GetValue()))
+                || !remoteEmpty("SPLITTRANSACTIONS_V1", "SPLITTRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()))
+                || !remoteEmpty("CHECKINGACCOUNT_V1", "TRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()))) {
+                if (failed) break;
+                continue;
+            }
+            for (const auto& [splitId, split] : splitGroup->second) {
+                if (!remoteEmpty("SPLITTRANSACTIONS_V1", "SPLITTRANSID",
+                        wxString::Format("SPLITTRANSID = %lld", splitId.GetValue()))) {
+                    validSplits = false;
+                    break;
+                }
+            }
+            if (failed) break;
+            if (!validSplits) continue;
+            std::map<long long, std::pair<wxString, std::string>> currentParent;
+            if (!loadPocketBaseRecords(base, token, "CHECKINGACCOUNT_V1", "TRANSID", currentParent,
+                    result.message, options, wxString::Format("TRANSID = %lld", transaction.id().GetValue()))) {
+                failed = true;
+                break;
+            }
+            if (remoteParent == remoteByBusinessId.end()) {
+                if (!currentParent.empty()) continue;
+            } else {
+                const auto current = currentParent.find(transaction.id().GetValue());
+                if (currentParent.size() != 1 || current == currentParent.end()
+                    || current->second.first != remoteParent->second.first) continue;
+                rapidjson::Document before, after;
+                before.Parse(remoteParent->second.second.c_str());
+                after.Parse(current->second.second.c_str());
+                if (before.HasParseError() || after.HasParseError() || before != after) continue;
+            }
+            const auto currentTransaction = TrxModel::instance().find_data_a(TrxCol::WHERE_TRANSID(OP_EQ, transaction.id()));
+            const auto currentLinks = TrxLinkModel::instance().find_data_a(TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
+            const auto currentShares = TrxShareModel::instance().find_data_a(TrxShareCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
+            const auto currentSplits = TrxSplitModel::instance().find_data_a(TrxSplitCol::WHERE_TRANSID(OP_EQ, share.id()));
+            if (currentTransaction.size() != 1 || !currentTransaction.front().equals(&transaction)
+                || currentLinks.size() != 1 || !currentLinks.front().equals(&link)
+                || currentShares.size() != 1 || !currentShares.front().equals(&share)
+                || currentSplits.size() != splitGroup->second.size()
+                || TrxModel::instance().find_count(TrxCol::WHERE_TRANSID(OP_EQ, share.id()))) continue;
+            for (const auto& split : currentSplits) {
+                const auto found = splitGroup->second.find(split.id());
+                if (found == splitGroup->second.end() || !split.equals(&found->second)) validSplits = false;
+            }
+            if (!validSplits) continue;
+
+            rapidjson::Document batch;
+            batch.SetObject();
+            batch.AddMember("requests", rapidjson::Value(rapidjson::kArrayType), batch.GetAllocator());
+            if (remoteParent == remoteByBusinessId.end()) {
+                rapidjson::Document payload;
+                const auto json = transaction.to_json().utf8_string();
+                payload.Parse(json.data());
+                if (payload.HasParseError() || !payload.IsObject()) {
+                    result.message = "Could not serialize investment transaction.";
+                    failed = true;
+                    break;
+                }
+                normalizeTransactionRecord(payload, payload.GetAllocator(), false);
+                rapidjson::StringBuffer buffer;
+                rapidjson::Writer<rapidjson::StringBuffer> jsonWriter(buffer);
+                payload.Accept(jsonWriter);
+                if (!addBatchRequest(batch, "POST", "CHECKINGACCOUNT_V1", "", wxString::FromUTF8(buffer.GetString()), result.message)) {
+                    failed = true;
+                    break;
+                }
+            }
+            if (!addBatchRequest(batch, "POST", "TRANSLINK_V1", "", link.to_json(), result.message)
+                || !addBatchRequest(batch, "POST", "SHAREINFO_V1", "", share.to_json(), result.message)) {
+                failed = true;
+                break;
+            }
+            for (const auto& [splitId, split] : splitGroup->second) {
+                if (!addBatchRequest(batch, "POST", "SPLITTRANSACTIONS_V1", "", split.to_json(), result.message)) {
+                    failed = true;
+                    break;
+                }
+            }
+            if (failed) break;
+            rapidjson::StringBuffer buffer;
+            rapidjson::Writer<rapidjson::StringBuffer> jsonWriter(buffer);
+            batch.Accept(jsonWriter);
+            if (!writer.batch(wxString::FromUTF8(buffer.GetString()), batch["requests"].Size(), result.message)) {
+                failed = true;
+                break;
+            }
+            handledInvestmentTransactions.insert(transaction.id());
+            handledCommissionGroups.insert(share.id());
+            if (remoteParent == remoteByBusinessId.end()) ++created; else ++updated;
+        }
+    }
     std::set<int64> splitTransactionIds;
     for (const auto& entry : localSplitGroups) splitTransactionIds.insert(entry.first);
     for (const auto& entry : remoteSplitGroups) splitTransactionIds.insert(entry.first);
     for (const auto& id : splitTransactionIds) {
         if (failed) break;
+        if (handledCommissionGroups.count(id)) continue;
         if (localShareIds.count(id) || remoteShareIds.count(id)) {
             ++skipped;
             ++skippedShareSplitGroups;
             noteUnresolved("Split group ID (matches SHAREINFOID)", id,
-                "may be a share commission split group; synchronization is not supported.");
+                "may be a share commission split group; this group cannot be synchronized safely.");
             continue;
         }
         if (localLinked.count(id) || remoteLinked.count(id) || localShares.count(id) || remoteShares.count(id)) {
@@ -2121,6 +2331,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
 
     for (const auto& transaction : transactions) {
         if (failed) break;
+        if (handledInvestmentTransactions.count(transaction.id())) continue;
         if (localSplitGroups.count(transaction.id()) || remoteSplitGroups.count(transaction.id())) continue;
         if (localUnsupported.count(transaction.m_id) || !supportedTransaction(transaction)) {
             ++skipped;

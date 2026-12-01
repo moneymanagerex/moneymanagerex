@@ -93,7 +93,7 @@ PocketBasePref::PocketBasePref(wxWindow* parent)
     deletionHelp->Wrap(380);
     boxSizer->Add(deletionHelp, wxSizerFlags(g_flagsV).Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
     auto* conflictHelp = new wxStaticText(box, wxID_ANY,
-        _t("Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and share commission splits are left unchanged; independent sync steps continue."));
+        _t("Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."));
     conflictHelp->Wrap(380);
     boxSizer->Add(conflictHelp, wxSizerFlags(g_flagsV).Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
     SetBoldFontToStaticBoxHeader(box);
