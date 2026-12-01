@@ -67,18 +67,12 @@ private:
     mmTrxDialogBase* w_dialogBase;
 
     Journal::Data m_journal_d;
-    bool m_altRefreshDone     = false;
-   /* bool m_skip_amount_init   = false;
-    bool m_skip_payee_init    = false;
-    bool m_skip_notes_init    = false;
-    bool m_skip_category_init = false;
-    bool m_skip_tag_init      = false;
-    bool m_skip_tooltips_init = false;*/
 
     wxSize w_min_size;
     wxSharedPtr<FieldValueDialog> w_fv_dialog;
 
-    wxButton*           w_cancel_btn       = nullptr;
+    wxButton*           w_cancel_btn     = nullptr;
+    wxButton*           w_save_btn       = nullptr;
 
 
 //        MODE_NEW  => is_new()

@@ -127,7 +127,8 @@ TrxDialog::TrxDialog(
         m_journal_d.m_type = type;
     }
 
-    w_fv_dialog = new FieldValueDialog(this,
+    w_fv_dialog = new FieldValueDialog(
+        this,
         m_journal_d.key().ref_type(),
         m_journal_d.key().ref_id(),
         ID_CUSTOMFIELDS
@@ -194,7 +195,7 @@ bool TrxDialog::create(
         is_dup()                  ? _t("Duplicate Transaction") :
         is_enter()                ? _t("Enter Transaction") :
         !m_journal_d.is_deleted() ? _t("Edit Transaction") :
-                                    "";  //_t("View Deleted Transaction");
+                                    _t("View Transaction");
     this->SetTitle(header);
 
     SetIcon(mmPath::getProgramIcon());
@@ -214,34 +215,39 @@ bool TrxDialog::create(
 
 void TrxDialog::createControls()
 {
+    wxBoxSizer* box_sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer* box_sizer1 = new wxBoxSizer(wxHORIZONTAL);
     wxBoxSizer* box_sizer2 = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer* box_sizer3 = new wxBoxSizer(wxHORIZONTAL);
+
+    box_sizer->Add(box_sizer1, g_flagsExpand);
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
     box_sizer2->Add(w_dialogBase->createControls(this, &m_journal_d), g_flagsExpand);
 
-    // Button Panel with Save, Cancel and Hide Buttons
+    // Lower Button area:
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
-    wxStdDialogButtonSizer*  buttons_sizer = new wxStdDialogButtonSizer;
+    wxStdDialogButtonSizer* buttons_sizer = new wxStdDialogButtonSizer;
     buttons_panel->SetSizer(buttons_sizer);
 
-    // Save Button
-    buttons_sizer->Add(
-        new wxButton(buttons_panel, wxID_OK, _t("&Save")),
-        wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10)
-    );
-    if (!is_edit()) {
-        buttons_sizer->Add(
-            new wxButton(buttons_panel, ID_BTN_OK_NEW, _t("Save and &New")),
-            wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10)
-        );
+    if (!m_journal_d.is_deleted()) {
+        // Save Button
+        w_save_btn = new wxButton(buttons_panel, wxID_OK, _t("&Save"));
+        buttons_sizer->Add(w_save_btn, wxSizerFlags(g_flagsH).Align(wxALIGN_CENTER_VERTICAL).Border(wxRIGHT, 10));
+
+        // Save & New Button
+        if (!is_edit()) {
+            buttons_sizer->Add(
+                new wxButton(buttons_panel, ID_BTN_OK_NEW, _t("Save and &New")),
+                wxSizerFlags(g_flagsH).Align(wxALIGN_CENTER_VERTICAL).Border(wxRIGHT, 10)
+            );
+        }
     }
 
-    // Cancel Button
-    w_cancel_btn = new wxButton(buttons_panel, wxID_CANCEL, wxGetTranslation(g_CancelLabel));
-    buttons_sizer->Add(w_cancel_btn, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
+    // Cancel/Close Button
+    w_cancel_btn = new wxButton(buttons_panel, wxID_CANCEL, m_journal_d.is_deleted() ? _t("&Close") : wxGetTranslation(g_CancelLabel));
+    buttons_sizer->Add(w_cancel_btn, wxSizerFlags(g_flagsH).Align(wxALIGN_CENTER_VERTICAL).Border(wxRIGHT, 10));
 
     // Hide button
     wxBitmapButton* button_hide = new wxBitmapButton(buttons_panel,
@@ -253,12 +259,25 @@ void TrxDialog::createControls()
     if (w_fv_dialog->GetCustomFieldsCount() == 0) {
         button_hide->Hide();
     }
-    buttons_sizer->Add(button_hide, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
+    buttons_sizer->Add(button_hide, wxSizerFlags(g_flagsH).Align(wxALIGN_CENTER_VERTICAL).Border(wxRIGHT, 10));
 
     if (is_edit())
         w_cancel_btn->SetFocus();
 
-    box_sizer2->Add(buttons_panel, wxSizerFlags(g_flagsV).Center().Border(wxALL, 0));
+    // Settings button
+    wxBitmapButton* button_settings = new wxBitmapButton(this,
+        ID_DIALOG_TRANS_CUSTOMFIELDS,
+        mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
+    );
+
+    wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
+    box_sizer4->AddStretchSpacer(1);
+    box_sizer4->Add(buttons_panel, 0, wxALIGN_CENTER_VERTICAL);
+    box_sizer4->AddStretchSpacer(1);
+    box_sizer4->Add(button_settings, 0 , wxALIGN_CENTER_VERTICAL);
+    box_sizer4->AddSpacer(15);
+    box_sizer->Add(box_sizer4, wxSizerFlags().Expand().Border(wxALL, 5));
+
 
     // Custom fields -----------------------------------
     w_fv_dialog->FillCustomFields(box_sizer3);
@@ -268,8 +287,7 @@ void TrxDialog::createControls()
     }
 
     mmThemeAutoColour(buttons_panel, true);
-    buttons_sizer->Realize();
-    this->SetSizer(box_sizer1);
+    this->SetSizer(box_sizer);
     this->Fit();
 
     wxSize panelSize = box_sizer2->GetMinSize();
@@ -305,6 +323,7 @@ void TrxDialog::dataToControls()
 
     if (m_journal_d.is_deleted()) {
         w_dialogBase->disableAll();
+        //w_save_btn->Hide();
     }
 }
 

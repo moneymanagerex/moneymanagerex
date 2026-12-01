@@ -32,13 +32,6 @@
 
 wxIMPLEMENT_DYNAMIC_CLASS(mmTrxDialogBase, wxDialog);
 
-wxBEGIN_EVENT_TABLE(mmTrxDialogBase, wxDialog)
-    EVT_CHAR_HOOK(                                  mmTrxDialogBase::onComboKey)
-    EVT_CHILD_FOCUS(                                mmTrxDialogBase::onFocusChange)
-    EVT_TEXT(mmID_ACCOUNTNAME,                      mmTrxDialogBase::onAccountUpdated)
-wxEND_EVENT_TABLE()
-
-
 // -- constructor
 
 mmTrxDialogBase::mmTrxDialogBase():
@@ -55,6 +48,8 @@ mmTrxDialogBase::~mmTrxDialogBase()
 
 wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseDataPtr)
 {
+    bool tabFocusAll = false;
+
     m_parent = parent;
     wxStaticBox* parentBox = new wxStaticBox(parent, wxID_ANY, _t("Transaction Details"));
     m_parentSizer = new wxStaticBoxSizer(parentBox, wxVERTICAL);
@@ -82,9 +77,8 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         ID_DIALOG_TRANS_TODAY,
         mmImage::bitmapBundle(mmImage::png::ACC_CLOCK, mmImage::bitmapButtonSize)
     );
-    w_today->SetCanFocus(false);
+    w_today->SetCanFocus(tabFocusAll);
     w_today->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onToday, this);
-
 
     flex_sizer->Add(w_today, g_flagsH);
 
@@ -130,6 +124,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         mmCalcValidator()
     );
     w_amount_text->SetMinSize(w_amount_text->GetSize());
+    w_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
 
     w_to_amount_text = new mmTextCtrl(m_parent,
         mmID_TOTEXTAMOUNT,
@@ -139,6 +134,8 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         mmCalcValidator()
     );
     w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
+    w_to_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
+
 
     wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
     amountSizer->Add(w_amount_text, g_flagsExpand);
@@ -154,7 +151,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         wxID_ANY,
         mmImage::bitmapBundle(mmImage::png::CALCULATOR, mmImage::bitmapButtonSize)
     );
-    w_calc_btn->SetCanFocus(false);
+    w_calc_btn->SetCanFocus(tabFocusAll);
     w_calc_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onCalculator, this);
     flex_sizer->Add(w_calc_btn, g_flagsH);
     w_calc_text = w_amount_text;
@@ -207,6 +204,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         true
     );
     w_payee_text->Bind(wxEVT_TEXT, &mmTrxDialogBase::onPayeeTextChanged, this);
+    w_payee_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onPayeeKey, this);
     w_payee_text->SetMinSize(w_payee_text->GetSize());
 
     flex_sizer->Add(w_payee_label, g_flagsH);
@@ -223,13 +221,15 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         true
     );
     w_cat_text->SetMinSize(w_cat_text->GetSize());
+    w_cat_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onCategoryKey, this);
+
     w_split_btn = new wxBitmapButton(
         m_parent,
         mmID_CATEGORY_SPLIT,
         mmImage::bitmapBundle(mmImage::png::NEW_TRX, mmImage::bitmapButtonSize)
     );
     w_split_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onSplitCategories, this);
-    w_split_btn->SetCanFocus(false);
+    w_split_btn->SetCanFocus(tabFocusAll);
 
     flex_sizer->Add(w_cat_label, g_flagsH);
     flex_sizer->Add(w_cat_text, g_flagsExpand);
@@ -238,7 +238,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
 
     // Tags  ---------------------------------------------
     w_tag_text = new mmTagTextCtrl(m_parent, ID_DIALOG_TRANS_TAGS);
-    //w_tag_text->SetCanFocus(false);
+    w_tag_text->SetCanFocus(tabFocusAll);
 
     wxStaticText* tagLabel = new wxStaticText(m_parent, wxID_STATIC, _t("Tags"));
     flex_sizer->Add(tagLabel, g_flagsH);
@@ -248,8 +248,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
 
     // Status --------------------------------------------
     w_status_choice = new wxChoice(m_parent, ID_DIALOG_TRANS_STATUS);
-
-    w_status_choice->SetCanFocus(false);
+    w_status_choice->SetCanFocus(tabFocusAll);
 
     for (int i = 0; i < TrxStatus::size; ++i) {
         wxString status_name = TrxStatus(i).name();
@@ -265,19 +264,15 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
 
 
     // Number ---------------------------------------------
-    w_number_text = new wxTextCtrl(m_parent, ID_DIALOG_TRANS_TEXTNUMBER,
-        "",
-        wxDefaultPosition, wxDefaultSize
-    );
-    w_number_text->SetCanFocus(false);
-
+    w_number_text = new wxTextCtrl(m_parent, ID_DIALOG_TRANS_TEXTNUMBER);
+    //w_number_text->SetCanFocus(tabFocusAll);
 
     w_auto_btn = new wxBitmapButton(
         m_parent,
         ID_DIALOG_TRANS_BUTTONTRANSNUM,
         mmImage::bitmapBundle(mmImage::png::TRXNUM, mmImage::bitmapButtonSize)
     );
-    w_auto_btn->SetCanFocus(false);
+    w_auto_btn->SetCanFocus(tabFocusAll);
     w_auto_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onAutoTransNum, this);
 
     flex_sizer->Add(new wxStaticText(m_parent, wxID_STATIC, _t("Number")), g_flagsH);
@@ -293,13 +288,13 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         wxDefaultPosition,
         w_auto_btn->GetSize()
     );
-    w_freq_notes_btn->SetCanFocus(false);
+    w_freq_notes_btn->SetCanFocus(tabFocusAll);
     w_freq_notes_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onFrequentUsedNotes, this);
 
 
     // Colors ---------------------------------------------
     w_color_btn = new mmColorButton(m_parent, wxID_ANY, w_auto_btn->GetSize());
-    w_color_btn->SetCanFocus(false);
+    w_color_btn->SetCanFocus(tabFocusAll);
 
 
     // Attachments ---------------------------------------------
@@ -307,8 +302,7 @@ wxSizer* mmTrxDialogBase::createControls(wxWindow* parent, TrxBaseData* baseData
         mmImage::bitmapBundle(mmImage::png::CLIP, mmImage::bitmapButtonSize)
     );
     w_attachment_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onAttachments, this);
-    w_attachment_btn->SetCanFocus(false);
-
+    w_attachment_btn->SetCanFocus(tabFocusAll);
 
 
     // Now display the Frequently Used Notes, Colour, Attachment buttons
@@ -388,7 +382,7 @@ void mmTrxDialogBase::dataToControls(MODE mode)
 
     // Amount
     //if (!is_new())
-    if (m_baseData_p->m_to_amount != 0)
+    if (m_baseData_p->m_amount != 0)
         w_amount_text->SetValue(m_baseData_p->m_amount);
 
     // To-Amount
@@ -549,6 +543,8 @@ bool mmTrxDialogBase::ControlStateToData(bool isEdit)
 
     if (m_baseData_p->is_transfer()) {
         m_baseData_p->m_payee_id_n = -1;
+        if (!w_advanced_cb->IsChecked())
+            m_baseData_p->m_to_amount = m_baseData_p->m_amount;
     }
     else  {
         m_baseData_p->m_to_amount = m_baseData_p->m_amount;
@@ -731,7 +727,7 @@ void mmTrxDialogBase::onSplitCategories(wxCommandEvent& WXUNUSED(event))
     bool noPrevSplit = m_split_a.empty();
     if (noPrevSplit) {
         Split split_d;
-        split_d.m_amount =  m_baseData_p->m_amount;
+        split_d.m_amount = m_baseData_p->m_amount;
         if (w_cat_text->mmIsValid())
             split_d.m_category_id = w_cat_text->mmGetCategoryId();
         m_split_a.push_back(split_d);
@@ -779,7 +775,7 @@ void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
     }
 }
 
-void mmTrxDialogBase::onFocusChange(wxChildFocusEvent& event)
+/*void mmTrxDialogBase::onFocusChange(wxChildFocusEvent& event)
 {
     wxWindow* w = event.GetWindow();
     if (!w || w_focus == w->GetId()) {
@@ -829,7 +825,8 @@ void mmTrxDialogBase::onFocusChange(wxChildFocusEvent& event)
     w_focus = w->GetId();
 
     if (!m_baseData_p->is_transfer()) {
-        w_to_amount_text->ChangeValue("");
+        if (w_to_amount_text)
+            w_to_amount_text->ChangeValue("");
         m_baseData_p->m_to_account_id_n = -1;
     }
     else {
@@ -842,59 +839,41 @@ void mmTrxDialogBase::onFocusChange(wxChildFocusEvent& event)
 
     //dataToControls();
     event.Skip();
-}
+}*/
 
-void mmTrxDialogBase::onComboKey(wxKeyEvent& event)
+void mmTrxDialogBase::onCategoryKey(wxKeyEvent& event)
 {
     if (event.GetKeyCode() == WXK_RETURN) {
-        auto id = event.GetId();
-        switch (id) {
-        case ID_DIALOG_PAYEE: {
-            const auto payeeName = w_payee_text->GetValue();
-            if (payeeName.empty()) {
-                mmPayeeDialog dlg(this, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_payee_text->mmDoReInitialize();
-                int64 payee_id = dlg.getPayeeId();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(payee_id);
-                if (payee_n) {
-                    w_payee_text->ChangeValue(payee_n->m_name);
-                    w_payee_text->SelectAll();
-                    //wxCommandEvent evt;
-                    //onPayee(evt);
-                }
-                return;
-            }
-            break;
-        }
-        case mmID_CATEGORY: {
-            auto category = w_cat_text->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_cat_text->mmDoReInitialize();
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                w_cat_text->ChangeValue(category);
-                w_cat_text->SelectAll();
-                return;
-            }
-            break;
-        }
-        default:
-            break;
+        auto category = w_cat_text ? w_cat_text->GetValue() : wxString("");
+        if (category.empty()) {
+            CategoryManager dlg(this->m_parent, true, -1);
+            dlg.ShowModal();
+            if (dlg.getRefreshRequested())
+                w_cat_text->mmDoReInitialize();
+            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
+            w_cat_text->ChangeValue(category);
+            w_cat_text->SelectAll();
         }
     }
+    event.Skip();
+}
 
-    // The first time the ALT key is pressed accelerator hints are drawn,
-    // but custom painting on the tags button is not applied.
-    // We need to refresh the tag ctrl to redraw the drop button with the correct image.
-    /*if (event.AltDown() && !m_altRefreshDone) {
-        w_tag_text->Refresh();
-        m_altRefreshDone = true;
-    }*/
-
+void mmTrxDialogBase::onPayeeKey(wxKeyEvent& event)
+{
+    if (event.GetKeyCode() == WXK_RETURN) {
+        const auto payeeName = w_payee_text->GetValue();
+        if (payeeName.empty()) {
+            mmPayeeDialog dlg(this->m_parent, true);
+            dlg.ShowModal();
+            if (dlg.getRefreshRequested())
+                w_payee_text->mmDoReInitialize();
+            const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
+            if (payee_n) {
+                w_payee_text->ChangeValue(payee_n->m_name);
+                w_payee_text->SelectAll();
+            }
+        }
+    }
     event.Skip();
 }
 
@@ -923,6 +902,12 @@ void mmTrxDialogBase::onAccountUpdated(wxCommandEvent& WXUNUSED(event))
     if (w_amount_text->Calculate()) {
         w_amount_text->GetDouble(m_baseData_p->m_amount);
     }
+}
+
+void mmTrxDialogBase::onAmountSetFocus(wxFocusEvent& event)
+{
+    w_calc_text = static_cast<mmTextCtrl*>(event.GetEventObject());
+    event.Skip();
 }
 
 // ------------------------------------------------------------
@@ -988,21 +973,31 @@ bool mmTrxDialogBase::validateData(bool isEdit)
     if (!w_amount_text->checkValue(m_baseData_p->m_amount))
         return false;
 
-    if (!w_account_text->mmIsValid()) {
+    /*if (!w_account_text->mmIsValid()) {
         mmErrorDialogs::ToolTip4Object(w_account_text,
             _t("Invalid value"),
             _t("Account"),
             wxICON_ERROR
         );
+        //return false;
+    }*/
+
+    if (!w_account_text->mmIsValid()) {
+        mmErrorDialogs::InvalidAccount(
+            w_account_text,
+            false,
+            mmErrorDialogs::MESSAGE_DROPDOWN_BOX
+        );
         return false;
     }
 
-    /*if (!w_dialogBase->w_account_text->mmIsValid()) {
-        return mmErrorDialogs::InvalidAccount(
-            w_dialogBase->w_account_text,
-            m_is_transfer,
+    /*if (m_baseData_p->is_transfer() && )!w_to_amount_text->mmIsValid() {
+        mmErrorDialogs::InvalidAccount(
+            w_to_amount_text,
+            false,
             mmErrorDialogs::MESSAGE_DROPDOWN_BOX
         );
+        return false;
     }*/
 
     const AccountData* account_n = AccountModel::instance().get_idN_data_n(w_account_text->mmGetId());

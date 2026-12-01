@@ -63,9 +63,9 @@ private:
     };
 
 private:
-    const wxString s_payeeWithdrawalTip = _t("Specify where the transaction is going to");
-    const wxString s_amountNormalTip    = _t("Specify the amount for this transaction");
-    const wxString s_amountTransferTip  = _t("Specify the amount to be transferred");
+    //const wxString s_payeeWithdrawalTip = _t("Specify where the transaction is going to");
+    //const wxString s_amountNormalTip    = _t("Specify the amount for this transaction");
+    //const wxString s_amountTransferTip  = _t("Specify the amount to be transferred");
 
 // -- state
 
@@ -74,7 +74,6 @@ private:
     bool m_advanced = false;
 
     SchedData m_sched_d = SchedData();
-    //bool m_altRefreshDone     = false;
 
     int64 m_sched_id;
     wxArrayInt64 m_tag_id_a;

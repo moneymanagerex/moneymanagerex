@@ -39,7 +39,7 @@
 class mmTrxDialogBase: public wxDialog
 {
     wxDECLARE_DYNAMIC_CLASS(mmTrxDialogBase);
-    wxDECLARE_EVENT_TABLE();
+    //wxDECLARE_EVENT_TABLE();
 
 public:
     mmTrxDialogBase();
@@ -62,7 +62,6 @@ public:
         mmID_TEXTAMOUNT,
         mmID_TOACCOUNT_LABEL,
         mmID_TOTEXTAMOUNT,
-        //ID_DIALOG_PAYEE_LABEL,
         ID_DIALOG_TRANS_CATEGLABEL2,
         mmID_CATEGORY_SPLIT,
         ID_DIALOG_TRANS_STATUS,
@@ -120,8 +119,7 @@ private:
     MODE                m_mode = MODE_ADD;
     wxWindow*           m_parent;
     wxStaticBoxSizer*   m_parentSizer;
-    int                 w_focus = wxID_ANY;
-    bool                m_addNewPayeeFlag;
+    bool                m_addNewPayeeFlag = false;
     bool                m_checkPayee_b;
 
 // -- methods
@@ -138,15 +136,17 @@ public:
     bool ControlStateToData(bool isEdit = true);
     int  getMinSize();
 
+    void saveSplitData(int64 trx_id = -1, bool isSched = false);
+    void saveTagData(RefTypeN reftype, int64 id);
+
     // inline:
     const wxArrayInt64 getTags();
     void setTags(const wxArrayInt64& tagIds);
     const std::vector<Split>* getSplits();
     wxDateTime getDate();
     void setDate(wxDateTime date);
-    void saveSplitData(int64 trx_id = -1, bool isSched = false);
-    void saveTagData(RefTypeN reftype, int64 id);
 
+    //void onFocusChange(       wxChildFocusEvent& event);
 
 private:
     void onCalculator(        wxCommandEvent&    event);
@@ -159,9 +159,10 @@ private:
     void onTransTypeChanged(  wxCommandEvent&    event);
     void onSplitCategories(   wxCommandEvent&    event);
     void onPayeeTextChanged(  wxCommandEvent&    event);
-    void onFocusChange(       wxChildFocusEvent& event);
-    void onComboKey(          wxKeyEvent&        event);
     void onAccountUpdated(    wxCommandEvent&    event);
+    void onAmountSetFocus(    wxFocusEvent&      event);
+    void onCategoryKey(       wxKeyEvent&        event);
+    void onPayeeKey(          wxKeyEvent&        event);
 
     void setCategoryForPayee(const PayeeData* payee_n);
     bool validateData(bool isEdit = true);

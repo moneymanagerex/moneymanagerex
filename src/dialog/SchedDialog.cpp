@@ -108,17 +108,37 @@ SchedDialog::SchedDialog(
         m_sched_d.m_type = TrxType::e_withdrawal;
     }
 
-    w_fv_dialog = new FieldValueDialog(this,
-        SchedModel::s_ref_type, m_sched_d.m_id,
+    w_fv_dialog = new FieldValueDialog(
+        this,
+        SchedModel::s_ref_type,
+        m_sched_d.m_id,
         ID_CUSTOMFIELDS
     );
 
     this->SetFont(parent_win->GetFont());
     create(parent_win);
     mmThemeAutoColour(this);
+
     dataToControls();
 
     mmSetSize(this);
+
+    // set the initial dialog size to expand the payee and category comboboxes to fit their text
+    int custom_fields_width = w_fv_dialog->IsCustomPanelShown()
+        ? w_fv_dialog->GetMinWidth()
+        : 0;
+    wxSize size = wxSize(
+        GetMinWidth() + w_dialogBase->getMinSize() + custom_fields_width,
+        GetSize().GetHeight()
+    );
+    if (size.GetWidth() > GetSize().GetWidth())
+        SetSize(size);
+    if (custom_fields_width)
+        SetMinSize(wxSize(
+            GetMinWidth() + w_fv_dialog->GetMinWidth(),
+            GetMinHeight()
+        ));
+    Centre();
 
     SetEvtHandlerEnabled(true);
 }
@@ -168,28 +188,25 @@ void SchedDialog::createControls()
     wxBoxSizer* box_sizer3 = new wxBoxSizer(wxHORIZONTAL);
 
     box_sizer->Add(box_sizer1, g_flagsExpand);
-    box_sizer1->Add(createScheduleDetails(this), g_flagsV);
 
+    box_sizer1->Add(createScheduleDetails(this), g_flagsV);
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
     box_sizer2->Add(w_dialogBase->createControls(this, &m_sched_d), g_flagsExpand);
 
-    w_fv_dialog->FillCustomFields(box_sizer3);
-
-    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0) {
-        wxCommandEvent evt(wxEVT_BUTTON, ID_BTN_CUSTOMFIELDS);
-        onMoreFields(evt);
-    }
-
     // Button Panel with Save, Cancel and Hide Buttons
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
-    wxStdDialogButtonSizer*  buttons_sizer = new wxStdDialogButtonSizer;
+    wxStdDialogButtonSizer* buttons_sizer = new wxStdDialogButtonSizer;
     buttons_panel->SetSizer(buttons_sizer);
 
-    wxButton* button_ok = new wxButton(buttons_panel, wxID_OK, _t("&Save"));
-    buttons_sizer->Add(button_ok, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
+    // Save Button
+    buttons_sizer->Add(
+        new wxButton(buttons_panel, wxID_OK, _t("&Save")),
+        wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10)
+    );
 
+    // Cancel Button
     w_cancel_btn = new wxButton(buttons_panel, wxID_CANCEL, wxGetTranslation(g_CancelLabel));
     buttons_sizer->Add(w_cancel_btn, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
 
@@ -205,10 +222,17 @@ void SchedDialog::createControls()
     }
     buttons_sizer->Add(button_hide, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
 
-    box_sizer2->Add(buttons_panel, wxSizerFlags(g_flagsV).Center().Border(wxALL, 0));
+    box_sizer->Add(buttons_panel, wxSizerFlags(g_flagsV).Center().Border(wxALL, 0));
+
+    // Custom fields -----------------------------------
+    w_fv_dialog->FillCustomFields(box_sizer3);
+    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0) {
+        wxCommandEvent evt(wxEVT_BUTTON, ID_BTN_CUSTOMFIELDS);
+        onMoreFields(evt);
+    }
 
     mmThemeAutoColour(buttons_panel, true);
-    this->SetSizer(box_sizer1);
+    this->SetSizer(box_sizer);
     this->Fit();
 
     wxSize panel1Size = box_sizer1->GetMinSize();
