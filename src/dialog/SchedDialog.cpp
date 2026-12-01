@@ -39,7 +39,7 @@
 #include "model/CurrencyHistoryModel.h"
 #include "model/PrefModel.h"
 #include "model/AttachmentModel.h"
-#include "model/CategoryModel.h"
+#include "model/SettingModel.h"
 
 #include "AttachmentDialog.h"
 #include "SplitDialog.h"
@@ -51,6 +51,7 @@ wxBEGIN_EVENT_TABLE(SchedDialog, wxDialog)
     EVT_BUTTON(wxID_OK,                                         SchedDialog::onOk)
     EVT_BUTTON(wxID_CANCEL,                                     SchedDialog::onCancel)
     EVT_BUTTON(ID_BTN_CUSTOMFIELDS,                             SchedDialog::onMoreFields)
+    EVT_BUTTON(ID_DIALOG_BD_SETTINGS,                           SchedDialog::onSettings)
     EVT_CHECKBOX(ID_DIALOG_BD_CHECKBOX_AUTO_EXECUTE_USERACK,    SchedDialog::onAutoExecutionUserAckChecked)
     EVT_CHECKBOX(ID_DIALOG_BD_CHECKBOX_AUTO_EXECUTE_SILENT,     SchedDialog::onAutoExecutionSilentChecked)
     EVT_CHOICE(ID_DIALOG_BD_COMBOBOX_REPEATS,                   SchedDialog::onRepeatTypeChanged)
@@ -70,7 +71,7 @@ SchedDialog::SchedDialog(
 {
     SetEvtHandlerEnabled(false);
 
-    w_dialogBase = new mmTrxDialogBase();
+    w_dialogBase = new mmTrxDialogBase(this);
 
     const SchedData* sched_n = nullptr;
     if (sched_id_n > 0)
@@ -152,6 +153,7 @@ SchedDialog::~SchedDialog()
             GetSize().GetHeight()
         );
     InfoModel::instance().saveSize("RECURRINGTRANS_DIALOG_SIZE", size);
+    delete w_dialogBase;
 }
 
 bool SchedDialog::create(
@@ -193,9 +195,9 @@ void SchedDialog::createControls()
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
-    box_sizer2->Add(w_dialogBase->createControls(this, &m_sched_d), g_flagsExpand);
+    box_sizer2->Add(w_dialogBase->createControls(&m_sched_d), g_flagsExpand);
 
-    // Button Panel with Save, Cancel and Hide Buttons
+    // Lower Button area:
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
     wxStdDialogButtonSizer* buttons_sizer = new wxStdDialogButtonSizer;
     buttons_panel->SetSizer(buttons_sizer);
@@ -206,7 +208,7 @@ void SchedDialog::createControls()
         wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10)
     );
 
-    // Cancel Button
+    // Cancel/Close Button
     w_cancel_btn = new wxButton(buttons_panel, wxID_CANCEL, wxGetTranslation(g_CancelLabel));
     buttons_sizer->Add(w_cancel_btn, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
 
@@ -222,11 +224,25 @@ void SchedDialog::createControls()
     }
     buttons_sizer->Add(button_hide, wxSizerFlags(g_flagsH).Border(wxBOTTOM | wxRIGHT, 10));
 
-    box_sizer->Add(buttons_panel, wxSizerFlags(g_flagsV).Center().Border(wxALL, 0));
+    // Settings button
+    wxBitmapButton* button_settings = new wxBitmapButton(this,
+        ID_DIALOG_BD_SETTINGS,
+        mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
+    );
+
+    wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
+    box_sizer4->AddStretchSpacer(1);
+    box_sizer4->Add(buttons_panel, 0, wxALIGN_CENTER_VERTICAL);
+    box_sizer4->AddStretchSpacer(1);
+    box_sizer4->Add(button_settings, 0 , wxALIGN_CENTER_VERTICAL);
+    box_sizer4->AddSpacer(15);
+    box_sizer->Add(box_sizer4, wxSizerFlags().Expand().Border(wxALL, 5));
+
 
     // Custom fields -----------------------------------
     w_fv_dialog->FillCustomFields(box_sizer3);
-    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0) {
+    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0
+            || SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false)) {
         wxCommandEvent evt(wxEVT_BUTTON, ID_BTN_CUSTOMFIELDS);
         onMoreFields(evt);
     }
@@ -465,7 +481,7 @@ void SchedDialog::setDialogParameters(int64 trx_id)
 
     // copy tags
     if (!trx_dx.TAGNAMES.IsEmpty()) {
-        w_dialogBase->w_tag_text->SetText(trx_dx.TAGNAMES);
+        w_dialogBase->setTagText(trx_dx.TAGNAMES);
     }
     // TODO: copy custom fields
 
@@ -772,4 +788,9 @@ void SchedDialog::onMoreFields(wxCommandEvent& WXUNUSED(event))
             GetSize().GetHeight()
         ));
     }
+}
+
+void SchedDialog::onSettings(wxCommandEvent& WXUNUSED(event))
+{
+    w_dialogBase->showSettings();
 }

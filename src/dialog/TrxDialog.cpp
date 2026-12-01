@@ -58,6 +58,7 @@ wxIMPLEMENT_DYNAMIC_CLASS(TrxDialog, wxDialog);
 
 wxBEGIN_EVENT_TABLE(TrxDialog, wxDialog)
     EVT_BUTTON(ID_DIALOG_TRANS_CUSTOMFIELDS,        TrxDialog::onMoreFields)
+    EVT_BUTTON(ID_DIALOG_TRANS_SETTINGS,            TrxDialog::onSettings)
     EVT_BUTTON(wxID_OK,                             TrxDialog::onOk)
     EVT_BUTTON(ID_BTN_OK_NEW,                       TrxDialog::onOk)
     EVT_BUTTON(wxID_CANCEL,                         TrxDialog::onCancel)
@@ -81,7 +82,7 @@ TrxDialog::TrxDialog(
 ) {
     SetEvtHandlerEnabled(false);
 
-    w_dialogBase = new mmTrxDialogBase();
+    w_dialogBase = new mmTrxDialogBase(this);
 
     if (journal_key.is_initialized() &&
         Journal::setJournalData(m_journal_d, journal_key)
@@ -171,6 +172,7 @@ TrxDialog::~TrxDialog()
             GetSize().GetHeight()
         );
     InfoModel::instance().saveSize("TRANSACTION_DIALOG_SIZE", size);
+    delete w_dialogBase;
 }
 
 bool TrxDialog::create(
@@ -224,7 +226,7 @@ void TrxDialog::createControls()
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
-    box_sizer2->Add(w_dialogBase->createControls(this, &m_journal_d), g_flagsExpand);
+    box_sizer2->Add(w_dialogBase->createControls(&m_journal_d), g_flagsExpand);
 
     // Lower Button area:
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
@@ -266,7 +268,7 @@ void TrxDialog::createControls()
 
     // Settings button
     wxBitmapButton* button_settings = new wxBitmapButton(this,
-        ID_DIALOG_TRANS_CUSTOMFIELDS,
+        ID_DIALOG_TRANS_SETTINGS,
         mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
     );
 
@@ -281,7 +283,8 @@ void TrxDialog::createControls()
 
     // Custom fields -----------------------------------
     w_fv_dialog->FillCustomFields(box_sizer3);
-    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0) {
+    if (w_fv_dialog->GetActiveCustomFieldsCount() > 0
+            || SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false)) {
         wxCommandEvent evt(wxEVT_BUTTON, ID_DIALOG_TRANS_CUSTOMFIELDS);
         onMoreFields(evt);
     }
@@ -425,6 +428,11 @@ void TrxDialog::onMoreFields(wxCommandEvent& WXUNUSED(event))
             GetSize().GetHeight()
         ));
     }
+}
+
+void TrxDialog::onSettings(wxCommandEvent& WXUNUSED(event))
+{
+    w_dialogBase->showSettings();
 }
 
 void TrxDialog::onCancel(wxCommandEvent& WXUNUSED(event))

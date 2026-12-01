@@ -59,6 +59,7 @@ private:
         ID_DIALOG_BD_CHECKBOX_AUTO_EXECUTE_SILENT,
         ID_DIALOG_BD_DUE_DATE,
         ID_BTN_CUSTOMFIELDS,
+        ID_DIALOG_BD_SETTINGS,
         ID_CUSTOMFIELDS    // must be last in the list
     };
 
@@ -148,4 +149,6 @@ private:
     void onRepeatTypeChanged(           wxCommandEvent&    event);
     void onsetPrevOrNextRepeatDate(     wxCommandEvent&    event);
     void onMoreFields(                  wxCommandEvent&    event);
+    void onSettings(                    wxCommandEvent&    event);
+
 };

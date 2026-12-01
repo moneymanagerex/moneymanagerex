@@ -54,6 +54,7 @@ private:
         // Transaction Dialog
         ID_BTN_OK_NEW = mmTrxDialogBase::size,
         ID_DIALOG_TRANS_CUSTOMFIELDS,
+        ID_DIALOG_TRANS_SETTINGS,
         ID_CUSTOMFIELDS      // must be last in the list
     };
 
@@ -122,6 +123,7 @@ public:
 private:
     void onOk(                wxCommandEvent&    event);
     void onMoreFields(        wxCommandEvent&    event);
+    void onSettings(          wxCommandEvent&    event);
     void onCancel(            wxCommandEvent&    event);
     void onQuit(              wxCloseEvent&      event);
 
