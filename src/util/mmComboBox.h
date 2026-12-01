@@ -117,7 +117,7 @@ public:
 
 protected:
     virtual void init() override;
-    void onKeyDown(wxKeyEvent&       event);
+    void onCatKeyDown(wxKeyEvent& event);
 
 private:
     void openCategoryDialog();
@@ -143,7 +143,7 @@ public:
 
 protected:
     virtual void init() override;
-    void onKeyDown(wxKeyEvent&  event);
+    void onPayKeyDown(wxKeyEvent&  event);
 };
 
 //----------------------------------------------------------------

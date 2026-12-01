@@ -34,7 +34,7 @@ dt {
     font-weight: bold;
 }
 
-dt2 {
+dt.l2 {
     margin-top: 0.5ex;
     color: blue;
     font-weight: bolder;

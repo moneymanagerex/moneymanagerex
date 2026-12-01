@@ -1134,7 +1134,6 @@ bool mmTrxDialogBase::validateData(bool isEdit)
     }
 
     // verify payee
-    const PayeeData* payee_n;
     if (!m_baseData_p->is_transfer()) {
         wxString payee_name = w_payee_text->GetValue();
         if (payee_name.IsEmpty()) {
@@ -1148,7 +1147,7 @@ bool mmTrxDialogBase::validateData(bool isEdit)
             if (payee_loc != wxNOT_FOUND)
                 payee_name = w_payee_text->GetString(payee_loc);
 
-            payee_n = PayeeModel::instance().get_name_data_n(payee_name);
+            const PayeeData* payee_n = PayeeModel::instance().get_name_data_n(payee_name);
             if (!payee_n) {
                 wxMessageDialog msgDlg(this,
                     wxString::Format(_t("Payee name has not been used before. Is the name correct?\n%s"), payee_name),

@@ -291,7 +291,7 @@ mmComboBoxCategory::mmComboBoxCategory(
     m_cat_id(cat_id),
     m_only_active(only_active)
 {
-    Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onKeyDown, this);
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onCatKeyDown, this);
 
     if (!fillComboBox)
         return;
@@ -331,7 +331,7 @@ int64 mmComboBoxCategory::mmGetCategoryId() const
         return -1;
 }
 
-void mmComboBoxCategory::onKeyDown(wxKeyEvent& event)
+void mmComboBoxCategory::onCatKeyDown(wxKeyEvent& event)
 {
     if (event.GetKeyCode() == WXK_RETURN) {
         if (event.AltDown()) {
@@ -375,7 +375,7 @@ mmComboBoxPayee::mmComboBoxPayee(
     m_payee_id(payee_id),
     m_only_active(only_active)
 {
-    Bind(wxEVT_KEY_DOWN, &mmComboBoxPayee::onKeyDown, this);
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxPayee::onPayKeyDown, this);
     init();
     wxArrayString name_a;
     for (const auto& name_id : m_name_id_m) {
@@ -394,7 +394,7 @@ void mmComboBoxPayee::init()
     }
 }
 
-void mmComboBoxPayee::onKeyDown(wxKeyEvent& event)
+void mmComboBoxPayee::onPayKeyDown(wxKeyEvent& event)
 {
     if (event.GetKeyCode() == WXK_RETURN && event.AltDown()) {
         mmPayeeDialog dlg(this->m_parent, true, "mmPayeeDialog", GetValue());
