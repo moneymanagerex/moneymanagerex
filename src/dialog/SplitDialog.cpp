@@ -107,7 +107,7 @@ void mmEditSplitOther::CreateControls()
     // Buttons
     wxBoxSizer* bSizer3 = new wxBoxSizer(wxHORIZONTAL);
     bSizer1->Add(bSizer3, wxSizerFlags(g_flagsV).Center());
-    wxButton* itemButtonOK = new wxButton(this, wxID_OK, _t("&OK "));
+    wxButton* itemButtonOK = new wxButton(this, wxID_OK, _t("&Save"));
     wxButton* itemButtonCancel = new wxButton(this, wxID_CANCEL, wxGetTranslation(g_CancelLabel));
     bSizer3->Add(itemButtonOK, g_flagsH);
     bSizer3->Add(itemButtonCancel, g_flagsH);
@@ -276,13 +276,12 @@ void SplitDialog::CreateControls()
     buttons_sizer->Add(mainButtonSizer);
 
     if (!m_is_view_only) {
-        wxButton* itemButtonOK_ = new wxButton(buttons_panel, wxID_OK, _t("&OK "));
+        wxButton* itemButtonOK_ = new wxButton(buttons_panel, wxID_OK, _t("&Save"));
         bottomRowButtonSizer->Add(itemButtonOK_, g_flagsH);
     }
 
     wxButton* itemButtonCancel = new wxButton(buttons_panel, wxID_CANCEL, m_is_view_only ? _t("&Close") : wxGetTranslation(g_CancelLabel));
     bottomRowButtonSizer->Add(itemButtonCancel, g_flagsH);
-    //itemButtonOK_->Enable(!m_is_view_only);
 
     SetEvtHandlerEnabled(true);
 

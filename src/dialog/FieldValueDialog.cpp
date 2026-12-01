@@ -73,9 +73,9 @@ FieldValueDialog::~FieldValueDialog()
 
 // -- methods
 
-bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer)
+bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer, wxWindow* parent)
 {
-    w_box = new wxStaticBox(w_dlg, wxID_ANY, _t("Custom fields"));
+    w_box = new wxStaticBox(parent ? parent : w_dlg, wxID_ANY, _t("Custom fields"));
     wxStaticBoxSizer* box_sizer_right = new wxStaticBoxSizer(w_box, wxVERTICAL);
     box_sizer->Add(box_sizer_right, g_flagsExpand);
 
@@ -754,7 +754,7 @@ bool FieldValueDialog::IsDataFound(const TrxModel::DataExt& trx_dx)
 
 bool FieldValueDialog::IsCustomPanelShown() const
 {
-    return w_box->IsShown();
+    return w_box && w_box->IsShown();
 }
 
 void FieldValueDialog::ShowHideCustomPanel() const

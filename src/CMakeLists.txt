@@ -143,6 +143,8 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     util/mmToolbarList.h
     util/mmTreeItemData.cpp
     util/mmTreeItemData.h
+    util/mmTrxDialogBase.cpp
+    util/mmTrxDialogBase.h
 
     table/AccountTable.cpp
     table/AccountTable.h
