@@ -29,7 +29,6 @@
 #include "util/mmDatePicker.h"
 #include "util/mmCalcPopup.h"
 #include "util/mmColorButton.h"
-#include "util/mmCalcValidator.h"
 #include "util/_simple.h"
 
 #include "model/Journal.h"
@@ -97,9 +96,9 @@ public:
     inline mmDatePicker* GetDateCtrl() { return w_date_picker; }
     inline wxDateTime GetDate() { return w_date_picker->GetValue(); }
     inline void SetDate(wxDateTime date) { w_date_picker->setValue(date); }
-    inline void SetFocusOnAmount() { w_amount_text->SetFocus(); }
     inline void SetFocusOnStatusChoice() { w_status_choice->SetFocus(); }
     inline std::vector<Split>* GetSplitArray() { return &m_split_a; }
+    inline wxChar GetHotKeyToday() { return m_hotkeyToday; }
 
 
 private:
@@ -107,10 +106,12 @@ private:
     {
         SETTING_SHOW_ACCOUNT,
         SETTING_SHOW_TYPE,
+        SETTING_SHOW_EXTENDED_TYPE,
         SETTING_SHOW_TAGS,
         SETTING_SHOW_STATUS,
         SETTING_SHOW_NUMBER,
         SETTING_SHOW_NOTES,
+        SETTING_SHOW_FREQ_NOTES,
         SETTING_SHOW_COLOR,
         SETTING_SHOW_ATTACHMENTS,
         SETTING_SHOW_AMOUNT_LAST,
@@ -168,6 +169,7 @@ private:
     bool                    m_addNewPayeeFlag = false;
     bool                    m_checkPayee_b;
     bool                    m_settings[SETTING_size];
+    bool                    m_forceAccount = false;
 
     std::vector<wxString>   m_freq_notes_a;
     TrxBaseData*            m_baseData_p;
@@ -177,9 +179,10 @@ private:
         wxWindow* window;
         int id;
     };
-    std::vector<WindowInfo>        m_focus_seq_a;
+    std::vector<WindowInfo> m_focus_seq_a;
 
     int                     m_selectedCtrlId = -1;
+    wxChar                  m_hotkeyToday = ';';
 
 
     // -- methods
@@ -199,6 +202,7 @@ private:
     void onSplitCategories(     wxCommandEvent&    event);
     void onPayeeTextChanged(    wxCommandEvent&    event);
     void onAccountUpdated(      wxCommandEvent&    event);
+    void onToAccountUpdated(    wxCommandEvent&    event);
     void onSettingMenuChecked(  wxCommandEvent&    event);
     void onSettingMenuDefault(  wxCommandEvent&    event);
     void onSettingMenuCustom(   wxCommandEvent&    event);
@@ -206,6 +210,7 @@ private:
     void onCharHook(            wxKeyEvent&        event);
 
     void setCategoryForPayee(const PayeeData* payee_n);
+    void setAccountTextData(mmComboBoxAccount* accountCtrl, mmTextCtrl* amountCtrl, int64& accountid);
     bool validateData(bool isEdit = true);
     void setCategoryLabel();
     void setPayee();
@@ -216,6 +221,7 @@ private:
     void setSettingDefault();
     void createFocusSequence();
     wxWindow* getNextOrPrevCtrlFromFocusSeq(int id, bool prev);
+    bool moveFocus(int id, bool prev = false);
 };
 
 // --- Conversion support functions

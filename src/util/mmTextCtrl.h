@@ -1,5 +1,6 @@
 /*******************************************************
 Copyright (C) 2006-2017 Nikolay Akimov
+Copyright (C) 2026 Klaus Wich
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -48,6 +49,7 @@ public:
     bool checkValue(double &amount, bool positive_value = true);
     wxChar GetDecimalPoint();
     void SetCurrency(const CurrencyData* currency);
+    int64 GetCurrencyID() { return m_currency->id(); };
     void SetAltPrecision(int precision);
     void SetIgnoreFocusChange(bool ignore_focus);
     const CurrencyData* GetCurrency();

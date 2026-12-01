@@ -91,13 +91,13 @@ void MergeCategoryDialog::CreateControls()
         , _t("Merge Categories"));
     wxStaticLine* lineTop = new wxStaticLine(this, wxID_STATIC);
 
-    cbSourceCategory_ = new mmComboBoxCategory(this, wxID_LAST, wxDefaultSize, -1, false, true, true);
+    cbSourceCategory_ = new mmComboBoxCategory(this, wxID_LAST);
     cbSourceCategory_->SetMinSize(wxSize(200, -1));
     const CategoryData* cat_n = CategoryModel::instance().get_idN_data_n(m_sourceCatID);
     if (cat_n)
         cbSourceCategory_->SetValue(CategoryModel::instance().get_id_fullname(m_sourceCatID));
 
-    cbDestCategory_ = new mmComboBoxCategory(this, wxID_NEW, wxDefaultSize, -1, true, true, true);
+    cbDestCategory_ = new mmComboBoxCategory(this, wxID_NEW, wxDefaultSize, -1, true);
     cbDestCategory_->SetMinSize(wxSize(200, -1));
 
     cbDeleteSourceCategory_ = new wxCheckBox(this, wxID_ANY,

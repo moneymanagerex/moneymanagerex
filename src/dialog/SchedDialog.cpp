@@ -234,6 +234,7 @@ void SchedDialog::createControls()
         mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
     );
     button_settings->SetCanFocus(false); // Exclude from Tab sequence
+    mmToolTip(button_settings, _t("Configure this dialog"));
 
     wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
     box_sizer4->AddStretchSpacer(1);
@@ -278,7 +279,6 @@ wxSizer* SchedDialog::createScheduleDetails(wxWindow* parent)
     parentSizer->Add(itemFlexGridSizer5);
 
     // Date Due
-
     w_due_date = new mmDatePicker(parentBox, ID_DIALOG_BD_DUE_DATE);
     mmToolTip(w_due_date, _t("Specify the date when this bill or deposit is due"));
     itemFlexGridSizer5->Add(new wxStaticText(parentBox, wxID_STATIC, _t("Date Due")), g_flagsH);
@@ -412,7 +412,7 @@ void SchedDialog::dataToControls()
             setDialogHeader(_t("Duplicate Scheduled Transaction"));
         else
             setDialogHeader(_t("Edit Scheduled Transaction"));
-        w_dialogBase->SetFocusOnAmount();
+        w_due_date->SetFocus();
     }
     else {
         setDialogHeader(_t("Enter Scheduled Transaction"));

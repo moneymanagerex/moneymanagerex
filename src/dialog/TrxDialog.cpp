@@ -271,6 +271,7 @@ void TrxDialog::createControls()
         mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
     );
     button_settings->SetCanFocus(false); // Exclude from Tab sequence
+    mmToolTip(button_settings, _t("Configure this dialog"));
 
     wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
     box_sizer4->AddStretchSpacer(1);
@@ -299,7 +300,7 @@ void TrxDialog::createControls()
     const wxAcceleratorEntry entries[] = {
         wxAcceleratorEntry(wxACCEL_CTRL, static_cast<int>('S'), wxID_SAVE),
         wxAcceleratorEntry(wxACCEL_CTRL, static_cast<int>('N'), ID_BTN_OK_NEW),
-        //wxAcceleratorEntry(wxACCEL_CTRL, static_cast<int>(hotkeyToday), ID_DIALOG_TRANS_TODAY),
+        //wxAcceleratorEntry(wxACCEL_CTRL, static_cast<int>(w_dialogBase->GetHotKeyToday()), mmTrxDialogBase::ID_DIALOG_TRANS_TODAY),
     };
     wxAcceleratorTable tab(sizeof(entries) / sizeof(*entries), entries);
     SetAcceleratorTable(tab);
@@ -307,7 +308,7 @@ void TrxDialog::createControls()
 
 void TrxDialog::dataToControls()
 {
-    w_dialogBase->DataToControls(m_mode);
+    w_dialogBase->DataToControls(m_mode, s_previousDate);
 
     // Tags:
     wxArrayInt64 tag_id_a;
@@ -323,7 +324,6 @@ void TrxDialog::dataToControls()
 
     if (m_journal_d.is_deleted()) {
         w_dialogBase->DisableAll();
-        //w_save_btn->Hide();
     }
 }
 

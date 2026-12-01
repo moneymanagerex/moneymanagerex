@@ -456,8 +456,6 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
 
 void SplitDialog::OnFocusChange(wxChildFocusEvent& event)
 {
-    wxLogDebug("SplitDialog::OnFocusChange");
-
     wxWindow* w = this->FindFocus();
     if (w && (w->GetId() >= mmID_MAX))
         m_row_num = w->GetId() - mmID_MAX;

@@ -96,7 +96,7 @@ void PayeeManager::CreateControls()
     const wxString title = (PrefModel::instance().getTransCategoryNone() == PrefModel::LASTUSED) ?
                                 _t("Last Used Category") : _t("Default Category");
     fgSizer1->Add(new wxStaticText(this, wxID_STATIC, title), g_flagsH);
-    m_category = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true, true, true);
+    m_category = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true);
     mmToolTip(m_category, _t("The category used as default for this payee"));
     fgSizer1->Add(m_category, g_flagsExpand);
 

@@ -624,7 +624,7 @@ void TrxFilterDialog::mmDoCreateControls()
     w_payee_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Payee"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     itemPanelSizer->Add(w_payee_cb, g_flagsH);
 
-    cbPayee_ = new mmComboBoxPayee(itemPanel, mmID_PAYEE, wxDefaultSize, -1, false, true);
+    cbPayee_ = new mmComboBoxPayee(itemPanel, mmID_PAYEE);
     cbPayee_->SetMinSize(wxSize(220, -1));
 
     itemPanelSizer->Add(cbPayee_, g_flagsExpand);
@@ -633,7 +633,7 @@ void TrxFilterDialog::mmDoCreateControls()
     w_cat_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Category"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     itemPanelSizer->Add(w_cat_cb, g_flagsH);
 
-    categoryComboBox_ = new mmComboBoxCategory(itemPanel, mmID_CATEGORY, wxDefaultSize, -1, false, true, true);
+    categoryComboBox_ = new mmComboBoxCategory(itemPanel, mmID_CATEGORY);
     categoryComboBox_->Bind(wxEVT_COMBOBOX, &TrxFilterDialog::OnCategoryChange, this);
     categoryComboBox_->Bind(wxEVT_KILL_FOCUS, &TrxFilterDialog::OnCategoryChange, this);
     itemPanelSizer->Add(categoryComboBox_, g_flagsExpand);

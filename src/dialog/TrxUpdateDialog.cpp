@@ -213,7 +213,7 @@ void TrxUpdateDialog::CreateControls()
         , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     w_payee_cb->Enable(!m_hasTransfers);
 
-    w_payee_text = new mmComboBoxPayee(this, mmID_PAYEE, wxDefaultSize, -1, true, true);
+    w_payee_text = new mmComboBoxPayee(this, mmID_PAYEE, wxDefaultSize, -1, true);
     w_payee_text->Enable(false);
     w_payee_text->SetMinSize(wxSize(200, -1));
 
@@ -237,7 +237,7 @@ void TrxUpdateDialog::CreateControls()
         , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     w_cat_cb->Enable(!m_hasSplits);
 
-    w_cat_text = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true, true, true);
+    w_cat_text = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true);
     w_cat_text->Enable(false);
 
     grid_sizer->Add(w_cat_cb, g_flagsH);

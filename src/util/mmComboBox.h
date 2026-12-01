@@ -101,7 +101,6 @@ class mmComboBoxCategory : public mmComboBox
 private:
     int64 m_cat_id;
     bool m_only_active;
-    bool m_showCategoryManager;
     std::map<wxString, int64> m_fullname_id_m;
 
 public:
@@ -111,17 +110,14 @@ public:
         wxSize size = wxDefaultSize,
         int64 cat_id = -1,
         bool only_active = false,
-        bool fillComboBox = true,
-        bool showCategoryManager = false
+        bool fillComboBox = true
     );
 
     int64 mmGetCategoryId() const;
 
-
 protected:
     virtual void init() override;
-    void onKeyDown(wxKeyEvent&  event);
-    void onTextEnter(wxCommandEvent& event);
+    void onKeyDown(wxKeyEvent&       event);
 
 private:
     void openCategoryDialog();
@@ -142,8 +138,7 @@ public:
         wxWindowID win_id = wxID_ANY,
         wxSize size = wxDefaultSize,
         int64 payee_id = -1,
-        bool only_active = false,
-        bool showPayeeManager = false
+        bool only_active = false
     );
 
 protected:
