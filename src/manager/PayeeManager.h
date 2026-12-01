@@ -129,7 +129,7 @@ private:
     wxColour m_hiddenColor;
     std::vector<RowData*> m_rowData;
 
-    wxListView* payeeListBox_ = nullptr;
+    wxListView* w_payeeListBox = nullptr;
     wxSearchCtrl* m_maskTextCtrl = nullptr;
     wxBitmapButton* m_magicButton = nullptr;
     wxToggleButton* m_tbShowAll = nullptr;
@@ -174,6 +174,7 @@ private:
     void OnMagicButton(wxCommandEvent& event);
     void OnSort(wxListEvent& event);
     void OnShowHiddenToggle(wxCommandEvent& event);
+    void onListFocus(wxFocusEvent& event);
 
     void ToggleHide(long idx, bool state);
     int CompareRows(RowData* r1, RowData* r2);
