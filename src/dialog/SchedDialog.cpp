@@ -32,7 +32,6 @@
 #include "util/mmImage.h"
 #include "util/mmAttachment.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -391,8 +390,7 @@ void SchedDialog::createControls()
         ID_DIALOG_TRANS_TEXTAMOUNT,
         "",
         wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     mmToolTip(w_amount_text, s_amountNormalTip);
 
@@ -400,8 +398,7 @@ void SchedDialog::createControls()
         ID_DIALOG_TRANS_TOTEXTAMOUNT,
         "",
         wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     mmToolTip(w_to_amount_text, _t("Specify the transfer amount in the To Account"));
 

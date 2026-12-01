@@ -104,8 +104,6 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     util/mmAttachment.h
     util/mmCalcPopup.cpp
     util/mmCalcPopup.h
-    util/mmCalcValidator.cpp
-    util/mmCalcValidator.h
     util/mmColorButton.cpp
     util/mmColorButton.h
     util/mmComboBox.cpp

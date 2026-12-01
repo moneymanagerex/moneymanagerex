@@ -35,18 +35,12 @@ public:
         const wxPoint &pos = wxDefaultPosition,
         const wxSize &size = wxDefaultSize,
         long style = wxTE_PROCESS_ENTER | wxALIGN_RIGHT,
-        const wxValidator &validator = wxDefaultValidator,
         const CurrencyData* currency = CurrencyModel::instance().get_base_data_n(),
         const wxString &name = "mmTextCtrl"
-    ) :
-        wxTextCtrl(parent, id, value, pos, size, style, validator, name),
-        m_currency(currency)
-    {}
+    );
 
     void SetValue(double value);
     void SetValue(double value, int precision);
-    //SetValue without generating an event
-    void SetValueNoEvent(double value, int precision);
     void SetValue(double value, const AccountData* account, int precision = -1);
     void SetValue(double value, const CurrencyData* currency, int precision = -1);
     bool Calculate(int alt_precision = -1);
@@ -57,14 +51,19 @@ public:
     void SetAltPrecision(int precision);
     void SetIgnoreFocusChange(bool ignore_focus);
     const CurrencyData* GetCurrency();
+    void SetPrevTabCtrl(wxWindow* pctrl) { m_prevTabCtrl = pctrl; };
 
 private:
     int m_alt_precision = -1;
     bool ignore_focus_ = false;
-    void OnTextEntered(wxCommandEvent&);
-    void OnKillFocus(wxFocusEvent& event);
     const CurrencyData* m_currency = nullptr;
-    wxDECLARE_EVENT_TABLE();
+    wxWindow* m_prevTabCtrl;  // for tab navigation
+    wxChar m_decChar;
+
+    void OnTextEntered(wxCommandEvent& event);
+    void OnKillFocus(wxFocusEvent& event);
+    void OnKeyDown(wxKeyEvent& event);
+    void OnChar(wxKeyEvent& event);
 };
 
 inline void mmTextCtrl::SetAltPrecision(int precision) { m_alt_precision = precision; }

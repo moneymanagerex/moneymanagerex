@@ -38,7 +38,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "util/mmPath.h"
 #include "util/mmImage.h"
 #include "util/mmMultiChoice.h"
-#include "util/mmCalcValidator.h"
 #include "util/mmNavigatorList.h"
 #include "util/_util.h"
 #include "util/_simple.h"
@@ -688,9 +687,9 @@ void TrxFilterDialog::mmDoCreateControls()
     w_amount_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Amount Range"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     itemPanelSizer->Add(w_amount_cb, g_flagsH);
 
-    w_amount_min = new mmTextCtrl(itemPanel, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+    w_amount_min = new mmTextCtrl(itemPanel, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_amount_min->SetMinSize(wxSize(105, -1));
-    w_amount_max = new mmTextCtrl(itemPanel, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+    w_amount_max = new mmTextCtrl(itemPanel, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_amount_max->SetMinSize(wxSize(105, -1));
     wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
     amountSizer->Add(w_amount_min, g_flagsExpand);

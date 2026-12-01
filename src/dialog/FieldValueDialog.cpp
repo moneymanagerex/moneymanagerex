@@ -23,7 +23,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #include "base/_constants.h"
 #include "util/mmDatePicker.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -163,8 +162,7 @@ bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer)
             mmTextCtrl* text = new mmTextCtrl(scrolled_window, win_id,
                 wxEmptyString,
                 wxDefaultPosition, wxDefaultSize,
-                wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-                mmCalcValidator()
+                wxALIGN_RIGHT | wxTE_PROCESS_ENTER
             );
             text->SetAltPrecision(digitScale);
             text->SetValue(value, digitScale);

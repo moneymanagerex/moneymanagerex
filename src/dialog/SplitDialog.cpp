@@ -23,7 +23,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "util/mmPath.h"
 #include "util/mmImage.h"
 #include "util/_util.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/AccountModel.h"
 #include "model/CategoryModel.h"
@@ -347,7 +346,8 @@ void SplitDialog::createNewRow(const bool enabled)
     ncbc->Bind(wxEVT_CHAR_HOOK, &SplitDialog::OnCharHookCategory, this);
     ncbc->SetMinSize(wxSize(250,-1));
 
-    mmTextCtrl* nval = new mmTextCtrl(slider_, mmID_MAX + row, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator(), m_currency_n);
+    mmTextCtrl* nval = new mmTextCtrl(slider_, mmID_MAX + row, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, m_currency_n);
+    nval->SetPrevTabCtrl(ncbc);
     nval->Bind(wxEVT_COMMAND_TEXT_ENTER, &SplitDialog::OnTextEntered, this, mmID_MAX + row);
     nval->SetMinSize(wxSize(100,-1));
 
@@ -505,7 +505,7 @@ void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
 {
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrls to redraw the drop buttons with the correct images.
-    else if (event.AltDown() && !altRefreshDone) {
+    if (event.AltDown() && !altRefreshDone) {
         for (int row = 0; row < static_cast<int>(m_splits_widgets.size()); row++)
             m_splits_widgets.at(row).tags->Refresh();
         altRefreshDone = true;

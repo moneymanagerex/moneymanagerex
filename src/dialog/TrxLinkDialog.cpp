@@ -24,7 +24,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "util/mmSingleChoice.h"
 #include "util/_util.h"
 #include "util/_simple.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/_all.h"
 #include "model/PrefModel.h"
@@ -155,8 +154,7 @@ bool TrxLinkDialog::Create(
     w_amount_text = new mmTextCtrl(this, ID_TRANS_ENTERED_AMOUNT,
         "",
         wxDefaultPosition, std_half_size,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     mmToolTip(w_amount_text, _t("Specify the amount for this transaction"));
 

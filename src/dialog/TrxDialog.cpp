@@ -33,7 +33,6 @@
 #include "util/mmImage.h"
 #include "util/mmAttachment.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -287,10 +286,10 @@ void TrxDialog::createControls()
 
     // Amount Fields --------------------------------------------
     w_amount_text = new mmTextCtrl(static_box, mmID_TEXTAMOUNT, ""
-        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_amount_text->SetMinSize(w_amount_text->GetSize());
     w_to_amount_text = new mmTextCtrl( static_box, mmID_TOTEXTAMOUNT, ""
-        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
     wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
     amountSizer->Add(w_amount_text, g_flagsExpand);

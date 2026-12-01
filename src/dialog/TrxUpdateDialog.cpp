@@ -28,7 +28,6 @@
 #include "util/mmImage.h"
 #include "util/mmColorButton.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_simple.h"
 
 #include "model/AccountModel.h"
@@ -203,7 +202,7 @@ void TrxUpdateDialog::CreateControls()
 
     w_amount_text = new mmTextCtrl(this, wxID_ANY, ""
         , wxDefaultPosition, wxDefaultSize
-        , wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_amount_text->Enable(false);
 
     grid_sizer->Add(w_amount_cb, g_flagsH);

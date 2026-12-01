@@ -41,10 +41,8 @@
 
 #include "build.h"
 #include "base/_constants.h"
-#include "base/mmPlatform.h"
 #include "base/mmUserColor.h"
 #include "table/_TableUpgrade.h"
-#include "mmCalcValidator.h"
 #include "mmPath.h"
 #include "mmImage.h"
 #include "_simple.h"
@@ -93,7 +91,7 @@ void mmThemeAutoColour([[maybe_unused]] wxWindow* object, [[maybe_unused]] bool 
     bool darkMode = mmPlatform::isDarkMode();
     size_t type = typeid(*object).hash_code();
     wxString bg, fg;
-    
+
     if (type == typeid(wxButton).hash_code() || type == typeid(wxBitmapButton).hash_code()) {
         bg = mmImage::themeMetaString(mmImage::COLOR_BUTTON);
         if (bg.empty()) {
@@ -125,7 +123,7 @@ void mmThemeAutoColour([[maybe_unused]] wxWindow* object, [[maybe_unused]] bool 
         fg_color_ = RGB(fgColor.Red(), fgColor.Green(), fgColor.Blue());
         editProc_ = (WNDPROC)SetWindowLongPtr(object->GetHandle(), GWLP_WNDPROC, (LONG_PTR)EditSubclassProc);
 #endif
-        
+
     }
     else if (type == typeid(wxTextCtrl).hash_code() || type == typeid(mmTextCtrl).hash_code()) {
         bg = mmImage::themeMetaString(mmImage::COLOR_TEXTCONTROL);
@@ -763,13 +761,6 @@ void DoWindowsFreezeThaw(wxWindow* w)
     else
         w->Freeze();
 }
-
-//--------------------------------------------------------------------
-
-IMPLEMENT_DYNAMIC_CLASS(mmCalcValidator, wxTextValidator)
-BEGIN_EVENT_TABLE(mmCalcValidator, wxTextValidator)
-EVT_CHAR(mmCalcValidator::OnChar)
-END_EVENT_TABLE()
 
 //--------------------------------------------------------------------
 
