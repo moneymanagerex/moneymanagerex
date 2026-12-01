@@ -33,13 +33,13 @@
 mmComboBox::mmComboBox(
     wxWindow* parent_win,
     wxWindowID win_id,
-    wxSize size
+    wxSize size,
+    long style
 ) :
-    wxComboBox(parent_win, win_id, "", wxDefaultPosition, size),
+    wxComboBox(parent_win, win_id, "", wxDefaultPosition, size, 0, nullptr, style),
     m_is_initialized(false)
 {
-    Bind(wxEVT_CHAR_HOOK,           &mmComboBox::onKeyPressed, this);
-    //Bind(wxEVT_CHAR,                &mmComboBox::onKeyPressed, this);
+    Bind(wxEVT_CHAR_HOOK,           &mmComboBox::onCharHook, this);
     Bind(wxEVT_SET_FOCUS,           &mmComboBox::onSetFocus, this);
     Bind(wxEVT_KILL_FOCUS,          &mmComboBox::onKillFocus, this);
     Bind(wxEVT_COMBOBOX_DROPDOWN,   &mmComboBox::onDropDown, this);
@@ -107,13 +107,13 @@ void mmComboBox::onSetFocus(wxFocusEvent& event)
 
 void mmComboBox::onKillFocus(wxFocusEvent& event)
 {
-    wxLogDebug("mmComboBox::onKillFocus");
     SetInsertionPointEnd();
     event.Skip();
 }
 
 void mmComboBox::onDropDown(wxCommandEvent& event)
 {
+    wxLogDebug("mmComboBox::onDropDown");
     initAutocomplete();
     event.Skip();
 }
@@ -144,7 +144,6 @@ void mmComboBox::initAutocomplete()
 
 void mmComboBox::onTextUpdated(wxCommandEvent& event)
 {
-    //wxLogDebug("mmComboBox::onTextUpdated");
     this->SetEvtHandlerEnabled(false);
     const auto& typedText = event.GetString();
 #if defined (__WXMAC__)
@@ -179,12 +178,11 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
     event.Skip();
 }
 
-void mmComboBox::onKeyPressed(wxKeyEvent& event)
+void mmComboBox::onCharHook(wxKeyEvent& event)
 {
     auto text = GetValue();
 
     if (event.GetKeyCode() == WXK_RETURN) {
-        wxLogDebug("mmComboBox::onKeyPressed-Return");
         for (const auto& [name, id] : m_name_id_m) {
             if (name.CmpNoCase(text) == 0) {
                 ChangeValue(name);
@@ -277,17 +275,17 @@ mmComboBoxCategory::mmComboBoxCategory(
     bool fillComboBox,
     bool showCategoryManager
 ) :
-    mmComboBox(parent_win, win_id, size),
+    mmComboBox(parent_win, win_id, size, wxTE_PROCESS_ENTER),
     m_cat_id(cat_id),
     m_only_active(only_active),
     m_showCategoryManager(showCategoryManager)
 {
-    Bind(wxEVT_CHAR_HOOK, &mmComboBoxCategory::onKeyPressed, this);
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onKeyDown, this);
+    Bind(wxEVT_TEXT_ENTER, &mmComboBoxCategory::onTextEnter, this);
 
     if (!fillComboBox)
         return;
-    
-    wxLogDebug("mmComboBoxCategory::mmComboBoxCategory: fillComboBox = true");
+
     init();
     wxArrayString name_a;
     for (const auto& name_id : m_name_id_m) {
@@ -323,34 +321,45 @@ int64 mmComboBoxCategory::mmGetCategoryId() const
         return -1;
 }
 
-void mmComboBoxCategory::onKeyPressed(wxKeyEvent& event)
+void mmComboBoxCategory::onTextEnter(wxCommandEvent& event)
 {
-    auto text = GetValue();
+    wxLogDebug("mmComboBoxCategory::onTextEnter %s", GetValue());
+    if (GetSelection() ==  wxNOT_FOUND) {
+        openCategoryDialog();
+        return;
+    }
+    event.Skip();
+}
 
+void mmComboBoxCategory::onKeyDown(wxKeyEvent& event)
+{
+    wxLogDebug("mmComboBoxCategory::onKeyDown %s", GetValue());
     if (event.GetKeyCode() == WXK_RETURN) {
-        if (m_showCategoryManager) {
-            wxLogDebug("mmComboBoxCategory::onKeyPressed-Return");
-            if (text.empty()) {
-                CategoryManager dlg(this->m_parent, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    mmDoReInitialize();
-                text = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                ChangeValue(text);
-                SelectAll();
-            }
+        if (m_showCategoryManager && event.AltDown()) {
+            openCategoryDialog();
+            return;
         }
     }
-
-    else if (event.GetUnicodeKey() == ':') {
-        wxLogDebug("mmComboBoxCategory::onKeyPressed-update delimiter");
+    else
+     if (event.GetUnicodeKey() == ':') {
+        auto text = GetValue();
         const auto delimiter = InfoModel::instance().getString("CATEG_DELIMITER", ":");
         ChangeValue(text.Trim() + delimiter);
         SetInsertionPointEnd();
         return;  // !important: no further processing
     }
-
     event.Skip();
+}
+
+void mmComboBoxCategory::openCategoryDialog()
+{
+    CategoryManager dlg(this->m_parent, true, mmGetCategoryId(), GetValue());
+    dlg.ShowModal();
+    if (dlg.getRefreshRequested())
+        mmDoReInitialize();
+    if (dlg.getCategId() > -1)
+        ChangeValue(CategoryModel::instance().get_id_fullname(dlg.getCategId()));
+    SelectAll();
 }
 
 

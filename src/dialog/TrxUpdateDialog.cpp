@@ -1,6 +1,7 @@
 /*******************************************************
  Copyright (C) 2017 - 2022 Nikolay Akimov
  Copyright (C) 2021-2022 Mark Whalley (mark@ipx.co.uk)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -36,7 +37,6 @@
 #include "model/PayeeModel.h"
 #include "model/TrxModel.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 
 #include "import_export/webapp.h"
@@ -240,7 +240,7 @@ void TrxUpdateDialog::CreateControls()
         , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     w_cat_cb->Enable(!m_hasSplits);
 
-    w_cat_text = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true);
+    w_cat_text = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true, true, true);
     w_cat_text->Enable(false);
 
     grid_sizer->Add(w_cat_cb, g_flagsH);
@@ -461,7 +461,7 @@ void TrxUpdateDialog::OnOk(wxCommandEvent& WXUNUSED(event))
                     _t("Color"), _t("Invalid value"), wxICON_ERROR
                 );
             }
-            trx_n->m_color = color_id == 0 ? -1 : color_id ; 
+            trx_n->m_color = color_id == 0 ? -1 : color_id ;
         }
 
         if (w_notes_cb->IsChecked()) {
@@ -686,21 +686,6 @@ void TrxUpdateDialog::OnComboKey(wxKeyEvent& event)
                     w_payee_text->ChangeValue(payee_n->m_name);
                     w_payee_text->SelectAll();
                 }
-                return;
-            }
-        }
-        break;
-        case mmID_CATEGORY:
-        {
-            auto category = w_cat_text->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_cat_text->mmDoReInitialize();
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                w_cat_text->ChangeValue(category);
-                w_cat_text->SelectAll();
                 return;
             }
         }

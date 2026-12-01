@@ -46,7 +46,6 @@
 #include "model/SettingModel.h"
 #include "model/TagModel.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 
 #include "AttachmentDialog.h"
@@ -366,7 +365,7 @@ void TrxDialog::createControls()
     w_cat_text = new mmComboBoxCategory(static_box, mmID_CATEGORY,
         wxDefaultSize,
         m_journal_d.m_category_id_n,
-        true
+        true, true, true
     );
     w_cat_text->SetMinSize(w_cat_text->GetSize());
     w_split_btn = new wxBitmapButton(static_box, mmID_CATEGORY_SPLIT,
@@ -1089,7 +1088,7 @@ void TrxDialog::setCategoryForPayee(const PayeeData* payee_n)
             w_cat_text->ChangeValue(CategoryModel::instance().get_id_fullname(
                 payee_n->m_category_id_n
             ));
-            wxLogDebug("Category: %s = %.2f", w_cat_text->GetLabel(), m_journal_d.m_amount);
+            //wxLogDebug("Category: %s = %.2f", w_cat_text->GetLabel(), m_journal_d.m_amount);
         }
         else {
             m_journal_d.m_category_id_n = -1;
@@ -1245,21 +1244,6 @@ void TrxDialog::onComboKey(wxKeyEvent& event)
             }
             break;
         }
-        case mmID_CATEGORY: {
-            auto category = w_cat_text->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                int rc = dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_cat_text->mmDoReInitialize();
-                if (rc != wxID_CANCEL)
-                    w_cat_text->ChangeValue(CategoryModel::instance().get_id_fullname(
-                        dlg.getCategId()
-                    ));
-                return;
-            }
-            break;
-        }
         default:
             break;
         }
@@ -1338,11 +1322,11 @@ void TrxDialog::onCategs(wxCommandEvent& WXUNUSED(event))
         );
         return;
     }
-    wxLogDebug("Cat Valid %d, Cat Is Empty %d, Cat value [%s]",
-        w_cat_text->mmIsValid(),
-        w_cat_text->GetValue().IsEmpty(),
-        w_cat_text->GetValue()
-    );
+    //wxLogDebug("Cat Valid %d, Cat Is Empty %d, Cat value [%s]",
+    //    w_cat_text->mmIsValid(),
+    //    w_cat_text->GetValue().IsEmpty(),
+    //    w_cat_text->GetValue()
+    //);
     if (m_split_a.empty()) {
         Split split_d;
         split_d.m_amount = m_journal_d.m_amount;

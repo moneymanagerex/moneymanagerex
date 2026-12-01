@@ -40,8 +40,8 @@
 #include "model/CurrencyHistoryModel.h"
 #include "model/PrefModel.h"
 #include "model/AttachmentModel.h"
+#include "model/CategoryModel.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 #include "AttachmentDialog.h"
 #include "SplitDialog.h"
@@ -489,7 +489,7 @@ void SchedDialog::createControls()
     categ_label2->SetFont(this->GetFont().Bold());
     w_cat_text = new mmComboBoxCategory(this,
         mmID_CATEGORY, wxDefaultSize,
-        m_sched_d.m_category_id_n, true
+        m_sched_d.m_category_id_n, true, true, true
     );
     w_cat_text->SetMinSize(w_cat_text->GetSize());
     w_split_btn = new wxBitmapButton(this,
@@ -1156,20 +1156,6 @@ void SchedDialog::onComboKey(wxKeyEvent& event)
                     wxCommandEvent evt;
                     onPayee(evt);
                 }
-                return;
-            }
-            break;
-        }
-        case mmID_CATEGORY: {
-            auto category = w_cat_text->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_cat_text->mmDoReInitialize();
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                w_cat_text->ChangeValue(category);
-                w_cat_text->SelectAll();
                 return;
             }
             break;

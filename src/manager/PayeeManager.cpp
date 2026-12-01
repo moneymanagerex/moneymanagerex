@@ -36,7 +36,6 @@
 wxIMPLEMENT_DYNAMIC_CLASS(PayeeManager, wxDialog);
 
 wxBEGIN_EVENT_TABLE(PayeeManager, wxDialog)
-    EVT_CHAR_HOOK(PayeeManager::OnComboKey)
     EVT_BUTTON(wxID_CANCEL, PayeeManager::OnCancel)
     EVT_BUTTON(wxID_OK,     PayeeManager::OnOk)
     EVT_BUTTON(wxID_UP,     PayeeManager::OnMoveUp)
@@ -97,7 +96,7 @@ void PayeeManager::CreateControls()
     const wxString title = (PrefModel::instance().getTransCategoryNone() == PrefModel::LASTUSED) ?
                                 _t("Last Used Category") : _t("Default Category");
     fgSizer1->Add(new wxStaticText(this, wxID_STATIC, title), g_flagsH);
-    m_category = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true);
+    m_category = new mmComboBoxCategory(this, mmID_CATEGORY, wxDefaultSize, -1, true, true, true);
     mmToolTip(m_category, _t("The category used as default for this payee"));
     fgSizer1->Add(m_category, g_flagsExpand);
 
@@ -370,23 +369,6 @@ void PayeeManager::OnMoveDown(wxCommandEvent& /*event*/)
         m_patternTable->DeselectRow(m_patternTable->GetNumberRows() - 1);
         ResizeDialog();
     }
-}
-
-void PayeeManager::OnComboKey(wxKeyEvent& event)
-{
-    if ((event.GetKeyCode() == WXK_RETURN) && (event.GetId() == mmID_CATEGORY)) {
-        auto category = m_category->GetValue();
-        if (category.empty()) {
-            CategoryManager dlg(this, true, -1);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                m_category->mmDoReInitialize();
-            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-            m_category->ChangeValue(category);
-            return;
-        }
-    }
-    event.Skip();
 }
 
 void PayeeManager::OnPatternTableChanged(wxGridEvent& event)

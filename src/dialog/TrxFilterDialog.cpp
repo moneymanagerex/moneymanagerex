@@ -2,7 +2,7 @@
 Copyright (C) 2006 Madhan Kanagavel
 Copyright (C) 2013 - 2022 Nikolay Akimov
 Copyright (C) 2021 - 2026 Mark Whalley (mark@ipx.co.uk)
-Copyright (C) 2025 Klaus Wich
+Copyright (C) 2025, 2026  Klaus Wich
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -45,7 +45,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #include "model/_all.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 
 static const wxString COLUMN_NAMES[] = {
@@ -431,7 +430,7 @@ void TrxFilterDialog::mmDoDataToControls(const wxString& json)
 
     // Attachments
     w_attachment_cb->SetValue(false);
-    if (j_doc.HasMember("ATTACHMENT") && j_doc["ATTACHMENT"].IsBool()) 
+    if (j_doc.HasMember("ATTACHMENT") && j_doc["ATTACHMENT"].IsBool())
     {
         if (j_doc["ATTACHMENT"].GetBool())
             w_attachment_yes->SetValue(true);
@@ -637,7 +636,7 @@ void TrxFilterDialog::mmDoCreateControls()
     w_cat_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Category"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     itemPanelSizer->Add(w_cat_cb, g_flagsH);
 
-    categoryComboBox_ = new mmComboBoxCategory(itemPanel, mmID_CATEGORY);
+    categoryComboBox_ = new mmComboBoxCategory(itemPanel, mmID_CATEGORY, wxDefaultSize, -1, false, true, true);
     categoryComboBox_->Bind(wxEVT_COMBOBOX, &TrxFilterDialog::OnCategoryChange, this);
     categoryComboBox_->Bind(wxEVT_KILL_FOCUS, &TrxFilterDialog::OnCategoryChange, this);
     itemPanelSizer->Add(categoryComboBox_, g_flagsExpand);
@@ -725,7 +724,7 @@ void TrxFilterDialog::mmDoCreateControls()
     w_color_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Color"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     w_color_cb->Bind(wxEVT_CHECKBOX, &TrxFilterDialog::OnColorChecked, this);
     itemPanelSizer->Add(w_color_cb, g_flagsH);
-    
+
     w_color_btn = new mmColorButton(itemPanel, wxID_HIGHEST, wxDefaultSize, true);
     itemPanelSizer->Add(w_color_btn, g_flagsExpand);
 
@@ -1549,7 +1548,7 @@ bool TrxFilterDialog::mmIsRecordMatches(const DATA& tran, bool mergeSplitTags)
         ok = false;
     else if (mmIsColorChecked() && (m_color_value != tran.m_color))
         ok = false;
-    else if (mmIsAttachmentChecked() && 
+    else if (mmIsAttachmentChecked() &&
                 ((AttachmentModel::instance().find_ref_c(TrxModel::s_ref_type, tran.m_id)) != w_attachment_yes->GetValue()))
         ok = false;
     else if (mmIsCustomFieldChecked() && !mmIsCustomFieldMatches(tran.m_id))
@@ -2432,19 +2431,6 @@ void TrxFilterDialog::OnComboKey(wxKeyEvent& event)
             }
         }
         break;
-        case mmID_CATEGORY: {
-            auto category = categoryComboBox_->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    categoryComboBox_->mmDoReInitialize();
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                categoryComboBox_->ChangeValue(category);
-                categoryComboBox_->SelectAll();
-                return;
-            }
-        }
         break;
         default:
             break;

@@ -29,7 +29,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "model/_all.h"
 #include "model/PrefModel.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 #include "AttachmentDialog.h"
 #include "SplitDialog.h"
@@ -206,7 +205,7 @@ bool TrxLinkDialog::Create(
     wxStaticText* category_button_text = new wxStaticText(this, wxID_STATIC, _t("Category"));
     transPanelSizer->Add(category_button_text, g_flagsH);
 
-    w_cat_text = new mmComboBoxCategory(this, ID_TRANS_CATEGORY_COMBOBOX, std_size, m_category_id, true);
+    w_cat_text = new mmComboBoxCategory(this, ID_TRANS_CATEGORY_COMBOBOX, std_size, m_category_id, true, true, true);
     mmToolTip(w_cat_text, _t("Specify the category for this transaction"));
 
     wxBitmapButton* bSplit_ = new wxBitmapButton(this, mmID_CATEGORY_SPLIT, mmImage::bitmapBundle(mmImage::png::NEW_TRX, mmImage::bitmapButtonSize));
@@ -400,15 +399,7 @@ void TrxLinkDialog::OnTransPayeeButton(wxCommandEvent& WXUNUSED(event))
 
 void TrxLinkDialog::OnTransCategoryCombobox(wxCommandEvent& WXUNUSED(event))
 {
-    if (!w_cat_text->GetValue().empty()) {
-        m_category_id = w_cat_text->mmGetCategoryId();
-        return;
-    }
-    CategoryManager dlg(this, true, m_category_id);
-    if (dlg.ShowModal() == wxID_OK) {
-        m_category_id = dlg.getCategId();
-        w_cat_text->SetLabelText(CategoryModel::instance().get_id_fullname(m_category_id));
-    }
+    m_category_id = w_cat_text->GetValue().empty() ? -1 : w_cat_text->mmGetCategoryId();
 }
 
 void TrxLinkDialog::OnFrequentNotes(wxCommandEvent& WXUNUSED(event))

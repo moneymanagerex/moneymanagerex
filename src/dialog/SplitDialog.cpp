@@ -2,6 +2,7 @@
 Copyright (C) 2006-2012 Madhan Kanagavel
 Copyright (C) 2013 - 2016, 2020 - 2022 Nikolay Akimov
 Copyright (C) 2022,2025 Mark Whalley (mark@ipx.co.uk)
+Copyright (C) 2026 Klaus Wich
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -27,7 +28,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "model/AccountModel.h"
 #include "model/CategoryModel.h"
 
-#include "manager/CategoryManager.h"
 #include "SplitDialog.h"
 
 #include <wx/statline.h>
@@ -503,33 +503,6 @@ void SplitDialog::OnOtherButton(wxCommandEvent& event)
 
 void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto cbc = static_cast<mmComboBoxCategory*>(event.GetEventObject());
-        if (cbc) {
-            auto category = cbc->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                DoWindowsFreezeThaw(this);
-                if (dlg.getRefreshRequested()) {
-                    for (int i=0; i<static_cast<int>(m_splits_widgets.size()); i++) {
-                        auto cbcUpdate = m_splits_widgets.at(i).category;
-                        if (cbc != cbcUpdate) {
-                            category = CategoryModel::instance().get_id_fullname(cbcUpdate->mmGetCategoryId());
-                            cbcUpdate->mmDoReInitialize();
-                            cbcUpdate->ChangeValue(category);
-                        }
-                    }
-                }
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                if (dlg.getRefreshRequested())
-                    cbc->mmDoReInitialize();
-                cbc->ChangeValue(category);
-                DoWindowsFreezeThaw(this);
-            }
-        }
-    }
-
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrls to redraw the drop buttons with the correct images.
     else if (event.AltDown() && !altRefreshDone) {

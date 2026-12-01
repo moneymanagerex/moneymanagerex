@@ -37,7 +37,8 @@ public:
     mmComboBox(
         wxWindow* parent_win,
         wxWindowID win_id = wxID_ANY,
-        wxSize size = wxDefaultSize
+        wxSize size = wxDefaultSize,
+        long style = 0
     );
 
 protected:
@@ -55,7 +56,7 @@ protected:
     void onKillFocus(   wxFocusEvent&   event);
     void onDropDown(    wxCommandEvent& event);
     void onTextUpdated( wxCommandEvent& event);
-    void onKeyPressed(  wxKeyEvent&     event);
+    void onCharHook(    wxKeyEvent&     event);
 
 private:
     void initAutocomplete();
@@ -75,6 +76,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxAccount : public mmComboBox
 {
 private:
@@ -114,12 +116,17 @@ public:
         bool showCategoryManager = false
     );
 
+    int64 mmGetCategoryId() const;
+
+
 protected:
     virtual void init() override;
-    void onKeyPressed(  wxKeyEvent&     event);
+    void onKeyDown(wxKeyEvent&  event);
+    void onTextEnter(wxCommandEvent& event);
 
-public:
-    int64 mmGetCategoryId() const;
+private:
+    void openCategoryDialog();
+
 };
 
 //----------------------------------------------------------------
