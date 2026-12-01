@@ -91,7 +91,7 @@ PocketBasePref::PocketBasePref(wxWindow* parent)
     deletionHelp->Wrap(380);
     boxSizer->Add(deletionHelp, wxSizerFlags(g_flagsV).Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
     auto* conflictHelp = new wxStaticText(box, wxID_ANY,
-        _t("Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts are left unchanged."));
+        _t("Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and share commission splits are left unchanged; independent sync steps continue."));
     conflictHelp->Wrap(380);
     boxSizer->Add(conflictHelp, wxSizerFlags(g_flagsV).Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
     SetBoldFontToStaticBoxHeader(box);
@@ -281,6 +281,8 @@ void PocketBasePref::RunSync(PocketBaseSyncResult (*sync)(const wxString&, const
     if (!result.ok) {
         wxMessageBox(result.message + "\n\n" + _t("Some changes may already have been applied. Check both sides before retrying."),
             _t("PocketBase synchronization failed"), wxOK | wxICON_ERROR, this);
+    } else if (sync == &PocketBaseSyncService::syncInvestments && (result.conflicts || result.skipped)) {
+        wxMessageBox(result.message, _t("PocketBase synchronization needs attention"), wxOK | wxICON_WARNING, this);
     }
 }
 
