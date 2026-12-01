@@ -26,7 +26,7 @@ private:
     wxTextCtrl* m_pocketbase_url = nullptr;
     wxTextCtrl* m_pocketbase_email = nullptr;
     wxTextCtrl* m_pocketbase_password = nullptr;
-    wxStaticText* m_pocketbase_status = nullptr;
+    wxTextCtrl* m_pocketbase_status = nullptr;
     wxButton* m_pocketbase_login = nullptr;
     wxButton* m_pocketbase_logout = nullptr;
     wxButton* m_pocketbase_sync_currencies = nullptr;
