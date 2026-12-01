@@ -110,7 +110,8 @@ public:
     SchedDialog(
         wxWindow* parent_win,
         mmTrxDialogBase::MODE mode,
-        int64 sched_id_n
+        int64 sched_id_n,
+        TrxType type = TrxType::e_withdrawal
     );
     ~SchedDialog();
 
@@ -150,5 +151,4 @@ private:
     void onsetPrevOrNextRepeatDate(     wxCommandEvent&    event);
     void onMoreFields(                  wxCommandEvent&    event);
     void onSettings(                    wxCommandEvent&    event);
-
 };

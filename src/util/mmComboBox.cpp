@@ -190,12 +190,11 @@ void mmComboBox::onCharHook(wxKeyEvent& event)
                 if (name.CmpNoCase(text) == 0) {
                     ChangeValue(name);
                     Dismiss();
-                    return;
+                    break;
                 }
             }
             break;
     }
-
     event.Skip();
 }
 
@@ -203,7 +202,8 @@ void mmComboBox::onKeyDown(wxKeyEvent&  event)
 {
     switch (event.GetKeyCode()) {
         case WXK_RETURN:
-            Popup();
+            if (event.ShiftDown() || GetValue().IsEmpty())
+                Popup();
             break;
     }
     event.Skip();
@@ -248,7 +248,7 @@ void mmComboBoxCurrency::init()
 
 //----------------------------------------------------------------
 // account_id: always include this account (even if it is closed)
-// only_open: exlude closed accounts (other than account_id)
+// only_open: exclude closed accounts (other than account_id)
 mmComboBoxAccount::mmComboBoxAccount(
     wxWindow* parent_win,
     wxWindowID win_id,
@@ -414,20 +414,16 @@ void mmComboBoxPayee::init()
 
 void mmComboBoxPayee::onKeyDown(wxKeyEvent& event)
 {
-    auto text = GetValue();
-
     if (event.GetKeyCode() == WXK_RETURN) {
-        if (m_showPayeeManager) {
-            if (text.empty()) {
-                mmPayeeDialog dlg(this->m_parent, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    mmDoReInitialize();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
-                if (payee_n) {
-                    SetValue(payee_n->m_name);  // Triggers EVT_TEXT, which allows to update the category
-                    SetInsertionPointEnd();
-                }
+        if (m_showPayeeManager && event.AltDown()) {
+            mmPayeeDialog dlg(this->m_parent, true, "mmPayeeDialog", GetValue());
+            dlg.ShowModal();
+            if (dlg.getRefreshRequested())
+                mmDoReInitialize();
+            const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
+            if (payee_n) {
+                SetValue(payee_n->m_name);  // Triggers EVT_TEXT, which allows to update the category
+                SetInsertionPointEnd();
             }
         }
     }

@@ -65,7 +65,8 @@ wxEND_EVENT_TABLE()
 SchedDialog::SchedDialog(
     wxWindow* parent_win,
     mmTrxDialogBase::MODE mode,
-    int64 sched_id_n
+    int64 sched_id_n,
+    TrxType type
 ) :
     m_mode(mode)
 {
@@ -106,7 +107,7 @@ SchedDialog::SchedDialog(
         m_mode = mmTrxDialogBase::MODE_ADD;
         m_sched_d.m_datetime = mmDateTime::now();
         m_sched_d.m_due_date = mmDate::today();
-        m_sched_d.m_type = TrxType::e_withdrawal;
+        m_sched_d.m_type = type;
     }
 
     w_fv_dialog = new FieldValueDialog(

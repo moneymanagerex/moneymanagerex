@@ -203,8 +203,6 @@ private:
     void onSettingMenuDefault(  wxCommandEvent&    event);
     void onSettingMenuCustom(   wxCommandEvent&    event);
     void onAmountSetFocus(      wxFocusEvent&      event);
-    void onCategoryKeyDown(     wxKeyEvent&        event);
-    void onPayeeKey(            wxKeyEvent&        event);
     void onCharHook(            wxKeyEvent&        event);
 
     void setCategoryForPayee(const PayeeData* payee_n);

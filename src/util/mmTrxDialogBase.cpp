@@ -67,7 +67,6 @@ mmTrxDialogBase::mmTrxDialogBase(wxDialog* parent):
 
 mmTrxDialogBase::~mmTrxDialogBase()
 {
-    wxLogDebug("~mmTrxDialogBase");
     wxArrayString as = boolArray2wxArrayString(m_settings);
     SettingModel::instance().saveArrayString("TRANSACTION_DLG_SETTINGS", as);
 }
@@ -188,10 +187,10 @@ wxSizer* mmTrxDialogBase::CreateControls(TrxBaseData* baseDataPtr)
     w_payee_text = new mmComboBoxPayee(m_parent, ID_DIALOG_PAYEE,
         wxDefaultSize,
         m_baseData_p->m_payee_id_n,
-        true
+        true, true
     );
     w_payee_text->Bind(wxEVT_TEXT, &mmTrxDialogBase::onPayeeTextChanged, this);
-    w_payee_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onPayeeKey, this);
+    //w_payee_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onPayeeKey, this);
 
     w_payee_text->SetMinSize(w_payee_text->GetSize());
 
@@ -208,10 +207,10 @@ wxSizer* mmTrxDialogBase::CreateControls(TrxBaseData* baseDataPtr)
         mmID_CATEGORY,
         wxDefaultSize,
         m_baseData_p->m_category_id_n,
-        true
+        true, true, true
     );
     w_cat_text->SetMinSize(w_cat_text->GetSize());
-    w_cat_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onCategoryKeyDown, this);
+    //w_cat_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onCategoryKeyDown, this);
 
     w_split_btn = new wxBitmapButton(
         m_parent,
@@ -389,7 +388,6 @@ void mmTrxDialogBase::DataToControls(MODE mode)
 
     // Payee
     setPayee();
-    //w_payee_text->mmSetId(m_baseData_p->m_payee_id_n);
 
     w_to_account_text->mmSetId(m_baseData_p->m_to_account_id_n);
 
@@ -574,10 +572,6 @@ bool mmTrxDialogBase::ControlStateToData(bool isEdit)
     else  {
         m_baseData_p->m_to_amount = m_baseData_p->m_amount;
         m_baseData_p->m_payee_id_n = payee_n->m_id;
-
-        /*if (!TrxModel::is_foreign(m_journal_d)) {
-            m_baseData_p->m_to_account_id_n = -1;
-        }*/
 
         if (PrefModel::instance().getTransCategoryNone() == PrefModel::LASTUSED &&
             CategoryModel::instance().get_id_active(m_baseData_p->m_category_id_n)
@@ -835,44 +829,6 @@ void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
     }
 }
 
-void mmTrxDialogBase::onCategoryKeyDown(wxKeyEvent& event)
-{
-    if (event.GetKeyCode() == WXK_RETURN) {
-        wxLogDebug("mmTrxDialogBase::onCategoryKeyDown-Return Category");
-        auto category = w_cat_text ? w_cat_text->GetValue() : wxString("");
-        if (category.empty()) {
-            CategoryManager dlg(this->m_parent, true, -1);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                w_cat_text->mmDoReInitialize();
-            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-            w_cat_text->ChangeValue(category);
-            w_cat_text->SelectAll();
-            return;
-        }
-    }
-    event.Skip();
-}
-
-void mmTrxDialogBase::onPayeeKey(wxKeyEvent& event)
-{
-    if (event.GetKeyCode() == WXK_RETURN) {
-        const auto payeeName = w_payee_text->GetValue();
-        if (payeeName.empty()) {
-            mmPayeeDialog dlg(this->m_parent, true);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                w_payee_text->mmDoReInitialize();
-            const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
-            if (payee_n) {
-                w_payee_text->ChangeValue(payee_n->m_name);
-                w_payee_text->SelectAll();
-            }
-        }
-    }
-    event.Skip();
-}
-
 void mmTrxDialogBase::onAccountUpdated(wxCommandEvent& WXUNUSED(event))
 {
     auto setCurrency = [](int64 accId, auto* amountText) {
@@ -932,19 +888,13 @@ void mmTrxDialogBase::onSettingMenuCustom(wxCommandEvent& event)
 
 void mmTrxDialogBase::onCharHook(wxKeyEvent& event)
 {
-    wxLogDebug("mmTrxDialogBase::onCharHook - id %d : key %d , Shift: %d", event.GetId(), event.GetKeyCode(), event.ShiftDown());
-
     if (event.GetKeyCode() == WXK_TAB && !event.AltDown()) {
         wxWindow* nextCtrl = getNextOrPrevCtrlFromFocusSeq(event.GetId(), event.ShiftDown());
         if (nextCtrl) {
             nextCtrl->SetFocus();
             return;
         }
-        else {
-            wxLogDebug("mmTrxDialogBase::onCharHook - id %d : key %d , Shift: %d==> NO Suc/Prev Ctrl found!", event.GetId(), event.GetKeyCode(), event.ShiftDown());
-        }
     }
-
     event.Skip();
 }
 
@@ -996,11 +946,55 @@ void mmTrxDialogBase::addAmountControls(wxFlexGridSizer* flex_sizer)
     flex_sizer->Add(w_calc_btn, g_flagsH);
 }
 
+void mmTrxDialogBase::setPayee()
+{
+    if (!m_baseData_p->is_transfer()) {
+        int64 account_id = w_account_text->mmGetId();
+        const PayeeData* payee_n = nullptr;
+        if (is_new() &&
+            PrefModel::instance().getTransPayeeNone() == PrefModel::LASTUSED &&
+            account_id != -1
+        ) {
+            for (const TrxData& trx_d : TrxModel::instance().find_data_a(
+                TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
+                TrxCol::WHERE_ACCOUNTID(OP_EQ, account_id),
+                TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
+                TableClause::LIMIT(1)
+            )) {
+                payee_n = PayeeModel::instance().get_idN_data_n(trx_d.m_payee_id_n);
+                w_payee_text->ChangeValue(payee_n->m_name);
+                break;
+            }
+        }
+        else if (is_new() &&
+            PrefModel::instance().getTransPayeeNone() == PrefModel::UNUSED
+        ) {
+            payee_n = PayeeModel::instance().get_name_data_n(_t("Unknown"));
+            if (!payee_n) {
+                PayeeData new_payee_d = PayeeData();
+                new_payee_d.m_name = _t("Unknown");
+                PayeeModel::instance().add_data_n(new_payee_d);
+                w_payee_text->mmDoReInitialize();
+            }
+
+            w_payee_text->ChangeValue(_t("Unknown"));
+        }
+        else {
+            payee_n = PayeeModel::instance().get_idN_data_n(
+                m_baseData_p->m_payee_id_n
+            );
+            if (payee_n)
+                w_payee_text->ChangeValue(payee_n->m_name);
+        }
+
+        setCategoryForPayee(payee_n);
+    }
+}
+
 void mmTrxDialogBase::setCategoryForPayee(const PayeeData* payee_n)
 {
     // Only for new transactions.
     // If this is a Split Transaction, do not show category.
-    //if (!is_new() || !m_split_a.empty())
     if (!m_split_a.empty())
         return;
 
@@ -1051,19 +1045,44 @@ void mmTrxDialogBase::setCategoryForPayee(const PayeeData* payee_n)
     }
 }
 
+void mmTrxDialogBase::setCategoryLabel()
+{
+    w_split_btn->UnsetToolTip();
+    if (!m_split_a.empty()) {
+        w_cat_text->ChangeValue(_t("Split Transaction"));
+        w_amount_text->SetValue(TrxSplitModel::instance().get_total(m_split_a));
+        m_baseData_p->m_category_id_n = -1;
+    }
+    else if (is_new() && m_baseData_p->is_transfer() &&
+        PrefModel::instance().getTransCategoryTransferNone() == PrefModel::LASTUSED
+    ) {
+        for (const TrxData& trx_d : TrxModel::instance().find_data_a(
+            TrxModel::WHERE_DATE(OP_LE, mmDate::today()),
+            TrxModel::WHERE_TYPE(OP_EQ, TrxType(TrxType::e_transfer)),
+            TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
+            TableClause::LIMIT(1)
+        )) {
+            int64 cat_id = trx_d.m_category_id_n;
+            const wxString cat_fullname = CategoryModel::instance().get_id_fullname(
+                cat_id
+            );
+            w_cat_text->ChangeValue(cat_fullname);
+            break;
+        }
+    }
+    else {
+        const wxString cat_fullname = CategoryModel::instance().get_id_fullname(
+            m_baseData_p->m_category_id_n
+        );
+        w_cat_text->ChangeValue(cat_fullname);
+    }
+}
+
 bool mmTrxDialogBase::validateData(bool isEdit)
 {
-    if (!w_amount_text->checkValue(m_baseData_p->m_amount))
-        return false;
-
-    /*if (!w_account_text->mmIsValid()) {
-        mmErrorDialogs::ToolTip4Object(w_account_text,
-            _t("Invalid value"),
-            _t("Account"),
-            wxICON_ERROR
-        );
-        //return false;
-    }*/
+    if (!m_settings[SETTING_SHOW_AMOUNT_LAST])
+        if (!w_amount_text->checkValue(m_baseData_p->m_amount))
+            return false;
 
     if (!w_account_text->mmIsValid()) {
         mmErrorDialogs::InvalidAccount(
@@ -1073,15 +1092,6 @@ bool mmTrxDialogBase::validateData(bool isEdit)
         );
         return false;
     }
-
-    /*if (m_baseData_p->is_transfer() && )!w_to_amount_text->mmIsValid() {
-        mmErrorDialogs::InvalidAccount(
-            w_to_amount_text,
-            false,
-            mmErrorDialogs::MESSAGE_DROPDOWN_BOX
-        );
-        return false;
-    }*/
 
     const AccountData* account_n = AccountModel::instance().get_idN_data_n(w_account_text->mmGetId());
     if (m_baseData_p->m_date() < account_n->m_open_date) {
@@ -1159,6 +1169,11 @@ bool mmTrxDialogBase::validateData(bool isEdit)
         }
     }
 
+    // Check Amount is here, if displayed last
+    if (m_settings[SETTING_SHOW_AMOUNT_LAST])
+        if (!w_amount_text->checkValue(m_baseData_p->m_amount))
+            return false;
+
     // Check if transaction is to proceed.
     if (account_n->is_locked_for(mmDate(w_date_picker->GetValue()))) {
         if (wxMessageBox(wxString::Format(
@@ -1220,87 +1235,6 @@ bool mmTrxDialogBase::validateData(bool isEdit)
     }
 
     return true;
-}
-
-void mmTrxDialogBase::setCategoryLabel()
-{
-    w_split_btn->UnsetToolTip();
-    if (!m_split_a.empty()) {
-        w_cat_text->ChangeValue(_t("Split Transaction"));
-        w_amount_text->SetValue(TrxSplitModel::instance().get_total(m_split_a));
-        m_baseData_p->m_category_id_n = -1;
-    }
-    else if (is_new() && m_baseData_p->is_transfer() &&
-        PrefModel::instance().getTransCategoryTransferNone() == PrefModel::LASTUSED
-    ) {
-        for (const TrxData& trx_d : TrxModel::instance().find_data_a(
-            TrxModel::WHERE_DATE(OP_LE, mmDate::today()),
-            TrxModel::WHERE_TYPE(OP_EQ, TrxType(TrxType::e_transfer)),
-            TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
-            TableClause::LIMIT(1)
-        )) {
-            int64 cat_id = trx_d.m_category_id_n;
-            const wxString cat_fullname = CategoryModel::instance().get_id_fullname(
-                cat_id
-            );
-            w_cat_text->ChangeValue(cat_fullname);
-            break;
-        }
-    }
-    else {
-        const wxString cat_fullname = CategoryModel::instance().get_id_fullname(
-            m_baseData_p->m_category_id_n
-        );
-        w_cat_text->ChangeValue(cat_fullname);
-    }
-}
-
-void mmTrxDialogBase::setPayee()
-{
-    if (!m_baseData_p->is_transfer()) {
-        /*if (!TrxModel::is_foreign(m_journal_d)) {
-            m_journal_d.m_to_account_id_n = -1;
-        }*/
-
-        int64 account_id = w_account_text->mmGetId();
-        if (is_new() &&
-            PrefModel::instance().getTransPayeeNone() == PrefModel::LASTUSED &&
-            account_id != -1
-        ) {
-            for (const TrxData& trx_d : TrxModel::instance().find_data_a(
-                TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
-                TrxCol::WHERE_ACCOUNTID(OP_EQ, account_id),
-                TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
-                TableClause::LIMIT(1)
-            )) {
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(trx_d.m_payee_id_n);
-                w_payee_text->ChangeValue(payee_n->m_name);
-                break;
-            }
-        }
-        else if (is_new() &&
-            PrefModel::instance().getTransPayeeNone() == PrefModel::UNUSED
-        ) {
-            const PayeeData* payee_n = PayeeModel::instance().get_name_data_n(_t("Unknown"));
-            if (!payee_n) {
-                PayeeData new_payee_d = PayeeData();
-                new_payee_d.m_name = _t("Unknown");
-                PayeeModel::instance().add_data_n(new_payee_d);
-                w_payee_text->mmDoReInitialize();
-            }
-
-            w_payee_text->ChangeValue(_t("Unknown"));
-        }
-        else {
-            const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(
-                m_baseData_p->m_payee_id_n
-            );
-            if (payee_n)
-                w_payee_text->ChangeValue(payee_n->m_name);
-        }
-
-        //setCategoryForPayee();
-    }
 }
 
 void mmTrxDialogBase::setStaticTooltips()
@@ -1439,14 +1373,6 @@ void mmTrxDialogBase::createFocusSequence()
         m_focus_seq_a.push_back({ w_attachment_btn, w_attachment_btn->GetId() });
     if (m_settings[SETTING_SHOW_NOTES])
         m_focus_seq_a.push_back({ w_notes_text, w_notes_text->GetId() });
-
-    wxString result;
-    for (size_t i = 0; i < m_focus_seq_a.size(); ++i){
-        if (i > 0)
-            result += ", ";
-        result += wxString::Format("%d", m_focus_seq_a[i].id);
-    }
-    wxLogDebug("Focusvector: %s", result);
 }
 
 wxWindow* mmTrxDialogBase::getNextOrPrevCtrlFromFocusSeq(int id, bool prev)

@@ -263,7 +263,12 @@ void SchedList::OnListKeyDown(wxListEvent& event)
 
 void SchedList::onNewBDSeries(wxCommandEvent& /*event*/)
 {
-    SchedDialog dlg(this, mmTrxDialogBase::MODE_ADD, -1);
+    openDialog(mmTrxDialogBase::MODE_ADD, -1);
+}
+
+void SchedList::openDialog(mmTrxDialogBase::MODE mode, int64 sched_id_n, TrxType type)
+{
+    SchedDialog dlg(this, mode, sched_id_n, type);
     if (dlg.ShowModal() == wxID_OK)
         refreshVisualList(w_panel->initList(dlg.sched_id()));
 }
