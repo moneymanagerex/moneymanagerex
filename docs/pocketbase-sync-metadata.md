@@ -14,10 +14,11 @@ conflict choice is the only exception to the no-physical-deletion policy.
 PocketBase's batch API must be enabled by an administrator for uploading a
 split group. PocketMMEX administrator setup enables it while retaining the
 instance's existing limits. The request and body-size limits must accommodate
-the entire group; the
-client never divides a group into non-atomic batches. Investment-linked
+the entire group; the client never divides a group into non-atomic batches. Investment-linked
 transaction conflicts are skipped; conflicts in other collections are reported
-and left unchanged. Account resolution requires the selected currency to match on
+and left unchanged. Investment share commission splits are also skipped:
+their split records reference a share ID rather than a transaction ID.
+Account resolution requires the selected currency to match on
 both sides; synchronize currencies first. Remote accounts with a missing or
 invalid initial date, invalid optional dates or values that cannot round-trip
 through the desktop model are left unchanged. Category resolution checks for
@@ -27,9 +28,15 @@ transaction version includes its soft-deleted or restored state. Date-only
 transaction dates represent noon, but distinct times are compared separately.
 Newly imported or uploaded transactions also require matching referenced
 records; synchronize and resolve those records first.
-Investment sync stops if a prerequisite has conflicts, or if investment
-transaction processing skips unsupported records; changes already applied are
-not rolled back.
+For conflict detection, floating-point fields differing by at most four
+adjacent double-precision values compare equal; integer fields remain exact.
+Stored values are not rounded, and conversion and concurrent-change checks
+remain exact. Conflict dialogs show the original values in formatted JSON.
+Investment sync continues independent steps after conflicts are skipped, but
+does not run steps whose prerequisites have unresolved conflicts or skipped
+records. The result lists those steps; resolve the earlier records and sync
+again. Transport or database failures stop the sync; changes already applied
+are not rolled back.
 Back up both databases and stop other clients before resolving conflicts.
 The client rechecks both versions, but PocketBase's record API does not provide
 an atomic compare-and-swap, so another writer can still race with the update.

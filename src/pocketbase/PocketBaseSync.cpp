@@ -21,6 +21,7 @@
 #include <rapidjson/document.h>
 #include <rapidjson/stringbuffer.h>
 #include <rapidjson/writer.h>
+#include <rapidjson/prettywriter.h>
 #include <map>
 #include <set>
 #include <string>
@@ -31,19 +32,47 @@
 #include <limits>
 
 namespace {
-bool PocketBaseValuesEqual(const rapidjson::Value& lhs, const rapidjson::Value& rhs) {
+bool PocketBaseValuesEqual(const rapidjson::Value& lhs, const rapidjson::Value& rhs, bool allowFloatNoise) {
     if (lhs.IsString() && rhs.IsString()) return std::string(lhs.GetString(), lhs.GetStringLength()) == std::string(rhs.GetString(), rhs.GetStringLength());
-    if (lhs.IsNumber() && rhs.IsNumber()) return lhs.GetDouble() == rhs.GetDouble();
+    if (lhs.IsNumber() && rhs.IsNumber()) {
+        if (!lhs.IsDouble() && !rhs.IsDouble()) {
+            if (lhs.IsInt64() && rhs.IsInt64()) return lhs.GetInt64() == rhs.GetInt64();
+            if (lhs.IsUint64() && rhs.IsUint64()) return lhs.GetUint64() == rhs.GetUint64();
+            return false;
+        }
+        const auto exactlyRepresentableInteger = [](const rapidjson::Value& value) {
+            constexpr int64_t maxExactInteger = 9007199254740992LL;
+            if (value.IsDouble()) return true;
+            if (value.IsInt64()) return value.GetInt64() >= -maxExactInteger && value.GetInt64() <= maxExactInteger;
+            return value.GetUint64() <= static_cast<uint64_t>(maxExactInteger);
+        };
+        if (!exactlyRepresentableInteger(lhs) || !exactlyRepresentableInteger(rhs)) return false;
+        const double left = lhs.GetDouble(), right = rhs.GetDouble();
+        if (left == right) return true;
+        if (!allowFloatNoise || !lhs.IsDouble() || !std::isfinite(left) || !std::isfinite(right)) return false;
+        double current = left;
+        for (int i = 0; i < 4; ++i) {
+            current = std::nextafter(current, right);
+            if (current == right) return true;
+        }
+        return false;
+    }
     if (lhs.IsBool() && rhs.IsBool()) return lhs.GetBool() == rhs.GetBool();
     return lhs.IsNull() && rhs.IsNull();
 }
-bool PocketBaseRecordEqual(const rapidjson::Value& lhs, const rapidjson::Value& rhs) {
+bool PocketBaseRecordEqual(const rapidjson::Value& lhs, const rapidjson::Value& rhs, bool allowFloatNoise = true) {
     if (!lhs.IsObject() || !rhs.IsObject()) return false;
     for (auto field = lhs.MemberBegin(); field != lhs.MemberEnd(); ++field) {
         const auto name = field->name.GetString();
-        if (!rhs.HasMember(name) || !PocketBaseValuesEqual(field->value, rhs[name])) return false;
+        if (!rhs.HasMember(name) || !PocketBaseValuesEqual(field->value, rhs[name], allowFloatNoise)) return false;
     }
     return true;
+}
+wxString prettyPocketBaseJson(const rapidjson::Value& record) {
+    rapidjson::StringBuffer buffer;
+    rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
+    record.Accept(writer);
+    return wxString::FromUTF8(buffer.GetString());
 }
 size_t PocketBaseWrite(char* data, size_t size, size_t count, void* context) {
     static_cast<std::string*>(context)->append(data, size * count);
@@ -215,7 +244,7 @@ bool decodeCurrency(const rapidjson::Value& record, int64 id, CurrencyData& curr
     rapidjson::Document roundTrip;
     const auto json = currency.to_json().utf8_string();
     roundTrip.Parse(json.data());
-    return !roundTrip.HasParseError() && PocketBaseRecordEqual(roundTrip, record);
+    return !roundTrip.HasParseError() && PocketBaseRecordEqual(roundTrip, record, false);
 }
 
 bool decodeAccount(const rapidjson::Value& record, int64 id, AccountData& account)
@@ -384,7 +413,7 @@ bool transactionRepresentable(const TrxData& transaction, const rapidjson::Value
     copy.CopyFrom(remote, copy.GetAllocator());
     normalizeTransactionRecord(roundTrip, roundTrip.GetAllocator());
     normalizeTransactionRecord(copy, copy.GetAllocator());
-    return PocketBaseRecordEqual(roundTrip, copy);
+    return PocketBaseRecordEqual(roundTrip, copy, false);
 }
 
 class PocketBaseWriter
@@ -556,7 +585,7 @@ ConflictResult resolveRecordConflict(const char* collection, const wxString& key
 
     const wxString payload = local.to_json();
     const auto choice = options.resolveConflict(wxString::FromUTF8(collection),
-        wxString::Format("%lld", local.id().GetValue()), payload, wxString::FromUTF8(remote.second.c_str()));
+        wxString::Format("%lld", local.id().GetValue()), payload, prettyPocketBaseJson(remoteRecord));
     if (choice == PocketBaseConflictChoice::Skip)
         return ConflictResult::Skipped;
 
@@ -576,7 +605,7 @@ ConflictResult resolveRecordConflict(const char* collection, const wxString& key
         roundTrip.Parse(json.data());
         if (roundTrip.HasParseError()
             || (representable ? !representable(replacement, remoteRecord)
-                              : !PocketBaseRecordEqual(roundTrip, remoteRecord))) {
+                              : !PocketBaseRecordEqual(roundTrip, remoteRecord, false))) {
             error = wxString::Format("The remote %s record cannot be safely converted.", collection);
             return ConflictResult::Failed;
         }
@@ -630,7 +659,7 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
             rapidjson::Document roundTrip;
             const auto payload = row.to_json().utf8_string();
             roundTrip.Parse(payload.data());
-            if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record)) {
+            if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record, false)) {
                 ++result.conflicts;
                 continue;
             }
@@ -718,7 +747,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
             }
             const auto choice = options.resolveConflict("CURRENCYFORMATS_V1",
                 wxString::Format("%lld", currency.id().GetValue()), payload,
-                wxString::FromUTF8(foundRecord->second.second.c_str()));
+                prettyPocketBaseJson(remoteRecord));
             if (choice == PocketBaseConflictChoice::Skip) {
                 ++conflicts;
                 continue;
@@ -798,7 +827,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
         rapidjson::Document roundTrip;
         const auto json = account.to_json().utf8_string();
         roundTrip.Parse(json.data());
-        if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record)) { ++conflicts; continue; }
+        if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record, false)) { ++conflicts; continue; }
         if (AccountModel::instance().import_data_n(account, businessId)) ++imported;
         else ++conflicts;
     }
@@ -877,6 +906,22 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
     std::map<long long, std::pair<wxString, std::string>> remoteRecords;
     if (!loadPocketBaseRecords(base, token, "CATEGORY_V1", "CATEGID", remoteRecords, result.message, options))
         return result;
+    const auto parentsMatch = [&remoteRecords](int64 id) {
+        std::set<int64> visited;
+        while (id > 0) {
+            if (!visited.insert(id).second) return false;
+            const auto local = CategoryModel::instance().find_data_a(CategoryCol::WHERE_CATEGID(OP_EQ, id));
+            const auto remote = remoteRecords.find(id.GetValue());
+            if (local.size() != 1 || remote == remoteRecords.end()) return false;
+            rapidjson::Document left, right;
+            const auto payload = local.front().to_json().utf8_string();
+            left.Parse(payload.data());
+            right.Parse(remote->second.second.c_str());
+            if (left.HasParseError() || right.HasParseError() || !PocketBaseRecordEqual(left, right)) return false;
+            id = local.front().m_parent_id_n;
+        }
+        return true;
+    };
     std::set<long long> localIds;
     for (const auto& category : categories) localIds.insert(category.id().GetValue());
     for (const auto& [businessId, remote] : remoteRecords) {
@@ -890,7 +935,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
             ? wxString::FromUTF8(record["CATEGNAME"].GetString()) : wxString();
         category.m_active = !record.HasMember("ACTIVE") || !record["ACTIVE"].IsNumber() || record["ACTIVE"].GetInt() != 0;
         category.m_parent_id_n = record.HasMember("PARENTID") && record["PARENTID"].IsInt64() ? int64(record["PARENTID"].GetInt64()) : int64(-1);
-        if (category.m_parent_id_n > 0 && !CategoryModel::instance().get_idN_data_n(category.m_parent_id_n)) { ++conflicts; continue; }
+        if (!parentsMatch(category.m_parent_id_n)) { ++conflicts; continue; }
         if (CategoryModel::instance().import_data_n(category, businessId)) ++imported;
         else ++conflicts;
     }
@@ -913,12 +958,12 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
             }
             const auto outcome = resolveRecordConflict("CATEGORY_V1", CategoryCol::NAME_CATEGID,
                 category, foundRecord->second, CategoryModel::instance(),
-                [](const rapidjson::Value& record, int64 id, CategoryData& replacement) {
+                [&parentsMatch](const rapidjson::Value& record, int64 id, CategoryData& replacement) {
                     replacement.id(id);
                     replacement.m_name = pocketBaseString(record, "CATEGNAME");
                     replacement.m_active = pocketBaseInteger(record, "ACTIVE", 1) != 0;
                     replacement.m_parent_id_n = pocketBaseInteger(record, "PARENTID");
-                    if (replacement.m_name.empty()) return false;
+                    if (replacement.m_name.empty() || !parentsMatch(replacement.m_parent_id_n)) return false;
                     std::map<int64, int64> parents;
                     for (const auto& item : CategoryModel::instance().find_data_a())
                         parents.emplace(item.id(), item.m_parent_id_n);
@@ -932,7 +977,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
                     }
                     return true;
                 },
-                [&remoteRecords](const CategoryData& replacement) {
+                [&remoteRecords, &parentsMatch](const CategoryData& replacement) {
+                    if (!parentsMatch(replacement.m_parent_id_n)) return false;
                     std::set<int64> visited;
                     int64 parent = replacement.m_parent_id_n;
                     while (parent > 0) {
@@ -960,6 +1006,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
             else { failed = true; break; }
             continue;
         }
+        if (!parentsMatch(category.m_parent_id_n)) { ++conflicts; continue; }
         if (!writer.post("CATEGORY_V1", payload, result.message)) { failed = true; break; }
         ++created;
         remoteRecords.emplace(category.id().GetValue(), std::make_pair(wxString(), std::string(payloadUtf8.data())));
@@ -1346,46 +1393,53 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
 {
     PocketBaseSyncResult total;
     if (token.empty()) { total.message = "Sign in before syncing investments."; return total; }
-    const std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&, const PocketBaseSyncOptions&)>> steps{
-        {"currencies", &PocketBaseSyncService::syncCurrencies},
-        {"accounts", &PocketBaseSyncService::syncAccounts},
-        {"categories", &PocketBaseSyncService::syncCategories},
-        {"payees", &PocketBaseSyncService::syncPayees},
-        {"assets", &PocketBaseSyncService::syncAssets},
-        {"stocks", &PocketBaseSyncService::syncStocks},
-        {"stock price history", &PocketBaseSyncService::syncStockHistory}
+    wxString blockedSteps, unresolvedSteps;
+    const auto runStep = [&](const char* name, bool ready, auto sync, bool& clean) {
+        clean = false;
+        if (!ready) {
+            if (!blockedSteps.empty()) blockedSteps += ", ";
+            blockedSteps += wxString::FromUTF8(name);
+            return true;
+        }
+        const auto result = sync(base, token, options);
+        total.imported += result.imported;
+        total.created += result.created;
+        total.updated += result.updated;
+        total.unchanged += result.unchanged;
+        total.skipped += result.skipped;
+        total.conflicts += result.conflicts;
+        if (!result.ok) {
+            total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
+            return false;
+        }
+        if (result.conflicts || result.skipped) {
+            if (!unresolvedSteps.empty()) unresolvedSteps += "\n";
+            unresolvedSteps += wxString::Format("%s: %s", name, result.message);
+        }
+        clean = result.conflicts == 0 && result.skipped == 0;
+        return true;
     };
-    for (const auto& [name, sync] : steps) {
-        auto result = sync(base, token, options);
-        total.imported += result.imported;
-        total.created += result.created;
-        total.updated += result.updated;
-        total.unchanged += result.unchanged;
-        total.skipped += result.skipped;
-        total.conflicts += result.conflicts;
-        if (!result.ok || result.conflicts) {
-            total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
-            return total;
-        }
-    }
-    for (const auto& [name, sync] : std::vector<std::pair<const char*, PocketBaseSyncResult(*)(const wxString&, const wxString&, const PocketBaseSyncOptions&)>>{
-        {"investment transactions", [](const wxString& instance, const wxString& auth, const PocketBaseSyncOptions& opts) { return syncTransactionsImpl(instance, auth, true, opts); }},
-        {"investment transaction links", &syncInvestmentTransactionLinks},
-        {"investment share details", &syncInvestmentShareDetails}}) {
-        auto result = sync(base, token, options);
-        total.imported += result.imported;
-        total.created += result.created;
-        total.updated += result.updated;
-        total.unchanged += result.unchanged;
-        total.skipped += result.skipped;
-        total.conflicts += result.conflicts;
-        if (!result.ok || result.conflicts || result.skipped) {
-            total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
-            return total;
-        }
-    }
+    bool currencies, accounts, categories, payees, assets, stocks, history, transactions, links, shares;
+    if (!runStep("currencies", true, &PocketBaseSyncService::syncCurrencies, currencies)
+        || !runStep("accounts", currencies, &PocketBaseSyncService::syncAccounts, accounts)
+        || !runStep("categories", true, &PocketBaseSyncService::syncCategories, categories)
+        || !runStep("payees", categories, &PocketBaseSyncService::syncPayees, payees)
+        || !runStep("assets", currencies, &PocketBaseSyncService::syncAssets, assets)
+        || !runStep("stocks", accounts, &PocketBaseSyncService::syncStocks, stocks)
+        || !runStep("stock price history", true, &PocketBaseSyncService::syncStockHistory, history)
+        || !runStep("investment transactions", accounts && categories && payees && assets && stocks,
+            [](const wxString& instance, const wxString& auth, const PocketBaseSyncOptions& opts) {
+                return syncTransactionsImpl(instance, auth, true, opts);
+            }, transactions)
+        || !runStep("investment transaction links", transactions, &syncInvestmentTransactionLinks, links)
+        || !runStep("investment share details", links, &syncInvestmentShareDetails, shares))
+        return total;
     total.ok = true;
-    total.message = wxString::Format("Investment sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped, %zu conflicts.", total.imported, total.created, total.updated, total.unchanged, total.skipped, total.conflicts);
+    total.message = wxString::Format("Investment sync finished: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped, %zu conflicts.", total.imported, total.created, total.updated, total.unchanged, total.skipped, total.conflicts);
+    if (!unresolvedSteps.empty())
+        total.message += "\nUnresolved records:\n" + unresolvedSteps;
+    if (!blockedSteps.empty())
+        total.message += "\nDependent steps not run: " + blockedSteps + ". Review earlier conflicts or skipped records before syncing again.";
     return total;
 }
 
@@ -1402,7 +1456,8 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     auto transactions = TrxModel::instance().find_data_a();
     std::set<int64> localIds, localAccounts, localCategories, localPayees;
     std::set<int64> localUnsupported, localLinked, localEligibleInvestment, localInvalidLinks;
-    std::set<int64> localStocksLinked, localShares;
+    std::set<int64> localStocksLinked, localShares, localShareIds;
+    std::map<int64, int64> localShareTransactions;
     std::map<int64, SplitRows> localSplitGroups;
     std::map<int64, int64> localSplitOwners;
     for (const auto& transaction : transactions) localIds.insert(transaction.m_id);
@@ -1425,7 +1480,11 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
             if (link.m_ref_type.id_n() == RefTypeN::e_stock) localStocksLinked.insert(link.m_trx_id);
         } else localInvalidLinks.insert(link.m_trx_id);
     }
-    for (const auto& share : TrxShareModel::instance().find_data_a()) localShares.insert(share.m_trx_id);
+    for (const auto& share : TrxShareModel::instance().find_data_a()) {
+        localShares.insert(share.m_trx_id);
+        localShareIds.insert(share.id());
+        localShareTransactions.emplace(share.id(), share.m_trx_id);
+    }
     for (const auto& id : localLinked) {
         if (!includeInvestmentTransactions || localInvalidLinks.count(id) || !localEligibleInvestment.count(id)
             || (localStocksLinked.count(id) && !localShares.count(id))) localUnsupported.insert(id);
@@ -1446,7 +1505,8 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     }
 
     std::set<int64> remoteUnsupported, remoteLinked, remoteEligibleInvestment, remoteInvalidLinks;
-    std::set<int64> remoteStocksLinked, remoteShares, assetIds, stockIds;
+    std::set<int64> remoteStocksLinked, remoteShares, remoteShareIds, assetIds, stockIds;
+    std::map<int64, int64> remoteShareTransactions;
     std::map<int64, RemoteSplitRows> remoteSplitGroups;
     std::map<int64, int64> remoteSplitOwners;
     for (const auto& asset : AssetModel::instance().find_data_a()) assetIds.insert(asset.m_id);
@@ -1480,7 +1540,20 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     for (const auto& json : shareRecords) {
         rapidjson::Document record; record.Parse(json.c_str());
         const int64 id = pocketBaseInteger(record, "CHECKINGACCOUNTID");
+        const int64 shareId = pocketBaseInteger(record, "SHAREINFOID");
         if (id > 0) remoteShares.insert(id);
+        if (shareId > 0) {
+            remoteShareIds.insert(shareId);
+            if (id > 0) remoteShareTransactions.emplace(shareId, id);
+        }
+    }
+    for (const auto& shares : {localShareTransactions, remoteShareTransactions}) {
+        for (const auto& [shareId, transactionId] : shares) {
+            if (localSplitGroups.count(shareId) || remoteSplitGroups.count(shareId)) {
+                localUnsupported.insert(transactionId);
+                remoteUnsupported.insert(transactionId);
+            }
+        }
     }
     for (const auto& id : remoteLinked) {
         if (!includeInvestmentTransactions || remoteInvalidLinks.count(id) || !remoteEligibleInvestment.count(id)
@@ -1492,6 +1565,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
 
     std::map<int64, std::pair<wxString, std::string>> remoteByBusinessId;
     size_t conflicts = 0, skipped = 0, imported = 0, created = 0, updated = 0, unchanged = 0;
+    size_t skippedShareSplitGroups = 0;
     for (const auto& json : transactionRecords) {
         rapidjson::Document record;
         record.Parse(json.c_str());
@@ -1696,6 +1770,11 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     for (const auto& entry : remoteSplitGroups) splitTransactionIds.insert(entry.first);
     for (const auto& id : splitTransactionIds) {
         if (failed) break;
+        if (localShareIds.count(id) || remoteShareIds.count(id)) {
+            ++skipped;
+            ++skippedShareSplitGroups;
+            continue;
+        }
         if (localLinked.count(id) || remoteLinked.count(id) || localShares.count(id) || remoteShares.count(id)) {
             ++skipped;
             continue;
@@ -1744,8 +1823,13 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 same = PocketBaseRecordEqual(localRecord, remoteComparison);
             }
             for (const auto& entry : localGroup) {
-                const auto found = remoteRows.find(entry.first);
-                if (found == remoteRows.end() || !entry.second.equals(&found->second)) same = false;
+                const auto found = remoteGroup.find(entry.first);
+                if (found == remoteGroup.end()) { same = false; continue; }
+                rapidjson::Document left, right;
+                const auto json = entry.second.to_json().utf8_string();
+                left.Parse(json.data());
+                right.Parse(found->second.json.c_str());
+                if (left.HasParseError() || right.HasParseError() || !PocketBaseRecordEqual(left, right)) same = false;
             }
         }
         if (same) { ++unchanged; continue; }
@@ -1754,9 +1838,19 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
         if (hasLocal && hasRemote) {
             if (!options.resolveConflict) { ++conflicts; continue; }
             wxString localDisplay = localParent->second.to_json() + "\n\nSplit details:\n";
-            wxString remoteDisplay = wxString::FromUTF8(remoteParent->second.second.c_str()) + "\n\nSplit details:\n";
+            wxString remoteDisplay = prettyPocketBaseJson(remoteRecord) + "\n\nSplit details:\n";
             for (const auto& entry : localGroup) localDisplay += entry.second.to_json() + "\n";
-            for (const auto& entry : remoteGroup) remoteDisplay += wxString::FromUTF8(entry.second.json.c_str()) + "\n";
+            for (const auto& entry : remoteGroup) {
+                rapidjson::Document split;
+                split.Parse(entry.second.json.c_str());
+                if (split.HasParseError() || !split.IsObject()) {
+                    result.message = "PocketBase returned an invalid split transaction record.";
+                    failed = true;
+                    break;
+                }
+                remoteDisplay += prettyPocketBaseJson(split) + "\n";
+            }
+            if (failed) break;
             choice = options.resolveConflict("CHECKINGACCOUNT_V1_SPLIT_GROUP",
                 wxString::Format("%lld", id.GetValue()), localDisplay, remoteDisplay);
             if (choice == PocketBaseConflictChoice::Skip) { ++conflicts; continue; }
@@ -2067,6 +2161,8 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     if (!failed) {
         result.message = wxString::Format("Transaction sync complete: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped (unsupported or investment-linked), %zu conflicts.",
             imported, created, updated, unchanged, skipped, conflicts);
+        if (skippedShareSplitGroups)
+            result.message += wxString::Format(" %zu share commission split groups were not synchronized.", skippedShareSplitGroups);
     }
     result.imported = imported;
     result.created = created;
