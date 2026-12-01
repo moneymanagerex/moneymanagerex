@@ -63,8 +63,10 @@ PocketBasePref::PocketBasePref(wxWindow* parent)
     sessionActions->Add(m_pocketbase_login, wxSizerFlags(1).Expand().Border(wxRIGHT, 8));
     sessionActions->Add(m_pocketbase_logout, wxSizerFlags(1).Expand());
     boxSizer->Add(sessionActions, wxSizerFlags(g_flagsExpand).Border(wxALL, 8));
-    m_pocketbase_status = new wxStaticText(box, wxID_ANY, signedIn ? _t("Saved session available") : _t("Not signed in"));
-    boxSizer->Add(m_pocketbase_status, wxSizerFlags(g_flagsV).Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
+    m_pocketbase_status = new wxTextCtrl(box, wxID_ANY,
+        signedIn ? _t("Saved session available") : _t("Not signed in"),
+        wxDefaultPosition, FromDIP(wxSize(-1, 80)), wxTE_MULTILINE | wxTE_READONLY);
+    boxSizer->Add(m_pocketbase_status, wxSizerFlags().Expand().Border(wxLEFT | wxRIGHT | wxBOTTOM, 8));
 
     m_pocketbase_sync_currencies = new wxButton(box, wxID_HIGHEST + 83, _t("Sync currencies"));
     m_pocketbase_sync_accounts = new wxButton(box, wxID_HIGHEST + 84, _t("Sync accounts"));
@@ -134,7 +136,7 @@ void PocketBasePref::OnPocketBaseLogin(wxCommandEvent&)
         requestBody = buffer.GetString();
     }
     m_pocketbase_password->Clear();
-    m_pocketbase_status->SetLabel("Connecting…");
+    m_pocketbase_status->SetValue("Connecting…");
     m_pocketbase_status->SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
     m_pocketbase_login->Disable();
     CURL* curl = curl_easy_init();
@@ -165,12 +167,12 @@ void PocketBasePref::OnPocketBaseLogin(wxCommandEvent&)
         curl_easy_cleanup(curl);
         if (result != CURLE_OK) {
             m_pocketbase_login->Enable();
-            m_pocketbase_status->SetLabel("PocketBase connection failed: " + wxString::FromUTF8(curl_easy_strerror(result)));
+            m_pocketbase_status->SetValue("PocketBase connection failed: " + wxString::FromUTF8(curl_easy_strerror(result)));
             return;
         }
     } else {
         m_pocketbase_login->Enable();
-        m_pocketbase_status->SetLabel("Could not initialize the HTTP client.");
+        m_pocketbase_status->SetValue("Could not initialize the HTTP client.");
         return;
     }
     if (status < 200 || status >= 300) {
@@ -181,18 +183,18 @@ void PocketBasePref::OnPocketBaseLogin(wxCommandEvent&)
         if (!error.HasParseError() && error.IsObject() && error.HasMember("message") && error["message"].IsString())
             message += " " + wxString::FromUTF8(error["message"].GetString());
         else if (!responseBody.empty()) message += " " + wxString::FromUTF8(responseBody.c_str());
-        m_pocketbase_status->SetLabel(message);
+        m_pocketbase_status->SetValue(message);
         return;
     }
     rapidjson::Document result;
     result.Parse(responseBody.c_str());
     if (result.HasParseError() || !result.IsObject() || !result.HasMember("token") || !result["token"].IsString()) {
-        m_pocketbase_status->SetLabel("PocketBase returned an invalid authentication response.");
+        m_pocketbase_status->SetValue("PocketBase returned an invalid authentication response.");
         m_pocketbase_login->Enable();
         return;
     }
     SettingModel::instance().saveString("POCKETBASE_TOKEN", wxString::FromUTF8(result["token"].GetString()));
-    m_pocketbase_status->SetLabel("Signed in. Session saved in this MMEX database.");
+    m_pocketbase_status->SetValue("Signed in. Session saved in this MMEX database.");
     m_pocketbase_status->SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
     m_pocketbase_login->SetLabel("Check session");
     m_pocketbase_login->Enable();
@@ -217,7 +219,7 @@ void PocketBasePref::OnPocketBaseLogout(wxCommandEvent&)
     m_pocketbase_sync_payees->Disable();
     m_pocketbase_sync_transactions->Disable();
     m_pocketbase_sync_investments->Disable();
-    m_pocketbase_status->SetLabel("Signed out.");
+    m_pocketbase_status->SetValue("Signed out.");
     m_pocketbase_status->SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_GRAYTEXT));
 }
 
@@ -277,12 +279,21 @@ void PocketBasePref::RunSync(PocketBaseSyncResult (*sync)(const wxString&, const
         };
         result = sync(base, token, options);
     }
-    m_pocketbase_status->SetLabel(result.message);
-    if (!result.ok) {
-        wxMessageBox(result.message + "\n\n" + _t("Some changes may already have been applied. Check both sides before retrying."),
-            _t("PocketBase synchronization failed"), wxOK | wxICON_ERROR, this);
-    } else if (sync == &PocketBaseSyncService::syncInvestments && (result.conflicts || result.skipped)) {
-        wxMessageBox(result.message, _t("PocketBase synchronization needs attention"), wxOK | wxICON_WARNING, this);
+    m_pocketbase_status->SetValue(result.message);
+    if (!result.ok || (sync == &PocketBaseSyncService::syncInvestments && (result.conflicts || result.skipped))) {
+        const wxString title = result.ok ? _t("PocketBase synchronization needs attention")
+                                         : _t("PocketBase synchronization failed");
+        wxString details = result.message;
+        if (!result.ok)
+            details += "\n\n" + _t("Some changes may already have been applied. Check both sides before retrying.");
+        wxDialog dialog(this, wxID_ANY, title,
+            wxDefaultPosition, FromDIP(wxSize(700, 450)), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+        auto* layout = new wxBoxSizer(wxVERTICAL);
+        dialog.SetSizer(layout);
+        layout->Add(new wxTextCtrl(&dialog, wxID_ANY, details, wxDefaultPosition, wxDefaultSize,
+            wxTE_MULTILINE | wxTE_READONLY), wxSizerFlags(1).Expand().Border(wxALL, 10));
+        layout->Add(dialog.CreateButtonSizer(wxOK), wxSizerFlags().Center().Border(wxLEFT | wxRIGHT | wxBOTTOM, 10));
+        dialog.ShowModal();
     }
 }
 

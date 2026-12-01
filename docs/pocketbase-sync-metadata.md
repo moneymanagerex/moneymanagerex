@@ -28,15 +28,19 @@ transaction version includes its soft-deleted or restored state. Date-only
 transaction dates represent noon, but distinct times are compared separately.
 Newly imported or uploaded transactions also require matching referenced
 records; synchronize and resolve those records first.
+Self-transfers are accepted only for transactions with a valid investment
+link; ordinary self-transfers remain unsupported.
 For conflict detection, floating-point fields differing by at most four
 adjacent double-precision values compare equal; integer fields remain exact.
 Stored values are not rounded, and conversion and concurrent-change checks
 remain exact. Conflict dialogs show the original values in formatted JSON.
 Investment sync continues independent steps after conflicts are skipped, but
 does not run steps whose prerequisites have unresolved conflicts or skipped
-records. The result lists those steps; resolve the earlier records and sync
-again. Transport or database failures stop the sync; changes already applied
-are not rolled back.
+records. The result lists those steps. Transaction sync reports the ID and
+reason for each unresolved or skipped transaction or split group. Some of
+these are safety checks, not conflicts that can be resolved by choosing local
+or remote. Transport or database failures stop the sync; changes already
+applied are not rolled back.
 Back up both databases and stop other clients before resolving conflicts.
 The client rechecks both versions, but PocketBase's record API does not provide
 an atomic compare-and-swap, so another writer can still race with the update.
