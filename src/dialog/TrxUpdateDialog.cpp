@@ -37,8 +37,6 @@
 #include "model/PayeeModel.h"
 #include "model/TrxModel.h"
 
-#include "manager/PayeeManager.h"
-
 #include "import_export/webapp.h"
 
 wxIMPLEMENT_DYNAMIC_CLASS(TrxUpdateDialog, wxDialog);
@@ -216,7 +214,7 @@ void TrxUpdateDialog::CreateControls()
         , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     w_payee_cb->Enable(!m_hasTransfers);
 
-    w_payee_text = new mmComboBoxPayee(this, mmID_PAYEE, wxDefaultSize, -1, true);
+    w_payee_text = new mmComboBoxPayee(this, mmID_PAYEE, wxDefaultSize, -1, true, true);
     w_payee_text->Enable(false);
     w_payee_text->SetMinSize(wxSize(200, -1));
 
@@ -669,32 +667,6 @@ void TrxUpdateDialog::OnMoreFields(wxCommandEvent& WXUNUSED(event))
 
 void TrxUpdateDialog::OnComboKey(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto id = event.GetId();
-        switch (id) {
-        case mmID_PAYEE:
-        {
-            const auto payeeName = w_payee_text->GetValue();
-            if (payeeName.empty()) {
-                mmPayeeDialog dlg(this, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_payee_text->mmDoReInitialize();
-                int64 payee_id = dlg.getPayeeId();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(payee_id);
-                if (payee_n) {
-                    w_payee_text->ChangeValue(payee_n->m_name);
-                    w_payee_text->SelectAll();
-                }
-                return;
-            }
-        }
-        break;
-        default:
-            break;
-        }
-    }
-
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrl to redraw the drop button with the correct image.
     if (event.AltDown() && !altRefreshDone) {

@@ -46,8 +46,6 @@
 #include "model/SettingModel.h"
 #include "model/TagModel.h"
 
-#include "manager/PayeeManager.h"
-
 #include "AttachmentDialog.h"
 #include "FieldValueDialog.h"
 #include "SplitDialog.h"
@@ -352,6 +350,7 @@ void TrxDialog::createControls()
     w_payee_text = new mmComboBoxPayee(static_box, ID_DIALOG_PAYEE,
         wxDefaultSize,
         m_journal_d.m_payee_id_n,
+        true,
         true
     );
     w_payee_text->SetMinSize(w_payee_text->GetSize());
@@ -1185,7 +1184,7 @@ void TrxDialog::onFocusChange(wxChildFocusEvent& event)
     event.Skip();
 }
 
-void TrxDialog::onPayeeChanged(wxCommandEvent& /*event*/)
+void TrxDialog::onPayeeChanged(wxCommandEvent& WXUNUSED(event))
 {
     const PayeeData* payee_n = PayeeModel::instance().get_name_data_n(
         w_payee_text->GetValue()
@@ -1222,33 +1221,6 @@ void TrxDialog::onTransTypeChanged(wxCommandEvent& event)
 
 void TrxDialog::onComboKey(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto id = event.GetId();
-        switch (id)
-        {
-        case ID_DIALOG_PAYEE: {
-            const auto payeeName = w_payee_text->GetValue();
-            if (payeeName.empty()) {
-                mmPayeeDialog dlg(this, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_payee_text->mmDoReInitialize();
-                int64 payee_id = dlg.getPayeeId();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(payee_id);
-                if (payee_n) {
-                    w_payee_text->ChangeValue(payee_n->m_name);
-                    w_payee_text->SetInsertionPointEnd();
-                    setCategoryForPayee(payee_n);
-                }
-                return;
-            }
-            break;
-        }
-        default:
-            break;
-        }
-    }
-
     // The first time the ALT key is pressed accelerator hints are drawn,
     // but custom painting on the tags button is not applied.
     // We need to refresh the tag ctrl to redraw the drop button with the correct image.

@@ -45,8 +45,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #include "model/_all.h"
 
-#include "manager/PayeeManager.h"
-
 static const wxString COLUMN_NAMES[] = {
     "ID", "Color", "Date", "Number", "Account", "Payee",
     "Status", "Category", "Type", "Amount", "Notes",
@@ -627,7 +625,7 @@ void TrxFilterDialog::mmDoCreateControls()
     w_payee_cb = new wxCheckBox(itemPanel, wxID_ANY, _t("Payee"), wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
     itemPanelSizer->Add(w_payee_cb, g_flagsH);
 
-    cbPayee_ = new mmComboBoxPayee(itemPanel, mmID_PAYEE);
+    cbPayee_ = new mmComboBoxPayee(itemPanel, mmID_PAYEE, wxDefaultSize, -1, false, true);
     cbPayee_->SetMinSize(wxSize(220, -1));
 
     itemPanelSizer->Add(cbPayee_, g_flagsExpand);
@@ -2410,33 +2408,6 @@ void TrxFilterDialog::OnMenuSelected(wxCommandEvent&)
 
 void TrxFilterDialog::OnComboKey(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto id = event.GetId();
-        switch (id)
-        {
-        case mmID_PAYEE: {
-            const auto payeeName = cbPayee_->GetValue();
-            if (payeeName.empty()) {
-                mmPayeeDialog dlg(this, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    cbPayee_->mmDoReInitialize();
-                int64 payee_id = dlg.getPayeeId();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(payee_id);
-                if (payee_n) {
-                    cbPayee_->ChangeValue(payee_n->m_name);
-                    cbPayee_->SelectAll();
-                }
-                return;
-            }
-        }
-        break;
-        break;
-        default:
-            break;
-        }
-    }
-
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrl to redraw the drop button with the correct image.
     if (event.AltDown() && !altRefreshDone) {

@@ -29,6 +29,7 @@
 #include "model/PayeeModel.h"
 
 #include "manager/CategoryManager.h"
+#include "manager/PayeeManager.h"
 
 mmComboBox::mmComboBox(
     wxWindow* parent_win,
@@ -371,12 +372,15 @@ mmComboBoxPayee::mmComboBoxPayee(
     wxWindowID win_id,
     wxSize size,
     int64 payee_id,
-    bool only_active
+    bool only_active,
+    bool showPayeeManager
 ) :
     mmComboBox(parent_win, win_id, size),
     m_payee_id(payee_id),
-    m_only_active(only_active)
+    m_only_active(only_active),
+    m_showPayeeManager(showPayeeManager)
 {
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxPayee::onKeyDown, this);
     init();
     wxArrayString name_a;
     for (const auto& name_id : m_name_id_m) {
@@ -393,6 +397,29 @@ void mmComboBoxPayee::init()
         const wxString payee_name = PayeeModel::instance().get_id_name(m_payee_id);
         m_name_id_m[payee_name] = m_payee_id;
     }
+}
+
+void mmComboBoxPayee::onKeyDown(wxKeyEvent& event)
+{
+    auto text = GetValue();
+
+    if (event.GetKeyCode() == WXK_RETURN) {
+        if (m_showPayeeManager) {
+            if (text.empty()) {
+                mmPayeeDialog dlg(this->m_parent, true);
+                dlg.ShowModal();
+                if (dlg.getRefreshRequested())
+                    mmDoReInitialize();
+                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
+                if (payee_n) {
+                    SetValue(payee_n->m_name);  // Triggers EVT_TEXT, which allows to update the category
+                    SetInsertionPointEnd();
+                }
+            }
+        }
+    }
+
+    event.Skip();
 }
 
 //----------------------------------------------------------------

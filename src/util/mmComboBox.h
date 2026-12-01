@@ -135,6 +135,7 @@ class mmComboBoxPayee : public mmComboBox
 private:
     int64 m_payee_id;
     bool m_only_active;
+    bool m_showPayeeManager;
 
 public:
     mmComboBoxPayee(
@@ -142,11 +143,13 @@ public:
         wxWindowID win_id = wxID_ANY,
         wxSize size = wxDefaultSize,
         int64 payee_id = -1,
-        bool only_active = false
+        bool only_active = false,
+        bool showPayeeManager = false
     );
 
 protected:
     virtual void init() override;
+    void onKeyDown(wxKeyEvent&  event);
 };
 
 //----------------------------------------------------------------
@@ -163,6 +166,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCustom : public mmComboBox
 {
 public:
