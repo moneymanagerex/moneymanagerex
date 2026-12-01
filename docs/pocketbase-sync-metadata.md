@@ -14,10 +14,14 @@ conflict choice is the only exception to the no-physical-deletion policy.
 PocketBase's batch API must be enabled by an administrator for uploading a
 split group. PocketMMEX administrator setup enables it while retaining the
 instance's existing limits. The request and body-size limits must accommodate
-the entire group; the client never divides a group into non-atomic batches. Investment-linked
-transaction conflicts are skipped; conflicts in other collections are reported
-and left unchanged. Investment share commission splits are also skipped:
-their split records reference a share ID rather than a transaction ID.
+the entire group; the client never divides a group into non-atomic batches.
+Investment-linked transaction conflicts are skipped; conflicts in other
+collections are reported and left unchanged. A local stock transaction with
+one link, one share record and commission splits can be uploaded atomically
+when the remote group is absent and the transaction is absent or identical.
+Identical existing groups are left unchanged. Other commission split groups
+are skipped: their split records reference a share ID rather than a transaction
+ID, and differences cannot yet be safely resolved as a group.
 Account resolution requires the selected currency to match on
 both sides; synchronize currencies first. Remote accounts with a missing or
 invalid initial date, invalid optional dates or values that cannot round-trip
