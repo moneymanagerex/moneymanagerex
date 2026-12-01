@@ -197,6 +197,7 @@ private:
     void setPayee();
     void setStaticTooltips();
     void setDynamicTooltips();
+    void addAmountControls(wxFlexGridSizer* flex_sizer, bool tabFocusAll);
 };
 
 inline  const wxArrayInt64 mmTrxDialogBase::getTags() { return w_tag_text->GetTagIDs(); }

@@ -143,52 +143,11 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     flex_sizer->AddSpacer(1);
 
 
-    // Amount Fields --------------------------------------------
-    w_amount_text = new mmTextCtrl(
-        m_parent,
-        mmID_TEXTAMOUNT,
-        "",
-        wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
-    );
-    w_amount_text->SetMinSize(w_amount_text->GetSize());
-    w_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
-
-    w_to_amount_text = new mmTextCtrl(m_parent,
-        mmID_TOTEXTAMOUNT,
-        "",
-        wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
-    );
-    w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
-    w_to_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
-
-
-    wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
-    amountSizer->Add(w_amount_text, g_flagsExpand);
-    amountSizer->Add(w_to_amount_text, g_flagsExpand);
-
-    wxStaticText* amount_label = new wxStaticText(m_parent, wxID_STATIC, _t("Amount"));
-    amount_label->SetFont(bold);
-
-    w_calc_btn = new wxBitmapButton(
-        m_parent,
-        wxID_ANY,
-        mmImage::bitmapBundle(mmImage::png::CALCULATOR, mmImage::bitmapButtonSize)
-    );
-    w_calc_btn->SetCanFocus(tabFocusAll);
-    w_calc_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onCalculator, this);
-
-    w_calc_text = w_amount_text;
-    w_calc_popup = new mmCalcPopup(w_calc_btn, w_calc_text);
-
+    // Amount Fields (1st option) -----------------------------------
     if (!m_settings[SETTING_SHOW_AMOUNT_LAST]) {
-        flex_sizer->Add(amount_label, g_flagsH);
-        flex_sizer->Add(amountSizer, wxSizerFlags(g_flagsExpand).Border(0));
-        flex_sizer->Add(w_calc_btn, g_flagsH);
+        addAmountControls(flex_sizer, tabFocusAll);
     }
+
 
     // Account ---------------------------------------------
     w_account_label = new wxStaticText(m_parent, wxID_STATIC, _t("Account"));
@@ -277,11 +236,12 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     flex_sizer->Add(w_tag_text, g_flagsExpand);
     flex_sizer->AddSpacer(1);
 
+
+    // Amount Fields (2nd option) -----------------------------------
     if (m_settings[SETTING_SHOW_AMOUNT_LAST]) {
-        flex_sizer->Add(amount_label, g_flagsH);
-        flex_sizer->Add(amountSizer, wxSizerFlags(g_flagsExpand).Border(0));
-        flex_sizer->Add(w_calc_btn, g_flagsH);
+        addAmountControls(flex_sizer, tabFocusAll);
     }
+
 
     // Status --------------------------------------------
     w_status_label = new wxStaticText(m_parent, wxID_STATIC, _t("Status"));
@@ -373,6 +333,53 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     );
 
     return m_parentSizer;
+}
+
+void mmTrxDialogBase::addAmountControls(wxFlexGridSizer* flex_sizer, bool tabFocusAll)
+{
+    w_amount_text = new mmTextCtrl(
+        m_parent,
+        mmID_TEXTAMOUNT,
+        "",
+        wxDefaultPosition, wxDefaultSize,
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
+        mmCalcValidator()
+    );
+    w_amount_text->SetMinSize(w_amount_text->GetSize());
+    w_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
+
+    w_to_amount_text = new mmTextCtrl(m_parent,
+        mmID_TOTEXTAMOUNT,
+        "",
+        wxDefaultPosition, wxDefaultSize,
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
+        mmCalcValidator()
+    );
+    w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
+    w_to_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
+
+
+    wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
+    amountSizer->Add(w_amount_text, g_flagsExpand);
+    amountSizer->Add(w_to_amount_text, g_flagsExpand);
+
+    wxStaticText* amount_label = new wxStaticText(m_parent, wxID_STATIC, _t("Amount"));
+    amount_label->SetFont(this->GetFont().Bold());
+
+    w_calc_btn = new wxBitmapButton(
+        m_parent,
+        wxID_ANY,
+        mmImage::bitmapBundle(mmImage::png::CALCULATOR, mmImage::bitmapButtonSize)
+    );
+    w_calc_btn->SetCanFocus(tabFocusAll);
+    w_calc_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onCalculator, this);
+
+    w_calc_text = w_amount_text;
+    w_calc_popup = new mmCalcPopup(w_calc_btn, w_calc_text);
+
+    flex_sizer->Add(amount_label, g_flagsH);
+    flex_sizer->Add(amountSizer, wxSizerFlags(g_flagsExpand).Border(0));
+    flex_sizer->Add(w_calc_btn, g_flagsH);
 }
 
 void mmTrxDialogBase::dataToControls(MODE mode)
@@ -816,7 +823,7 @@ void mmTrxDialogBase::onFrequentUsedNotes(wxCommandEvent& WXUNUSED(event))
         label.Replace("\n", " ");
         menu.Append(++id, label);
     }
-    Bind(wxEVT_COMMAND_MENU_SELECTED, &mmTrxDialogBase::onNoteSelected, this);
+    menu.Bind(wxEVT_COMMAND_MENU_SELECTED, &mmTrxDialogBase::onNoteSelected, this);
     w_freq_notes_btn->PopupMenu(&menu);
 }
 
@@ -1310,6 +1317,7 @@ void mmTrxDialogBase::setStaticTooltips()
     mmToolTip(w_date_picker, _t("Specify the date of the transaction"));
     const wxString tooltiptext = _t("Set date to today (Ctrl+;)");
     mmToolTip(w_today, tooltiptext);
+    wxASSERT(w_today->GetToolTipText() == tooltiptext);
     //wxChar hotkeyToday = ExtractHotkeyChar(tooltiptext, '.');
     mmToolTip(w_type_choice, _t("Specify the type of transactions to be created."));
     mmToolTip(w_advanced_cb, _t("Allows the setting of different amounts in the FROM and TO accounts."));
