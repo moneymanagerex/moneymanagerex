@@ -1105,10 +1105,8 @@ bool TrxFilterDialog::mmIsValuesCorrect() const
     if (w_amount_cb->IsChecked()) {
         const CurrencyData* currency_n = CurrencyModel::instance().get_base_data_n();
         int currency_precision = currency_n->precision();
-        double min_amount = 0;
 
         if (!w_amount_min->Calculate(currency_precision)) {
-            w_amount_min->GetDouble(min_amount);
             mmErrorDialogs::ToolTip4Object(w_amount_min,
                 _t("Invalid value"),
                 _t("Amount"), wxICON_ERROR
@@ -1117,16 +1115,24 @@ bool TrxFilterDialog::mmIsValuesCorrect() const
         }
 
         if (!w_amount_max->Calculate(currency_precision)) {
-            double max_amount = 0;
-            w_amount_max->GetDouble(max_amount);
-            if (max_amount < min_amount) {
-                mmErrorDialogs::ToolTip4Object(w_amount_max,
-                    _t("Invalid value"),
-                    _t("Amount"),
-                    wxICON_ERROR
-                );
-                return false;
-            }
+            mmErrorDialogs::ToolTip4Object(w_amount_max,
+                _t("Invalid value"),
+                _t("Amount"),
+                wxICON_ERROR
+            );
+            return false;
+        }
+
+        double min_amount = 0;
+        w_amount_min->GetDouble(min_amount);
+        double max_amount = 0;
+        w_amount_max->GetDouble(max_amount);
+        if (max_amount < min_amount) {
+            mmErrorDialogs::ToolTip4Object(w_amount_max,
+                _t("Invalid value"),
+                _t("Amount"), wxICON_ERROR
+            );
+            return false;
         }
     }
 
