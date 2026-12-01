@@ -434,13 +434,9 @@ void TrxDialog::onSettings(wxCommandEvent& WXUNUSED(event))
 
 void TrxDialog::onCancel(wxCommandEvent& WXUNUSED(event))
 {
-#ifdef __WXMSW__
-    if (w_focus != wxID_CANCEL && wxGetKeyState(WXK_ESCAPE))
+#ifndef __WXMAC__
+    if (!w_cancel_btn->HasFocus() && wxGetKeyState(WXK_ESCAPE))
         return w_cancel_btn->SetFocus();
-
-    if (w_focus != wxID_CANCEL) {
-        return;
-    }
 #endif
 
     if (!is_edit()) {
