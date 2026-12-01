@@ -27,8 +27,6 @@
 
 class mmComboBox : public wxComboBox
 {
-    //wxDECLARE_EVENT_TABLE();
-
 protected:
     bool m_is_initialized;
     std::map<wxString, int64> m_name_id_m;
@@ -57,6 +55,7 @@ protected:
     void onDropDown(    wxCommandEvent& event);
     void onTextUpdated( wxCommandEvent& event);
     void onCharHook(    wxKeyEvent&     event);
+    void onKeyDown(     wxKeyEvent&     event);
 
 private:
     void initAutocomplete();

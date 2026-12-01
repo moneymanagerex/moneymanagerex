@@ -85,48 +85,26 @@ public:
     bool ControlStateToData(bool isEdit = true);
     int  GetMinSize();
 
-    mmDatePicker*       w_date_picker;
-    wxChoice*           w_status_choice;
-    mmTextCtrl*         w_amount_text;
+    void SaveSplitData(int64 trx_id = -1, bool isSched = false);
+    void SaveTagData(RefTypeN reftype, int64 id);
+    void ShowSettings();
 
-private:
-    wxStaticBox*        w_parentBox;
-    wxStaticText*       w_to_account_label;
-    wxStaticText*       w_cat_label;
-    wxBitmapButton*     w_split_btn;
-    wxTextCtrl*         w_number_text;
-    wxTextCtrl*         w_notes_text;
-    mmTagTextCtrl*      w_tag_text;
-    wxBitmapButton*     w_attachment_btn;
-    mmColorButton*      w_color_btn;
-    wxBitmapButton*     w_auto_btn;
-    wxBitmapButton*     w_invert_btn;
-    wxBitmapButton*     w_calc_btn;
-    wxBitmapButton*     w_today;
-    mmCalcPopup*        w_calc_popup;
-    mmTextCtrl*         w_calc_text;
-    wxButton*           w_freq_notes_btn;
-    wxStaticText*       w_type_label;
-    wxStaticText*       w_tag_label;
-    wxStaticText*       w_color_label;
-    wxStaticText*       w_notes_label;
-    wxStaticText*       w_number_label;
-    wxStaticText*       w_status_label;
+    // - inline:
+    inline const wxArrayInt64 GetTags() { return w_tag_text->GetTagIDs(); }
+    inline void SetTags(const wxArrayInt64& tagIds) { w_tag_text->SetTags(tagIds); }
+    inline void SetTagText( const wxString& tagtxt) { w_tag_text->SetText(tagtxt); }
+    inline const std::vector<Split>* GetSplits() { return &m_split_a; }
+    inline mmDatePicker* GetDateCtrl() { return w_date_picker; }
+    inline wxDateTime GetDate() { return w_date_picker->GetValue(); }
+    inline void SetDate(wxDateTime date) { w_date_picker->setValue(date); }
+    inline void SetFocusOnAmount() { w_amount_text->SetFocus(); }
+    inline void SetFocusOnStatusChoice() { w_status_choice->SetFocus(); }
+    inline std::vector<Split>* GetSplitArray() { return &m_split_a; }
 
-    wxStaticText*       w_account_label;
-    mmComboBoxAccount*  w_to_account_text;
-    wxStaticText*       w_payee_label;
-    mmComboBoxPayee*    w_payee_text;
-    mmComboBoxCategory* w_cat_text;
-    wxChoice*           w_type_choice;
-    mmComboBoxAccount*  w_account_text;
-    mmTextCtrl*         w_to_amount_text;
-    wxCheckBox*         w_advanced_cb;
 
 private:
     enum
     {
-        SETTING_SHOW_AMOUNT_LAST,
         SETTING_SHOW_ACCOUNT,
         SETTING_SHOW_TYPE,
         SETTING_SHOW_TAGS,
@@ -135,44 +113,81 @@ private:
         SETTING_SHOW_NOTES,
         SETTING_SHOW_COLOR,
         SETTING_SHOW_ATTACHMENTS,
+        SETTING_SHOW_AMOUNT_LAST,
         SETTING_size
     };
 
-    MODE                m_mode = MODE_ADD;
-    wxWindow*           m_parent;
-    wxStaticBoxSizer*   m_parentSizer;
-    bool                m_addNewPayeeFlag = false;
-    bool                m_checkPayee_b;
-    bool                m_settings[SETTING_size];
+    wxWindow*               m_parent;
+    wxStaticBox*            w_parentBox;
+    wxStaticBoxSizer*       m_parentSizer;
 
-// -- methods
-public:
+    wxBitmapButton*         w_attachment_btn;
+    wxBitmapButton*         w_split_btn;
+    wxBitmapButton*         w_auto_btn;
+    wxBitmapButton*         w_invert_btn;
+    wxBitmapButton*         w_calc_btn;
+    wxBitmapButton*         w_today;
+    wxButton*               w_freq_notes_btn;
+
+    wxStaticText*           w_type_label;
+    wxStaticText*           w_tag_label;
+    wxStaticText*           w_color_label;
+    wxStaticText*           w_notes_label;
+    wxStaticText*           w_number_label;
+    wxStaticText*           w_status_label;
+    wxStaticText*           w_account_label;
+    wxStaticText*           w_payee_label;
+    wxStaticText*           w_to_account_label;
+    wxStaticText*           w_cat_label;
+
+    wxCheckBox*             w_advanced_cb;
+
+    wxChoice*               w_status_choice;
+    wxChoice*               w_type_choice;
+
+    wxTextCtrl*             w_number_text;
+    wxTextCtrl*             w_notes_text;
+
+    mmColorButton*          w_color_btn;
+    mmCalcPopup*            w_calc_popup;
+    mmDatePicker*           w_date_picker;
+    mmTagTextCtrl*          w_tag_text;
+
+    mmComboBoxPayee*        w_payee_text;
+    mmComboBoxCategory*     w_cat_text;
+
+    mmComboBoxAccount*      w_account_text;
+    mmComboBoxAccount*      w_to_account_text;
+
+    mmTextCtrl*             w_amount_text;
+    mmTextCtrl*             w_to_amount_text;
+    mmTextCtrl*             w_calc_text;
+
+    MODE                    m_mode = MODE_ADD;
+
+    bool                    m_addNewPayeeFlag = false;
+    bool                    m_checkPayee_b;
+    bool                    m_settings[SETTING_size];
+
+    std::vector<wxString>   m_freq_notes_a;
+    TrxBaseData*            m_baseData_p;
+    std::vector<Split>      m_split_a;
+
+    struct WindowInfo{
+        wxWindow* window;
+        int id;
+    };
+    std::vector<WindowInfo>        m_focus_seq_a;
+
+    int                     m_selectedCtrlId = -1;
+
+
+    // -- methods
     bool is_new() { return (m_mode == MODE_ADD && m_baseData_p && m_baseData_p->m_id <= 0); }
     bool is_dup() { return (m_mode == MODE_ADD && m_baseData_p && m_baseData_p->m_id > 0); }
     bool is_edit() { return (m_mode == MODE_UPDATE); }
     bool is_enter() { return (m_mode == MODE_ENTER); }
 
-    wxSizer* createControls(TrxBaseData* baseDataPtr);
-    void dataToControls(MODE mode);
-    void setControlState();
-    void disableAll();
-    bool ControlStateToData(bool isEdit = true);
-    int  getMinSize();
-
-    void saveSplitData(int64 trx_id = -1, bool isSched = false);
-    void saveTagData(RefTypeN reftype, int64 id);
-    void showSettings();
-
-    // inline:
-    const wxArrayInt64 getTags();
-    void setTags(const wxArrayInt64& tagIds);
-    void setTagText(const wxString& tagtxt);
-    const std::vector<Split>* getSplits();
-    wxDateTime getDate();
-    void setDate(wxDateTime date);
-
-
-private:
     void onCalculator(          wxCommandEvent&    event);
     void onSwitch(              wxCommandEvent&    event);
     void onToday(               wxCommandEvent&    event);
@@ -188,8 +203,9 @@ private:
     void onSettingMenuDefault(  wxCommandEvent&    event);
     void onSettingMenuCustom(   wxCommandEvent&    event);
     void onAmountSetFocus(      wxFocusEvent&      event);
-    void onCategoryKey(         wxKeyEvent&        event);
+    void onCategoryKeyDown(     wxKeyEvent&        event);
     void onPayeeKey(            wxKeyEvent&        event);
+    void onCharHook(            wxKeyEvent&        event);
 
     void setCategoryForPayee(const PayeeData* payee_n);
     bool validateData(bool isEdit = true);
@@ -197,15 +213,12 @@ private:
     void setPayee();
     void setStaticTooltips();
     void setDynamicTooltips();
-    void addAmountControls(wxFlexGridSizer* flex_sizer, bool tabFocusAll);
+    void addAmountControls(wxFlexGridSizer* flex_sizer);
+    void showReOpenHint();
+    void setSettingDefault();
+    void createFocusSequence();
+    wxWindow* getNextOrPrevCtrlFromFocusSeq(int id, bool prev);
 };
-
-inline  const wxArrayInt64 mmTrxDialogBase::getTags() { return w_tag_text->GetTagIDs(); }
-inline void mmTrxDialogBase::setTags(const wxArrayInt64& tagIds) { w_tag_text->SetTags(tagIds); }
-inline void mmTrxDialogBase::setTagText( const wxString& tagtxt) { w_tag_text->SetText(tagtxt); }
-inline const std::vector<Split>* mmTrxDialogBase::getSplits() { return &m_split_a; }
-inline  wxDateTime mmTrxDialogBase::getDate() { return w_date_picker->GetValue(); }
-inline  void mmTrxDialogBase::setDate(wxDateTime date) { w_date_picker->setValue(date); }
 
 // --- Conversion support functions
 

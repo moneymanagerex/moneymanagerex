@@ -45,6 +45,7 @@ mmComboBox::mmComboBox(
     Bind(wxEVT_KILL_FOCUS,          &mmComboBox::onKillFocus, this);
     Bind(wxEVT_COMBOBOX_DROPDOWN,   &mmComboBox::onDropDown, this);
     Bind(wxEVT_TEXT,                &mmComboBox::onTextUpdated, this);
+    Bind(wxEVT_KEY_DOWN,            &mmComboBox::onKeyDown, this);
     mmThemeAutoColour(this);
 }
 
@@ -181,18 +182,30 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
 
 void mmComboBox::onCharHook(wxKeyEvent& event)
 {
-    auto text = GetValue();
+    switch (event.GetKeyCode()) {
 
-    if (event.GetKeyCode() == WXK_RETURN) {
-        for (const auto& [name, id] : m_name_id_m) {
-            if (name.CmpNoCase(text) == 0) {
-                ChangeValue(name);
-                Dismiss();
-                return;
+        case WXK_RETURN:
+            auto text = GetValue();
+            for (const auto& [name, id] : m_name_id_m) {
+                if (name.CmpNoCase(text) == 0) {
+                    ChangeValue(name);
+                    Dismiss();
+                    return;
+                }
             }
-        }
+            break;
     }
 
+    event.Skip();
+}
+
+void mmComboBox::onKeyDown(wxKeyEvent&  event)
+{
+    switch (event.GetKeyCode()) {
+        case WXK_RETURN:
+            Popup();
+            break;
+    }
     event.Skip();
 }
 

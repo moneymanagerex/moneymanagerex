@@ -36,8 +36,7 @@ wxIMPLEMENT_DYNAMIC_CLASS(mmTrxDialogBase, wxDialog);
 
 enum
 {
-    ID_CHECK_AMOUNT_LAST = wxID_HIGHEST + 1,
-    ID_CHECK_SHOW_ACCOUNT,
+    ID_CHECK_SHOW_ACCOUNT = wxID_HIGHEST + 1,
     ID_CHECK_SHOW_TYPE,
     ID_CHECK_SHOW_TAGS,
     ID_CHECK_SHOW_STATUS,
@@ -45,7 +44,9 @@ enum
     ID_CHECK_SHOW_NOTES,
     ID_CHECK_SHOW_COLOR,
     ID_CHECK_SHOW_ATTACHMENTS,
+    ID_CHECK_AMOUNT_LAST,
     ID_EXTEND_CUSTOM_FIELDS,
+    ID_QUICK_TABS,
     ID_DEFAULT
 };
 
@@ -60,9 +61,7 @@ mmTrxDialogBase::mmTrxDialogBase(wxDialog* parent):
 {
     wxArrayString as = SettingModel::instance().getArrayString("TRANSACTION_DLG_SETTINGS");
     if (!wxArrayString2BoolArray(as, m_settings)) {
-        std::fill(std::begin(m_settings), std::end(m_settings), true);
-        m_settings[0] = false;
-        SettingModel::instance().saveBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false);
+        setSettingDefault();
     }
 }
 
@@ -75,10 +74,8 @@ mmTrxDialogBase::~mmTrxDialogBase()
 
  // -- public methods
 
-wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
+wxSizer* mmTrxDialogBase::CreateControls(TrxBaseData* baseDataPtr)
 {
-    bool tabFocusAll = false;
-
     w_parentBox = new wxStaticBox(m_parent, wxID_ANY, _t("Transaction Details"));
     m_parentSizer = new wxStaticBoxSizer(w_parentBox, wxVERTICAL);
 
@@ -97,7 +94,6 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     name_label->SetFont(bold);
 
     w_date_picker = new mmDatePicker(m_parent, ID_DIALOG_TRANS_BUTTONDATE);
-
     flex_sizer->Add(w_date_picker->mmGetLayout());
 
     w_today = new wxBitmapButton(
@@ -105,7 +101,6 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
         ID_DIALOG_TRANS_TODAY,
         mmImage::bitmapBundle(mmImage::png::ACC_CLOCK, mmImage::bitmapButtonSize)
     );
-    w_today->SetCanFocus(tabFocusAll);
     w_today->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onToday, this);
 
     flex_sizer->Add(w_today, g_flagsH);
@@ -135,7 +130,8 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     w_advanced_cb->Bind(wxEVT_CHECKBOX, &mmTrxDialogBase::onTransTypeChanged, this);
 
     wxBoxSizer* typeSizer = new wxBoxSizer(wxHORIZONTAL);
-    typeSizer->Add(w_type_choice, g_flagsExpand);
+    typeSizer->Add(w_type_choice, wxSizerFlags().Align(wxALIGN_LEFT | wxEXPAND).Border(wxALL, 5).Proportion(5));
+    typeSizer->AddStretchSpacer(1);
     typeSizer->Add(w_advanced_cb, g_flagsH);
 
     flex_sizer->Add(w_type_label, g_flagsH);
@@ -145,7 +141,7 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
 
     // Amount Fields (1st option) -----------------------------------
     if (!m_settings[SETTING_SHOW_AMOUNT_LAST]) {
-        addAmountControls(flex_sizer, tabFocusAll);
+        addAmountControls(flex_sizer);
     }
 
 
@@ -196,6 +192,7 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     );
     w_payee_text->Bind(wxEVT_TEXT, &mmTrxDialogBase::onPayeeTextChanged, this);
     w_payee_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onPayeeKey, this);
+
     w_payee_text->SetMinSize(w_payee_text->GetSize());
 
     flex_sizer->Add(w_payee_label, g_flagsH);
@@ -206,13 +203,15 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     // Category -------------------------------------------------
     w_cat_label = new wxStaticText(m_parent, wxID_STATIC, _t("Category"));
     w_cat_label->SetFont(bold);
-    w_cat_text = new mmComboBoxCategory(m_parent, mmID_CATEGORY,
+    w_cat_text = new mmComboBoxCategory(
+        m_parent,
+        mmID_CATEGORY,
         wxDefaultSize,
         m_baseData_p->m_category_id_n,
         true
     );
     w_cat_text->SetMinSize(w_cat_text->GetSize());
-    w_cat_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onCategoryKey, this);
+    w_cat_text->Bind(wxEVT_KEY_DOWN, &mmTrxDialogBase::onCategoryKeyDown, this);
 
     w_split_btn = new wxBitmapButton(
         m_parent,
@@ -220,7 +219,6 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
         mmImage::bitmapBundle(mmImage::png::NEW_TRX, mmImage::bitmapButtonSize)
     );
     w_split_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onSplitCategories, this);
-    w_split_btn->SetCanFocus(tabFocusAll);
 
     flex_sizer->Add(w_cat_label, g_flagsH);
     flex_sizer->Add(w_cat_text, g_flagsExpand);
@@ -229,8 +227,8 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
 
     // Tags  ---------------------------------------------
     w_tag_label = new wxStaticText(m_parent, wxID_STATIC, _t("Tags"));
-    w_tag_text = new mmTagTextCtrl(m_parent, ID_DIALOG_TRANS_TAGS);
-    w_tag_text->SetCanFocus(tabFocusAll);
+    w_tag_text = new mmTagTextCtrl(m_parent, ID_DIALOG_TRANS_TAGS, false, w_cat_text);
+    w_tag_text->SetCanFocus(false);  // prevents mmTagTextCtrl from interfering with dialog tab mechanism
 
     flex_sizer->Add(w_tag_label, g_flagsH);
     flex_sizer->Add(w_tag_text, g_flagsExpand);
@@ -239,14 +237,13 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
 
     // Amount Fields (2nd option) -----------------------------------
     if (m_settings[SETTING_SHOW_AMOUNT_LAST]) {
-        addAmountControls(flex_sizer, tabFocusAll);
+        addAmountControls(flex_sizer);
     }
 
 
     // Status --------------------------------------------
     w_status_label = new wxStaticText(m_parent, wxID_STATIC, _t("Status"));
     w_status_choice = new wxChoice(m_parent, ID_DIALOG_TRANS_STATUS);
-    w_status_choice->SetCanFocus(tabFocusAll);
 
     for (int i = 0; i < TrxStatus::size; ++i) {
         wxString status_name = TrxStatus(i).name();
@@ -264,14 +261,12 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
     // Number ---------------------------------------------
     w_number_label = new wxStaticText(m_parent, wxID_STATIC, _t("Number"));
     w_number_text = new wxTextCtrl(m_parent, ID_DIALOG_TRANS_TEXTNUMBER);
-    //w_number_text->SetCanFocus(tabFocusAll);
 
     w_auto_btn = new wxBitmapButton(
         m_parent,
         ID_DIALOG_TRANS_BUTTONTRANSNUM,
         mmImage::bitmapBundle(mmImage::png::TRXNUM, mmImage::bitmapButtonSize)
     );
-    w_auto_btn->SetCanFocus(tabFocusAll);
     w_auto_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onAutoTransNum, this);
 
     flex_sizer->Add(w_number_label, g_flagsH);
@@ -287,14 +282,12 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
         wxDefaultPosition,
         w_auto_btn->GetSize()
     );
-    w_freq_notes_btn->SetCanFocus(tabFocusAll);
     w_freq_notes_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onFrequentUsedNotes, this);
 
 
     // Colors ---------------------------------------------
     w_color_label = new wxStaticText(m_parent, wxID_STATIC, _t("Color"));
     w_color_btn = new mmColorButton(m_parent, wxID_ANY, w_auto_btn->GetSize());
-    w_color_btn->SetCanFocus(tabFocusAll);
 
 
     // Attachments ---------------------------------------------
@@ -302,7 +295,6 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
         mmImage::bitmapBundle(mmImage::png::CLIP, mmImage::bitmapButtonSize)
     );
     w_attachment_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onAttachments, this);
-    w_attachment_btn->SetCanFocus(tabFocusAll);
 
 
     // Now display the Frequently Used Notes, Colour, Attachment buttons
@@ -332,57 +324,13 @@ wxSizer* mmTrxDialogBase::createControls(TrxBaseData* baseDataPtr)
         wxSizerFlags(g_flagsExpand).Border(wxLEFT | wxRIGHT | wxBOTTOM, 10)
     );
 
+    // Global:
+    m_parent->Bind(wxEVT_CHAR_HOOK, &mmTrxDialogBase::onCharHook, this);  // for  tab control
+
     return m_parentSizer;
 }
 
-void mmTrxDialogBase::addAmountControls(wxFlexGridSizer* flex_sizer, bool tabFocusAll)
-{
-    w_amount_text = new mmTextCtrl(
-        m_parent,
-        mmID_TEXTAMOUNT,
-        "",
-        wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
-    );
-    w_amount_text->SetMinSize(w_amount_text->GetSize());
-    w_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
-
-    w_to_amount_text = new mmTextCtrl(m_parent,
-        mmID_TOTEXTAMOUNT,
-        "",
-        wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
-    );
-    w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
-    w_to_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
-
-
-    wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
-    amountSizer->Add(w_amount_text, g_flagsExpand);
-    amountSizer->Add(w_to_amount_text, g_flagsExpand);
-
-    wxStaticText* amount_label = new wxStaticText(m_parent, wxID_STATIC, _t("Amount"));
-    amount_label->SetFont(this->GetFont().Bold());
-
-    w_calc_btn = new wxBitmapButton(
-        m_parent,
-        wxID_ANY,
-        mmImage::bitmapBundle(mmImage::png::CALCULATOR, mmImage::bitmapButtonSize)
-    );
-    w_calc_btn->SetCanFocus(tabFocusAll);
-    w_calc_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onCalculator, this);
-
-    w_calc_text = w_amount_text;
-    w_calc_popup = new mmCalcPopup(w_calc_btn, w_calc_text);
-
-    flex_sizer->Add(amount_label, g_flagsH);
-    flex_sizer->Add(amountSizer, wxSizerFlags(g_flagsExpand).Border(0));
-    flex_sizer->Add(w_calc_btn, g_flagsH);
-}
-
-void mmTrxDialogBase::dataToControls(MODE mode)
+void mmTrxDialogBase::DataToControls(MODE mode)
 {
     m_mode = mode;
 
@@ -445,16 +393,6 @@ void mmTrxDialogBase::dataToControls(MODE mode)
 
     w_to_account_text->mmSetId(m_baseData_p->m_to_account_id_n);
 
-    // Tags
-    /*wxArrayInt64 tag_id_a;
-    for (const auto& gl_d : TagLinkModel::instance().find_data_a(
-        TagLinkCol::WHERE_REFTYPE(OP_EQ, m_baseData_p->key().ref_type().key_n()),
-        TagLinkCol::WHERE_REFID(OP_EQ, m_baseData_p->key().ref_id())
-    )) {
-        tag_id_a.push_back(gl_d.m_tag_id);
-    }
-    w_tag_text->SetTags(tag_id_a);*/
-
     // Frequent Notes
     TrxModel::instance().getFrequentUsedNotes(m_freq_notes_a, m_baseData_p->m_account_id);
     w_freq_notes_btn->Enable(!m_freq_notes_a.empty());
@@ -474,13 +412,14 @@ void mmTrxDialogBase::ReInitNew()
 void mmTrxDialogBase::SetControlState(bool accountChanged)
 {
     // Title:
-    w_parentBox->SetLabel(m_baseData_p->m_type.name() + " " +_t("Transaction Details"));
+    w_parentBox->SetLabel(m_settings[SETTING_SHOW_TYPE] ? _t("Transaction Details") : m_baseData_p->m_type.name());
 
     // Amount:
 
     // Type:
-    w_type_label->Show(m_settings[SETTING_SHOW_TYPE]);
+    w_type_label->Show(m_settings[SETTING_SHOW_TYPE] || m_baseData_p->is_transfer());
     w_type_choice->Show(m_settings[SETTING_SHOW_TYPE]);
+    w_advanced_cb->Show(m_baseData_p->is_transfer());
 
     // Account:
     switch (m_baseData_p->m_type.id())
@@ -507,7 +446,6 @@ void mmTrxDialogBase::SetControlState(bool accountChanged)
     w_to_account_label->Show(m_baseData_p->is_transfer());
     w_to_amount_text->Show(m_baseData_p->is_transfer() && w_advanced_cb->IsChecked());
     w_to_account_text->Show(m_baseData_p->is_transfer());
-    w_advanced_cb->Show(m_baseData_p->is_transfer());
     w_invert_btn->Show(m_baseData_p->is_transfer());
 
     // Payee:
@@ -547,10 +485,14 @@ void mmTrxDialogBase::SetControlState(bool accountChanged)
     w_cat_text->Enable(!has_split);
     w_split_btn->Enable(!m_baseData_p->is_transfer());
 
+    createFocusSequence();
+
     setDynamicTooltips();
+
+    //DumpWindowTree(m_parent);
 }
 
-void mmTrxDialogBase::disableAll()
+void mmTrxDialogBase::DisableAll()
 {
     w_date_picker->Enable(false);
     w_today->Enable(false);
@@ -650,7 +592,7 @@ bool mmTrxDialogBase::ControlStateToData(bool isEdit)
     return true;
 }
 
-int  mmTrxDialogBase::getMinSize()
+int  mmTrxDialogBase::GetMinSize()
 {
     int minWidth = std::max(
         w_payee_text->GetSizeFromText(w_payee_text->GetValue()).GetWidth() -
@@ -661,7 +603,7 @@ int  mmTrxDialogBase::getMinSize()
     return  minWidth > 0 ? minWidth : 0;
 }
 
-void mmTrxDialogBase::saveSplitData(int64 trx_id, bool isSched)
+void mmTrxDialogBase::SaveSplitData(int64 trx_id, bool isSched)
 {
     SchedSplitModel::DataA new_qp_a;
     TrxSplitModel::DataA new_tp_a;
@@ -707,7 +649,7 @@ void mmTrxDialogBase::saveSplitData(int64 trx_id, bool isSched)
     }
 }
 
-void mmTrxDialogBase::saveTagData(RefTypeN reftype, int64 id)
+void mmTrxDialogBase::SaveTagData(RefTypeN reftype, int64 id)
 {
     // Save base transaction tags
     TagLinkModel::DataA new_gl_a;
@@ -725,46 +667,35 @@ void mmTrxDialogBase::saveTagData(RefTypeN reftype, int64 id)
     );
 }
 
-void mmTrxDialogBase::showSettings()
+void mmTrxDialogBase::ShowSettings()
 {
     wxMenu menu;
 
-    menu.AppendCheckItem(ID_CHECK_AMOUNT_LAST,      _tu("&Amount is last mandatory field"));
-    menu.AppendCheckItem(ID_EXTEND_CUSTOM_FIELDS,   _tu("Always extend custom fields"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_ACCOUNT,     _tu("Always show account"));
+    auto addCheckedItem = [&](int id, const wxString txt, bool state) {
+        wxMenuItem* item = menu.AppendCheckItem(id, txt);
+        item->Check(state);
+    };
+
+
     menu.AppendSeparator();
-    menu.AppendCheckItem(ID_CHECK_SHOW_TYPE,        _tu("Show type"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_TAGS,        _tu("Show tags"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_STATUS,      _tu("Show status"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_NUMBER,      _tu("Show number"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_NOTES,       _tu("Show notes"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_COLOR,       _tu("Show color"));
-    menu.AppendCheckItem(ID_CHECK_SHOW_ATTACHMENTS, _tu("Show attachments"));
+    addCheckedItem(ID_CHECK_SHOW_TYPE,        _tu("Show type selection"),             m_settings[SETTING_SHOW_TYPE]);
+    addCheckedItem(ID_CHECK_SHOW_TAGS,        _tu("Show tag selection"),              m_settings[SETTING_SHOW_TAGS]);
+    addCheckedItem(ID_CHECK_SHOW_STATUS,      _tu("Show status selection"),           m_settings[SETTING_SHOW_STATUS]);
+    addCheckedItem(ID_CHECK_SHOW_NUMBER,      _tu("Show number selection"),           m_settings[SETTING_SHOW_NUMBER]);
+    addCheckedItem(ID_CHECK_SHOW_NOTES,       _tu("Show notes"),                      m_settings[SETTING_SHOW_NOTES]);
+    addCheckedItem(ID_CHECK_SHOW_COLOR,       _tu("Show color selection"),            m_settings[SETTING_SHOW_COLOR]);
+    addCheckedItem(ID_CHECK_SHOW_ATTACHMENTS, _tu("Show attachments"),                m_settings[SETTING_SHOW_ATTACHMENTS]);
+    menu.AppendSeparator();
+    addCheckedItem(ID_CHECK_AMOUNT_LAST,      _tu("&Amount is last mandatory field"), m_settings[SETTING_SHOW_AMOUNT_LAST]);
+    addCheckedItem(ID_EXTEND_CUSTOM_FIELDS,   _tu("Always extend custom fields"),     SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false));
+    addCheckedItem(ID_CHECK_SHOW_ACCOUNT,     _tu("Always show account"),             m_settings[SETTING_SHOW_ACCOUNT]);
     menu.AppendSeparator();
     menu.Append(ID_DEFAULT, _tu("Set to default"));
 
-    menu.FindItem(ID_CHECK_AMOUNT_LAST)->Check(m_settings[SETTING_SHOW_AMOUNT_LAST]);
-    menu.FindItem(ID_CHECK_SHOW_ACCOUNT)->Check(m_settings[SETTING_SHOW_ACCOUNT]);
-    menu.FindItem(ID_CHECK_SHOW_TYPE)->Check(m_settings[SETTING_SHOW_TYPE]);
-    menu.FindItem(ID_CHECK_SHOW_TAGS)->Check(m_settings[SETTING_SHOW_TAGS]);
-    menu.FindItem(ID_CHECK_SHOW_STATUS)->Check(m_settings[SETTING_SHOW_STATUS]);
-    menu.FindItem(ID_CHECK_SHOW_NUMBER)->Check(m_settings[SETTING_SHOW_NUMBER]);
-    menu.FindItem(ID_CHECK_SHOW_NOTES)->Check(m_settings[SETTING_SHOW_NOTES]);
-    menu.FindItem(ID_CHECK_SHOW_COLOR)->Check(m_settings[SETTING_SHOW_COLOR]);
-    menu.FindItem(ID_CHECK_SHOW_ATTACHMENTS)->Check(m_settings[SETTING_SHOW_ATTACHMENTS]);
-    menu.FindItem(ID_EXTEND_CUSTOM_FIELDS)->Check(SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false));
-
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_AMOUNT_LAST);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_ACCOUNT);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_TYPE);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_TAGS);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_STATUS);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_NUMBER);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_NOTES);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_COLOR);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked, this, ID_CHECK_SHOW_ATTACHMENTS);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuCustom,  this, ID_EXTEND_CUSTOM_FIELDS);
-    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuDefault, this, ID_DEFAULT);
+    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked,  this, ID_CHECK_SHOW_ACCOUNT, ID_CHECK_SHOW_ATTACHMENTS);
+    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuChecked,  this, ID_CHECK_AMOUNT_LAST);
+    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuCustom,   this, ID_EXTEND_CUSTOM_FIELDS);
+    menu.Bind(wxEVT_MENU, &mmTrxDialogBase::onSettingMenuDefault,  this, ID_DEFAULT);
 
     m_parent->PopupMenu(&menu);
 }
@@ -846,7 +777,7 @@ void mmTrxDialogBase::onAttachments(wxCommandEvent& WXUNUSED(event))
 void mmTrxDialogBase::onTransTypeChanged(wxCommandEvent& WXUNUSED(event))
 {
     m_baseData_p->m_type = TrxType(w_type_choice->GetSelection());
-    setControlState();
+    SetControlState();
 }
 
 void mmTrxDialogBase::onSplitCategories(wxCommandEvent& WXUNUSED(event))
@@ -881,7 +812,7 @@ void mmTrxDialogBase::onSplitCategories(wxCommandEvent& WXUNUSED(event))
         w_amount_text->SetValue(m_baseData_p->m_amount);
 
         setCategoryLabel();
-        setControlState();
+        SetControlState();
     }
     else {
         if (noPrevSplit)
@@ -890,6 +821,8 @@ void mmTrxDialogBase::onSplitCategories(wxCommandEvent& WXUNUSED(event))
     }
 
     w_tag_text->Reinitialize();
+
+    createFocusSequence();
 }
 
 void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
@@ -902,9 +835,10 @@ void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
     }
 }
 
-void mmTrxDialogBase::onCategoryKey(wxKeyEvent& event)
+void mmTrxDialogBase::onCategoryKeyDown(wxKeyEvent& event)
 {
     if (event.GetKeyCode() == WXK_RETURN) {
+        wxLogDebug("mmTrxDialogBase::onCategoryKeyDown-Return Category");
         auto category = w_cat_text ? w_cat_text->GetValue() : wxString("");
         if (category.empty()) {
             CategoryManager dlg(this->m_parent, true, -1);
@@ -914,6 +848,7 @@ void mmTrxDialogBase::onCategoryKey(wxKeyEvent& event)
             category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
             w_cat_text->ChangeValue(category);
             w_cat_text->SelectAll();
+            return;
         }
     }
     event.Skip();
@@ -977,24 +912,89 @@ void mmTrxDialogBase::onSettingMenuChecked(wxCommandEvent& event)
     if (event.GetId() == ID_CHECK_SHOW_TYPE) {
         SettingModel::instance().saveBool("TRANSACTION_DLG_SHOW_TYPE", event.IsChecked());
     }
-    setControlState();
+    else if (event.GetId() == ID_CHECK_AMOUNT_LAST)
+        showReOpenHint();
+
+    SetControlState();
 }
 
 void mmTrxDialogBase::onSettingMenuDefault(wxCommandEvent& WXUNUSED(event))
 {
-    std::fill(std::begin(m_settings), std::end(m_settings), true);
-    m_settings[0] = false;
-    SettingModel::instance().saveBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false);
-    setControlState();
+    setSettingDefault();
+    SetControlState();
 }
 
 void mmTrxDialogBase::onSettingMenuCustom(wxCommandEvent& event)
 {
     SettingModel::instance().saveBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", event.IsChecked());
+    showReOpenHint();
+}
+
+void mmTrxDialogBase::onCharHook(wxKeyEvent& event)
+{
+    wxLogDebug("mmTrxDialogBase::onCharHook - id %d : key %d , Shift: %d", event.GetId(), event.GetKeyCode(), event.ShiftDown());
+
+    if (event.GetKeyCode() == WXK_TAB && !event.AltDown()) {
+        wxWindow* nextCtrl = getNextOrPrevCtrlFromFocusSeq(event.GetId(), event.ShiftDown());
+        if (nextCtrl) {
+            nextCtrl->SetFocus();
+            return;
+        }
+        else {
+            wxLogDebug("mmTrxDialogBase::onCharHook - id %d : key %d , Shift: %d==> NO Suc/Prev Ctrl found!", event.GetId(), event.GetKeyCode(), event.ShiftDown());
+        }
+    }
+
+    event.Skip();
 }
 
 // ------------------------------------------------------------
 // Private methods
+void mmTrxDialogBase::addAmountControls(wxFlexGridSizer* flex_sizer)
+{
+    w_amount_text = new mmTextCtrl(
+        m_parent,
+        mmID_TEXTAMOUNT,
+        "",
+        wxDefaultPosition, wxDefaultSize,
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
+        mmCalcValidator()
+    );
+    w_amount_text->SetMinSize(w_amount_text->GetSize());
+    w_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
+
+    w_to_amount_text = new mmTextCtrl(m_parent,
+        mmID_TOTEXTAMOUNT,
+        "",
+        wxDefaultPosition, wxDefaultSize,
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
+        mmCalcValidator()
+    );
+    w_to_amount_text->SetMinSize(w_to_amount_text->GetSize());
+    w_to_amount_text->Bind(wxEVT_SET_FOCUS, &mmTrxDialogBase::onAmountSetFocus, this);
+
+
+    wxBoxSizer* amountSizer = new wxBoxSizer(wxHORIZONTAL);
+    amountSizer->Add(w_amount_text, g_flagsExpand);
+    amountSizer->Add(w_to_amount_text, g_flagsExpand);
+
+    wxStaticText* amount_label = new wxStaticText(m_parent, wxID_STATIC, _t("Amount"));
+    amount_label->SetFont(this->GetFont().Bold());
+
+    w_calc_btn = new wxBitmapButton(
+        m_parent,
+        wxID_ANY,
+        mmImage::bitmapBundle(mmImage::png::CALCULATOR, mmImage::bitmapButtonSize)
+    );
+    w_calc_btn->Bind(wxEVT_BUTTON, &mmTrxDialogBase::onCalculator, this);
+
+    w_calc_text = w_amount_text;
+    w_calc_popup = new mmCalcPopup(w_calc_btn, w_calc_text);
+
+    flex_sizer->Add(amount_label, g_flagsH);
+    flex_sizer->Add(amountSizer, wxSizerFlags(g_flagsExpand).Border(0));
+    flex_sizer->Add(w_calc_btn, g_flagsH);
+}
 
 void mmTrxDialogBase::setCategoryForPayee(const PayeeData* payee_n)
 {
@@ -1253,15 +1253,6 @@ void mmTrxDialogBase::setCategoryLabel()
         );
         w_cat_text->ChangeValue(cat_fullname);
     }
-
-
-    /*setTooltips();
-    bool is_split = !m_split_a.empty();
-    w_amount_text->Enable(!is_split);
-    w_calc_btn->Enable(!is_split);
-    w_split_btn->Enable(!m_baseData_p->is_transfer());
-    w_cat_text->Enable(!is_split);
-    Layout();*/
 }
 
 void mmTrxDialogBase::setPayee()
@@ -1368,8 +1359,113 @@ void mmTrxDialogBase::setDynamicTooltips()
     }
     else
         mmToolTip(w_split_btn, _t("Use split Categories"));
+}
 
-    //setStaticTooltips();
+void mmTrxDialogBase::showReOpenHint()
+{
+    wxMessageDialog msgDlg(m_parent, _t("Restart dialog to use the new setting"), _t("Hint"), wxOK );
+    msgDlg.ShowModal();
+}
+
+void mmTrxDialogBase::setSettingDefault()
+{
+    std::fill(std::begin(m_settings), std::end(m_settings), true);
+    m_settings[SETTING_SHOW_AMOUNT_LAST] = false;
+    SettingModel::instance().saveBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false);
+    SettingModel::instance().saveBool("TRANSACTION_DLG_SHOW_TYPE", true);
+}
+
+void mmTrxDialogBase::createFocusSequence()
+{
+    m_focus_seq_a.clear();
+    // Date
+    m_focus_seq_a.push_back({ w_date_picker, w_date_picker->GetId() });
+    m_focus_seq_a.push_back({ w_today, w_today->GetId() });
+
+    // Type
+    if (m_settings[SETTING_SHOW_TYPE])
+        m_focus_seq_a.push_back({ w_type_choice, w_type_choice->GetId() });
+
+    if (m_baseData_p->is_transfer())
+        m_focus_seq_a.push_back({ w_advanced_cb, w_advanced_cb->GetId() });
+
+    if (!m_settings[SETTING_SHOW_AMOUNT_LAST]) {
+        // Amount
+        if (w_amount_text->IsEnabled())
+            m_focus_seq_a.push_back({ w_amount_text, w_amount_text->GetId() });
+        if (m_baseData_p->is_transfer())
+            m_focus_seq_a.push_back({ w_to_amount_text, w_to_amount_text->GetId() });
+    }
+
+    // Account
+    if (m_settings[SETTING_SHOW_ACCOUNT] || m_baseData_p->is_transfer())
+        m_focus_seq_a.push_back({ w_account_text, w_account_text->GetId() });
+
+    if (m_baseData_p->is_transfer())
+        m_focus_seq_a.push_back({ w_to_account_text, w_to_account_text->GetId() });
+    else
+        m_focus_seq_a.push_back({ w_payee_text, w_payee_text->GetId() });
+    // Split
+    if (w_cat_text->IsEnabled())
+        m_focus_seq_a.push_back({ w_cat_text, w_cat_text->GetId() });
+    if (w_split_btn->IsEnabled())
+        m_focus_seq_a.push_back({ w_split_btn, w_split_btn->GetId() });
+    // Tags
+    if (m_settings[SETTING_SHOW_TAGS])
+        m_focus_seq_a.push_back({ w_tag_text, w_tag_text->GetId() });
+
+    if (m_settings[SETTING_SHOW_AMOUNT_LAST]) {
+        // Amount
+        if (w_amount_text->IsEnabled())
+            m_focus_seq_a.push_back({w_amount_text, w_amount_text->GetId()});
+        if (m_baseData_p->is_transfer() && w_advanced_cb->IsChecked())
+            m_focus_seq_a.push_back({ w_to_amount_text, w_to_amount_text->GetId() });
+    }
+    if (m_settings[SETTING_SHOW_STATUS])
+        m_focus_seq_a.push_back({ w_status_choice, w_status_choice->GetId() });
+
+    if (m_settings[SETTING_SHOW_NUMBER]) {
+        m_focus_seq_a.push_back({ w_number_text, w_number_text->GetId() });
+        m_focus_seq_a.push_back({ w_auto_btn, w_auto_btn->GetId() });
+    }
+
+    if (m_settings[SETTING_SHOW_NOTES])
+        if (w_freq_notes_btn->IsEnabled())
+            m_focus_seq_a.push_back({ w_freq_notes_btn, w_freq_notes_btn->GetId() });
+
+    if (m_settings[SETTING_SHOW_COLOR])
+        m_focus_seq_a.push_back({ w_color_btn, w_color_btn->GetId() });
+    if (m_settings[SETTING_SHOW_ATTACHMENTS])
+        m_focus_seq_a.push_back({ w_attachment_btn, w_attachment_btn->GetId() });
+    if (m_settings[SETTING_SHOW_NOTES])
+        m_focus_seq_a.push_back({ w_notes_text, w_notes_text->GetId() });
+
+    wxString result;
+    for (size_t i = 0; i < m_focus_seq_a.size(); ++i){
+        if (i > 0)
+            result += ", ";
+        result += wxString::Format("%d", m_focus_seq_a[i].id);
+    }
+    wxLogDebug("Focusvector: %s", result);
+}
+
+wxWindow* mmTrxDialogBase::getNextOrPrevCtrlFromFocusSeq(int id, bool prev)
+{
+    wxWindow* n_ctrl = nullptr;
+    auto it = std::find_if( m_focus_seq_a.begin(),
+                            m_focus_seq_a.end(),
+                            [id](const WindowInfo& w) { return w.id == id; });
+    if (it != m_focus_seq_a.end()) {
+        if (prev) {
+            if (it != m_focus_seq_a.begin())
+                n_ctrl = (--it)->window;
+        }
+        else {
+            if (++it != m_focus_seq_a.end())
+                n_ctrl = (it)->window;
+        }
+    }
+    return n_ctrl;
 }
 
 

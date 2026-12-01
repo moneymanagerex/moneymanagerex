@@ -58,10 +58,6 @@ mmDatePicker::mmDatePicker(
 
 mmDatePicker::~mmDatePicker()
 {
-    /*if (w_weekday_text)    // necessary
-        delete w_weekday_text;
-    if (w_spin_btn)
-        delete w_spin_btn;*/
 }
 
 // -- override
@@ -197,6 +193,7 @@ wxSpinButton* mmDatePicker::getSpinButton()
     );
     w_spin_btn->Bind(wxEVT_SPIN, &mmDatePicker::onDateSpin, this);
     w_spin_btn->SetRange(-32768, 32768);
+    w_spin_btn->SetCanFocus(false);  // Remove from tab sequence
 
     return w_spin_btn;
 }
@@ -222,7 +219,7 @@ void mmDatePicker::onDateChanged(wxDateEvent& event)
     event.Skip();
 }
 
-void mmDatePicker::onDateSpin(wxSpinEvent&)
+void mmDatePicker::onDateSpin(wxSpinEvent& WXUNUSED(event))
 {
     if (!w_spin_btn)
         return;

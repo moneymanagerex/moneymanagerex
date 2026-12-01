@@ -133,8 +133,8 @@ void mmEditSplitOther::OnCancel(wxCommandEvent& /*event*/)
     EndModal(wxID_OK);
 }
 
-// SplitDialog
 // ------------------------------------------------------------------------------------------
+// SplitDialog
 
 #define STATIC_SPLIT_NUM 6
 
@@ -456,6 +456,8 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
 
 void SplitDialog::OnFocusChange(wxChildFocusEvent& event)
 {
+    wxLogDebug("SplitDialog::OnFocusChange");
+
     wxWindow* w = this->FindFocus();
     if (w && (w->GetId() >= mmID_MAX))
         m_row_num = w->GetId() - mmID_MAX;
@@ -502,6 +504,16 @@ void SplitDialog::OnOtherButton(wxCommandEvent& event)
 
 void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
 {
+    // on Tab jump to next/prev Control:
+    if (event.GetKeyCode() == WXK_TAB && !event.AltDown()) {
+        wxWindow* w = static_cast<wxWindow*>(event.GetEventObject());
+        wxWindow* nextCtrl = event.ShiftDown() ? w->GetPrevSibling() : w->GetNextSibling();
+        if (nextCtrl) {
+            nextCtrl->SetFocus();
+            return;
+        }
+    }
+
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrls to redraw the drop buttons with the correct images.
     if (event.AltDown() && !altRefreshDone) {

@@ -84,7 +84,7 @@ SchedDialog::SchedDialog(
             wxArrayInt64 split_tag_id_a;
             for (const auto& gl_d : SchedSplitModel::instance().find_id_gl_a(qp_d.m_id))
                 split_tag_id_a.push_back(gl_d.m_tag_id);
-            w_dialogBase->m_split_a.push_back({
+            w_dialogBase->GetSplitArray()->push_back({
                 qp_d.m_category_id, qp_d.m_amount, qp_d.m_notes, split_tag_id_a
             });
         }
@@ -129,7 +129,7 @@ SchedDialog::SchedDialog(
         ? w_fv_dialog->GetMinWidth()
         : 0;
     wxSize size = wxSize(
-        GetMinWidth() + w_dialogBase->getMinSize() + custom_fields_width,
+        GetMinWidth() + w_dialogBase->GetMinSize() + custom_fields_width,
         GetSize().GetHeight()
     );
     if (size.GetWidth() > GetSize().GetWidth())
@@ -172,7 +172,7 @@ bool SchedDialog::create(
     createControls();
 
     // generate date change events for set weekday name
-    wxDateEvent dateEventPaid(w_dialogBase->w_date_picker, w_dialogBase->w_date_picker->GetValue(), wxEVT_DATE_CHANGED);
+    wxDateEvent dateEventPaid(w_dialogBase->GetDateCtrl(), w_dialogBase->GetDate(), wxEVT_DATE_CHANGED);
     GetEventHandler()->ProcessEvent(dateEventPaid);
     wxDateEvent dateEventDue(w_due_date, w_due_date->GetValue(), wxEVT_DATE_CHANGED);
     GetEventHandler()->ProcessEvent(dateEventDue);
@@ -195,9 +195,12 @@ void SchedDialog::createControls()
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
-    box_sizer2->Add(w_dialogBase->createControls(&m_sched_d), g_flagsExpand);
+    box_sizer2->Add(w_dialogBase->CreateControls(&m_sched_d), g_flagsExpand);
 
-    // Lower Button area:
+    // Custom fields -----------------------------------
+    w_fv_dialog->FillCustomFields(box_sizer3);
+
+    // Button area: ------------------------------------
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
     wxStdDialogButtonSizer* buttons_sizer = new wxStdDialogButtonSizer;
     buttons_panel->SetSizer(buttons_sizer);
@@ -229,6 +232,7 @@ void SchedDialog::createControls()
         ID_DIALOG_BD_SETTINGS,
         mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
     );
+    button_settings->SetCanFocus(false); // Exclude from Tab sequence
 
     wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
     box_sizer4->AddStretchSpacer(1);
@@ -237,17 +241,15 @@ void SchedDialog::createControls()
     box_sizer4->Add(button_settings, 0 , wxALIGN_CENTER_VERTICAL);
     box_sizer4->AddSpacer(15);
     box_sizer->Add(box_sizer4, wxSizerFlags().Expand().Border(wxALL, 5));
+    mmThemeAutoColour(buttons_panel, true);
 
-
-    // Custom fields -----------------------------------
-    w_fv_dialog->FillCustomFields(box_sizer3);
+    //---------------------------------------------------------
     if (w_fv_dialog->GetActiveCustomFieldsCount() > 0
             || SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false)) {
         wxCommandEvent evt(wxEVT_BUTTON, ID_BTN_CUSTOMFIELDS);
         onMoreFields(evt);
     }
 
-    mmThemeAutoColour(buttons_panel, true);
     this->SetSizer(box_sizer);
     this->Fit();
 
@@ -367,7 +369,7 @@ wxSizer* SchedDialog::createScheduleDetails(wxWindow* parent)
 
 void SchedDialog::dataToControls()
 {
-    w_dialogBase->dataToControls(m_mode);
+    w_dialogBase->DataToControls(m_mode);
 
     if (!is_new()) {
         w_due_date->setValue(m_sched_d.m_due_date.dateTime());
@@ -394,12 +396,12 @@ void SchedDialog::dataToControls()
         setRepeatDetails();
     }
 
-    if (!w_dialogBase->getSplits()->empty())
-        m_sched_d.m_amount = TrxSplitModel::instance().get_total(*w_dialogBase->getSplits());
+    if (!w_dialogBase->GetSplits()->empty())
+        m_sched_d.m_amount = TrxSplitModel::instance().get_total(*w_dialogBase->GetSplits());
 
-    w_dialogBase->setTags(m_tag_id_a);
+    w_dialogBase->SetTags(m_tag_id_a);
 
-    w_dialogBase->setControlState();
+    w_dialogBase->SetControlState();
 
     // set focus & Header
     if (!is_enter()) {
@@ -409,13 +411,12 @@ void SchedDialog::dataToControls()
             setDialogHeader(_t("Duplicate Scheduled Transaction"));
         else
             setDialogHeader(_t("Edit Scheduled Transaction"));
-        w_dialogBase->w_amount_text->SetFocus();
+        w_dialogBase->SetFocusOnAmount();
     }
     else {
         setDialogHeader(_t("Enter Scheduled Transaction"));
 
         w_due_date->Enable(false);
-        //w_dialogBase->w_type_choice->Disable();
         w_freq_choice->Disable();
         w_mode_automated_cb->Disable();
         w_mode_suggested_cb->Disable();
@@ -462,9 +463,9 @@ void SchedDialog::setDialogParameters(int64 trx_id)
 
     m_is_transfer = m_sched_d.is_transfer();
 
-    w_dialogBase->dataToControls(m_mode);   // m_sched_d is already set as base ptr!
+    w_dialogBase->DataToControls(m_mode);   // m_sched_d is already set as base ptr!
 
-    w_dialogBase->m_split_a.clear();
+    w_dialogBase->GetSplitArray()->clear();
     for (auto& tp_d : trx_dx.m_tp_a) {
         Split split_d;
         split_d.m_category_id = tp_d.m_category_id;
@@ -476,16 +477,16 @@ void SchedDialog::setDialogParameters(int64 trx_id)
         ) {
             split_d.m_tag_id_a.push_back(gl_d.m_tag_id);
         }
-        w_dialogBase->m_split_a.push_back(split_d);
+        w_dialogBase->GetSplitArray()->push_back(split_d);
     }
 
     // copy tags
     if (!trx_dx.TAGNAMES.IsEmpty()) {
-        w_dialogBase->setTagText(trx_dx.TAGNAMES);
+        w_dialogBase->SetTagText(trx_dx.TAGNAMES);
     }
     // TODO: copy custom fields
 
-    w_dialogBase->setControlState();
+    w_dialogBase->SetControlState();
 }
 
 RepeatFreq SchedDialog::getRepeatFreq()
@@ -566,7 +567,7 @@ void SchedDialog::onOk(wxCommandEvent& WXUNUSED(event))
         return;
 
     // Ideally 'paid date' should be on or before the 'due date'
-    if (w_dialogBase->getDate().GetDateOnly() > w_due_date->GetValue()) {
+    if (w_dialogBase->GetDate().GetDateOnly() > w_due_date->GetValue()) {
         if (wxMessageBox(
             _t("The payment date is after the due date. Is this intended?"),
             _t("Looks like a late payment"),
@@ -638,10 +639,10 @@ void SchedDialog::onOk(wxCommandEvent& WXUNUSED(event))
         SchedModel::instance().save_data_n(sched_d);
         m_sched_id = sched_d.m_id;
 
-        w_dialogBase->saveSplitData(m_sched_id, true);
+        w_dialogBase->SaveSplitData(m_sched_id, true);
 
         // Save base transaction tags
-         w_dialogBase->saveTagData(SchedModel::s_ref_type, m_sched_id);
+         w_dialogBase->SaveTagData(SchedModel::s_ref_type, m_sched_id);
 
         // Custom Data
         w_fv_dialog->SaveCustomValues(SchedModel::s_ref_type, m_sched_id);
@@ -679,10 +680,10 @@ void SchedDialog::onOk(wxCommandEvent& WXUNUSED(event))
         int64 new_trx_id = new_trx_d.m_id;
 
 
-        w_dialogBase->saveSplitData(new_trx_id);
+        w_dialogBase->SaveSplitData(new_trx_id);
 
         // Save base transaction tags
-        w_dialogBase->saveTagData(TrxModel::s_ref_type, new_trx_id);
+        w_dialogBase->SaveTagData(TrxModel::s_ref_type, new_trx_id);
 
         // Custom Data
         w_fv_dialog->SaveCustomValues(TrxModel::s_ref_type, new_trx_id);
@@ -751,9 +752,9 @@ void SchedDialog::onsetPrevOrNextRepeatDate(wxCommandEvent& event)
         }
     }
 
-    mmDate date_paid = mmDate(w_dialogBase->getDate());
+    mmDate date_paid = mmDate(w_dialogBase->GetDate());
     mmDate date_due  = mmDate(w_due_date->GetValue());
-    w_dialogBase->setDate(repeat.next_date(date_paid, goPrev).dateTime());
+    w_dialogBase->SetDate(repeat.next_date(date_paid, goPrev).dateTime());
     w_due_date->setValue( repeat.next_date(date_due,  goPrev).dateTime());
 }
 
@@ -792,5 +793,5 @@ void SchedDialog::onMoreFields(wxCommandEvent& WXUNUSED(event))
 
 void SchedDialog::onSettings(wxCommandEvent& WXUNUSED(event))
 {
-    w_dialogBase->showSettings();
+    w_dialogBase->ShowSettings();
 }

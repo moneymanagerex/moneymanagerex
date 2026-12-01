@@ -46,10 +46,6 @@
 #include "model/SettingModel.h"
 #include "model/TagModel.h"
 
-#include "AttachmentDialog.h"
-#include "FieldValueDialog.h"
-#include "SplitDialog.h"
-
 #include "pref/ViewPref.h"
 
 #include "import_export/webapp.h"
@@ -99,7 +95,7 @@ TrxDialog::TrxDialog(
                 TagLinkCol::WHERE_REFID(OP_EQ, tp_d.m_id))
             )
                 tag_id_a.push_back(gl_d.m_tag_id);
-            w_dialogBase->m_split_a.push_back({
+            w_dialogBase->GetSplitArray()->push_back({
                 tp_d.m_category_id, tp_d.m_amount, tp_d.m_notes, tag_id_a
             });
         }
@@ -148,7 +144,7 @@ TrxDialog::TrxDialog(
         ? w_fv_dialog->GetMinWidth()
         : 0;
     wxSize size = wxSize(
-        GetMinWidth() + w_dialogBase->getMinSize() + custom_fields_width,
+        GetMinWidth() + w_dialogBase->GetMinSize() + custom_fields_width,
         GetSize().GetHeight()
     );
     if (size.GetWidth() > GetSize().GetWidth())
@@ -204,7 +200,7 @@ bool TrxDialog::create(
 
 
 #ifdef __WXGTK__ // Workaround for bug http://trac.wxwidgets.org/ticket/11630
-   w_dialogBase->w_date_picker->Connect(
+   w_dialogBase->GetDateCtrl()->Connect(
         mmTrxDialogBase::ID_DIALOG_TRANS_BUTTONDATE, wxEVT_KILL_FOCUS,
         wxFocusEventHandler(TrxDialog::onDpcKillFocus),
         nullptr, this
@@ -226,9 +222,12 @@ void TrxDialog::createControls()
     box_sizer1->Add(box_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
     box_sizer1->Add(box_sizer3, wxSizerFlags(g_flagsV).Expand().Border(0));
 
-    box_sizer2->Add(w_dialogBase->createControls(&m_journal_d), g_flagsExpand);
+    box_sizer2->Add(w_dialogBase->CreateControls(&m_journal_d), g_flagsExpand);
 
-    // Lower Button area:
+    // Custom fields -----------------------------------
+    w_fv_dialog->FillCustomFields(box_sizer3);
+
+    // Button area: ------------------------------------
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
     wxStdDialogButtonSizer* buttons_sizer = new wxStdDialogButtonSizer;
     buttons_panel->SetSizer(buttons_sizer);
@@ -271,6 +270,7 @@ void TrxDialog::createControls()
         ID_DIALOG_TRANS_SETTINGS,
         mmImage::bitmapBundle(mmImage::png::OPTIONS, mmImage::bitmapButtonSize)
     );
+    button_settings->SetCanFocus(false); // Exclude from Tab sequence
 
     wxBoxSizer* box_sizer4 = new wxBoxSizer(wxHORIZONTAL);
     box_sizer4->AddStretchSpacer(1);
@@ -279,17 +279,14 @@ void TrxDialog::createControls()
     box_sizer4->Add(button_settings, 0 , wxALIGN_CENTER_VERTICAL);
     box_sizer4->AddSpacer(15);
     box_sizer->Add(box_sizer4, wxSizerFlags().Expand().Border(wxALL, 5));
+    mmThemeAutoColour(buttons_panel, true);
 
-
-    // Custom fields -----------------------------------
-    w_fv_dialog->FillCustomFields(box_sizer3);
+    // ---------------------------------------------------------
     if (w_fv_dialog->GetActiveCustomFieldsCount() > 0
-            || SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false)) {
+        || SettingModel::instance().getBool("TRANSACTION_DLG_EXTEND_CUSTOM_FIELDS", false)) {
         wxCommandEvent evt(wxEVT_BUTTON, ID_DIALOG_TRANS_CUSTOMFIELDS);
         onMoreFields(evt);
     }
-
-    mmThemeAutoColour(buttons_panel, true);
     this->SetSizer(box_sizer);
     this->Fit();
 
@@ -310,7 +307,7 @@ void TrxDialog::createControls()
 
 void TrxDialog::dataToControls()
 {
-    w_dialogBase->dataToControls(m_mode);
+    w_dialogBase->DataToControls(m_mode);
 
     // Tags:
     wxArrayInt64 tag_id_a;
@@ -320,12 +317,12 @@ void TrxDialog::dataToControls()
     )) {
         tag_id_a.push_back(gl_d.m_tag_id);
     }
-    w_dialogBase->setTags(tag_id_a);
+    w_dialogBase->SetTags(tag_id_a);
 
-    w_dialogBase->setControlState();
+    w_dialogBase->SetControlState();
 
     if (m_journal_d.is_deleted()) {
-        w_dialogBase->disableAll();
+        w_dialogBase->DisableAll();
         //w_save_btn->Hide();
     }
 }
@@ -367,7 +364,7 @@ void TrxDialog::onOk(wxCommandEvent& event)
     TrxModel::copy_from_trx(trx_n, m_journal_d);
     TrxModel::instance().unsafe_save_trx_n(trx_n);
 
-    w_dialogBase->saveSplitData(trx_n->m_id);
+    w_dialogBase->SaveSplitData(trx_n->m_id);
 
     if (!is_edit()) {
         mmAttachment::relocate_ref_all(
@@ -379,11 +376,11 @@ void TrxDialog::onOk(wxCommandEvent& event)
     w_fv_dialog->SaveCustomValues(TrxModel::s_ref_type, trx_n->m_id);
 
     // Save base transaction tags
-    w_dialogBase->saveTagData(TrxModel::s_ref_type.key_n(), trx_n->m_id);
+    w_dialogBase->SaveTagData(TrxModel::s_ref_type.key_n(), trx_n->m_id);
 
     if (event.GetId() == ID_BTN_OK_NEW) {
         // store date for next invocation
-        TrxDialog::s_previousDate = w_dialogBase->w_date_picker->GetValue();
+        TrxDialog::s_previousDate = w_dialogBase->GetDate();
     }
     else {
         TrxDialog::s_previousDate = wxDateTime();
@@ -432,7 +429,7 @@ void TrxDialog::onMoreFields(wxCommandEvent& WXUNUSED(event))
 
 void TrxDialog::onSettings(wxCommandEvent& WXUNUSED(event))
 {
-    w_dialogBase->showSettings();
+    w_dialogBase->ShowSettings();
 }
 
 void TrxDialog::onCancel(wxCommandEvent& WXUNUSED(event))
@@ -470,7 +467,7 @@ void TrxDialog::onDpcKillFocus(wxFocusEvent& event)
     if (wxGetKeyState(WXK_TAB) && wxGetKeyState(WXK_SHIFT))
         w_cancel_btn->SetFocus();
     else if (wxGetKeyState(WXK_TAB))
-       w_dialogBase->w_status_choice->SetFocus();
+       w_dialogBase->SetFocusOnStatusChoice();
     else if (wxGetKeyState(WXK_UP)) {
         wxCommandEvent evt(wxEVT_SPIN, wxID_ANY);
         evt.SetInt(1);
