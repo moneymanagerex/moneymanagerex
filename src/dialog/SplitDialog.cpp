@@ -2,6 +2,7 @@
 Copyright (C) 2006-2012 Madhan Kanagavel
 Copyright (C) 2013 - 2016, 2020 - 2022 Nikolay Akimov
 Copyright (C) 2022,2025 Mark Whalley (mark@ipx.co.uk)
+Copyright (C) 2026 Klaus Wich
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -22,12 +23,10 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "util/mmPath.h"
 #include "util/mmImage.h"
 #include "util/_util.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/AccountModel.h"
 #include "model/CategoryModel.h"
 
-#include "manager/CategoryManager.h"
 #include "SplitDialog.h"
 
 #include <wx/statline.h>
@@ -108,7 +107,7 @@ void mmEditSplitOther::CreateControls()
     // Buttons
     wxBoxSizer* bSizer3 = new wxBoxSizer(wxHORIZONTAL);
     bSizer1->Add(bSizer3, wxSizerFlags(g_flagsV).Center());
-    wxButton* itemButtonOK = new wxButton(this, wxID_OK, _t("&OK "));
+    wxButton* itemButtonOK = new wxButton(this, wxID_OK, _t("&Save"));
     wxButton* itemButtonCancel = new wxButton(this, wxID_CANCEL, wxGetTranslation(g_CancelLabel));
     bSizer3->Add(itemButtonOK, g_flagsH);
     bSizer3->Add(itemButtonCancel, g_flagsH);
@@ -134,8 +133,8 @@ void mmEditSplitOther::OnCancel(wxCommandEvent& /*event*/)
     EndModal(wxID_OK);
 }
 
-// SplitDialog
 // ------------------------------------------------------------------------------------------
+// SplitDialog
 
 #define STATIC_SPLIT_NUM 6
 
@@ -277,13 +276,12 @@ void SplitDialog::CreateControls()
     buttons_sizer->Add(mainButtonSizer);
 
     if (!m_is_view_only) {
-        wxButton* itemButtonOK_ = new wxButton(buttons_panel, wxID_OK, _t("&OK "));
+        wxButton* itemButtonOK_ = new wxButton(buttons_panel, wxID_OK, _t("&Save"));
         bottomRowButtonSizer->Add(itemButtonOK_, g_flagsH);
     }
 
     wxButton* itemButtonCancel = new wxButton(buttons_panel, wxID_CANCEL, m_is_view_only ? _t("&Close") : wxGetTranslation(g_CancelLabel));
     bottomRowButtonSizer->Add(itemButtonCancel, g_flagsH);
-    //itemButtonOK_->Enable(!m_is_view_only);
 
     SetEvtHandlerEnabled(true);
 
@@ -347,7 +345,8 @@ void SplitDialog::createNewRow(const bool enabled)
     ncbc->Bind(wxEVT_CHAR_HOOK, &SplitDialog::OnCharHookCategory, this);
     ncbc->SetMinSize(wxSize(250,-1));
 
-    mmTextCtrl* nval = new mmTextCtrl(slider_, mmID_MAX + row, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator(), m_currency_n);
+    mmTextCtrl* nval = new mmTextCtrl(slider_, mmID_MAX + row, "", wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, m_currency_n);
+    nval->SetPrevTabCtrl(ncbc);
     nval->Bind(wxEVT_COMMAND_TEXT_ENTER, &SplitDialog::OnTextEntered, this, mmID_MAX + row);
     nval->SetMinSize(wxSize(100,-1));
 
@@ -503,36 +502,19 @@ void SplitDialog::OnOtherButton(wxCommandEvent& event)
 
 void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto cbc = static_cast<mmComboBoxCategory*>(event.GetEventObject());
-        if (cbc) {
-            auto category = cbc->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                DoWindowsFreezeThaw(this);
-                if (dlg.getRefreshRequested()) {
-                    for (int i=0; i<static_cast<int>(m_splits_widgets.size()); i++) {
-                        auto cbcUpdate = m_splits_widgets.at(i).category;
-                        if (cbc != cbcUpdate) {
-                            category = CategoryModel::instance().get_id_fullname(cbcUpdate->mmGetCategoryId());
-                            cbcUpdate->mmDoReInitialize();
-                            cbcUpdate->ChangeValue(category);
-                        }
-                    }
-                }
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                if (dlg.getRefreshRequested())
-                    cbc->mmDoReInitialize();
-                cbc->ChangeValue(category);
-                DoWindowsFreezeThaw(this);
-            }
+    // on Tab jump to next/prev Control:
+    if (event.GetKeyCode() == WXK_TAB && !event.AltDown()) {
+        wxWindow* w = static_cast<wxWindow*>(event.GetEventObject());
+        wxWindow* nextCtrl = event.ShiftDown() ? w->GetPrevSibling() : w->GetNextSibling();
+        if (nextCtrl) {
+            nextCtrl->SetFocus();
+            return;
         }
     }
 
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrls to redraw the drop buttons with the correct images.
-    else if (event.AltDown() && !altRefreshDone) {
+    if (event.AltDown() && !altRefreshDone) {
         for (int row = 0; row < static_cast<int>(m_splits_widgets.size()); row++)
             m_splits_widgets.at(row).tags->Refresh();
         altRefreshDone = true;

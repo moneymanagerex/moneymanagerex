@@ -2,7 +2,7 @@
  Copyright (C) 2006 Madhan Kanagavel
  Copyright (C) 2015, 2016, 2020, 2022 Nikolay Akimov
  Copyright (C) 2022 Mark Whalleuy (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025,2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -39,6 +39,7 @@ protected:
     int OnCompareItems(const wxTreeItemId& item1, const wxTreeItemId& item2);
 };
 
+//----------------------------------------------------------------
 class mmTreeItemCateg : public wxTreeItemData
 {
 public:
@@ -51,6 +52,7 @@ private:
     CategoryData categData_;
 };
 
+//----------------------------------------------------------------
 class CategoryManager : public wxDialog
 {
     wxDECLARE_DYNAMIC_CLASS(CategoryManager);
@@ -61,7 +63,8 @@ public:
     CategoryManager();
     CategoryManager(wxWindow* parent
         , bool bIsSelection
-        , int64 category_id);
+        , int64 category_id
+        , wxString searchTxt = wxEmptyString);
 
     bool Create(wxWindow* parent
         , wxWindowID id = wxID_ANY
@@ -147,4 +150,3 @@ private:
 
 inline int64 CategoryManager::getCategId() const { return m_categ_id; }
 inline bool CategoryManager::getRefreshRequested() const { return m_refresh_requested; }
-

@@ -2,7 +2,7 @@
  Copyright (C) 2006 Madhan Kanagavel
  Copyright (C) 2015, 2016, 2020, 2022 Nikolay Akimov
  Copyright (C) 2021, 2022 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -73,6 +73,7 @@ int mmCategDialogTreeCtrl::OnCompareItems(const wxTreeItemId& item1, const wxTre
     return CaseInsensitiveLocaleCmp(GetItemText(item1).Lower(),GetItemText(item2).Lower());
 }
 
+//----------------------------------------------------------------
 CategoryManager::~CategoryManager()
 {
     InfoModel::instance().saveSize("CATEGORIES_DIALOG_SIZE", GetSize());
@@ -91,7 +92,8 @@ CategoryManager::CategoryManager()
 CategoryManager::CategoryManager(
     wxWindow* parent,
     bool bIsSelection,
-    int64 cat_id
+    int64 cat_id,
+    wxString searchTxt
 ) {
     // Initialize fields in constructor
     m_categ_id = cat_id;
@@ -108,6 +110,9 @@ CategoryManager::CategoryManager(
         wxAcceleratorEntry(wxACCEL_NORMAL, WXK_INSERT, wxID_ADD),
         wxAcceleratorEntry(wxACCEL_NORMAL, WXK_DELETE, wxID_DELETE)
     };
+
+    if (cat_id == -1)
+        m_maskTextCtrl->SetValue(searchTxt);
 
     wxAcceleratorTable tab(sizeof(entries) / sizeof(*entries), entries);
     SetAcceleratorTable(tab);

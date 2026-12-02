@@ -28,7 +28,6 @@
 #include "base/mmMath.h"
 #include "util/mmPath.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/mmSingleChoice.h"
 #include "util/_util.h"
 #include "util/_simple.h"
@@ -203,7 +202,7 @@ void CurrencyManager::createControls()
     );
     w_groupSep = new wxChoice(this, ID_DIALOG_CURRENCY);
     itemFlexGridSizer3->Add(w_groupSep, g_flagsExpand);
-    w_groupSep->Append(_t("None"), new wxStringClientData(""));    
+    w_groupSep->Append(_t("None"), new wxStringClientData(""));
     w_groupSep->Append(_t("Dot") + " (.)", new wxStringClientData("."));
     w_groupSep->Append(_t("Comma") + " (,)", new wxStringClientData(","));
     // Note: do not use single quote ('), it creates problems with html forms
@@ -230,8 +229,7 @@ void CurrencyManager::createControls()
     w_baseConvRate = new mmTextCtrl(this, ID_DIALOG_CURRENCY_RATE,
         "",
         wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     w_baseConvRate->Connect(
         ID_DIALOG_CURRENCY_RATE, wxEVT_COMMAND_TEXT_ENTER,
@@ -311,8 +309,8 @@ void CurrencyManager::fillControls()
         i = 0;
     w_groupSep->SetSelection(i);
     m_scale = log10(m_currency_n->m_scale.GetValue());
-    w_decimalSep->Enable(!m_locale_used && m_scale > 0); 
-    w_groupSep->Enable(!m_locale_used); 
+    w_decimalSep->Enable(!m_locale_used && m_scale > 0);
+    w_groupSep->Enable(!m_locale_used);
     const wxString& scale_value = wxString::Format("%i", m_scale);
     w_scale->ChangeValue(scale_value);
     w_code->ChangeValue(m_currency_n->m_symbol);
@@ -388,7 +386,7 @@ void CurrencyManager::onDataChanged(wxCommandEvent& WXUNUSED(event))
             _t("Grouping character shall not be the same as the decimal character")
         );
 
-    w_decimalSep->Enable(!m_locale_used && scale > 0); 
+    w_decimalSep->Enable(!m_locale_used && scale > 0);
 
     if (w_prefix->GetValue()) {
         m_currency_n->m_prefix_symbol = w_symbol->GetValue();
@@ -396,8 +394,8 @@ void CurrencyManager::onDataChanged(wxCommandEvent& WXUNUSED(event))
     }
     else {
         m_currency_n->m_prefix_symbol = "";
-        m_currency_n->m_suffix_symbol = w_symbol->GetValue();  
-    } 
+        m_currency_n->m_suffix_symbol = w_symbol->GetValue();
+    }
     m_currency_n->m_decimal_point = decimal;
     m_currency_n->m_group_separator = grouping;
     m_currency_n->m_scale = mmMath::pow10(scale);

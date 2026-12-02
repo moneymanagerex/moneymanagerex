@@ -28,7 +28,18 @@ html {
 a:hover, a:focus { text-decoration: underline dotted; }
 a:focus { outline: thin dotted; }
 
-dt { margin-top: 0.5ex; }
+dt {
+    margin-top: 0.5ex;
+    color: darkblue;
+    font-weight: bold;
+}
+
+dt.l2 {
+    margin-top: 0.5ex;
+    color: blue;
+    font-weight: bolder;
+}
+
 dt::after { content: ":"; }
 
 h2, h3 {
@@ -67,6 +78,13 @@ th, td { padding: 3px 10px; }
     border-color: grey;
     border-style: solid;
     border-width: thin;
+}
+
+figcaption {
+  font-weight: bold;
+  font-size: small;
+  color: darkblue;
+  margin-bottom: 20px;
 }
 
 /* Print format */

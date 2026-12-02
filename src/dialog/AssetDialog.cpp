@@ -30,7 +30,6 @@
 #include "util/_util.h"
 #include "util/_simple.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 
 #include "AccountDialog.h"
 #include "AttachmentDialog.h"
@@ -177,8 +176,7 @@ void AssetDialog::createControls()
 
     w_value_text = new mmTextCtrl(
         asset_details_panel, IDC_VALUE, wxGetEmptyString(),
-        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER
     );
     mmToolTip(w_value_text, _t("Enter the current value of the asset"));
     itemFlexGridSizer6->Add(w_value_text, g_flagsExpand);
@@ -189,8 +187,7 @@ void AssetDialog::createControls()
 
     m_current_value_text = new mmTextCtrl(
         asset_details_panel, IDC_CURR_VAL, wxGetEmptyString(),
-        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER
     );
     m_current_value_text->Enable(false);
     mmToolTip(m_current_value_text, _t("The current value of the asset"));
@@ -237,8 +234,7 @@ void AssetDialog::createControls()
     itemFlexGridSizer6->Add(w_rate_label, g_flagsH);
     w_rate_text = new mmTextCtrl(
         asset_details_panel, IDC_RATE, wxGetEmptyString(),
-        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxDefaultPosition, wxSize(150,-1), wxALIGN_RIGHT|wxTE_PROCESS_ENTER
     );
     w_rate_text->SetAltPrecision(3);
     mmToolTip(w_rate_text,
