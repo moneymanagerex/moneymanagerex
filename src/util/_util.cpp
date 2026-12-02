@@ -53,6 +53,10 @@
 #include "model/PrefModel.h"
 #include "model/SettingModel.h"
 
+#if !defined(__WXOSX__) && !defined(__WXGTK__)
+#include "base/mmPlatform.h"
+#endif
+
 #ifdef __WXMSW__
 #pragma comment(lib, "dwmapi.lib")
 #include <dwmapi.h>
@@ -86,8 +90,7 @@ bool isDark(wxColour c)
 
 void mmThemeAutoColour([[maybe_unused]] wxWindow* object, [[maybe_unused]] bool recursive)
 {
-#ifndef __WXOSX__
-#ifndef __WXGTK__
+#if !defined(__WXOSX__) && !defined(__WXGTK__)
     bool darkMode = mmPlatform::isDarkMode();
     size_t type = typeid(*object).hash_code();
     wxString bg, fg;
@@ -148,7 +151,6 @@ void mmThemeAutoColour([[maybe_unused]] wxWindow* object, [[maybe_unused]] bool 
             mmThemeAutoColour(child, recursive);
 
     enableMSWDarkMode(object, darkMode);
-#endif
 #endif
 }
 
