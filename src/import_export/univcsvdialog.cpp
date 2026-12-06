@@ -2854,8 +2854,11 @@ void mmUnivCSVDialog::parseToken(int index, const wxString& orig_token, tran_hol
         }
         break;
 
-    case UNIV_CSV_AMOUNT:
+    case UNIV_CSV_AMOUNT: {
+        const bool parenthesesNegative = token.StartsWith("(") && token.EndsWith(")");
         mmTrimAmount(token, decimal_, ".").ToCDouble(&amount);
+        if (parenthesesNegative)
+            amount = -fabs(amount);
 
         if (find_if(csvFieldOrder_.begin(), csvFieldOrder_.end(),
             [](const std::pair<int, int>& element) {
@@ -2869,6 +2872,7 @@ void mmUnivCSVDialog::parseToken(int index, const wxString& orig_token, tran_hol
 
         holder.Amount = fabs(amount);
         break;
+    }
 
     case UNIV_CSV_CATEGORY: {
         // Convert to standard delimiter for consistency
