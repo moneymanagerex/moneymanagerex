@@ -42,8 +42,16 @@ public:
         ICON_DOWNARROW
     };
 
+
 private:
     wxDECLARE_EVENT_TABLE();
+
+    enum
+    {
+        MENU_TREEPOPUP_WITHDRAWAL = wxID_HIGHEST + 200,
+        MENU_TREEPOPUP_DEPOSIT,
+        MENU_TREEPOPUP_TRANSFER,
+    };
 
 private:
     SchedModel::DataExtA m_sched_xa;
@@ -64,7 +72,7 @@ public:
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         long style = wxTAB_TRAVERSAL | wxNO_BORDER,
-        const wxString& name = "SchedPanel" 
+        const wxString& name = "SchedPanel"
     );
     ~SchedPanel();
 
@@ -93,7 +101,7 @@ private:
     void updateBottomPanelData(int selIndex);
     void enableEditDeleteButtons(bool en);
 
-    void onNewBDSeries(wxCommandEvent& event) { w_list->onNewBDSeries(event); }
+    void onNewBDSeries(wxCommandEvent& event);
     void onEditBDSeries(wxCommandEvent& event) { w_list->onEditBDSeries(event); }
     void onDuplicateBDSeries(wxCommandEvent& event) { w_list->onDuplicateBDSeries(event); }
     void onDeleteBDSeries(wxCommandEvent& event) { w_list->onDeleteBDSeries(event); }
@@ -107,4 +115,5 @@ private:
         w_list->SetFocus();
     }
     void onFilterTransactions(wxCommandEvent& WXUNUSED(event));
+    void onNewTrx(wxCommandEvent& event);
 };

@@ -53,7 +53,6 @@ public:
     // utility functions
     void OnTextUpdated(wxCommandEvent&);
     void OnFocusChange(wxChildFocusEvent& event);
-    void OnComboKey(wxKeyEvent& event);
     void OnCancel(wxCommandEvent& event);
     void OnOk(wxCommandEvent& event);
 
@@ -73,4 +72,3 @@ private:
 };
 
 inline int MergeCategoryDialog::updatedCategoriesCount() const { return m_changedRecords; }
-

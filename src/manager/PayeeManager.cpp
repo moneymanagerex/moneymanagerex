@@ -36,7 +36,6 @@
 wxIMPLEMENT_DYNAMIC_CLASS(PayeeManager, wxDialog);
 
 wxBEGIN_EVENT_TABLE(PayeeManager, wxDialog)
-    EVT_CHAR_HOOK(PayeeManager::OnComboKey)
     EVT_BUTTON(wxID_CANCEL, PayeeManager::OnCancel)
     EVT_BUTTON(wxID_OK,     PayeeManager::OnOk)
     EVT_BUTTON(wxID_UP,     PayeeManager::OnMoveUp)
@@ -372,23 +371,6 @@ void PayeeManager::OnMoveDown(wxCommandEvent& /*event*/)
     }
 }
 
-void PayeeManager::OnComboKey(wxKeyEvent& event)
-{
-    if ((event.GetKeyCode() == WXK_RETURN) && (event.GetId() == mmID_CATEGORY)) {
-        auto category = m_category->GetValue();
-        if (category.empty()) {
-            CategoryManager dlg(this, true, -1);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                m_category->mmDoReInitialize();
-            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-            m_category->ChangeValue(category);
-            return;
-        }
-    }
-    event.Skip();
-}
-
 void PayeeManager::OnPatternTableChanged(wxGridEvent& event)
 {
     int row = event.GetRow();
@@ -488,32 +470,32 @@ mmPayeeDialog::~mmPayeeDialog()
 
 int64 mmPayeeDialog::getPayeeId() const
 {
-    long sel = payeeListBox_->GetFirstSelected();
+    long sel = w_payeeListBox->GetFirstSelected();
     return sel > -1
-        ? (reinterpret_cast<RowData*>(payeeListBox_->GetItemData(sel)))->payeeId
+        ? (reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(sel)))->payeeId
         : -1;
 }
 
 void mmPayeeDialog::FindSelectedPayees()
 {
     m_selectedItems.clear();
-    long idx = payeeListBox_->GetFirstSelected();
+    long idx = w_payeeListBox->GetFirstSelected();
     while (idx != -1) {
-        RowData* entry = reinterpret_cast<RowData*>(payeeListBox_->GetItemData(idx));
+        RowData* entry = reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(idx));
         entry->tidx = idx;
         m_selectedItems.push_back(entry);
-        idx = payeeListBox_->GetNextSelected(idx);
+        idx = w_payeeListBox->GetNextSelected(idx);
     }
 }
 
 std::list<int64> mmPayeeDialog::getSelectedPayees()
 {
     std::list<int64> itemsSelected;
-    long idx = payeeListBox_->GetFirstSelected();
+    long idx = w_payeeListBox->GetFirstSelected();
     while (idx != -1) {
-        RowData* row = reinterpret_cast<RowData*>(payeeListBox_->GetItemData(idx));
+        RowData* row = reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(idx));
         itemsSelected.push_back(row->payeeId);
-        idx = payeeListBox_->GetNextSelected(idx);
+        idx = w_payeeListBox->GetNextSelected(idx);
     }
     return itemsSelected;
 };
@@ -561,6 +543,14 @@ void mmPayeeDialog::Create(wxWindow* parent, const wxString &name)
     }
     fillControls();
     mmSetSize(this);
+
+    if (w_payeeListBox->GetFirstSelected() > -1) {
+        w_payeeListBox->Focus(w_payeeListBox->GetFirstSelected());
+        w_payeeListBox->SetFocus();
+    }
+    else
+        m_maskTextCtrl->SetFocus();
+
     Centre();
 }
 
@@ -568,29 +558,36 @@ void mmPayeeDialog::CreateControls()
 {
     wxBoxSizer* mainBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-    payeeListBox_ = new wxListView(this, wxID_ANY, wxDefaultPosition, wxDefaultSize,
+    w_payeeListBox = new wxListView(this, wxID_ANY, wxDefaultPosition, wxDefaultSize,
         wxLC_REPORT | wxLC_AUTOARRANGE);
-    payeeListBox_->SetMinSize(wxSize(250, 100));
+    w_payeeListBox->SetMinSize(wxSize(250, 100));
 
-    payeeListBox_->InsertColumn(PAYEE_NAME, _t("Name"), wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_HIDDEN, _t("Hidden"), wxLIST_FORMAT_CENTER, 50);
+    w_payeeListBox->InsertColumn(PAYEE_NAME, _t("Name"), wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_HIDDEN, _t("Hidden"), wxLIST_FORMAT_CENTER, 50);
     wxString cn = (PrefModel::instance().getTransCategoryNone() == PrefModel::LASTUSED) ? _t("Last Used Category") : _t("Default Category");
-    payeeListBox_->InsertColumn(PAYEE_CATEGORY, cn, wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_NUMBER, _t("Reference"), wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_WEBSITE, _t("Website"), wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_NOTES, _t("Notes"), wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_PATTERN, _t("Match Pattern"), wxLIST_FORMAT_LEFT, 150);
-    payeeListBox_->InsertColumn(PAYEE_USED, _t("Used"), wxLIST_FORMAT_RIGHT, 50);
+    w_payeeListBox->InsertColumn(PAYEE_CATEGORY, cn, wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_NUMBER, _t("Reference"), wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_WEBSITE, _t("Website"), wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_NOTES, _t("Notes"), wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_PATTERN, _t("Match Pattern"), wxLIST_FORMAT_LEFT, 150);
+    w_payeeListBox->InsertColumn(PAYEE_USED, _t("Used"), wxLIST_FORMAT_RIGHT, 50);
+    w_payeeListBox->Bind(wxEVT_SET_FOCUS, &mmPayeeDialog::onListFocus, this);
 
-    mainBoxSizer->Add(payeeListBox_, wxSizerFlags(g_flagsExpand).Border(wxALL, 10));
+    mainBoxSizer->Add(w_payeeListBox, wxSizerFlags(g_flagsExpand).Border(wxALL, 10));
 
     wxPanel* buttons_panel = new wxPanel(this, wxID_ANY);
     mainBoxSizer->Add(buttons_panel, wxSizerFlags(g_flagsExpand).Proportion(0));
+
     wxBoxSizer*  tools_sizer = new wxBoxSizer(wxVERTICAL);
     buttons_panel->SetSizer(tools_sizer);
 
     wxBoxSizer* tools_sizer2 = new wxBoxSizer(wxHORIZONTAL);
     tools_sizer->Add(tools_sizer2, wxSizerFlags(g_flagsExpand).Border(0));
+
+    tools_sizer2->Add(new wxStaticText(buttons_panel, wxID_STATIC, _t("&Search")), g_flagsH);
+
+    m_maskTextCtrl = new wxSearchCtrl(buttons_panel, wxID_FIND);
+    tools_sizer2->Add(m_maskTextCtrl, g_flagsExpand);
 
     m_magicButton = new wxBitmapButton(buttons_panel
         , wxID_APPLY, mmImage::bitmapBundle(mmImage::png::MORE_OPTIONS, mmImage::bitmapButtonSize));
@@ -602,11 +599,6 @@ void mmPayeeDialog::CreateControls()
     m_tbShowAll->SetValue(m_showHiddenPayees);
     mmToolTip(m_tbShowAll, _t("Show hidden payees") + " (Ctrl-h)");
     tools_sizer2->Add(m_tbShowAll, g_flagsH);
-
-    m_maskTextCtrl = new wxSearchCtrl(buttons_panel, wxID_FIND);
-    m_maskTextCtrl->SetFocus();
-    tools_sizer2->Prepend(m_maskTextCtrl, g_flagsExpand);
-    tools_sizer2->Prepend(new wxStaticText(buttons_panel, wxID_STATIC, _t("&Search")), g_flagsH);
 
     wxStdDialogButtonSizer*  buttons_sizer = new wxStdDialogButtonSizer;
     tools_sizer->Add(buttons_sizer, wxSizerFlags(g_flagsV).Center());
@@ -620,7 +612,7 @@ void mmPayeeDialog::CreateControls()
 void mmPayeeDialog::fillControls()
 {
     this->Freeze();
-    payeeListBox_->DeleteAllItems();
+    w_payeeListBox->DeleteAllItems();
     m_rowData.clear();
 
     PayeeModel::DataA payees = PayeeModel::instance().find_pattern_data_a(m_maskStr, !m_showHiddenPayees);
@@ -670,38 +662,38 @@ void mmPayeeDialog::fillControls()
         rdata->count   = m_payeeUsage[payee_d.m_id];
         m_rowData.push_back(rdata);
 
-        payeeListBox_->InsertItem(item);
+        w_payeeListBox->InsertItem(item);
         addPayeeDataIntoItem(idx, &payee_d, rdata->count);
-        payeeListBox_->SetItemPtrData(idx, reinterpret_cast<wxIntPtr>(rdata));
+        w_payeeListBox->SetItemPtrData(idx, reinterpret_cast<wxIntPtr>(rdata));
 
         idx++;
     }
 
     if (m_sort == PAYEE_USED) {
-        payeeListBox_->SortItems(mmPayeeDialog::SortCallback, reinterpret_cast<wxIntPtr>(this));
+        w_payeeListBox->SortItems(mmPayeeDialog::SortCallback, reinterpret_cast<wxIntPtr>(this));
     }
 
-    if (payeeListBox_->GetSelectedItemCount() > 0) {
-        payeeListBox_->EnsureVisible(payeeListBox_->GetFirstSelected());
+    if (w_payeeListBox->GetSelectedItemCount() > 0) {
+        w_payeeListBox->EnsureVisible(w_payeeListBox->GetFirstSelected());
     }
     this->Thaw();
 }
 
 void mmPayeeDialog::addPayeeDataIntoItem(long idx, const PayeeData* payee_n, int count)
 {
-    payeeListBox_->SetItem(idx, 0, payee_n->m_name);
+    w_payeeListBox->SetItem(idx, 0, payee_n->m_name);
     if (!m_init_selected_payee.IsEmpty() &&
         payee_n->m_name.CmpNoCase(m_init_selected_payee) == 0
     ) {
-        payeeListBox_->Select(idx);
+        w_payeeListBox->Select(idx);
     }
-    payeeListBox_->SetItem(idx, 1, !payee_n->m_active ? L"\u2713" : L"");
-    payeeListBox_->SetItem(idx, 2, CategoryModel::instance().get_id_fullname(payee_n->m_category_id_n));
-    payeeListBox_->SetItem(idx, 3, payee_n->m_number);
-    payeeListBox_->SetItem(idx, 4, payee_n->m_website);
+    w_payeeListBox->SetItem(idx, 1, !payee_n->m_active ? L"\u2713" : L"");
+    w_payeeListBox->SetItem(idx, 2, CategoryModel::instance().get_id_fullname(payee_n->m_category_id_n));
+    w_payeeListBox->SetItem(idx, 3, payee_n->m_number);
+    w_payeeListBox->SetItem(idx, 4, payee_n->m_website);
     wxString value = payee_n->m_notes;
     value.Replace("\n", " ");
-    payeeListBox_->SetItem(idx, 5, value);
+    w_payeeListBox->SetItem(idx, 5, value);
     value = "";
     if (!payee_n->m_pattern.IsEmpty()) {
         Document json_doc;
@@ -713,9 +705,9 @@ void mmPayeeDialog::addPayeeDataIntoItem(long idx, const PayeeData* payee_n, int
             value.Append(wxString::FromUTF8(member.value.GetString()));
         }
     }
-    payeeListBox_->SetItem(idx, 6, value);
-    payeeListBox_->SetItemTextColour(idx, payee_n->m_active ? m_normalColor : m_hiddenColor);
-    payeeListBox_->SetItem(idx, 7, wxString::Format("%d", count));
+    w_payeeListBox->SetItem(idx, 6, value);
+    w_payeeListBox->SetItemTextColour(idx, payee_n->m_active ? m_normalColor : m_hiddenColor);
+    w_payeeListBox->SetItem(idx, 7, wxString::Format("%d", count));
 }
 
 void mmPayeeDialog::OnListItemActivated(wxListEvent& WXUNUSED(event))
@@ -746,11 +738,11 @@ void mmPayeeDialog::AddPayee()
 
 void mmPayeeDialog::EditPayee()
 {
-    long sel = payeeListBox_->GetFocusedItem();
+    long sel = w_payeeListBox->GetFocusedItem();
     if (sel <= -1)
         return;
 
-    RowData* rdata = reinterpret_cast<RowData*>(payeeListBox_->GetItemData(sel));
+    RowData* rdata = reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(sel));
     PayeeData* payee_n = PayeeModel::instance().unsafe_get_idN_data_n(rdata->payeeId);
     PayeeManager dlg(this, payee_n);
     if (dlg.ShowModal() == wxID_OK) {
@@ -760,7 +752,7 @@ void mmPayeeDialog::EditPayee()
             fillControls();
         }
         else {
-          addPayeeDataIntoItem(payeeListBox_->GetFocusedItem(), payee_n, rdata->count);
+          addPayeeDataIntoItem(w_payeeListBox->GetFocusedItem(), payee_n, rdata->count);
         }
     }
     refreshRequested_ = true;
@@ -859,9 +851,9 @@ void mmPayeeDialog::RemoveDefaultCategory()
 
 void mmPayeeDialog::OnOrganizeAttachments()
 {
-    long sel = payeeListBox_->GetFocusedItem();
+    long sel = w_payeeListBox->GetFocusedItem();
     if (sel > -1) {
-        RowData* rdata = reinterpret_cast<RowData*>(payeeListBox_->GetItemData(sel));
+        RowData* rdata = reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(sel));
         AttachmentDialog dlg(this, PayeeModel::s_ref_type, rdata->payeeId);
         dlg.ShowModal();
         refreshRequested_ = true;
@@ -895,27 +887,27 @@ void mmPayeeDialog::OnMenuSelected(wxCommandEvent& event)
         case MENU_RELOCATE_PAYEE: OnPayeeRelocate(); break;
         case MENU_ITEM_HIDE:
         {
-            long idx = payeeListBox_->GetFirstSelected();
+            long idx = w_payeeListBox->GetFirstSelected();
             while (idx != -1) {
                 ToggleHide(idx, false);
-                idx = payeeListBox_->GetNextSelected(idx);
+                idx = w_payeeListBox->GetNextSelected(idx);
             }
             if (!m_showHiddenPayees) {
                 fillControls();
             }
             else {
-                payeeListBox_->Refresh();
+                w_payeeListBox->Refresh();
             }
             break;
         }
         case MENU_ITEM_UNHIDE:
         {
-            long idx = payeeListBox_->GetFirstSelected();
+            long idx = w_payeeListBox->GetFirstSelected();
             while (idx != -1) {
                 ToggleHide(idx, true);
-                idx = payeeListBox_->GetNextSelected(idx);
+                idx = w_payeeListBox->GetNextSelected(idx);
             }
-            payeeListBox_->Refresh();
+            w_payeeListBox->Refresh();
             break;
         }
         case MENU_SHOW_TRANSACTIONS:
@@ -937,14 +929,14 @@ void mmPayeeDialog::OnMenuSelected(wxCommandEvent& event)
 }
 
 void mmPayeeDialog::ToggleHide(long idx, bool state) {
-    RowData* rdata = reinterpret_cast<RowData*>(payeeListBox_->GetItemData(idx));
+    RowData* rdata = reinterpret_cast<RowData*>(w_payeeListBox->GetItemData(idx));
     if (rdata->payeeId > -1) {
         rdata->active = state;
         PayeeData *payee_n = PayeeModel::instance().unsafe_get_idN_data_n(rdata->payeeId);
         payee_n->m_active = state;
         PayeeModel::instance().unsafe_update_data_n(payee_n);
-        payeeListBox_->SetItemTextColour(idx, state ? m_normalColor : m_hiddenColor);
-        payeeListBox_->SetItem(idx, 1, state ? L"" : L"\u2713");
+        w_payeeListBox->SetItemTextColour(idx, state ? m_normalColor : m_hiddenColor);
+        w_payeeListBox->SetItem(idx, 1, state ? L"" : L"\u2713");
     }
 }
 
@@ -974,7 +966,7 @@ void mmPayeeDialog::OnItemRightClick(wxListEvent& event)
     mainMenu.Append(new wxMenuItem(&mainMenu, MENU_RELOCATE_PAYEE, _t("Merge &Payee")));
     mainMenu.Append(new wxMenuItem(&mainMenu, MENU_SHOW_TRANSACTIONS, _t("&Transaction Report")));
 
-    int nb = payeeListBox_->GetSelectedItemCount();
+    int nb = w_payeeListBox->GetSelectedItemCount();
 
     mainMenu.Enable(MENU_EDIT_PAYEE, nb == 1);
     mainMenu.Enable(MENU_RELOCATE_PAYEE, nb == 1);
@@ -989,6 +981,18 @@ void mmPayeeDialog::OnItemRightClick(wxListEvent& event)
 
     PopupMenu(&mainMenu);
     event.Skip();
+}
+
+void mmPayeeDialog::onListFocus(wxFocusEvent& WXUNUSED(event))
+{
+    if (w_payeeListBox->GetFirstSelected() > -1) {
+        w_payeeListBox->Focus(w_payeeListBox->GetFirstSelected());
+    }
+    else
+        if (w_payeeListBox->GetItemCount() > 0) {
+            w_payeeListBox->Focus(0);
+            w_payeeListBox->Select(0);
+        }
 }
 
 int mmPayeeDialog::CompareRows(RowData* r1, RowData* r2)
@@ -1012,7 +1016,7 @@ void mmPayeeDialog::OnSort(wxListEvent& event)
     if (m_sort == m_lastSort)
         m_sortReverse = !m_sortReverse;
     if (m_sort == PAYEE_USED) {
-        payeeListBox_->SortItems(mmPayeeDialog::SortCallback, reinterpret_cast<wxIntPtr>(this));
+        w_payeeListBox->SortItems(mmPayeeDialog::SortCallback, reinterpret_cast<wxIntPtr>(this));
     }
     else {
         fillControls();

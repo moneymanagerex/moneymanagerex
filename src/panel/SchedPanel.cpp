@@ -24,9 +24,11 @@
 #include "util/mmImage.h"
 #include "util/mmSplitterWindow.h"
 #include "util/mmAttachment.h"
+#include "util/mmTrxDialogBase.h"
 #include "model/CategoryModel.h"
 #include "model/AttachmentModel.h"
 #include "model/UsageModel.h"
+#include "model/SettingModel.h"
 #include "dialog/AttachmentDialog.h"
 #include "dialog/SchedDialog.h"
 
@@ -39,6 +41,9 @@ wxBEGIN_EVENT_TABLE(SchedPanel, wxPanel)
     EVT_BUTTON(wxID_IGNORE,    SchedPanel::onSkipBDTransaction)
     EVT_BUTTON(wxID_FILE,      SchedPanel::onOpenAttachment)
     EVT_BUTTON(wxID_FILE2,     SchedPanel::onFilterTransactions)
+    EVT_MENU_RANGE(
+        SchedPanel::MENU_TREEPOPUP_WITHDRAWAL,
+        SchedPanel::MENU_TREEPOPUP_TRANSFER,    SchedPanel::onNewTrx)
 wxEND_EVENT_TABLE()
 
 SchedPanel::SchedPanel(
@@ -492,4 +497,39 @@ void SchedPanel::onFilterTransactions(wxCommandEvent& WXUNUSED(event))
     }
 
     initList();
+}
+
+void SchedPanel::onNewBDSeries(wxCommandEvent& event)
+{
+    if (SettingModel::instance().getBool("TRANSACTION_DLG_SHOW_TYPE", true))
+        w_list->onNewBDSeries(event);
+    else {
+        wxMenu menu;
+        menu.Append(SchedPanel::MENU_TREEPOPUP_WITHDRAWAL, _tu("&New Withdrawal…"));
+        menu.Append(SchedPanel::MENU_TREEPOPUP_DEPOSIT,    _tu("&New Deposit…"));
+        menu.Append(SchedPanel::MENU_TREEPOPUP_TRANSFER,   _tu("&New Transfer…"));
+        PopupMenu(&menu);
+    }
+}
+
+void SchedPanel::onNewTrx(wxCommandEvent& event)
+{
+    int id = event.GetId();
+    TrxType type = TrxType();
+
+    switch (id) {
+    case MENU_TREEPOPUP_WITHDRAWAL:
+        type = TrxType(TrxType::e_withdrawal);
+        break;
+    case MENU_TREEPOPUP_DEPOSIT:
+        type = TrxType(TrxType::e_deposit);
+        break;
+    case MENU_TREEPOPUP_TRANSFER:
+        type = TrxType(TrxType::e_transfer);
+        break;
+    default:
+        type = TrxType(TrxType::e_withdrawal);
+        break;
+    }
+    w_list->openDialog(mmTrxDialogBase::MODE_ADD, -1, type);
 }

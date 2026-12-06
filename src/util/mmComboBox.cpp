@@ -2,7 +2,7 @@
  Copyright (C) 2014 Gabriele-V
  Copyright (C) 2015, 2016, 2020, 2022 Nikolay Akimov
  Copyright (C) 2022, 2023 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -28,22 +28,24 @@
 #include "model/CategoryModel.h"
 #include "model/PayeeModel.h"
 
-wxBEGIN_EVENT_TABLE(mmComboBox, wxComboBox)
-    EVT_SET_FOCUS(                  mmComboBox::onSetFocus)
-    EVT_COMBOBOX_DROPDOWN(wxID_ANY, mmComboBox::onDropDown)
-    EVT_TEXT(wxID_ANY,              mmComboBox::onTextUpdated)
-wxEND_EVENT_TABLE()
+#include "manager/CategoryManager.h"
+#include "manager/PayeeManager.h"
 
 mmComboBox::mmComboBox(
     wxWindow* parent_win,
     wxWindowID win_id,
-    wxSize size
+    wxSize size,
+    long style
 ) :
-    wxComboBox(parent_win, win_id, "", wxDefaultPosition, size),
+    wxComboBox(parent_win, win_id, "", wxDefaultPosition, size, 0, nullptr, style),
     m_is_initialized(false)
 {
-    Bind(wxEVT_CHAR_HOOK, &mmComboBox::onKeyPressed, this);
-    Bind(wxEVT_CHAR,      &mmComboBox::onKeyPressed, this);
+    Bind(wxEVT_CHAR_HOOK,           &mmComboBox::onCharHook, this);
+    Bind(wxEVT_SET_FOCUS,           &mmComboBox::onSetFocus, this);
+    Bind(wxEVT_KILL_FOCUS,          &mmComboBox::onKillFocus, this);
+    Bind(wxEVT_COMBOBOX_DROPDOWN,   &mmComboBox::onDropDown, this);
+    Bind(wxEVT_TEXT,                &mmComboBox::onTextUpdated, this);
+    Bind(wxEVT_KEY_DOWN,            &mmComboBox::onKeyDown, this);
     mmThemeAutoColour(this);
 }
 
@@ -101,12 +103,30 @@ void mmComboBox::mmDoReInitialize()
 
 void mmComboBox::onSetFocus(wxFocusEvent& event)
 {
-   if (!m_is_initialized) {
-      wxArrayString auto_complete;
-      for (const auto& item : m_name_id_m) {
-          auto_complete.Add(item.first);
-      }
-      auto_complete.Sort(CaseInsensitiveLocaleCmp);
+    initAutocomplete();
+    event.Skip();
+}
+
+void mmComboBox::onKillFocus(wxFocusEvent& event)
+{
+    SetInsertionPointEnd();
+    event.Skip();
+}
+
+void mmComboBox::onDropDown(wxCommandEvent& event)
+{
+    initAutocomplete();
+    event.Skip();
+}
+
+void mmComboBox::initAutocomplete()
+{
+    if (!m_is_initialized) {
+        wxArrayString auto_complete;
+        for (const auto& item : m_name_id_m) {
+            auto_complete.Add(item.first);
+        }
+        auto_complete.Sort(CaseInsensitiveLocaleCmp);
 
        this->AutoComplete(auto_complete);
        if (!auto_complete.empty()) {
@@ -121,13 +141,6 @@ void mmComboBox::onSetFocus(wxFocusEvent& event)
        }
        m_is_initialized = true;
    }
-   event.Skip();
-}
-
-void mmComboBox::onDropDown(wxCommandEvent&)
-{
-    wxFocusEvent evt;
-    onSetFocus(evt);
 }
 
 void mmComboBox::onTextUpdated(wxCommandEvent& event)
@@ -166,30 +179,36 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
     event.Skip();
 }
 
-void mmComboBox::onKeyPressed(wxKeyEvent& event)
+void mmComboBox::onCharHook(wxKeyEvent& event)
 {
-    auto text = GetValue();
-    if (event.GetKeyCode() == WXK_RETURN) {
-        for (const auto& item : m_name_id_m) {
-            if (item.first.CmpNoCase(text) == 0) {
-                SetValue(item.first);
-                Dismiss();
-                break;
+    switch (event.GetKeyCode()) {
+        case WXK_RETURN:
+            auto text = GetValue();
+            for (const auto& [name, id] : m_name_id_m) {
+                if (name.CmpNoCase(text) == 0) {
+                    ChangeValue(name);
+                    Dismiss();
+                    break;
+                }
             }
-        }
-        event.Skip();
+            break;
     }
-    else if (event.GetId() == mmID_CATEGORY && event.GetUnicodeKey() == ':') {
-        this->SetEvtHandlerEnabled(false);
-        ChangeValue(text.Trim().Append(InfoModel::instance().getString("CATEG_DELIMITER", ":")));
-        SetInsertionPointEnd();
-        this->SetEvtHandlerEnabled(true);
-    }
-    else {
-        event.Skip();
-    }
+    event.Skip();
 }
 
+void mmComboBox::onKeyDown(wxKeyEvent&  event)
+{
+    switch (event.GetKeyCode()) {
+        case WXK_RETURN:
+            if (event.ShiftDown() || GetValue().IsEmpty()) {
+                Popup();
+            }
+            break;
+    }
+    event.Skip();
+}
+
+//----------------------------------------------------------------
 mmComboBoxCustom::mmComboBoxCustom(
     wxWindow* parent_win,
     wxArrayString& name_a,
@@ -205,6 +224,7 @@ mmComboBoxCustom::mmComboBoxCustom(
     }
 }
 
+//----------------------------------------------------------------
 mmComboBoxCurrency::mmComboBoxCurrency(
     wxWindow* parent_win,
     wxWindowID id,
@@ -217,9 +237,7 @@ mmComboBoxCurrency::mmComboBoxCurrency(
     for (const auto& name_id : m_name_id_m) {
         name_a.Add(name_id.first);
     }
-    parent_win->SetEvtHandlerEnabled(false);
     Set(name_a);
-    parent_win->SetEvtHandlerEnabled(true);
 }
 
 void mmComboBoxCurrency::init()
@@ -227,8 +245,9 @@ void mmComboBoxCurrency::init()
     m_name_id_m = CurrencyModel::instance().find_all_name_id_m();
 }
 
+//----------------------------------------------------------------
 // account_id: always include this account (even if it is closed)
-// only_open: exlude closed accounts (other than account_id)
+// only_open: exclude closed accounts (other than account_id)
 mmComboBoxAccount::mmComboBoxAccount(
     wxWindow* parent_win,
     wxWindowID win_id,
@@ -245,9 +264,7 @@ mmComboBoxAccount::mmComboBoxAccount(
     for (const auto& name_id : m_name_id_m) {
         name_a.Add(name_id.first);
     }
-    parent_win->SetEvtHandlerEnabled(false);
     Set(name_a);
-    parent_win->SetEvtHandlerEnabled(true);
 }
 
 void mmComboBoxAccount::init()
@@ -259,6 +276,7 @@ void mmComboBoxAccount::init()
     }
 }
 
+//----------------------------------------------------------------
 // cat_id: always include this category (even if it is inactive)
 // only_active: exclude inactive categories (other than cat_id)
 mmComboBoxCategory::mmComboBoxCategory(
@@ -269,22 +287,21 @@ mmComboBoxCategory::mmComboBoxCategory(
     bool only_active,
     bool fillComboBox
 ) :
-    mmComboBox(parent_win, win_id, size),
+    mmComboBox(parent_win, win_id, size, wxTE_PROCESS_ENTER),
     m_cat_id(cat_id),
     m_only_active(only_active)
 {
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onCatKeyDown, this);
+
     if (!fillComboBox)
         return;
-    
-    wxLogDebug("mmComboBoxCategory::mmComboBoxCategory: fillComboBox = true");
+
     init();
     wxArrayString name_a;
     for (const auto& name_id : m_name_id_m) {
         name_a.Add(name_id.first);
     }
-    parent_win->SetEvtHandlerEnabled(false);
     Set(name_a);
-    parent_win->SetEvtHandlerEnabled(true);
 }
 
 void mmComboBoxCategory::init()
@@ -314,6 +331,37 @@ int64 mmComboBoxCategory::mmGetCategoryId() const
         return -1;
 }
 
+void mmComboBoxCategory::onCatKeyDown(wxKeyEvent& event)
+{
+    if (event.GetKeyCode() == WXK_RETURN) {
+        if (event.AltDown()) {
+            openCategoryDialog();
+            return;
+        }
+    }
+    else if (event.GetUnicodeKey() == ':') {
+        auto text = GetValue();
+        const auto delimiter = InfoModel::instance().getString("CATEG_DELIMITER", ":");
+        ChangeValue(text.Trim() + delimiter);
+        SetInsertionPointEnd();
+        return;  // !important: no further processing
+    }
+    event.Skip();
+}
+
+void mmComboBoxCategory::openCategoryDialog()
+{
+    CategoryManager dlg(this->m_parent, true, mmGetCategoryId(), GetValue());
+    dlg.ShowModal();
+    if (dlg.getRefreshRequested())
+        mmDoReInitialize();
+    if (dlg.getCategId() > -1)
+        ChangeValue(CategoryModel::instance().get_id_fullname(dlg.getCategId()));
+    SelectAll();
+}
+
+
+//----------------------------------------------------------------
 // payee_id: always include this payee (even if it is inactive)
 // only_active: exclude inactive payees (other than payee_id)
 mmComboBoxPayee::mmComboBoxPayee(
@@ -327,16 +375,16 @@ mmComboBoxPayee::mmComboBoxPayee(
     m_payee_id(payee_id),
     m_only_active(only_active)
 {
+    Bind(wxEVT_KEY_DOWN, &mmComboBoxPayee::onPayKeyDown, this);
     init();
     wxArrayString name_a;
     for (const auto& name_id : m_name_id_m) {
         name_a.Add(name_id.first);
     }
-    parent_win->SetEvtHandlerEnabled(false);
     Set(name_a);
-    parent_win->SetEvtHandlerEnabled(true);
 }
 
+//----------------------------------------------------------------
 void mmComboBoxPayee::init()
 {
     m_name_id_m = PayeeModel::instance().find_all_name_id_m(m_only_active);
@@ -346,6 +394,24 @@ void mmComboBoxPayee::init()
     }
 }
 
+void mmComboBoxPayee::onPayKeyDown(wxKeyEvent& event)
+{
+    if (event.GetKeyCode() == WXK_RETURN && event.AltDown()) {
+        mmPayeeDialog dlg(this->m_parent, true, "mmPayeeDialog", GetValue());
+        dlg.ShowModal();
+        if (dlg.getRefreshRequested())
+            mmDoReInitialize();
+        const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(dlg.getPayeeId());
+        if (payee_n) {
+            SetValue(payee_n->m_name);  // Triggers EVT_TEXT, which allows to update the category
+            SetInsertionPointEnd();
+        }
+    }
+
+    event.Skip();
+}
+
+//----------------------------------------------------------------
 mmComboBoxUsedPayee::mmComboBoxUsedPayee(
     wxWindow* parent_win,
     wxWindowID win_id,
@@ -358,9 +424,7 @@ mmComboBoxUsedPayee::mmComboBoxUsedPayee(
     for (const auto& name_id : m_name_id_m) {
         name_a.Add(name_id.first);
     }
-    parent_win->SetEvtHandlerEnabled(false);
     Set(name_a);
-    parent_win->SetEvtHandlerEnabled(true);
 }
 
 void mmComboBoxUsedPayee::init()

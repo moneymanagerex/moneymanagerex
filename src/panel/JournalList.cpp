@@ -1995,7 +1995,7 @@ void JournalList::onEditTrx(wxCommandEvent& /*event*/)
         }
     }
     else {
-        SchedDialog dlg(this, SchedDialog::MODE_UPDATE, journal_key.sid());
+        SchedDialog dlg(this, mmTrxDialogBase::MODE_UPDATE, journal_key.sid());
         if (dlg.ShowModal() == wxID_OK)
             refreshVisualList();
     }
@@ -2127,7 +2127,7 @@ void JournalList::onCreateReoccurance(wxCommandEvent& /*event*/)
     JournalKey journal_key = m_select_key_a[0];
 
     if (journal_key.is_realized()) {
-        SchedDialog sched_dlg(this, SchedDialog::MODE_ADD, -1);
+        SchedDialog sched_dlg(this, mmTrxDialogBase::MODE_ADD, -1);
         sched_dlg.setDialogParameters(journal_key.rid());
         if (sched_dlg.ShowModal() == wxID_OK)
             wxMessageBox(_t("Scheduled transaction saved."));
@@ -2356,7 +2356,7 @@ void JournalList::onEnterSched(wxCommandEvent& WXUNUSED(event))
     setSelectKeyA();
     JournalKey journal_key = m_select_key_a[0];
     if (journal_key.repeat_id() == 1) {
-        SchedDialog dlg(this, SchedDialog::MODE_ENTER, journal_key.sid());
+        SchedDialog dlg(this, mmTrxDialogBase::MODE_ENTER, journal_key.sid());
         if ( dlg.ShowModal() == wxID_OK ) {
             refreshVisualList();
         }

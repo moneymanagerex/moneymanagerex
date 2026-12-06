@@ -1052,57 +1052,108 @@
     </ul>
 
     <h3>New/Edit Transaction dialog</h3>
-    <p>
-        A dialog will appear for new transactions. Use this
-        dialog to enter the following details:
-    </p>
+    <p>A dialog will appear for new transactions:
+    <figure>
+        <img class="shadow" alt='transactions dialog' src='../en_US/transactions/transactiondialog.png'><p>
+        <figcaption>Default transaction dialog</figcaption>
+    </figure>
+    <p>Use this dialog to enter the following details:</p>
     <dl>
         <dt id="Date">Date</dt>
-        <dd>This is generally the date of the transaction.
-            Defaults to current day and can be changed.</dd>
-        <dt>Status</dt>
-        <dd>The default is None, but can be changed to
-            Reconciled by the options settings.</dd>
+        <dd>This is the date the transaction occurred.<br>
+            Defaults to the current day and can be changed in the settings to default to the last used date.<br>
+            The date is changed either in the calender drop down or with the <kbd class="key">-</kbd> and <kbd class="key">+</kbd> buttons.
+            The clock button (re)sets the date to today.<br>
+        </dd>
+        <dd><br><i>Keyboard shortcuts</i></dd>
+        <dd>
+            Within the date control these shortcuts can be used:<br>
+            <ul>
+            <li><kbd class="key">alt</kbd> + <kbd class="key">+</kbd> or <kbd class="key">alt</kbd> + <kbd class="key">Right arrow</kbd> will
+            increment the date one day.<br></li>
+            <li><kbd class="key">alt</kbd> + <kbd class="key">+</kbd> or <kbd class="key">alt</kbd> + <kbd class="key">Left arrow</kbd> will
+            decrement the date one day.<br></li>
+            <li><kbd class="key">alt</kbd> + <kbd class="key">Up arrow</kbd> will
+            increment the date one week.<br></li>
+            <li><kbd class="key">alt</kbd> + <kbd class="key">Down arrow</kbd> will
+            decrement the date one week.<br></li>
+            </ul><br>
+            <b>Note:</b>Also <kbd class="key">alt</kbd> + the numpad arrows can used<br>
+
+        </dd>
+
         <dt>Type</dt>
         <dd>
-            Transaction Types:
+            The drop down offers these transaction types:
             <dl>
-                <dt>Withdrawal</dt>
+                <dt class="l2">WWithdrawal</dt>
                 <dd>is one where one makes a payment and is an expense.</dd>
-                <dt>Deposit</dt>
+                <dt class="l2">Deposit</dt>
                 <dd>is one where money is received and is an income.</dd>
-                <dt>Transfer</dt>
+                <dt class="l2">Transfer</dt>
                 <dd>is one where a withdrawal is made from one
                     account and is deposited into another account.
                     This type of transaction is not included in Income/Expense
                     calculations.</dd>
             </dl>
         </dd>
+
+        <dt>Advanced checkbox</dt>
+        <dd>Only valid and visible for a transfer transaction, when activated a second amount filed is displayed. Can be used if the
+            amount in the From Account is different to the To Account, to record the difference in the separate fields. This can be used to allow for currency rate changes.</dd>
+
         <dt>Amount</dt>
-        <dd>Enter the amount for the transaction. The second amount
-            field is associated with the Advanced Checkbox and will be
-            activated only for Transfer transactions.</dd>
-        <dt>Advanced</dt>
-        <dd>For a transfer transaction, when the
-            amount in the From Account is different to the To Account,
-            the difference is recorded in the separate fields. This can be used to allow for currency rate changes.</dd>
-        <dt>Transaction Status</dt>
+        <dd>Enter the transaction amount for the transaction. The calculator button opens the build in calculator.</dd>
+
+        <dt>Account</dt>
+        <dd>The originating account the transfer belongs.</dd>
+
+        <dt id="Payee">Payee</dt>
+        <dd>Shown for withdrawals and deposits: This is a person or an organization to whom the money goes or comes from.<br>
+            Clicking the drop down or entering <kbd class="key">Shift</kbd> + <kbd class="key">Return</kbd> opens up the payee drop-down list, to select the payee name from the configured list.<br>
+            To create a new payee entering <kbd class="key">Alt</kbd> + <kbd class="key">Return</kbd> to open the payee manager.
+        </dd>
+
+        <dt id="Category">Category</dt>
+        <dd>
+            <aside class="sticky notes">
+                Do not use the same category for Deposit and
+                Withdrawal transactions.
+            </aside>
+            Category selects the kind of expense/income for the transaction.<br>
+            Entering the first letters show a list of matching categories, to open the full list of available categories click the drop down or enter
+            <kbd class="key">Shift</kbd> + <kbd class="key">Return</kbd>.<br>
+            To create a new category enter <kbd class="key">Alt</kbd> + <kbd class="key">Return</kbd> which opens the category manager.
+        </dd>
+
+        <dt>Split</dt>
+        <dd>This button activates the Split Transaction dialog for Deposit and Withdrawal transactions<br>
+            Split Transaction allows to assign multiple categories to a single transaction.<br>
+            A split transaction can have Income and Expense categories recorded as deposit and withdrawals, provided the
+            overall transaction type is observed and remains <b>positive</b><
+        </dd>
+
+        <dt>Tags</dt>
+        <dd>The drop down allows to assign one or more tags to the transaction. New tags can be created in the provided list.</dd>
+
+        <dt>Status</dt>
+        <dd>The status can be one of these values:</dd>
         <dd><dl>
-            <dt>Unreconciled</dt>
+            <dt class="l2">Unreconciled</dt>
             <dd>When you enter a transaction, it initially is
                 in the state of Unreconciled. Which means the transaction has
                 not been reconciled with your bank/credit card company’s
                 balance.</dd>
-            <dt>Reconciled</dt>
+            <dt class="l2">Reconciled</dt>
             <dd>Once the transaction is checked and verified
                 with a credit card company’s balance information, it can be
                 marked as reconciled.</dd>
-            <dt>Void</dt>
+            <dt class="l2">Void</dt>
             <dd>If you entered a transaction that later became
                 invalid or you canceled the transaction, instead of deleting
                 the transaction you can also mark it as void so you have a
                 record of the transaction.</dd>
-            <dt>Flag For Follow Up</dt>
+            <dt class="l2">Follow Up</dt>
             <dd>This status marks transactions as
                 needing more action. For example, you receive a balance
                 statement from the financial institution and you notice that
@@ -1110,42 +1161,47 @@
                 and what is in the statement. You can mark it as flag for
                 follow up so that you can followup with the financial
                 institution.</dd>
-            <dt>Duplicate</dt>
+            <dt class="l2">Duplicate</dt>
             <dd>The status will be automatically be changed to
                 duplicate if it is recognized as such.</dd>
-        </dl></dd>
-        <dt id="Payee">Payee</dt>
-        <dd>This is a person or an organization to whom the money
-            goes or comes from.</dd>
-        <dd>Clicking the payee button opens up the payee drop-down list. You
-            can select the payee from the list or create a new payee for
-            immediate use.</dd>
-        <dt id="Category">Category</dt>
-        <dd>
-            <aside class="sticky notes">
-                Do not use the same category for Deposit and
-                Withdrawal transactions.
-            </aside>
-            Category selects the kind of expense/income for the transaction.</dd>
-        <dd>Clicking the category button opens up the category drop-down list.
-            You can select the category from the list or create a new
-            category for immediate use.</dd>
-        <dt>Split</dt>
-        <dd>This checkbox will activate the Split Transaction dialog</dd>
-        <dd>Split Transaction allows multiple categories to be
-            recorded for a single transaction.</dd>
-        <dd>Can allow a transaction to have Income and Expense
-            categories recorded as deposit and withdrawals, provided the
-            overall transaction type is observed and remains positive, for
-            Deposit and Withdrawal transactions.</dd>
+        </dl><br>
+        <b>Note:</b>The default status can be changed in the settings.</dd><br>
+
+
         <dt id="Number">Transaction number</dt>
-        <dd>This field to enter any kind of number
-            associated with the transaction like check number.</dd>
+        <dd>Use this field to enter any kind of number associated with the transaction like check number.<br>
+            With the "populate transaction #" button the next number is automatically selected.
+        </dd>
+
         <dt id="Notes">Notes</dt>
         <dd>This field can be used to record any special notes with
-            regards to the transaction. The button under Notes can be used to
+            regards to the transaction. The button besides the "Notes" label can be used to
             select commonly used field notes.</dd>
+
+        <dt id="Color">Color</dt>
+        <dd>The color button opens the color selection for the transaction</dd>
+
+        <dt>Attachments</dt>
+        <dd>The paper clip button opens the attachment dialog</dd>
     </dl>
+
+    <h4>Transaction Dialog Configuration</h4>
+    The configuration button opens the configuration menu, which allows to hide unused fields (e.g. Attachments if these are not used).
+    <figure>
+        <img class="shadow" alt='transactions dialog' src='../en_US/transactions/transactiondialogmin.png'><p>
+        <figcaption>Minimal transaction dialog with configuration menu opened: Only the mandatory fields are displayed</figcaption>
+    </figure>
+    <dl>
+        <dt>Show ...</dt>
+        <dd>The show option show or hide the respective element</dd>
+        <dt>Show amount last</dt>
+        <dd>Moves the amount field after the classification fields.</dd>
+        <dt>Always extend custom fields</dt>
+        <dd>If custom fields are configured, these are always shown, even if empty.</dd>
+        <dt>Set to default</dt>
+        <dd>Recreates the default configuration.</dd>
+    </dl>
+    <note><b>Note:</b> The configuration is stored for the application independent of the used database.</note>
 
     <h3>Editing and Updating Transactions</h3>
     <p>
@@ -2884,7 +2940,7 @@ PBank Of Mortgage Payee
         <dd>Controls if the cash ledger is displayed or not for portfolio accounts</dd>
 
         <dt>Automatically resize columns to fit panel</dt>
-        <dd>If activated, while resizing a table window text columns like accountname, notes, etc. are automatically resized so that the table fits the window</dd>
+        <dd>If activated, while resizing a table window text columns like account name, notes, etc. are automatically resized so that the table fits the window</dd>
 
         <dt>Do not use colors for future transactions</dt>
         <dd>Disables the use of transaction specific colors for transaction, which have a date in the future.</dd>
@@ -2985,7 +3041,7 @@ PBank Of Mortgage Payee
 
 
     <h3>Other Panel</h3>
-    Miscelleanous settings
+    Miscellaneous settings
 
     <h4>Stocks</h4>
         <dt>Stock Quote Web Page</dt>
