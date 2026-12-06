@@ -23,7 +23,6 @@
 #include "util/mmImage.h"
 #include "util/mmPath.h"
 #include "util/mmDateRange.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/AccountModel.h"
 #include "model/InfoModel.h"
@@ -126,8 +125,7 @@ void ReconcileDialog::CreateControls()
     w_amount_text = new mmTextCtrl(topPanel, wxID_ANY,
         "",
         wxDefaultPosition, wxSize(150,-1),
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     w_amount_text->Bind(wxEVT_TEXT, &ReconcileDialog::OnAmountChanged, this);
 

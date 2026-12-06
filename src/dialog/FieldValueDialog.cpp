@@ -23,7 +23,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #include "base/_constants.h"
 #include "util/mmDatePicker.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -74,9 +73,9 @@ FieldValueDialog::~FieldValueDialog()
 
 // -- methods
 
-bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer)
+bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer, wxWindow* parent)
 {
-    w_box = new wxStaticBox(w_dlg, wxID_ANY, _t("Custom fields"));
+    w_box = new wxStaticBox(parent ? parent : w_dlg, wxID_ANY, _t("Custom fields"));
     wxStaticBoxSizer* box_sizer_right = new wxStaticBoxSizer(w_box, wxVERTICAL);
     box_sizer->Add(box_sizer_right, g_flagsExpand);
 
@@ -163,8 +162,7 @@ bool FieldValueDialog::FillCustomFields(wxBoxSizer* box_sizer)
             mmTextCtrl* text = new mmTextCtrl(scrolled_window, win_id,
                 wxEmptyString,
                 wxDefaultPosition, wxDefaultSize,
-                wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-                mmCalcValidator()
+                wxALIGN_RIGHT | wxTE_PROCESS_ENTER
             );
             text->SetAltPrecision(digitScale);
             text->SetValue(value, digitScale);
@@ -756,7 +754,7 @@ bool FieldValueDialog::IsDataFound(const TrxModel::DataExt& trx_dx)
 
 bool FieldValueDialog::IsCustomPanelShown() const
 {
-    return w_box->IsShown();
+    return w_box && w_box->IsShown();
 }
 
 void FieldValueDialog::ShowHideCustomPanel() const

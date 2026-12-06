@@ -24,12 +24,10 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "util/mmSingleChoice.h"
 #include "util/_util.h"
 #include "util/_simple.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/_all.h"
 #include "model/PrefModel.h"
 
-#include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
 #include "AttachmentDialog.h"
 #include "SplitDialog.h"
@@ -156,8 +154,7 @@ bool TrxLinkDialog::Create(
     w_amount_text = new mmTextCtrl(this, ID_TRANS_ENTERED_AMOUNT,
         "",
         wxDefaultPosition, std_half_size,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     mmToolTip(w_amount_text, _t("Specify the amount for this transaction"));
 
@@ -400,15 +397,7 @@ void TrxLinkDialog::OnTransPayeeButton(wxCommandEvent& WXUNUSED(event))
 
 void TrxLinkDialog::OnTransCategoryCombobox(wxCommandEvent& WXUNUSED(event))
 {
-    if (!w_cat_text->GetValue().empty()) {
-        m_category_id = w_cat_text->mmGetCategoryId();
-        return;
-    }
-    CategoryManager dlg(this, true, m_category_id);
-    if (dlg.ShowModal() == wxID_OK) {
-        m_category_id = dlg.getCategId();
-        w_cat_text->SetLabelText(CategoryModel::instance().get_id_fullname(m_category_id));
-    }
+    m_category_id = w_cat_text->GetValue().empty() ? -1 : w_cat_text->mmGetCategoryId();
 }
 
 void TrxLinkDialog::OnFrequentNotes(wxCommandEvent& WXUNUSED(event))

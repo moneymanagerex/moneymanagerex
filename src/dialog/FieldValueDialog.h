@@ -62,7 +62,7 @@ public:
 // -- methods
 
 public:
-    bool FillCustomFields(wxBoxSizer* box_sizer);
+    bool FillCustomFields(wxBoxSizer* box_sizer, wxWindow* parent = nullptr);
     bool SaveCustomValues(RefTypeN ref_type, int64 ref_id);
     void UpdateCustomValues(RefTypeN ref_type, int64 ref_id);
     void SetStringValue(int fieldIndex, const wxString& value, bool hasChanged = false);

@@ -41,7 +41,6 @@
 #include "util/mmNavigatorList.h"
 #include "util/_util.h"
 #include "util/_simple.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/_all.h"
 #include "model/PrefModel.h"
@@ -1540,6 +1539,16 @@ void JournalPanel::onSearchTxtEntered(wxCommandEvent& event)
     w_list->doSearchText(search_string);
 }
 
+void JournalPanel::onNewTrx(wxCommandEvent& event)
+{
+    if (event.GetId() != wxID_NEW || SettingModel::instance().getBool("TRANSACTION_DLG_SHOW_TYPE", true)) {
+        w_list->onNewTrx(event);
+    }
+    else {  //Show popup for typ selection
+        showTransactionSelectionPopup();
+    }
+}
+
 void JournalPanel::onButtonRightDown(wxMouseEvent& event)
 {
     int id = event.GetId();
@@ -1562,15 +1571,20 @@ void JournalPanel::onButtonRightDown(wxMouseEvent& event)
         break;
     }
     case wxID_NEW: {
-        wxMenu menu;
-        menu.Append(JournalList::MENU_TREEPOPUP_WITHDRAWAL, _tu("&New Withdrawal…"));
-        menu.Append(JournalList::MENU_TREEPOPUP_DEPOSIT,    _tu("&New Deposit…"));
-        menu.Append(JournalList::MENU_TREEPOPUP_TRANSFER,   _tu("&New Transfer…"));
-        PopupMenu(&menu);
+        showTransactionSelectionPopup();
     }
     default:
         break;
     }
+}
+
+void JournalPanel::showTransactionSelectionPopup()
+{
+    wxMenu menu;
+    menu.Append(JournalList::MENU_TREEPOPUP_WITHDRAWAL, _tu("&New Withdrawal…"));
+    menu.Append(JournalList::MENU_TREEPOPUP_DEPOSIT,    _tu("&New Deposit…"));
+    menu.Append(JournalList::MENU_TREEPOPUP_TRANSFER,   _tu("&New Transfer…"));
+    PopupMenu(&menu);
 }
 
 void JournalPanel::onInfoPanelClick(wxMouseEvent& event, wxStaticText* infoPanel)

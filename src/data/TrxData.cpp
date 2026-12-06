@@ -1,5 +1,6 @@
 /*******************************************************
  Copyright (C) 2026 George Ef (george.a.ef@gmail.com)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -18,21 +19,10 @@
 
 #include "TrxData.h"
 
-TrxData::TrxData() :
-    m_id(-1),
-    m_datetime(mmDateTime::invalid()),
-    m_type(TrxType()),
-    m_status(TrxStatus()),
-    m_account_id(-1),
-    m_to_account_id_n(-1),
-    m_payee_id_n(-1),
-    m_category_id_n(-1),
-    m_amount(0.0),
-    m_to_amount(0.0),
-    m_followup_id(-1),
-    m_color(-1),
-    m_updated_utc_n(mmDateTimeN()),
-    m_deleted_utc_n(mmDateTimeN())
+TrxData::TrxData()
+    : TrxBaseData(),
+    m_updated_utc_n(),
+    m_deleted_utc_n()
 {
 }
 

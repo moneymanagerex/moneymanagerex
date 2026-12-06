@@ -23,7 +23,6 @@
 
 #include <wx/display.h>
 #include "base/_constants.h"
-#include "mmCalcValidator.h"
 
 // -- constructor
 
@@ -49,8 +48,7 @@ mmCalcPopup::mmCalcPopup(
     w_value_text = new mmTextCtrl(w_panel, wxID_ANY,
         "",
         wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER,
-        mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     w_value_text->SetFont(m_font);
     w_value_text->SetIgnoreFocusChange(true);
