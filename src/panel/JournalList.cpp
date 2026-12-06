@@ -1108,7 +1108,7 @@ void JournalList::deleteTransactionsByStatus(std::optional<TrxStatus> status_n)
     TrxSplitModel::instance().db_savepoint();
     FieldValueModel::instance().db_savepoint();
     for (const auto& journal_dx : this->m_journal_xa) {
-        if (journal_dx.m_repeat_id)
+        if (journal_dx.m_repeat_id > 0)
             continue;
         if (status_n.has_value() && journal_dx.m_status.id() != status_n.value().id())
             continue;
