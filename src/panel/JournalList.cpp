@@ -1108,7 +1108,7 @@ void JournalList::deleteTransactionsByStatus(std::optional<TrxStatus> status_n)
     TrxSplitModel::instance().db_savepoint();
     FieldValueModel::instance().db_savepoint();
     for (const auto& journal_dx : this->m_journal_xa) {
-        if (journal_dx.m_repeat_id)
+        if (journal_dx.m_repeat_id > 0)
             continue;
         if (status_n.has_value() && journal_dx.m_status.id() != status_n.value().id())
             continue;
@@ -2220,17 +2220,14 @@ void JournalList::onMarkTrx(wxCommandEvent& event)
 void JournalList::onDeleteViewedTrx(wxCommandEvent& event)
 {
     auto i = event.GetId();
-    int retainDays = SettingModel::instance().getInt("DELETED_TRANS_RETAIN_DAYS", 30);
-
     if (i == MENU_TREEPOPUP_DELETE_VIEWED) {
-        wxString text = !(w_panel->isDeletedTrans() || retainDays == 0)
-            ? _t("Do you want to delete all the transactions shown?")
-            : _t("Do you want to permanently delete all the transactions shown?");
+        bool delPerm= w_panel->isDeletedTrans() || SettingModel::instance().getInt("DELETED_TRANS_RETAIN_DAYS", 30) == 0;
 
+        wxString text = delPerm ? _t("Do you want to permanently delete all the transactions shown?")
+                                : _t("Do you want to delete all the transactions shown?");
         text += "\n\n";
-        text += !(w_panel->isDeletedTrans() || retainDays == 0)
-            ? _t("Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view.")
-            : _t("Unable to undo this action.");
+        text += delPerm ? _t("Unable to undo this action.")
+                        : _t("Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view.");
 
         wxMessageDialog msgDlg(this,
             text,
