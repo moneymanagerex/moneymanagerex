@@ -2313,8 +2313,12 @@ void mmFrame::createMenu()
 
 void mmFrame::createToolBar()
 {
+// wx_BORDER_SUNKEN is too thick on Mac, so we use wxBORDER_SIMPLE instead
+#if defined(__WXMAC__)
+    const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SIMPLE;
+#else
     const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SUNKEN;
-
+#endif
     toolBar_ = new wxAuiToolBar(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, style);
     toolBar_->SetToolBorderPadding(1);
     mmImage::themeMetaColour(toolBar_, mmImage::COLOR_LISTPANEL);
