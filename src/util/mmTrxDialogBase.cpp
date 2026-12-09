@@ -829,7 +829,7 @@ void mmTrxDialogBase::onSplitCategories(wxCommandEvent& WXUNUSED(event))
     createFocusSequence();
 }
 
-void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
+void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& event)
 {
     m_checkPayee_b = true;
     m_addNewPayeeFlag = false;
@@ -837,6 +837,7 @@ void mmTrxDialogBase::onPayeeTextChanged(wxCommandEvent& WXUNUSED(event))
     if (payee_n) {
         setCategoryForPayee(payee_n);
     }
+    event.Skip();
 }
 
 void mmTrxDialogBase::onAccountUpdated(wxCommandEvent& WXUNUSED(event))
