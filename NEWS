@@ -1,12 +1,15 @@
-Version 1.9.5 RC 1
+Version 1.9.5 RC 2
 ~~~~~~~~~~~~~~~~~~~~
-Released: 2026-11-19
+Released: 2026-12-10
 
 Features:
+* #8644 Enhanced transaction UI handling
 * #8530 v1.9.5 will only support MacOS 12 and above
 * #8621 basic support of PocketBase
 
 Bugfixes:
+* #8633 Crash on second "Permanently delete all transactions in the current view" in Delete Transactions view
+* #8623 input error for 1.9.5 RC
 * #8605 Crash when creating a new DB or opening a 2nd DB
 * #8603 Reconciliation uses source currency amount instead of destination amount in cross-currency transfers
 * #8583 Bug sql cannot use app
@@ -17,6 +20,7 @@ Bugfixes:
 * #8535 V. 1.9.4 the bug is also in the new Version ../src/unix/utilsx11.cpp(2633): assert "Assert failure" failed in wxGetKeyStateGTK(): Unsupported key 391
 * #8522 Editing the amount on the first split line of a duplicated transaction deletes the second split line
 * #8509 [v1.9.4] Date filters break ledger balance display
+* #8486 Incorrect Balance Calculation for Accounts in Different Currencies
 * #8210 Bug: Blank Payee List Forces Dialog Infinite Loop
 * #7750 When entering a transaction amount manually by typing digits directly in the Amount field, MMEX crashes
 * #2914 multiselecting transaction info
