@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MMEX\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-06 00:52+0000\n"
+"POT-Creation-Date: 2026-12-09 22:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,12 +40,12 @@ msgstr ""
 msgid "Cash Ledger"
 msgstr ""
 
-#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2829 app/mmFrame.cpp:2896
-#: app/mmFrame.cpp:2914 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
+#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2833 app/mmFrame.cpp:2900
+#: app/mmFrame.cpp:2918 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1213 util/mmTrxDialogBase.cpp:1237
+#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
 msgid "Do you want to continue?"
 msgstr ""
 
@@ -78,7 +78,7 @@ msgid "Name in use"
 msgstr ""
 
 #: app/mmFrame.cpp:1603 app/mmFrame.cpp:1623 app/mmFrame.cpp:2150
-#: app/mmFrame.cpp:3321 util/mmNavigatorList.cpp:69
+#: app/mmFrame.cpp:3325 util/mmNavigatorList.cpp:69
 msgid "Transaction Report"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "This will also delete any associated Shares."
 msgstr ""
 
-#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4117
+#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4121
 msgid "Confirm Account Deletion"
 msgstr ""
 
@@ -539,7 +539,7 @@ msgstr ""
 msgid "&Budget Planner…"
 msgstr ""
 
-#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3343 util/mmNavigatorList.cpp:68
+#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3347 util/mmNavigatorList.cpp:68
 msgid "Budget Planner"
 msgstr ""
 
@@ -555,7 +555,7 @@ msgstr ""
 msgid "&Assets"
 msgstr ""
 
-#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3961
+#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3965
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
 #: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
 #: pref/OtherPref.cpp:106 report/BalanceReport.cpp:193
@@ -602,7 +602,7 @@ msgstr ""
 msgid "Refresh &WebApp…"
 msgstr ""
 
-#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3449 app/mmFrame.cpp:3457
+#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
 msgid "Refresh WebApp"
 msgstr ""
 
@@ -610,7 +610,7 @@ msgstr ""
 msgid "&Settings…"
 msgstr ""
 
-#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3394 dialog/ReconcileDialog.cpp:167
+#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
 #: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
 #: manager/PrefManager.h:48
 msgid "Settings"
@@ -856,12 +856,12 @@ msgstr ""
 msgid "&View"
 msgstr ""
 
-#: app/mmFrame.cpp:2341 app/mmFrame.cpp:2344 app/mmFrame.cpp:3521
+#: app/mmFrame.cpp:2345 app/mmFrame.cpp:2348 app/mmFrame.cpp:3525
 #: pref/NetworkPref.cpp:134
 msgid "News"
 msgstr ""
 
-#: app/mmFrame.cpp:2438
+#: app/mmFrame.cpp:2442
 #, c-format
 msgid ""
 "Please enter password for Database\n"
@@ -869,47 +869,47 @@ msgid ""
 "%s"
 msgstr ""
 
-#: app/mmFrame.cpp:2442 app/mmFrame.cpp:2745 app/mmFrame.cpp:2973
+#: app/mmFrame.cpp:2446 app/mmFrame.cpp:2749 app/mmFrame.cpp:2977
 msgid "MMEX: Encrypted Database"
 msgstr ""
 
-#: app/mmFrame.cpp:2448 db/dbwrapper.cpp:126
+#: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
 msgstr ""
 
-#: app/mmFrame.cpp:2482
+#: app/mmFrame.cpp:2486
 msgid "Have MMEX support provided a debug/patch file?"
 msgstr ""
 
-#: app/mmFrame.cpp:2482
+#: app/mmFrame.cpp:2486
 msgid "MMEX upgrade"
 msgstr ""
 
-#: app/mmFrame.cpp:2506 app/mmFrame.cpp:2585
+#: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
 msgid "No File opened"
 msgstr ""
 
-#: app/mmFrame.cpp:2508
+#: app/mmFrame.cpp:2512
 msgid "Sorry. The Database version is too old or Database password is incorrect"
 msgstr ""
 
-#: app/mmFrame.cpp:2573
+#: app/mmFrame.cpp:2577
 msgid "&Next →"
 msgstr ""
 
-#: app/mmFrame.cpp:2589
+#: app/mmFrame.cpp:2593
 msgid "Unable to find previously opened database."
 msgstr ""
 
-#: app/mmFrame.cpp:2591
+#: app/mmFrame.cpp:2595
 msgid "Password not entered for encrypted database."
 msgstr ""
 
-#: app/mmFrame.cpp:2614
+#: app/mmFrame.cpp:2618
 msgid "portable mode"
 msgstr ""
 
-#: app/mmFrame.cpp:2648
+#: app/mmFrame.cpp:2652
 msgid ""
 "Attempting to open a database that has been marked as opened by another instance of MMEX.\n"
 "To avoid data loss or conflict, it's strongly recommended that you close all other applications that may be using the database.\n"
@@ -917,92 +917,92 @@ msgid ""
 "If nothing else is running, it's possible that the database was left open as a result of a crash during previous usage of MMEX."
 msgstr ""
 
-#: app/mmFrame.cpp:2652
+#: app/mmFrame.cpp:2656
 msgid "Do you want to open the database?"
 msgstr ""
 
-#: app/mmFrame.cpp:2653
+#: app/mmFrame.cpp:2657
 msgid "MMEX Instance Check"
 msgstr ""
 
-#: app/mmFrame.cpp:2676
+#: app/mmFrame.cpp:2680
 msgid "Choose database file to create"
 msgstr ""
 
-#: app/mmFrame.cpp:2679 app/mmFrame.cpp:2706 app/mmFrame.cpp:2755
-#: app/mmFrame.cpp:2940
+#: app/mmFrame.cpp:2683 app/mmFrame.cpp:2710 app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2944
 msgid "MMEX Database"
 msgstr ""
 
-#: app/mmFrame.cpp:2703
+#: app/mmFrame.cpp:2707
 msgid "Choose database file to open"
 msgstr ""
 
-#: app/mmFrame.cpp:2706 app/mmFrame.cpp:2735 app/mmFrame.cpp:2940
+#: app/mmFrame.cpp:2710 app/mmFrame.cpp:2739 app/mmFrame.cpp:2944
 msgid "Encrypted MMEX Database"
 msgstr ""
 
-#: app/mmFrame.cpp:2707
+#: app/mmFrame.cpp:2711
 msgid "MMEX Database Backup"
 msgstr ""
 
-#: app/mmFrame.cpp:2708
+#: app/mmFrame.cpp:2712
 msgid "Encrypted MMEX Database Backup"
 msgstr ""
 
-#: app/mmFrame.cpp:2733
+#: app/mmFrame.cpp:2737
 msgid "Choose Encrypted database file to open"
 msgstr ""
 
-#: app/mmFrame.cpp:2744
+#: app/mmFrame.cpp:2748
 msgid "Enter password for database"
 msgstr ""
 
-#: app/mmFrame.cpp:2752
+#: app/mmFrame.cpp:2756
 msgid "Choose database file to Save As"
 msgstr ""
 
-#: app/mmFrame.cpp:2778
+#: app/mmFrame.cpp:2782
 msgid "Converted database!"
 msgstr ""
 
-#: app/mmFrame.cpp:2778
+#: app/mmFrame.cpp:2782
 msgid "MMEX message"
 msgstr ""
 
-#: app/mmFrame.cpp:2784
+#: app/mmFrame.cpp:2788
 msgid "MMEX: Encryption Password Change"
 msgstr ""
 
-#: app/mmFrame.cpp:2786
+#: app/mmFrame.cpp:2790
 msgid "New password for database:"
 msgstr ""
 
-#: app/mmFrame.cpp:2795
+#: app/mmFrame.cpp:2799
 msgid "New password must not be empty."
 msgstr ""
 
-#: app/mmFrame.cpp:2803
+#: app/mmFrame.cpp:2807
 msgid "Please confirm new password"
 msgstr ""
 
-#: app/mmFrame.cpp:2814
+#: app/mmFrame.cpp:2818
 msgid "Password change completed"
 msgstr ""
 
-#: app/mmFrame.cpp:2817
+#: app/mmFrame.cpp:2821
 msgid "Confirm password failed."
 msgstr ""
 
-#: app/mmFrame.cpp:2829
+#: app/mmFrame.cpp:2833
 msgid "Backup database before optimization."
 msgstr ""
 
-#: app/mmFrame.cpp:2830 app/mmFrame.cpp:2843
+#: app/mmFrame.cpp:2834 app/mmFrame.cpp:2847
 msgid "DB Optimization"
 msgstr ""
 
-#: app/mmFrame.cpp:2838
+#: app/mmFrame.cpp:2842
 #, c-format
 msgid ""
 "Database Optimization Completed!\n"
@@ -1011,78 +1011,78 @@ msgid ""
 "Size after: %2$s\n"
 msgstr ""
 
-#: app/mmFrame.cpp:2867 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
+#: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
 msgstr ""
 
-#: app/mmFrame.cpp:2868 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
+#: app/mmFrame.cpp:2872 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:278 db/dbupgrade.cpp:289
 msgid "MMEX debug error"
 msgstr ""
 
-#: app/mmFrame.cpp:2876
+#: app/mmFrame.cpp:2880
 msgid "Database Check"
 msgstr ""
 
-#: app/mmFrame.cpp:2876
+#: app/mmFrame.cpp:2880
 msgid "Result of database integrity check:"
 msgstr ""
 
-#: app/mmFrame.cpp:2895
+#: app/mmFrame.cpp:2899
 msgid "Please use this function only if requested by MMEX support and an .mmdbg debug file has been supplied."
 msgstr ""
 
-#: app/mmFrame.cpp:2898
+#: app/mmFrame.cpp:2902
 msgid "Database Debug"
 msgstr ""
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2906
 msgid "&No"
 msgstr ""
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2906
 msgid "&Yes"
 msgstr ""
 
-#: app/mmFrame.cpp:2914
+#: app/mmFrame.cpp:2918
 msgid "Reset cookies used for Web API access."
 msgstr ""
 
-#: app/mmFrame.cpp:2915 app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
 msgid "Cookie Reset"
 msgstr ""
 
-#: app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2925
 msgid "Cookies have been reset"
 msgstr ""
 
-#: app/mmFrame.cpp:2937 app/mmFrame.cpp:2960
+#: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
 msgid "Save database file as"
 msgstr ""
 
-#: app/mmFrame.cpp:2959
+#: app/mmFrame.cpp:2963
 msgid "Unable to copy file to itself"
 msgstr ""
 
-#: app/mmFrame.cpp:2973
+#: app/mmFrame.cpp:2977
 msgid "Enter password for new database"
 msgstr ""
 
-#: app/mmFrame.cpp:3070 app/mmFrame.cpp:3098
+#: app/mmFrame.cpp:3074 app/mmFrame.cpp:3102
 msgid "No account available to import"
 msgstr ""
 
-#: app/mmFrame.cpp:3071 app/mmFrame.cpp:3099 import_export/parsers.cpp:48
+#: app/mmFrame.cpp:3075 app/mmFrame.cpp:3103 import_export/parsers.cpp:48
 #: import_export/parsers.cpp:102 import_export/univcsvdialog.cpp:1474
 msgid "Universal CSV Import"
 msgstr ""
 
-#: app/mmFrame.cpp:3129 app/mmFrame.cpp:3475 panel/HelpPanel.cpp:83
+#: app/mmFrame.cpp:3133 app/mmFrame.cpp:3479 panel/HelpPanel.cpp:83
 #: util/mmNavigatorList.cpp:73
 msgid "Help"
 msgstr ""
 
-#: app/mmFrame.cpp:3154
+#: app/mmFrame.cpp:3158
 msgid ""
 "Asset Accounts hold Asset transactions\n"
 "\n"
@@ -1092,11 +1092,11 @@ msgid ""
 "Asset Accounts can also hold normal transactions to regular accounts."
 msgstr ""
 
-#: app/mmFrame.cpp:3158
+#: app/mmFrame.cpp:3162
 msgid "Asset Account Creation"
 msgstr ""
 
-#: app/mmFrame.cpp:3163
+#: app/mmFrame.cpp:3167
 msgid ""
 "Share Accounts hold Share transactions\n"
 "\n"
@@ -1108,136 +1108,136 @@ msgid ""
 "Share Accounts can also hold normal transactions to regular account."
 msgstr ""
 
-#: app/mmFrame.cpp:3169
+#: app/mmFrame.cpp:3173
 msgid "Share Account Creation"
 msgstr ""
 
-#: app/mmFrame.cpp:3250
+#: app/mmFrame.cpp:3254
 msgid "Transactions per payee"
 msgstr ""
 
-#: app/mmFrame.cpp:3392
+#: app/mmFrame.cpp:3396
 msgid "Settings have been updated."
 msgstr ""
 
-#: app/mmFrame.cpp:3393
+#: app/mmFrame.cpp:3397
 msgid "Some settings take effect only after an application restart."
 msgstr ""
 
-#: app/mmFrame.cpp:3449
+#: app/mmFrame.cpp:3453
 msgid "Accounts, Payees, and Categories Updated"
 msgstr ""
 
-#: app/mmFrame.cpp:3456
+#: app/mmFrame.cpp:3460
 msgid "Issue encountered updating WebApp, check Web server and WebApp settings"
 msgstr ""
 
-#: app/mmFrame.cpp:3528 app/mmFrame.cpp:4760 app/mmFrame.cpp:4784
+#: app/mmFrame.cpp:3532 app/mmFrame.cpp:4764 app/mmFrame.cpp:4788
 #: manager/GeneralReportManager.cpp:350 report/UsageReport.cpp:147
 #: report/UsageReport.cpp:164 util/mmNavigatorList.cpp:70
 msgid "Reports"
 msgstr ""
 
-#: app/mmFrame.cpp:3604
+#: app/mmFrame.cpp:3608
 msgid "Choose HTML file to export"
 msgstr ""
 
-#: app/mmFrame.cpp:3747 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
+#: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
 msgstr ""
 
-#: app/mmFrame.cpp:3986 app/mmFrame.cpp:3993
+#: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
 msgid "Downloading stock prices from Yahoo"
 msgstr ""
 
-#: app/mmFrame.cpp:3987 import_export/qif_export.cpp:498
+#: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
 msgid "Please wait…"
 msgstr ""
 
-#: app/mmFrame.cpp:4040 panel/StockPanel.cpp:666
+#: app/mmFrame.cpp:4044 panel/StockPanel.cpp:666
 #, c-format
 msgid "%1$s on %2$s"
 msgstr ""
 
-#: app/mmFrame.cpp:4061
+#: app/mmFrame.cpp:4065
 msgid "No account available to edit!"
 msgstr ""
 
-#: app/mmFrame.cpp:4062 app/mmFrame.cpp:4070 app/mmFrame.cpp:4095
-#: app/mmFrame.cpp:4103 import_export/qif_export.cpp:153
+#: app/mmFrame.cpp:4066 app/mmFrame.cpp:4074 app/mmFrame.cpp:4099
+#: app/mmFrame.cpp:4107 import_export/qif_export.cpp:153
 #: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr ""
 
-#: app/mmFrame.cpp:4069
+#: app/mmFrame.cpp:4073
 msgid "Choose Account to Edit"
 msgstr ""
 
-#: app/mmFrame.cpp:4094
+#: app/mmFrame.cpp:4098
 msgid "No account available to delete!"
 msgstr ""
 
-#: app/mmFrame.cpp:4102
+#: app/mmFrame.cpp:4106
 msgid "Choose Account to Delete"
 msgstr ""
 
-#: app/mmFrame.cpp:4111
+#: app/mmFrame.cpp:4115
 #, c-format
 msgid ""
 "Do you you want to delete\n"
 "%1$s account: %2$s?"
 msgstr ""
 
-#: app/mmFrame.cpp:4132
+#: app/mmFrame.cpp:4136
 msgid "Select account"
 msgstr ""
 
-#: app/mmFrame.cpp:4133 app/mmFrame.cpp:4156
+#: app/mmFrame.cpp:4137 app/mmFrame.cpp:4160
 msgid "Change Account Type"
 msgstr ""
 
-#: app/mmFrame.cpp:4155
+#: app/mmFrame.cpp:4159
 #, c-format
 msgid "Select new account type for %s"
 msgstr ""
 
-#: app/mmFrame.cpp:4322 manager/CategoryManager.cpp:744
+#: app/mmFrame.cpp:4326 manager/CategoryManager.cpp:744
 msgid "Merge categories completed"
 msgstr ""
 
-#: app/mmFrame.cpp:4323 app/mmFrame.cpp:4337 app/mmFrame.cpp:4352
+#: app/mmFrame.cpp:4327 app/mmFrame.cpp:4341 app/mmFrame.cpp:4356
 #: manager/CategoryManager.cpp:745 manager/PayeeManager.cpp:869
 #, c-format
 msgid "Records have been updated in the database: %i"
 msgstr ""
 
-#: app/mmFrame.cpp:4325 manager/CategoryManager.cpp:747
+#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:747
 msgid "Merge categories result"
 msgstr ""
 
-#: app/mmFrame.cpp:4336 manager/PayeeManager.cpp:868
+#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:868
 msgid "Merge payees completed"
 msgstr ""
 
-#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:872
+#: app/mmFrame.cpp:4344 manager/PayeeManager.cpp:872
 msgid "Merge payees result"
 msgstr ""
 
-#: app/mmFrame.cpp:4351
+#: app/mmFrame.cpp:4355
 msgid "Merge tags completed"
 msgstr ""
 
-#: app/mmFrame.cpp:4355
+#: app/mmFrame.cpp:4359
 msgid "Merge tags result"
 msgstr ""
 
-#: app/mmFrame.cpp:4422
+#: app/mmFrame.cpp:4426
 #, c-format
 msgid "File %s not found."
 msgstr ""
 
-#: app/mmFrame.cpp:4423 dialog/CurrencyChoiceDialog.cpp:515
+#: app/mmFrame.cpp:4427 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
 #: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
@@ -1252,90 +1252,90 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: app/mmFrame.cpp:4469 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
+#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
 msgid "The language for this application has been changed. The change will take effect the next time the application is started."
 msgstr ""
 
-#: app/mmFrame.cpp:4471 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
+#: app/mmFrame.cpp:4475 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
 msgid "Language change"
 msgstr ""
 
-#: app/mmFrame.cpp:4538
+#: app/mmFrame.cpp:4542
 msgid "Cash Flow"
 msgstr ""
 
-#: app/mmFrame.cpp:4541 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
+#: app/mmFrame.cpp:4545 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
 msgid "Daily"
 msgstr ""
 
-#: app/mmFrame.cpp:4544 app/mmFrame.cpp:4558 app/mmFrame.cpp:4586
-#: app/mmFrame.cpp:4613 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
+#: app/mmFrame.cpp:4548 app/mmFrame.cpp:4562 app/mmFrame.cpp:4590
+#: app/mmFrame.cpp:4617 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
 msgid "Monthly"
 msgstr ""
 
-#: app/mmFrame.cpp:4547 import_export/parsers.cpp:230
+#: app/mmFrame.cpp:4551 import_export/parsers.cpp:230
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:126
 msgid "Transactions"
 msgstr ""
 
-#: app/mmFrame.cpp:4555 import_export/qif_export.cpp:147
+#: app/mmFrame.cpp:4559 import_export/qif_export.cpp:147
 #: manager/CategoryManager.cpp:208
 msgid "Categories"
 msgstr ""
 
-#: app/mmFrame.cpp:4561 app/mmFrame.cpp:4663 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4565 app/mmFrame.cpp:4667 panel/DashboardWidget.cpp:209
 msgid "Summary"
 msgstr ""
 
-#: app/mmFrame.cpp:4564 report/CategoryReport.cpp:331
+#: app/mmFrame.cpp:4568 report/CategoryReport.cpp:331
 msgid "Where the Money Goes"
 msgstr ""
 
-#: app/mmFrame.cpp:4567 report/CategoryReport.cpp:337
+#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:337
 msgid "Where the Money Comes From"
 msgstr ""
 
-#: app/mmFrame.cpp:4575
+#: app/mmFrame.cpp:4579
 msgid "Forecast Report"
 msgstr ""
 
-#: app/mmFrame.cpp:4583 pref/DashboardPref.cpp:83
+#: app/mmFrame.cpp:4587 pref/DashboardPref.cpp:83
 msgid "Income vs. Expenses"
 msgstr ""
 
-#: app/mmFrame.cpp:4594
+#: app/mmFrame.cpp:4598
 msgid "My Usage"
 msgstr ""
 
-#: app/mmFrame.cpp:4602 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4606 report/PayeeReport.cpp:172
 msgid "Payees"
 msgstr ""
 
-#: app/mmFrame.cpp:4610
+#: app/mmFrame.cpp:4614
 msgid "Summary of Accounts"
 msgstr ""
 
-#: app/mmFrame.cpp:4621 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
+#: app/mmFrame.cpp:4625 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
 msgid "Yearly"
 msgstr ""
 
-#: app/mmFrame.cpp:4634
+#: app/mmFrame.cpp:4638
 msgid "Budgets"
 msgstr ""
 
-#: app/mmFrame.cpp:4637
+#: app/mmFrame.cpp:4641
 msgid "Budget Performance"
 msgstr ""
 
-#: app/mmFrame.cpp:4640
+#: app/mmFrame.cpp:4644
 msgid "Budget Category Summary"
 msgstr ""
 
-#: app/mmFrame.cpp:4653
+#: app/mmFrame.cpp:4657
 msgid "Stocks Report"
 msgstr ""
 
-#: app/mmFrame.cpp:4760 panel/ReportPanel.cpp:390
+#: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
 msgid "Hide"
 msgstr ""
 
@@ -1754,7 +1754,7 @@ msgid "Transfer"
 msgstr ""
 
 #: data/_DataEnum.cpp:95 dialog/TrxFilterDialog.cpp:55
-#: panel/JournalList.cpp:2259
+#: panel/JournalList.cpp:2256
 msgid "Unreconciled"
 msgstr ""
 
@@ -1768,7 +1768,7 @@ msgid "Void"
 msgstr ""
 
 #: data/_DataEnum.cpp:98 dialog/TrxFilterDialog.cpp:58
-#: panel/JournalList.cpp:2247
+#: panel/JournalList.cpp:2244
 msgid "Follow Up"
 msgstr ""
 
@@ -2268,8 +2268,8 @@ msgstr ""
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1131
-#: util/mmTrxDialogBase.cpp:1179
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
+#: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
 msgstr ""
 
@@ -2780,7 +2780,7 @@ msgstr ""
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
 #: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:948
+#: util/mmTrxDialogBase.cpp:949
 msgid "Amount"
 msgstr ""
 
@@ -3265,7 +3265,7 @@ msgstr ""
 msgid "Statement ending balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1283
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
 msgid "Open Calculator"
 msgstr ""
 
@@ -3455,8 +3455,8 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1195
-#: util/mmTrxDialogBase.cpp:1264
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1265
 msgid "Invalid value"
 msgstr ""
 
@@ -3478,7 +3478,7 @@ msgstr ""
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1197
 msgid "Category"
 msgstr ""
 
@@ -3494,7 +3494,7 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1265
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
 msgid "Tags"
 msgstr ""
 
@@ -3526,7 +3526,7 @@ msgid "Please enter a valid monetary amount"
 msgstr ""
 
 #: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
-#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1082
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
 msgid "Split Transaction"
 msgstr ""
 
@@ -3702,7 +3702,7 @@ msgstr ""
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1130 util/mmTrxDialogBase.cpp:1178
+#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr ""
 
@@ -3955,7 +3955,7 @@ msgstr ""
 msgid "Include all subcategories"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1285
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
 msgid "Specify the status for the transaction"
 msgstr ""
 
@@ -4143,7 +4143,7 @@ msgstr ""
 msgid "Customize Transaction Report"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1276
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
 msgid "Specify the date of the transaction"
 msgstr ""
 
@@ -4167,7 +4167,7 @@ msgstr ""
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1312
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
 msgid "Specify the amount for this transaction"
 msgstr ""
 
@@ -4195,15 +4195,15 @@ msgstr ""
 msgid "Specify a transaction code or associated check details"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1290
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
 msgid "Manage transaction attachments"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1288
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
 msgid "Select one of the frequently used notes"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1291
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
 msgid "Specify any text notes you want to add to this transaction."
 msgstr ""
 
@@ -4276,18 +4276,18 @@ msgstr ""
 msgid "Append"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1289
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
 msgid "User Colors"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1153
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
 #, c-format
 msgid ""
 "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1154
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
 msgid "Confirm payee name"
 msgstr ""
 
@@ -4809,9 +4809,9 @@ msgstr ""
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:989
-#: util/mmTrxDialogBase.cpp:992 util/mmTrxDialogBase.cpp:997
-#: util/mmTrxDialogBase.cpp:1034 util/mmTrxDialogBase.cpp:1038
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
+#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
+#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
 msgid "Unknown"
 msgstr ""
 
@@ -6948,8 +6948,8 @@ msgid ""
 "Reconciled transactions."
 msgstr ""
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1215
-#: util/mmTrxDialogBase.cpp:1238
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
+#: util/mmTrxDialogBase.cpp:1239
 msgid "MMEX Transaction Check"
 msgstr ""
 
@@ -7105,16 +7105,16 @@ msgid_plural "Do you want to delete the %i selected transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2233
+#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2229
 msgid "Unable to undo this action."
 msgstr ""
 
-#: panel/JournalList.cpp:1779 panel/JournalList.cpp:2232
+#: panel/JournalList.cpp:1779 panel/JournalList.cpp:2230
 msgid "Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view."
 msgstr ""
 
-#: panel/JournalList.cpp:1783 panel/JournalList.cpp:2237
-#: panel/JournalList.cpp:2249 panel/JournalList.cpp:2261
+#: panel/JournalList.cpp:1783 panel/JournalList.cpp:2234
+#: panel/JournalList.cpp:2246 panel/JournalList.cpp:2258
 msgid "Confirm Transaction Deletion"
 msgstr ""
 
@@ -7181,15 +7181,15 @@ msgstr ""
 msgid "All Transactions"
 msgstr ""
 
+#: panel/JournalList.cpp:2226
+msgid "Do you want to permanently delete all the transactions shown?"
+msgstr ""
+
 #: panel/JournalList.cpp:2227
 msgid "Do you want to delete all the transactions shown?"
 msgstr ""
 
-#: panel/JournalList.cpp:2228
-msgid "Do you want to permanently delete all the transactions shown?"
-msgstr ""
-
-#: panel/JournalList.cpp:2246 panel/JournalList.cpp:2258
+#: panel/JournalList.cpp:2243 panel/JournalList.cpp:2255
 #, c-format
 msgid "Do you want to delete all the “%s” transactions shown?"
 msgstr ""
@@ -10224,92 +10224,92 @@ msgstr ""
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1213
+#: util/mmTrxDialogBase.cpp:1214
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1236
+#: util/mmTrxDialogBase.cpp:1237
 msgid "The transaction will exceed the account limit."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1253
+#: util/mmTrxDialogBase.cpp:1254
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1254
+#: util/mmTrxDialogBase.cpp:1255
 msgid "Currencies are different"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1277
+#: util/mmTrxDialogBase.cpp:1278
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1280
+#: util/mmTrxDialogBase.cpp:1281
 msgid "Specify the type of transactions to be created."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1282
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1282 util/mmTrxDialogBase.cpp:1309
+#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
 msgid "Specify the transfer amount in the To Account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1284
+#: util/mmTrxDialogBase.cpp:1285
 msgid "Exchange to and from accounts"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1286
+#: util/mmTrxDialogBase.cpp:1287
 msgid "Specify any associated check number or transaction number"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1287
+#: util/mmTrxDialogBase.cpp:1288
 msgid "Populate Transaction #"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1292
+#: util/mmTrxDialogBase.cpp:1293
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1293
+#: util/mmTrxDialogBase.cpp:1294
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1305
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the transfer amount in the From Account."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1306
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Specify account the money is taken from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1308
 msgid "Specify account the money is moved to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1314
 msgid "Specify account for the transaction"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1315
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Specify to whom the transaction is going to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1317
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify where the transaction is coming from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1329
+#: util/mmTrxDialogBase.cpp:1330
 msgid "Use split Categories"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1334
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1334
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Restart dialog to use the new setting"
 msgstr ""
 
