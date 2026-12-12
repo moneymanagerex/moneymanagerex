@@ -93,7 +93,7 @@ void PrefManager::CreateControls()
     images.push_back(mmImage::bitmapBundle(mmImage::png::NEW_TRX, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::ATTACHMENTS, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::NETWORK, iconSize));
-    images.push_back(mmImage::bitmapBundle(mmImage::png::NETWORK, iconSize));
+    images.push_back(mmImage::bitmapBundle(mmImage::png::POCKETBASE, iconSize));
     images.push_back(mmImage::bitmapBundle(mmImage::png::OTHERS, iconSize));
 
     wxBoxSizer* mainDialogSizer = new wxBoxSizer(wxVERTICAL);
