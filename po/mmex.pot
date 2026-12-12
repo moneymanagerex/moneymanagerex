@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MMEX\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-09 22:56+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1248,7 +1248,7 @@ msgstr ""
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
-#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:576
+#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr ""
 
@@ -4118,8 +4118,8 @@ msgstr ""
 
 #: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
-#: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
-#: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
+#: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
+#: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr ""
 
@@ -10050,41 +10050,41 @@ msgstr ""
 msgid "Add one year"
 msgstr ""
 
-#: util/mmImage.cpp:347
+#: util/mmImage.cpp:348
 #, c-format
 msgid "Metadata JSON in Theme “%s” is unable to be parsed and looks badly constructed, please correct."
 msgstr ""
 
-#: util/mmImage.cpp:439
+#: util/mmImage.cpp:440
 #, c-format
 msgid "File '%1$s' missing or invalid in chosen theme '%2$s'"
 msgstr ""
 
-#: util/mmImage.cpp:454
+#: util/mmImage.cpp:455
 #, c-format
 msgid "Metadata '%1$s' missing in chosen theme '%2$s'"
 msgstr ""
 
-#: util/mmImage.cpp:487
+#: util/mmImage.cpp:488
 msgid "and more…"
 msgstr ""
 
-#: util/mmImage.cpp:490
+#: util/mmImage.cpp:491
 #, c-format
 msgid "There are %1$d missing or invalid icons in chosen theme '%2$s': %3$s"
 msgstr ""
 
-#: util/mmImage.cpp:554
+#: util/mmImage.cpp:555
 #, c-format
 msgid "Theme %s not found; it may no longer be supported. Reverting to the default theme."
 msgstr ""
 
-#: util/mmImage.cpp:565
+#: util/mmImage.cpp:566
 #, c-format
 msgid "Theme %s has missing items and is incompatible. Reverting to default theme"
 msgstr ""
 
-#: util/mmImage.cpp:575
+#: util/mmImage.cpp:576
 msgid "No workable theme found, the installation may be corrupt"
 msgstr ""
 

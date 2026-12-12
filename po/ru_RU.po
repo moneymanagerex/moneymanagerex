@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-11-10 13:39+0000\n"
-"PO-Revision-Date: 2026-11-13 04:19\n"
+"POT-Creation-Date: 2026-12-09 22:56+0000\n"
+"PO-Revision-Date: 2026-12-11 10:36\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "Language: ru_RU\n"
@@ -39,12 +39,12 @@ msgstr "Автоматический повтор транзакций"
 msgid "Cash Ledger"
 msgstr "Кассовая книга"
 
-#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2829 app/mmFrame.cpp:2896
-#: app/mmFrame.cpp:2914 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
-#: dialog/TrxDialog.cpp:906 dialog/TrxDialog.cpp:930
-#: dialog/TrxFilterDialog.cpp:1381 import_export/univcsvdialog.cpp:2557
-#: manager/CategoryManager.cpp:566 manager/PayeeManager.cpp:805
+#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2833 app/mmFrame.cpp:2900
+#: app/mmFrame.cpp:2918 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
+#: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
+#: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
+#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
 msgid "Do you want to continue?"
 msgstr "Хотите продолжить?"
 
@@ -52,15 +52,15 @@ msgstr "Хотите продолжить?"
 msgid "The selected item will be deleted."
 msgstr "Выбранный элемент будет удален."
 
-#: app/mmFrame.cpp:1545 dialog/TrxFilterDialog.cpp:1382
+#: app/mmFrame.cpp:1545 dialog/TrxFilterDialog.cpp:1384
 msgid "Settings item deletion"
 msgstr "Удаление элемента настроек"
 
-#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2216
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Please Enter"
 msgstr "Пожалуйста, введите"
 
-#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2216
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Setting Name"
 msgstr "Название параметра"
 
@@ -77,7 +77,7 @@ msgid "Name in use"
 msgstr "Имя уже используется"
 
 #: app/mmFrame.cpp:1603 app/mmFrame.cpp:1623 app/mmFrame.cpp:2150
-#: app/mmFrame.cpp:3323 util/mmNavigatorList.cpp:69
+#: app/mmFrame.cpp:3325 util/mmNavigatorList.cpp:69
 msgid "Transaction Report"
 msgstr "Отчёт по критериям"
 
@@ -89,7 +89,7 @@ msgstr "Хотите удалить аккаунт?"
 msgid "This will also delete any associated Shares."
 msgstr ""
 
-#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4119
+#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4121
 msgid "Confirm Account Deletion"
 msgstr "Подтверждение удаления счёта"
 
@@ -445,7 +445,7 @@ msgstr "Открыть панель"
 msgid "New Account"
 msgstr "Новый счёт"
 
-#: app/mmFrame.cpp:2057 dialog/AccountDialog.cpp:103
+#: app/mmFrame.cpp:2057 dialog/AccountDialog.cpp:102
 msgid "Edit Account"
 msgstr "&Редактировать счёт"
 
@@ -469,7 +469,7 @@ msgstr "Скачать валютные и фондовые курсы"
 msgid "&Payee Manager…"
 msgstr "&Менеджер получателей…"
 
-#: app/mmFrame.cpp:2091 manager/PayeeManager.cpp:539
+#: app/mmFrame.cpp:2091 manager/PayeeManager.cpp:521
 msgid "Payee Manager"
 msgstr "Менеджер получателей"
 
@@ -477,7 +477,7 @@ msgstr "Менеджер получателей"
 msgid "&Category Manager…"
 msgstr "&Менеджер категорий…"
 
-#: app/mmFrame.cpp:2095 manager/CategoryManager.h:68
+#: app/mmFrame.cpp:2095 manager/CategoryManager.h:71
 msgid "Category Manager"
 msgstr "Менеджер категорий"
 
@@ -493,9 +493,9 @@ msgstr "Менеджер тегов"
 msgid "Curre&ncy Manager…"
 msgstr "Менеджер &валют…"
 
-#: app/mmFrame.cpp:2103 dialog/CurrencyChoiceDialog.cpp:392
-#: dialog/CurrencyChoiceDialog.cpp:471 dialog/CurrencyChoiceDialog.cpp:724
-#: dialog/CurrencyChoiceDialog.cpp:857 dialog/CurrencyChoiceDialog.cpp:876
+#: app/mmFrame.cpp:2103 dialog/CurrencyChoiceDialog.cpp:391
+#: dialog/CurrencyChoiceDialog.cpp:470 dialog/CurrencyChoiceDialog.cpp:723
+#: dialog/CurrencyChoiceDialog.cpp:856 dialog/CurrencyChoiceDialog.cpp:875
 #: dialog/CurrencyChoiceDialog.h:102 manager/CurrencyManager.h:71
 #: pref/GeneralPref.cpp:346
 msgid "Currency Manager"
@@ -525,7 +525,7 @@ msgstr "&Теги…"
 msgid "Merge tags"
 msgstr "Объединить теги"
 
-#: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:137
+#: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:136
 #: dialog/MergePayeeDialog.cpp:135 dialog/MergeTagDialog.cpp:152
 msgid "&Merge"
 msgstr "&Объединить"
@@ -538,7 +538,7 @@ msgstr "Объединение категорий, получателей и т�
 msgid "&Budget Planner…"
 msgstr "&Планировщик бюджетов…"
 
-#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3345 util/mmNavigatorList.cpp:68
+#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3347 util/mmNavigatorList.cpp:68
 msgid "Budget Planner"
 msgstr "Планировщик бюджета"
 
@@ -554,7 +554,7 @@ msgstr "Счета и депозиты"
 msgid "&Assets"
 msgstr "&Активы"
 
-#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3963
+#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3965
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
 #: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
 #: pref/OtherPref.cpp:106 report/BalanceReport.cpp:193
@@ -601,7 +601,7 @@ msgstr "Менеджер пользовательских полей"
 msgid "Refresh &WebApp…"
 msgstr "Обновить &WebApp…"
 
-#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3451 app/mmFrame.cpp:3459
+#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
 msgid "Refresh WebApp"
 msgstr "Обновить WebApp"
 
@@ -609,8 +609,8 @@ msgstr "Обновить WebApp"
 msgid "&Settings…"
 msgstr "&Настройки…"
 
-#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3396 dialog/ReconcileDialog.cpp:169
-#: dialog/TrxFilterDialog.cpp:817 manager/PrefManager.cpp:223
+#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
+#: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
 #: manager/PrefManager.h:48
 msgid "Settings"
 msgstr "Настройки"
@@ -855,59 +855,59 @@ msgstr "&Инструменты"
 msgid "&View"
 msgstr "&Вид"
 
-#: app/mmFrame.cpp:2341 app/mmFrame.cpp:2344 app/mmFrame.cpp:3523
-#: pref/NetworkPref.cpp:133
+#: app/mmFrame.cpp:2345 app/mmFrame.cpp:2348 app/mmFrame.cpp:3525
+#: pref/NetworkPref.cpp:134
 msgid "News"
 msgstr "Новости"
 
-#: app/mmFrame.cpp:2438
+#: app/mmFrame.cpp:2442
 #, c-format
 msgid "Please enter password for Database\n\n"
 "%s"
 msgstr "Введите пароль для базы данных\n\n"
 "%s"
 
-#: app/mmFrame.cpp:2442 app/mmFrame.cpp:2745 app/mmFrame.cpp:2973
+#: app/mmFrame.cpp:2446 app/mmFrame.cpp:2749 app/mmFrame.cpp:2977
 msgid "MMEX: Encrypted Database"
 msgstr "MMEX: Зашифрованная БД"
 
-#: app/mmFrame.cpp:2448 db/dbwrapper.cpp:126
+#: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
 msgstr "Открытие базы данных MMEX – Ошибка"
 
-#: app/mmFrame.cpp:2482
+#: app/mmFrame.cpp:2486
 msgid "Have MMEX support provided a debug/patch file?"
 msgstr "У вас есть отладочный файл от поддержки MMEX?"
 
-#: app/mmFrame.cpp:2482
+#: app/mmFrame.cpp:2486
 msgid "MMEX upgrade"
 msgstr "Обновление MMEX"
 
-#: app/mmFrame.cpp:2506 app/mmFrame.cpp:2585
+#: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
 msgid "No File opened"
 msgstr "Файл не открыт"
 
-#: app/mmFrame.cpp:2508
+#: app/mmFrame.cpp:2512
 msgid "Sorry. The Database version is too old or Database password is incorrect"
 msgstr "Извините. Версия базы данных устаревшая или пароль неверен."
 
-#: app/mmFrame.cpp:2573
+#: app/mmFrame.cpp:2577
 msgid "&Next →"
 msgstr "&Далее →"
 
-#: app/mmFrame.cpp:2589
+#: app/mmFrame.cpp:2593
 msgid "Unable to find previously opened database."
 msgstr "Невозможно найти ранее открытую базу данных."
 
-#: app/mmFrame.cpp:2591
+#: app/mmFrame.cpp:2595
 msgid "Password not entered for encrypted database."
 msgstr ""
 
-#: app/mmFrame.cpp:2614
+#: app/mmFrame.cpp:2618
 msgid "portable mode"
 msgstr "портативный режим"
 
-#: app/mmFrame.cpp:2648
+#: app/mmFrame.cpp:2652
 msgid "Attempting to open a database that has been marked as opened by another instance of MMEX.\n"
 "To avoid data loss or conflict, it's strongly recommended that you close all other applications that may be using the database.\n\n"
 "If nothing else is running, it's possible that the database was left open as a result of a crash during previous usage of MMEX."
@@ -915,92 +915,92 @@ msgstr "Попытка открыть базу данных, отмеченну�
 "Чтобы избежать потери данных или конфликтов, настоятельно рекомендуется закрыть все остальные приложения, которые могут использовать эту базу.\n\n"
 "Если ничего другого не запущено, возможно, база данных осталась открытой из‑за непредвиденного закрытия программы во время предыдущего использования MMEX."
 
-#: app/mmFrame.cpp:2652
+#: app/mmFrame.cpp:2656
 msgid "Do you want to open the database?"
 msgstr "Хотите открыть базу данных?"
 
-#: app/mmFrame.cpp:2653
+#: app/mmFrame.cpp:2657
 msgid "MMEX Instance Check"
 msgstr "Проверка MMEX"
 
-#: app/mmFrame.cpp:2676
+#: app/mmFrame.cpp:2680
 msgid "Choose database file to create"
 msgstr "Выберите файл базы данных для создания"
 
-#: app/mmFrame.cpp:2679 app/mmFrame.cpp:2706 app/mmFrame.cpp:2755
-#: app/mmFrame.cpp:2940
+#: app/mmFrame.cpp:2683 app/mmFrame.cpp:2710 app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2944
 msgid "MMEX Database"
 msgstr "База данных MMEX"
 
-#: app/mmFrame.cpp:2703
+#: app/mmFrame.cpp:2707
 msgid "Choose database file to open"
 msgstr "Выберите файл базы данных"
 
-#: app/mmFrame.cpp:2706 app/mmFrame.cpp:2735 app/mmFrame.cpp:2940
+#: app/mmFrame.cpp:2710 app/mmFrame.cpp:2739 app/mmFrame.cpp:2944
 msgid "Encrypted MMEX Database"
 msgstr "Зашифрованная база данных MMEX"
 
-#: app/mmFrame.cpp:2707
+#: app/mmFrame.cpp:2711
 msgid "MMEX Database Backup"
 msgstr ""
 
-#: app/mmFrame.cpp:2708
+#: app/mmFrame.cpp:2712
 msgid "Encrypted MMEX Database Backup"
 msgstr ""
 
-#: app/mmFrame.cpp:2733
+#: app/mmFrame.cpp:2737
 msgid "Choose Encrypted database file to open"
 msgstr "Выберите зашифрованный файл базы данных"
 
-#: app/mmFrame.cpp:2744
+#: app/mmFrame.cpp:2748
 msgid "Enter password for database"
 msgstr "Введите пароль для базы данных"
 
-#: app/mmFrame.cpp:2752
+#: app/mmFrame.cpp:2756
 msgid "Choose database file to Save As"
 msgstr "Выберите файл базы данных чтобы сохранить как"
 
-#: app/mmFrame.cpp:2778
+#: app/mmFrame.cpp:2782
 msgid "Converted database!"
 msgstr "База данных преобразована!"
 
-#: app/mmFrame.cpp:2778
+#: app/mmFrame.cpp:2782
 msgid "MMEX message"
 msgstr "MMEX сообщение"
 
-#: app/mmFrame.cpp:2784
+#: app/mmFrame.cpp:2788
 msgid "MMEX: Encryption Password Change"
 msgstr "MMEX: Смена пароля зишифрованной БД"
 
-#: app/mmFrame.cpp:2786
+#: app/mmFrame.cpp:2790
 msgid "New password for database:"
 msgstr "Новый пароль для базы данных:"
 
-#: app/mmFrame.cpp:2795
+#: app/mmFrame.cpp:2799
 msgid "New password must not be empty."
 msgstr "Новый пароль не может быть пустым."
 
-#: app/mmFrame.cpp:2803
+#: app/mmFrame.cpp:2807
 msgid "Please confirm new password"
 msgstr "Подтвердите новый пароль"
 
-#: app/mmFrame.cpp:2814
+#: app/mmFrame.cpp:2818
 msgid "Password change completed"
 msgstr "Изменение пароля завершено"
 
-#: app/mmFrame.cpp:2817
+#: app/mmFrame.cpp:2821
 msgid "Confirm password failed."
 msgstr "Пароль не подтверждён."
 
-#: app/mmFrame.cpp:2829
+#: app/mmFrame.cpp:2833
 msgid "Backup database before optimization."
 msgstr "Резервное копирование базы данных до оптимизации."
 
-#: app/mmFrame.cpp:2830 app/mmFrame.cpp:2843
+#: app/mmFrame.cpp:2834 app/mmFrame.cpp:2847
 msgid "DB Optimization"
 msgstr "Оптимизация базы данных"
 
-#: app/mmFrame.cpp:2838
+#: app/mmFrame.cpp:2842
 #, c-format
 msgid "Database Optimization Completed!\n\n"
 "Size before: %1$s\n"
@@ -1009,78 +1009,78 @@ msgstr "Оптимизация базы данных завершена!\n\n"
 "Размер до: %1$s\n"
 "Размер после: %2$s\n"
 
-#: app/mmFrame.cpp:2867 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
+#: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
 msgstr "Ошибка запроса, пожалуйста, обратитесь в службу поддержки MMEX!"
 
-#: app/mmFrame.cpp:2868 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
+#: app/mmFrame.cpp:2872 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:278 db/dbupgrade.cpp:289
 msgid "MMEX debug error"
 msgstr "Ошибка отладки MMEX"
 
-#: app/mmFrame.cpp:2876
+#: app/mmFrame.cpp:2880
 msgid "Database Check"
 msgstr "Проверка базы данных"
 
-#: app/mmFrame.cpp:2876
+#: app/mmFrame.cpp:2880
 msgid "Result of database integrity check:"
 msgstr "Результат проверки целостности базы данных:"
 
-#: app/mmFrame.cpp:2895
+#: app/mmFrame.cpp:2899
 msgid "Please use this function only if requested by MMEX support and an .mmdbg debug file has been supplied."
 msgstr ""
 
-#: app/mmFrame.cpp:2898
+#: app/mmFrame.cpp:2902
 msgid "Database Debug"
 msgstr "Отладка базы данных"
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2906
 msgid "&No"
 msgstr "&Нет"
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2906
 msgid "&Yes"
 msgstr "&Да"
 
-#: app/mmFrame.cpp:2914
+#: app/mmFrame.cpp:2918
 msgid "Reset cookies used for Web API access."
 msgstr ""
 
-#: app/mmFrame.cpp:2915 app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
 msgid "Cookie Reset"
 msgstr ""
 
-#: app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2925
 msgid "Cookies have been reset"
 msgstr ""
 
-#: app/mmFrame.cpp:2937 app/mmFrame.cpp:2960
+#: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
 msgid "Save database file as"
 msgstr "Сохранить базу данных как"
 
-#: app/mmFrame.cpp:2959
+#: app/mmFrame.cpp:2963
 msgid "Unable to copy file to itself"
 msgstr "Невозможно копировать файл в самого в себя"
 
-#: app/mmFrame.cpp:2973
+#: app/mmFrame.cpp:2977
 msgid "Enter password for new database"
 msgstr "Введите пароль для новой базы данных"
 
-#: app/mmFrame.cpp:3070 app/mmFrame.cpp:3098
+#: app/mmFrame.cpp:3074 app/mmFrame.cpp:3102
 msgid "No account available to import"
 msgstr "Не выбран счёт. Нечего загружать. "
 
-#: app/mmFrame.cpp:3071 app/mmFrame.cpp:3099 import_export/parsers.cpp:48
+#: app/mmFrame.cpp:3075 app/mmFrame.cpp:3103 import_export/parsers.cpp:48
 #: import_export/parsers.cpp:102 import_export/univcsvdialog.cpp:1474
 msgid "Universal CSV Import"
 msgstr "Импорт Universal CSV"
 
-#: app/mmFrame.cpp:3129 app/mmFrame.cpp:3477 panel/HelpPanel.cpp:83
+#: app/mmFrame.cpp:3133 app/mmFrame.cpp:3479 panel/HelpPanel.cpp:83
 #: util/mmNavigatorList.cpp:73
 msgid "Help"
 msgstr "Помощь"
 
-#: app/mmFrame.cpp:3154
+#: app/mmFrame.cpp:3158
 msgid "Asset Accounts hold Asset transactions\n\n"
 "Asset transactions are created within the Assets View\n"
 "after the selection of the Asset within that view.\n\n"
@@ -1090,11 +1090,11 @@ msgstr "Счета активов содержат сделки с актива�
 "после выбора нужного актива из списка.\n\n"
 "Счета активов также могут содержать обычные транзакции для обычных счетов."
 
-#: app/mmFrame.cpp:3158
+#: app/mmFrame.cpp:3162
 msgid "Asset Account Creation"
 msgstr "Создание счёта актива"
 
-#: app/mmFrame.cpp:3163
+#: app/mmFrame.cpp:3167
 msgid "Share Accounts hold Share transactions\n\n"
 "Share transactions are created within the Stock Portfolio View\n"
 "after the selection of the Company Stock within the associated view.\n\n"
@@ -1108,139 +1108,139 @@ msgstr "Паевые счета содержат сделки с акциями.
 "или с помощью меню Показать → 'Показывать паевой счёт'\n"
 "Паевые счета также могут содержать обычные транзакции для обычных счетов."
 
-#: app/mmFrame.cpp:3169
+#: app/mmFrame.cpp:3173
 msgid "Share Account Creation"
 msgstr "Создание счёта ценных бумаг"
 
-#: app/mmFrame.cpp:3250
+#: app/mmFrame.cpp:3254
 msgid "Transactions per payee"
 msgstr ""
 
-#: app/mmFrame.cpp:3394
+#: app/mmFrame.cpp:3396
 msgid "Settings have been updated."
 msgstr "Настройки были обновлены."
 
-#: app/mmFrame.cpp:3395
+#: app/mmFrame.cpp:3397
 msgid "Some settings take effect only after an application restart."
 msgstr "Некоторые настройки вступят в силу только после перезапуска приложения."
 
-#: app/mmFrame.cpp:3451
+#: app/mmFrame.cpp:3453
 msgid "Accounts, Payees, and Categories Updated"
 msgstr "Аккаунты, платежи и категории обновлены"
 
-#: app/mmFrame.cpp:3458
+#: app/mmFrame.cpp:3460
 msgid "Issue encountered updating WebApp, check Web server and WebApp settings"
 msgstr "Возникла проблема при обновлении WebApp, проверьте настройки веб-сервера и WebApp"
 
-#: app/mmFrame.cpp:3530 app/mmFrame.cpp:4762 app/mmFrame.cpp:4786
+#: app/mmFrame.cpp:3532 app/mmFrame.cpp:4764 app/mmFrame.cpp:4788
 #: manager/GeneralReportManager.cpp:350 report/UsageReport.cpp:147
 #: report/UsageReport.cpp:164 util/mmNavigatorList.cpp:70
 msgid "Reports"
 msgstr "Отчёты"
 
-#: app/mmFrame.cpp:3606
+#: app/mmFrame.cpp:3608
 msgid "Choose HTML file to export"
 msgstr "Выберите файл HTML для экспорта"
 
-#: app/mmFrame.cpp:3749 panel/SchedPanel.h:73 util/mmNavigatorList.cpp:56
+#: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
 msgstr "Запланированные транзакции"
 
-#: app/mmFrame.cpp:3988 app/mmFrame.cpp:3995
+#: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
 msgid "Downloading stock prices from Yahoo"
 msgstr "Обновление котировок с Yahoo"
 
-#: app/mmFrame.cpp:3989 import_export/qif_export.cpp:498
+#: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
 msgid "Please wait…"
 msgstr "Пожалуйста, подождите…"
 
-#: app/mmFrame.cpp:4042 panel/StockPanel.cpp:666
+#: app/mmFrame.cpp:4044 panel/StockPanel.cpp:666
 #, c-format
 msgid "%1$s on %2$s"
 msgstr "%1$s - %2$s"
 
-#: app/mmFrame.cpp:4063
+#: app/mmFrame.cpp:4065
 msgid "No account available to edit!"
 msgstr "Нет доступного счёта!"
 
-#: app/mmFrame.cpp:4064 app/mmFrame.cpp:4072 app/mmFrame.cpp:4097
-#: app/mmFrame.cpp:4105 import_export/qif_export.cpp:153
+#: app/mmFrame.cpp:4066 app/mmFrame.cpp:4074 app/mmFrame.cpp:4099
+#: app/mmFrame.cpp:4107 import_export/qif_export.cpp:153
 #: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr "Счета"
 
-#: app/mmFrame.cpp:4071
+#: app/mmFrame.cpp:4073
 msgid "Choose Account to Edit"
 msgstr "Выберите счёт для редактирования"
 
-#: app/mmFrame.cpp:4096
+#: app/mmFrame.cpp:4098
 msgid "No account available to delete!"
 msgstr "Нет доступного счёта для удаления!"
 
-#: app/mmFrame.cpp:4104
+#: app/mmFrame.cpp:4106
 msgid "Choose Account to Delete"
 msgstr "Выберите счёт для удаления"
 
-#: app/mmFrame.cpp:4113
+#: app/mmFrame.cpp:4115
 #, c-format
 msgid "Do you you want to delete\n"
 "%1$s account: %2$s?"
 msgstr "Хотите удалить\n"
 "%1$s аккаунт: %2$s?"
 
-#: app/mmFrame.cpp:4134
+#: app/mmFrame.cpp:4136
 msgid "Select account"
 msgstr "Выберите счёт"
 
-#: app/mmFrame.cpp:4135 app/mmFrame.cpp:4158
+#: app/mmFrame.cpp:4137 app/mmFrame.cpp:4160
 msgid "Change Account Type"
 msgstr "Изменить тип счета"
 
-#: app/mmFrame.cpp:4157
+#: app/mmFrame.cpp:4159
 #, c-format
 msgid "Select new account type for %s"
 msgstr "Выберите новый тип счета для %s"
 
-#: app/mmFrame.cpp:4324 manager/CategoryManager.cpp:739
+#: app/mmFrame.cpp:4326 manager/CategoryManager.cpp:744
 msgid "Merge categories completed"
 msgstr "Слияние категорий завершено"
 
-#: app/mmFrame.cpp:4325 app/mmFrame.cpp:4339 app/mmFrame.cpp:4354
-#: manager/CategoryManager.cpp:740 manager/PayeeManager.cpp:877
+#: app/mmFrame.cpp:4327 app/mmFrame.cpp:4341 app/mmFrame.cpp:4356
+#: manager/CategoryManager.cpp:745 manager/PayeeManager.cpp:869
 #, c-format
 msgid "Records have been updated in the database: %i"
 msgstr "Обновлено записей в базе данных: %i"
 
-#: app/mmFrame.cpp:4327 manager/CategoryManager.cpp:742
+#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:747
 msgid "Merge categories result"
 msgstr "Результат слияния категорий"
 
-#: app/mmFrame.cpp:4338 manager/PayeeManager.cpp:876
+#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:868
 msgid "Merge payees completed"
 msgstr "Слияние получателей завершено"
 
-#: app/mmFrame.cpp:4342 manager/PayeeManager.cpp:880
+#: app/mmFrame.cpp:4344 manager/PayeeManager.cpp:872
 msgid "Merge payees result"
 msgstr "Результат слияния получателей"
 
-#: app/mmFrame.cpp:4353
+#: app/mmFrame.cpp:4355
 msgid "Merge tags completed"
 msgstr "Слияние тегов завершено"
 
-#: app/mmFrame.cpp:4357
+#: app/mmFrame.cpp:4359
 msgid "Merge tags result"
 msgstr "Результат слияния тегов"
 
-#: app/mmFrame.cpp:4424
+#: app/mmFrame.cpp:4426
 #, c-format
 msgid "File %s not found."
 msgstr "Файл %s не найден."
 
-#: app/mmFrame.cpp:4425 dialog/CurrencyChoiceDialog.cpp:516
+#: app/mmFrame.cpp:4427 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
-#: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:1598
-#: dialog/SplitDialog.cpp:412 import_export/ofx_import_gui.cpp:298
+#: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
+#: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
 #: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
 #: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
@@ -1252,90 +1252,90 @@ msgstr "Файл %s не найден."
 msgid "Error"
 msgstr "Ошибка"
 
-#: app/mmFrame.cpp:4471 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
+#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
 msgid "The language for this application has been changed. The change will take effect the next time the application is started."
 msgstr "Язык для этого приложения изменен. Это изменение вступит в силу при следующем запуске приложения."
 
-#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
+#: app/mmFrame.cpp:4475 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
 msgid "Language change"
 msgstr "Изменение языка"
 
-#: app/mmFrame.cpp:4540
+#: app/mmFrame.cpp:4542
 msgid "Cash Flow"
 msgstr "Движение средств"
 
-#: app/mmFrame.cpp:4543 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
+#: app/mmFrame.cpp:4545 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
 msgid "Daily"
 msgstr "Ежедневно"
 
-#: app/mmFrame.cpp:4546 app/mmFrame.cpp:4560 app/mmFrame.cpp:4588
-#: app/mmFrame.cpp:4615 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
+#: app/mmFrame.cpp:4548 app/mmFrame.cpp:4562 app/mmFrame.cpp:4590
+#: app/mmFrame.cpp:4617 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
 msgid "Monthly"
 msgstr "Ежемесячно"
 
-#: app/mmFrame.cpp:4549 import_export/parsers.cpp:230
-#: manager/PrefManager.cpp:41 pref/ViewPref.cpp:126
+#: app/mmFrame.cpp:4551 import_export/parsers.cpp:230
+#: manager/PrefManager.cpp:42 pref/ViewPref.cpp:126
 msgid "Transactions"
 msgstr "Транзакции"
 
-#: app/mmFrame.cpp:4557 import_export/qif_export.cpp:147
-#: manager/CategoryManager.cpp:203
+#: app/mmFrame.cpp:4559 import_export/qif_export.cpp:147
+#: manager/CategoryManager.cpp:208
 msgid "Categories"
 msgstr "Категории"
 
-#: app/mmFrame.cpp:4563 app/mmFrame.cpp:4665 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4565 app/mmFrame.cpp:4667 panel/DashboardWidget.cpp:209
 msgid "Summary"
 msgstr "Сводка"
 
-#: app/mmFrame.cpp:4566 report/CategoryReport.cpp:331
+#: app/mmFrame.cpp:4568 report/CategoryReport.cpp:331
 msgid "Where the Money Goes"
 msgstr "Расходы"
 
-#: app/mmFrame.cpp:4569 report/CategoryReport.cpp:337
+#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:337
 msgid "Where the Money Comes From"
 msgstr "Доходы"
 
-#: app/mmFrame.cpp:4577
+#: app/mmFrame.cpp:4579
 msgid "Forecast Report"
 msgstr "Прогноз"
 
-#: app/mmFrame.cpp:4585 pref/DashboardPref.cpp:83
+#: app/mmFrame.cpp:4587 pref/DashboardPref.cpp:83
 msgid "Income vs. Expenses"
 msgstr "Доход и расходы"
 
-#: app/mmFrame.cpp:4596
+#: app/mmFrame.cpp:4598
 msgid "My Usage"
 msgstr "Статистика"
 
-#: app/mmFrame.cpp:4604 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4606 report/PayeeReport.cpp:172
 msgid "Payees"
 msgstr "Получатели"
 
-#: app/mmFrame.cpp:4612
+#: app/mmFrame.cpp:4614
 msgid "Summary of Accounts"
 msgstr "Сводка по счетам"
 
-#: app/mmFrame.cpp:4623 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
+#: app/mmFrame.cpp:4625 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
 msgid "Yearly"
 msgstr "Ежегодно"
 
-#: app/mmFrame.cpp:4636
+#: app/mmFrame.cpp:4638
 msgid "Budgets"
 msgstr "Бюджеты"
 
-#: app/mmFrame.cpp:4639
+#: app/mmFrame.cpp:4641
 msgid "Budget Performance"
 msgstr "Представление бюджета "
 
-#: app/mmFrame.cpp:4642
+#: app/mmFrame.cpp:4644
 msgid "Budget Category Summary"
 msgstr "Бюджет по категории"
 
-#: app/mmFrame.cpp:4655
+#: app/mmFrame.cpp:4657
 msgid "Stocks Report"
 msgstr "Отчёт по котировкам"
 
-#: app/mmFrame.cpp:4762 panel/ReportPanel.cpp:390
+#: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
 msgid "Hide"
 msgstr "Скрыть"
 
@@ -1346,17 +1346,16 @@ msgid "OK"
 msgstr "ОК"
 
 #: base/_constants.cpp:91 dialog/AboutDialog.cpp:252
-#: dialog/AccountDialog.cpp:305 dialog/AssetDialog.cpp:312
-#: dialog/AttachmentDialog.cpp:174 dialog/BudgetEntryDialog.cpp:182
+#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:308
+#: dialog/AttachmentDialog.cpp:174 dialog/BudgetEntryDialog.cpp:181
 #: dialog/BudgetYearDialog.cpp:120 dialog/BudgetYearEntryDialog.cpp:152
-#: dialog/FieldDialog.cpp:202 dialog/SchedDialog.cpp:593
-#: dialog/SplitDialog.cpp:111 dialog/SplitDialog.cpp:280
-#: dialog/StartupDialog.cpp:172 dialog/TrxFilterDialog.cpp:848
-#: dialog/TrxShareDialog.cpp:313 dialog/TrxUpdateDialog.cpp:297
-#: import_export/qif_export.cpp:240 import_export/qif_import_gui.cpp:426
-#: manager/CurrencyManager.cpp:267 manager/PayeeManager.cpp:161
-#: manager/PrefManager.cpp:165 manager/TagManager.cpp:170
-#: util/mmMultiChoice.cpp:48 wizard/wizard_update.cpp:218
+#: dialog/FieldDialog.cpp:202 dialog/StartupDialog.cpp:172
+#: dialog/TrxFilterDialog.cpp:844 dialog/TrxShareDialog.cpp:312
+#: dialog/TrxUpdateDialog.cpp:294 import_export/qif_export.cpp:240
+#: import_export/qif_import_gui.cpp:426 manager/CurrencyManager.cpp:265
+#: manager/PayeeManager.cpp:160 manager/PrefManager.cpp:169
+#: manager/TagManager.cpp:170 util/mmMultiChoice.cpp:48
+#: wizard/wizard_update.cpp:218
 msgid "&OK "
 msgstr "&ОК "
 
@@ -1364,9 +1363,9 @@ msgstr "&ОК "
 msgid "Cancel"
 msgstr "Отмена"
 
-#: base/_constants.cpp:97 dialog/AssetDialog.cpp:313
-#: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:322
-#: dialog/TrxShareDialog.cpp:314
+#: base/_constants.cpp:97 dialog/AssetDialog.cpp:309
+#: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:320
+#: dialog/TrxShareDialog.cpp:313
 msgid "&Cancel "
 msgstr "О&тмена"
 
@@ -1631,14 +1630,14 @@ msgstr "Драгоценности"
 msgid "Cash"
 msgstr "Наличные"
 
-#: data/_DataEnum.cpp:41 dialog/AccountDialog.cpp:199
-#: manager/PrefManager.cpp:41
+#: data/_DataEnum.cpp:41 dialog/AccountDialog.cpp:198
+#: manager/PrefManager.cpp:42
 msgid "Other"
 msgstr "Прочий"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:206 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
-#: report/_ReportBase.cpp:161 util/_simple.cpp:119
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
+#: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "Нет"
 
@@ -1702,24 +1701,24 @@ msgstr "Дробное"
 msgid "Boolean"
 msgstr "Бинарный"
 
-#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:149
-#: dialog/CurrencyChoiceDialog.cpp:274 dialog/CurrencyChoiceDialog.cpp:291
-#: dialog/ReconcileDialog.cpp:180 dialog/StockDialog.cpp:233
-#: dialog/StockDialog.cpp:728 dialog/TrxDialog.cpp:247
-#: dialog/TrxFilterDialog.cpp:1013 dialog/TrxFilterDialog.cpp:1024
-#: dialog/TrxLinkDialog.cpp:116 dialog/TrxUpdateDialog.cpp:142
-#: import_export/ofx_import_gui.cpp:1936 import_export/qif_export.cpp:674
-#: import_export/qif_import_gui.cpp:108 import_export/univcsvdialog.cpp:107
-#: import_export/webapp.cpp:599 import_export/webappdialog.cpp:143
-#: model/TrxFilter.cpp:203 panel/AssetList.cpp:62 panel/AssetPanel.cpp:558
-#: panel/JournalList.cpp:100 panel/StockPanel.cpp:324
-#: report/BalanceReport.cpp:361 report/FlowReport.cpp:284
-#: report/FlowReport.cpp:413 report/InExReport.cpp:256 report/TrxReport.cpp:226
-#: wizard/wizard_update.cpp:141
+#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:148
+#: dialog/CurrencyChoiceDialog.cpp:273 dialog/CurrencyChoiceDialog.cpp:290
+#: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:232
+#: dialog/StockDialog.cpp:727 dialog/TrxFilterDialog.cpp:1009
+#: dialog/TrxFilterDialog.cpp:1020 dialog/TrxLinkDialog.cpp:114
+#: dialog/TrxUpdateDialog.cpp:139 import_export/ofx_import_gui.cpp:1936
+#: import_export/qif_export.cpp:674 import_export/qif_import_gui.cpp:108
+#: import_export/univcsvdialog.cpp:107 import_export/webapp.cpp:599
+#: import_export/webappdialog.cpp:143 model/TrxFilter.cpp:203
+#: panel/AssetList.cpp:62 panel/AssetPanel.cpp:558 panel/JournalList.cpp:100
+#: panel/StockPanel.cpp:324 report/BalanceReport.cpp:361
+#: report/FlowReport.cpp:284 report/FlowReport.cpp:413
+#: report/InExReport.cpp:256 report/TrxReport.cpp:226
+#: util/mmTrxDialogBase.cpp:93 wizard/wizard_update.cpp:141
 msgid "Date"
 msgstr "Дата"
 
-#: data/_DataEnum.cpp:83 dialog/TrxUpdateDialog.cpp:152
+#: data/_DataEnum.cpp:83 dialog/TrxUpdateDialog.cpp:149
 #: panel/JournalList.cpp:101 report/TrxReport.cpp:228
 #: wizard/wizard_update.cpp:141
 msgid "Time"
@@ -1729,51 +1728,51 @@ msgstr "Время"
 msgid "Single Choice"
 msgstr ""
 
-#: data/_DataEnum.cpp:85 dialog/FieldValueDialog.cpp:367
+#: data/_DataEnum.cpp:85 dialog/FieldValueDialog.cpp:365
 msgid "Multi Choice"
 msgstr "Мульти Выбор"
 
-#: data/_DataEnum.cpp:89 dialog/TrxFilterDialog.cpp:677
-#: dialog/TrxFilterDialog.cpp:1676 dialog/TrxFilterDialog.cpp:1776
+#: data/_DataEnum.cpp:89 dialog/TrxFilterDialog.cpp:673
+#: dialog/TrxFilterDialog.cpp:1678 dialog/TrxFilterDialog.cpp:1778
 #: import_export/univcsvdialog.cpp:120 panel/JournalList.cpp:108
 #: panel/SchedList.cpp:82 report/ForecastReport.cpp:83
 msgid "Withdrawal"
 msgstr "Снятие"
 
-#: data/_DataEnum.cpp:90 dialog/TrxFilterDialog.cpp:678
-#: dialog/TrxFilterDialog.cpp:1678 dialog/TrxFilterDialog.cpp:1778
+#: data/_DataEnum.cpp:90 dialog/TrxFilterDialog.cpp:674
+#: dialog/TrxFilterDialog.cpp:1680 dialog/TrxFilterDialog.cpp:1780
 #: import_export/univcsvdialog.cpp:121 panel/JournalList.cpp:109
 #: panel/SchedList.cpp:83 report/ForecastReport.cpp:81
 msgid "Deposit"
 msgstr "Пополнение"
 
-#: data/_DataEnum.cpp:91 dialog/TrxFilterDialog.cpp:936
-#: dialog/TrxFilterDialog.cpp:1682 dialog/TrxFilterDialog.cpp:1782
+#: data/_DataEnum.cpp:91 dialog/TrxFilterDialog.cpp:932
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 #: import_export/qif_import_gui.cpp:537 import_export/qif_import_gui.cpp:662
 #: table/CategoryTable.cpp:212
 msgid "Transfer"
 msgstr "Перевод"
 
-#: data/_DataEnum.cpp:95 dialog/TrxFilterDialog.cpp:59
-#: panel/JournalList.cpp:2259
+#: data/_DataEnum.cpp:95 dialog/TrxFilterDialog.cpp:55
+#: panel/JournalList.cpp:2256
 msgid "Unreconciled"
 msgstr "Не выверено"
 
-#: data/_DataEnum.cpp:96 dialog/TrxFilterDialog.cpp:60
+#: data/_DataEnum.cpp:96 dialog/TrxFilterDialog.cpp:56
 #: panel/DashboardWidget.cpp:576 panel/DashboardWidget.cpp:755
 msgid "Reconciled"
 msgstr "Выверено"
 
-#: data/_DataEnum.cpp:97 dialog/TrxFilterDialog.cpp:61
+#: data/_DataEnum.cpp:97 dialog/TrxFilterDialog.cpp:57
 msgid "Void"
 msgstr "Не учитывать"
 
-#: data/_DataEnum.cpp:98 dialog/TrxFilterDialog.cpp:62
-#: panel/JournalList.cpp:2247
+#: data/_DataEnum.cpp:98 dialog/TrxFilterDialog.cpp:58
+#: panel/JournalList.cpp:2244
 msgid "Follow Up"
 msgstr "Отслеживать"
 
-#: data/_DataEnum.cpp:99 dialog/TrxFilterDialog.cpp:63
+#: data/_DataEnum.cpp:99 dialog/TrxFilterDialog.cpp:59
 msgid "Duplicate"
 msgstr "Повтор"
 
@@ -1841,17 +1840,17 @@ msgstr "Акции"
 msgid "Asset"
 msgstr "Актив"
 
-#: data/_DataEnum.cpp:132 dialog/SchedDialog.cpp:431 dialog/SchedDialog.cpp:833
-#: dialog/SchedDialog.cpp:845 dialog/TrxDialog.cpp:315 dialog/TrxDialog.cpp:602
-#: dialog/TrxDialog.cpp:606 dialog/TrxDialog.cpp:799
-#: dialog/TrxFilterDialog.cpp:68 dialog/TrxFilterDialog.cpp:591
-#: dialog/TrxFilterDialog.cpp:1000 dialog/TrxFilterDialog.cpp:1876
-#: dialog/TrxLinkDialog.cpp:120 import_export/qif_export.cpp:677
-#: import_export/qif_import_gui.cpp:107 import_export/qif_import_gui.cpp:180
-#: import_export/qif_import_gui.cpp:300 import_export/univcsvdialog.cpp:110
-#: import_export/webapp.cpp:598 import_export/webappdialog.cpp:144
-#: model/TrxFilter.cpp:205 panel/AssetPanel.cpp:557 panel/JournalList.cpp:103
-#: panel/SchedList.cpp:77 report/FlowReport.cpp:414 report/TrxReport.cpp:232
+#: data/_DataEnum.cpp:132 dialog/TrxFilterDialog.cpp:64
+#: dialog/TrxFilterDialog.cpp:587 dialog/TrxFilterDialog.cpp:996
+#: dialog/TrxFilterDialog.cpp:1878 dialog/TrxLinkDialog.cpp:118
+#: import_export/qif_export.cpp:677 import_export/qif_import_gui.cpp:107
+#: import_export/qif_import_gui.cpp:180 import_export/qif_import_gui.cpp:300
+#: import_export/univcsvdialog.cpp:110 import_export/webapp.cpp:598
+#: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
+#: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
+#: report/FlowReport.cpp:414 report/TrxReport.cpp:232
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
+#: util/mmTrxDialogBase.cpp:442
 msgid "Account"
 msgstr "Счёт"
 
@@ -1859,19 +1858,18 @@ msgstr "Счёт"
 msgid "Schedule"
 msgstr ""
 
-#: data/_DataEnum.cpp:134 dialog/ReconcileDialog.cpp:182
-#: dialog/SchedDialog.cpp:469 dialog/SchedDialog.cpp:834
-#: dialog/TrxDialog.cpp:350 dialog/TrxDialog.cpp:603
-#: dialog/TrxFilterDialog.cpp:68 dialog/TrxFilterDialog.cpp:628
-#: dialog/TrxFilterDialog.cpp:1037 dialog/TrxFilterDialog.cpp:1919
-#: dialog/TrxLinkDialog.cpp:199 dialog/TrxUpdateDialog.cpp:215
+#: data/_DataEnum.cpp:134 dialog/ReconcileDialog.cpp:180
+#: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:624
+#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1921
+#: dialog/TrxLinkDialog.cpp:196 dialog/TrxUpdateDialog.cpp:212
 #: import_export/qif_export.cpp:678 import_export/qif_import_gui.cpp:110
 #: import_export/qif_import_gui.cpp:313 import_export/univcsvdialog.cpp:111
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
-#: manager/PayeeManager.cpp:85 manager/PayeeManager.cpp:208
-#: manager/PayeeManager.cpp:250 model/TrxFilter.cpp:206
+#: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
+#: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
 #: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
 #: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
+#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
 msgid "Payee"
 msgstr "Получатель"
 
@@ -2028,380 +2026,380 @@ msgstr "Лицензия"
 msgid "Privacy"
 msgstr "Конфиденциальность"
 
-#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:126
+#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:127
 msgid "Send anonymous statistics usage data"
 msgstr "Отправлять анонимную статистику"
 
-#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:128
+#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:129
 msgid "Enable to help us sending anonymous data about MMEX usage."
 msgstr "Помогать разработчикам предоставляя анонимную информацию об использовании MMEX."
 
-#: dialog/AccountDialog.cpp:131
+#: dialog/AccountDialog.cpp:130
 msgid "Account Name:"
 msgstr "Название счёта:"
 
-#: dialog/AccountDialog.cpp:134
+#: dialog/AccountDialog.cpp:133
 msgid "Enter the Name of the Account. This name can be renamed at any time."
 msgstr "Введите название счёта. В дальнейшем оно может быть изменено."
 
-#: dialog/AccountDialog.cpp:137
+#: dialog/AccountDialog.cpp:136
 msgid "Account Type:"
 msgstr "Тип счёта:"
 
-#: dialog/AccountDialog.cpp:140 wizard/wizard_newaccount.cpp:131
+#: dialog/AccountDialog.cpp:139 wizard/wizard_newaccount.cpp:131
 msgid "Specify the account type to be created."
 msgstr "Укажите тип создаваемого счёта."
 
-#: dialog/AccountDialog.cpp:144
+#: dialog/AccountDialog.cpp:143
 msgid "Account Status:"
 msgstr "Состояние счёта:"
 
-#: dialog/AccountDialog.cpp:154
+#: dialog/AccountDialog.cpp:153
 msgid "Specify if this account has been closed. Closed accounts are inactive in most calculations, reporting etc."
 msgstr "Укажите, если этот счёт закрыт. Закрытые счёта не участвуют в большинстве расчётов, отчётах и т.п."
 
-#: dialog/AccountDialog.cpp:158
+#: dialog/AccountDialog.cpp:157
 #, c-format
 msgid "Initial Balance: %s"
 msgstr "Начальный баланс: %s"
 
-#: dialog/AccountDialog.cpp:161
+#: dialog/AccountDialog.cpp:160
 msgid "Enter the initial balance in this account."
 msgstr "Введите начальный баланс для данного счёта."
 
-#: dialog/AccountDialog.cpp:163
+#: dialog/AccountDialog.cpp:162
 msgid "Opening Date:"
 msgstr "Дата открытия:"
 
-#: dialog/AccountDialog.cpp:166
+#: dialog/AccountDialog.cpp:165
 msgid "The date when the account was opened"
 msgstr "Дата открытия счета"
 
-#: dialog/AccountDialog.cpp:169 import_export/univcsvdialog.cpp:716
+#: dialog/AccountDialog.cpp:168 import_export/univcsvdialog.cpp:716
 #: import_export/univcsvdialog.cpp:3072
 msgid "Currency:"
 msgstr "Валюта:"
 
-#: dialog/AccountDialog.cpp:171 manager/CurrencyManager.cpp:122
+#: dialog/AccountDialog.cpp:170 manager/CurrencyManager.cpp:121
 msgid "Select Currency"
 msgstr "Выберите валюту"
 
-#: dialog/AccountDialog.cpp:177
+#: dialog/AccountDialog.cpp:176
 msgid "Specify the currency to be used by this account."
 msgstr "Укажите валюту, которая будет использоваться для этого счёта."
 
-#: dialog/AccountDialog.cpp:180
+#: dialog/AccountDialog.cpp:179
 msgid "Favorite Account"
 msgstr "Избранный счёт"
 
-#: dialog/AccountDialog.cpp:182
+#: dialog/AccountDialog.cpp:181
 msgid "Select whether this is an account that is used often. This is used to filter accounts display view."
 msgstr "Отметьте, если данный счёт используется часто. Это нужно для фильтрации отображения счетов."
 
-#: dialog/AccountDialog.cpp:190 dialog/AssetDialog.cpp:251
-#: dialog/BudgetEntryDialog.cpp:170 dialog/SchedDialog.cpp:561
-#: dialog/SplitDialog.cpp:102 dialog/SplitDialog.cpp:358
-#: dialog/StockDialog.cpp:200 dialog/TrxDialog.cpp:451
-#: dialog/TrxFilterDialog.cpp:711 dialog/TrxFilterDialog.cpp:2007
-#: dialog/TrxLinkDialog.cpp:231 dialog/TrxShareDialog.cpp:249
-#: dialog/TrxUpdateDialog.cpp:272 import_export/qif_export.cpp:683
+#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:247
+#: dialog/BudgetEntryDialog.cpp:169 dialog/SplitDialog.cpp:101
+#: dialog/SplitDialog.cpp:357 dialog/StockDialog.cpp:199
+#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2009
+#: dialog/TrxLinkDialog.cpp:228 dialog/TrxShareDialog.cpp:248
+#: dialog/TrxUpdateDialog.cpp:269 import_export/qif_export.cpp:683
 #: import_export/qif_import_gui.cpp:115 import_export/univcsvdialog.cpp:118
 #: import_export/univcsvdialog.cpp:123 import_export/webappdialog.cpp:150
-#: manager/PayeeManager.cpp:117 manager/PayeeManager.cpp:581
+#: manager/PayeeManager.cpp:116 manager/PayeeManager.cpp:571
 #: model/TrxFilter.cpp:211 panel/AssetList.cpp:66 panel/BudgetList.cpp:41
 #: panel/JournalList.cpp:112 panel/SchedList.cpp:89 panel/StockList.cpp:86
-#: report/TrxReport.cpp:248
+#: report/TrxReport.cpp:248 util/mmTrxDialogBase.cpp:301
 msgid "Notes"
 msgstr "Примечания"
 
-#: dialog/AccountDialog.cpp:195
+#: dialog/AccountDialog.cpp:194
 msgid "Enter user notes and details about this account."
 msgstr "Введите примечания и любую другую информацию о данном счёте."
 
-#: dialog/AccountDialog.cpp:207
+#: dialog/AccountDialog.cpp:206
 msgid "Account Number:"
 msgstr "Номер счёта:"
 
-#: dialog/AccountDialog.cpp:207
+#: dialog/AccountDialog.cpp:206
 msgid "Card Number:"
 msgstr "№"
 
-#: dialog/AccountDialog.cpp:209
+#: dialog/AccountDialog.cpp:208
 msgid "Enter the Account Number associated with this account."
 msgstr "Введите номер счёта"
 
-#: dialog/AccountDialog.cpp:212
+#: dialog/AccountDialog.cpp:211
 msgid "Held At:"
 msgstr "Открыт в:"
 
-#: dialog/AccountDialog.cpp:214
+#: dialog/AccountDialog.cpp:213
 msgid "Enter the name of the financial institution in which the account is held."
 msgstr "Введите наименование организации, где открыт данный счёт."
 
-#: dialog/AccountDialog.cpp:217
+#: dialog/AccountDialog.cpp:216
 msgid "Website:"
 msgstr "Сайт:"
 
-#: dialog/AccountDialog.cpp:219
+#: dialog/AccountDialog.cpp:218
 msgid "Enter the URL of the website for the financial institution."
 msgstr "Введите Web-адрес организации."
 
-#: dialog/AccountDialog.cpp:222
+#: dialog/AccountDialog.cpp:221
 msgid "Contact:"
 msgstr "Контакты:"
 
-#: dialog/AccountDialog.cpp:224
+#: dialog/AccountDialog.cpp:223
 msgid "Enter any contact information for the financial institution."
 msgstr "Введите любую контактную информацию об организации."
 
-#: dialog/AccountDialog.cpp:227
+#: dialog/AccountDialog.cpp:226
 msgid "Access Info:"
 msgstr "Секреты:"
 
-#: dialog/AccountDialog.cpp:229
+#: dialog/AccountDialog.cpp:228
 msgid "Enter any login/access information for the financial institution. This is not secure as anyone with access to the mmb file can access it."
 msgstr "Введите логин/пароль доступа к счёту в организации. Данная информация будет храниться не защищенной!"
 
-#: dialog/AccountDialog.cpp:234
+#: dialog/AccountDialog.cpp:233
 msgid "Statement"
 msgstr "Выписка"
 
-#: dialog/AccountDialog.cpp:242
+#: dialog/AccountDialog.cpp:241
 msgid "Statement:"
 msgstr "Состояние:"
 
-#: dialog/AccountDialog.cpp:243
+#: dialog/AccountDialog.cpp:242
 msgid "Locked"
 msgstr "Зафиксировать"
 
-#: dialog/AccountDialog.cpp:244
+#: dialog/AccountDialog.cpp:243
 msgid "Enable or disable the transaction Lock"
 msgstr "Включение или отключение блокировки транзакции"
 
-#: dialog/AccountDialog.cpp:247
+#: dialog/AccountDialog.cpp:246
 msgid "Reconciled Date:"
 msgstr "Дата фиксации:"
 
-#: dialog/AccountDialog.cpp:249
+#: dialog/AccountDialog.cpp:248
 msgid "The date of the transaction lock"
 msgstr "Дата блокировки транзакции"
 
-#: dialog/AccountDialog.cpp:252
+#: dialog/AccountDialog.cpp:251
 msgid "Minimum Bal:"
 msgstr "Мин. баланс:"
 
-#: dialog/AccountDialog.cpp:254
+#: dialog/AccountDialog.cpp:253
 msgid "Account balance lower limit. Zero to disable"
 msgstr "Остаток на счете, нижний предел. Ноль для отключения"
 
-#: dialog/AccountDialog.cpp:259 panel/JournalList.cpp:111
+#: dialog/AccountDialog.cpp:258 panel/JournalList.cpp:111
 msgid "Credit"
 msgstr "Кредит"
 
-#: dialog/AccountDialog.cpp:267 panel/JournalPanel.cpp:1054
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
 msgid "Credit Limit:"
 msgstr "Кредитный лимит:"
 
-#: dialog/AccountDialog.cpp:269
+#: dialog/AccountDialog.cpp:268
 msgid "Credit limit for the Account. Zero to disable"
 msgstr "Кредитный лимит для счета. Ноль для отключения"
 
-#: dialog/AccountDialog.cpp:272
+#: dialog/AccountDialog.cpp:271
 msgid "Interest Rate:"
 msgstr "Процентная ставка:"
 
-#: dialog/AccountDialog.cpp:277
+#: dialog/AccountDialog.cpp:276
 msgid "Payment Due Date:"
 msgstr "Очередная дата:"
 
-#: dialog/AccountDialog.cpp:281
+#: dialog/AccountDialog.cpp:280
 msgid "Minimum Payment:"
 msgstr "Минимальный платёж:"
 
-#: dialog/AccountDialog.cpp:300
+#: dialog/AccountDialog.cpp:299
 msgid "Organize attachments of this account"
 msgstr "Менеджер вложений этого счёта"
 
-#: dialog/AccountDialog.cpp:443
+#: dialog/AccountDialog.cpp:442
 msgid "Default Image"
 msgstr "Иконка по умолчанию"
 
-#: dialog/AccountDialog.cpp:452
+#: dialog/AccountDialog.cpp:451
 #, c-format
 msgid "Image #%i"
 msgstr "Иконка №%i"
 
-#: dialog/AccountDialog.cpp:474
+#: dialog/AccountDialog.cpp:473
 msgid "Load icon from webpage"
 msgstr ""
 
-#: dialog/AccountDialog.cpp:540
+#: dialog/AccountDialog.cpp:539
 #, c-format
 msgid "Fav icon could not be loaded from '%s'"
 msgstr ""
 
-#: dialog/AccountDialog.cpp:543
+#: dialog/AccountDialog.cpp:542
 msgid "Favorite icon download"
 msgstr ""
 
-#: dialog/AccountDialog.cpp:586
+#: dialog/AccountDialog.cpp:585
 msgid "Account Name "
 msgstr "Название счёта"
 
-#: dialog/AccountDialog.cpp:591 import_export/qif_export.cpp:681
+#: dialog/AccountDialog.cpp:590 import_export/qif_export.cpp:681
 #: import_export/qif_import_gui.cpp:307 import_export/univcsvdialog.cpp:113
-#: pref/GeneralPref.cpp:146 pref/GeneralPref.cpp:336 report/htmlbuilder.cpp:279
+#: panel/StockList.cpp:87 pref/GeneralPref.cpp:146 pref/GeneralPref.cpp:336
+#: report/htmlbuilder.cpp:279
 msgid "Currency"
 msgstr "Валюта"
 
-#: dialog/AccountDialog.cpp:616 dialog/IconManagerDialog.cpp:523
-#: manager/PayeeManager.cpp:200
+#: dialog/AccountDialog.cpp:615 dialog/IconManagerDialog.cpp:523
+#: manager/PayeeManager.cpp:199
 msgid "Please enter a valid URL"
 msgstr "Пожалуйста, введите правильный URL"
 
-#: dialog/AccountDialog.cpp:617 dialog/IconManagerDialog.cpp:539
-#: manager/PayeeManager.cpp:200
+#: dialog/AccountDialog.cpp:616 dialog/IconManagerDialog.cpp:539
+#: manager/PayeeManager.cpp:199
 msgid "Invalid URL"
 msgstr "Неверный URL"
 
-#: dialog/AccountDialog.cpp:625
+#: dialog/AccountDialog.cpp:624
 msgid "Opening date shall not be in the future"
 msgstr ""
 
-#: dialog/AccountDialog.cpp:626 dialog/AccountDialog.cpp:639
-#: dialog/AccountDialog.cpp:649 dialog/AccountDialog.cpp:662
-#: dialog/SchedDialog.cpp:1399 dialog/SchedDialog.cpp:1406
-#: dialog/StockDialog.cpp:534 dialog/TrxDialog.cpp:814 dialog/TrxDialog.cpp:891
-#: dialog/TrxLinkDialog.cpp:538 import_export/webapp.cpp:603
+#: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
+#: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
+#: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
+#: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
 msgstr "Неверная дата"
 
-#: dialog/AccountDialog.cpp:638
+#: dialog/AccountDialog.cpp:637
 msgid "Transactions for this account already exist before this date"
 msgstr "Существуют транзакции в этом счёте до указанной даты"
 
-#: dialog/AccountDialog.cpp:648
+#: dialog/AccountDialog.cpp:647
 msgid "Stock purchases for this account already exist before this date"
 msgstr "Существуют сделки в этом счёте до указанной даты"
 
-#: dialog/AccountDialog.cpp:661
+#: dialog/AccountDialog.cpp:660
 msgid "Scheduled transactions for this account are scheduled before this date."
 msgstr "Существуют повторяющиеся транзакции в этом счёте до указанной даты."
 
-#: dialog/AssetDialog.cpp:62 dialog/AssetDialog.cpp:85 panel/AssetPanel.cpp:172
+#: dialog/AssetDialog.cpp:61 dialog/AssetDialog.cpp:84 panel/AssetPanel.cpp:172
 msgid "Add Asset Transaction"
 msgstr "Добавить транзакцию актива"
 
-#: dialog/AssetDialog.cpp:63 panel/AssetPanel.cpp:184
+#: dialog/AssetDialog.cpp:62 panel/AssetPanel.cpp:184
 msgid "Edit Asset"
 msgstr "Редактирование актива"
 
-#: dialog/AssetDialog.cpp:64 dialog/AssetDialog.cpp:535 dialog/AssetDialog.h:57
+#: dialog/AssetDialog.cpp:63 dialog/AssetDialog.cpp:531 dialog/AssetDialog.h:57
 #: panel/AssetPanel.cpp:166
 msgid "New Asset"
 msgstr "Внесение нового актива"
 
-#: dialog/AssetDialog.cpp:84
+#: dialog/AssetDialog.cpp:83
 msgid "Edit Asset Transaction"
 msgstr "Редактирование транзакции актива"
 
-#: dialog/AssetDialog.cpp:130
+#: dialog/AssetDialog.cpp:129
 msgid "Asset Details"
 msgstr "Детали актива"
 
-#: dialog/AssetDialog.cpp:140 dialog/CurrencyChoiceDialog.cpp:80
+#: dialog/AssetDialog.cpp:139 dialog/CurrencyChoiceDialog.cpp:79
 #: dialog/FieldDialog.cpp:141 dialog/NavigatorDialog.cpp:56
 #: dialog/NavigatorEditDialog.cpp:88 import_export/qif_import_gui.cpp:305
 #: import_export/qif_import_gui.cpp:318 import_export/qif_import_gui.cpp:328
 #: import_export/univcsvdialog.cpp:644 import_export/univcsvdialog.cpp:654
-#: manager/FieldManager.cpp:53 manager/PayeeManager.cpp:575
+#: manager/FieldManager.cpp:53 manager/PayeeManager.cpp:565
 #: panel/AssetList.cpp:61 report/StocksReport.cpp:122
 msgid "Name"
 msgstr "Название"
 
-#: dialog/AssetDialog.cpp:145
+#: dialog/AssetDialog.cpp:144
 msgid "Enter the name of the asset"
 msgstr "Введите название актива"
 
-#: dialog/AssetDialog.cpp:154
+#: dialog/AssetDialog.cpp:153
 msgid "Specify the date of purchase of asset"
 msgstr "Укажите дату приобретения актива"
 
-#: dialog/AssetDialog.cpp:157
+#: dialog/AssetDialog.cpp:156
 msgid "Asset Type"
 msgstr "Тип актива"
 
-#: dialog/AssetDialog.cpp:170
+#: dialog/AssetDialog.cpp:169
 msgid "Select type of asset"
 msgstr "Выберите тип актива"
 
-#: dialog/AssetDialog.cpp:174 panel/AssetList.cpp:64
+#: dialog/AssetDialog.cpp:173 panel/AssetList.cpp:64
 #: panel/DashboardWidget.cpp:612
 msgid "Initial Value"
 msgstr "Начальное значение"
 
-#: dialog/AssetDialog.cpp:183
+#: dialog/AssetDialog.cpp:181
 msgid "Enter the current value of the asset"
 msgstr "Введите текущую стоимость актива"
 
-#: dialog/AssetDialog.cpp:186 dialog/StockDialog.cpp:194 panel/AssetList.cpp:65
+#: dialog/AssetDialog.cpp:184 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
 #: panel/DashboardWidget.cpp:613 report/StocksReport.cpp:131
 msgid "Current Value"
 msgstr "Текущее значение"
 
-#: dialog/AssetDialog.cpp:196
+#: dialog/AssetDialog.cpp:193
 msgid "The current value of the asset"
 msgstr "Текущая стоимость актива"
 
-#: dialog/AssetDialog.cpp:200
+#: dialog/AssetDialog.cpp:197
 msgid "Change in Value"
 msgstr "Изменение стоимости"
 
-#: dialog/AssetDialog.cpp:210
+#: dialog/AssetDialog.cpp:207
 msgid "Specify if the value of the asset changes over time"
 msgstr "Выберите, если происходит изменение стоимости актива со временем"
 
-#: dialog/AssetDialog.cpp:217
+#: dialog/AssetDialog.cpp:214
 msgid "Compounding Period"
 msgstr "Период капитализации"
 
-#: dialog/AssetDialog.cpp:224
+#: dialog/AssetDialog.cpp:221
 msgid "Select the compounding period for the appreciation/depreciation rate"
 msgstr ""
 
-#: dialog/AssetDialog.cpp:235
+#: dialog/AssetDialog.cpp:232
 msgid "% Rate"
 msgstr "% изменения"
 
-#: dialog/AssetDialog.cpp:245
+#: dialog/AssetDialog.cpp:241
 msgid "Enter the rate at which the asset changes its value in percentage per year"
 msgstr "Введите ежегодное изменение стоимости имущества в процентах"
 
-#: dialog/AssetDialog.cpp:262
+#: dialog/AssetDialog.cpp:258
 msgid "Organize attachments of this asset"
 msgstr "Менеджер вложений этого актива"
 
-#: dialog/AssetDialog.cpp:269
+#: dialog/AssetDialog.cpp:265
 msgid "Enter notes associated with this asset"
 msgstr "Введите примечания для этого актива"
 
-#: dialog/AssetDialog.cpp:273
+#: dialog/AssetDialog.cpp:269
 msgid "New Transaction Details"
 msgstr "Детали транзакции"
 
-#: dialog/AssetDialog.cpp:275 dialog/TrxShareDialog.cpp:283
+#: dialog/AssetDialog.cpp:271 dialog/TrxShareDialog.cpp:282
 msgid "Edit Transaction Details"
 msgstr "Редактировать детали транзакции"
 
-#: dialog/AssetDialog.cpp:524 dialog/TrxShareDialog.cpp:525
+#: dialog/AssetDialog.cpp:520 dialog/TrxShareDialog.cpp:524
 msgid "Invalid Transaction"
 msgstr "Невалидная транзакция"
 
-#: dialog/AssetDialog.cpp:534
+#: dialog/AssetDialog.cpp:530
 msgid "Asset account not found."
 msgstr ""
 
-#: dialog/AssetDialog.cpp:534
+#: dialog/AssetDialog.cpp:530
 msgid "Do you want to create one?"
 msgstr "Вы хотите создать его?"
 
@@ -2453,7 +2451,7 @@ msgid "Attachment Manager | New %s"
 msgstr "Менеджер вложений | Новое %s"
 
 #: dialog/AttachmentDialog.cpp:185 manager/FieldManager.cpp:100
-#: manager/PayeeManager.cpp:597
+#: manager/PayeeManager.cpp:594
 msgid "Other tools"
 msgstr "Прочие команды"
 
@@ -2485,9 +2483,9 @@ msgstr "Вы хотите удалить это вложение?"
 msgid "Confirm Attachment Deletion"
 msgstr "Подтверждение удаление вложения"
 
-#: dialog/AttachmentDialog.cpp:419 dialog/CurrencyChoiceDialog.cpp:573
-#: dialog/StockDialog.cpp:280 import_export/univcsvdialog.cpp:376
-#: manager/FieldManager.cpp:279 manager/PayeeManager.cpp:967
+#: dialog/AttachmentDialog.cpp:419 dialog/CurrencyChoiceDialog.cpp:572
+#: dialog/StockDialog.cpp:279 import_export/univcsvdialog.cpp:376
+#: manager/FieldManager.cpp:279 manager/PayeeManager.cpp:959
 #: manager/TagManager.cpp:151
 msgid "&Add "
 msgstr "&Добавить"
@@ -2496,45 +2494,45 @@ msgstr "&Добавить"
 msgid "&Open "
 msgstr "&Открыть"
 
-#: dialog/AttachmentDialog.cpp:422 dialog/CurrencyChoiceDialog.cpp:574
-#: manager/CategoryManager.cpp:340 manager/FieldManager.cpp:281
-#: manager/PayeeManager.cpp:960 manager/TagManager.cpp:155
-#: panel/AssetPanel.cpp:183 panel/JournalPanel.cpp:376 panel/SchedPanel.cpp:163
+#: dialog/AttachmentDialog.cpp:422 dialog/CurrencyChoiceDialog.cpp:573
+#: manager/CategoryManager.cpp:345 manager/FieldManager.cpp:281
+#: manager/PayeeManager.cpp:952 manager/TagManager.cpp:155
+#: panel/AssetPanel.cpp:183 panel/JournalPanel.cpp:375 panel/SchedPanel.cpp:168
 #: panel/StockPanel.cpp:204
 msgid "&Edit "
 msgstr "&Редактировать"
 
-#: dialog/AttachmentDialog.cpp:425 dialog/CurrencyChoiceDialog.cpp:575
+#: dialog/AttachmentDialog.cpp:425 dialog/CurrencyChoiceDialog.cpp:574
 #: import_export/univcsvdialog.cpp:380 manager/FieldManager.cpp:282
-#: manager/PayeeManager.cpp:965
+#: manager/PayeeManager.cpp:957
 msgid "&Remove "
 msgstr "Удалить"
 
-#: dialog/BudgetEntryDialog.cpp:53
+#: dialog/BudgetEntryDialog.cpp:52
 msgid "Budget Year Entry"
 msgstr "Бюджетный год"
 
-#: dialog/BudgetEntryDialog.cpp:118
+#: dialog/BudgetEntryDialog.cpp:117
 msgid "Category: "
 msgstr "Категория: "
 
-#: dialog/BudgetEntryDialog.cpp:128 report/budgetingperf.cpp:347
+#: dialog/BudgetEntryDialog.cpp:127 report/budgetingperf.cpp:347
 msgid "Estimated:"
 msgstr "Ожидается:"
 
-#: dialog/BudgetEntryDialog.cpp:130 report/budgetingperf.cpp:348
+#: dialog/BudgetEntryDialog.cpp:129 report/budgetingperf.cpp:348
 msgid "Actual:"
 msgstr "Фактически:"
 
-#: dialog/BudgetEntryDialog.cpp:133
+#: dialog/BudgetEntryDialog.cpp:132
 msgid "Type:"
 msgstr "Тип:"
 
-#: dialog/BudgetEntryDialog.cpp:136
+#: dialog/BudgetEntryDialog.cpp:135
 msgid "Expense"
 msgstr "Расход"
 
-#: dialog/BudgetEntryDialog.cpp:137 panel/DashboardWidget.cpp:464
+#: dialog/BudgetEntryDialog.cpp:136 panel/DashboardWidget.cpp:464
 #: report/CategoryReport.cpp:199 report/CategoryReport.cpp:223
 #: report/CategoryReport.cpp:461 report/InExReport.cpp:88
 #: report/InExReport.cpp:224 report/InExReport.cpp:257
@@ -2542,27 +2540,27 @@ msgstr "Расход"
 msgid "Income"
 msgstr "Доход"
 
-#: dialog/BudgetEntryDialog.cpp:142
+#: dialog/BudgetEntryDialog.cpp:141
 msgid "Specify whether this category is an income or an expense category"
 msgstr "Определите, является ли эта категория доходом или расходом"
 
-#: dialog/BudgetEntryDialog.cpp:144
+#: dialog/BudgetEntryDialog.cpp:143
 msgid "Frequency:"
 msgstr "Периодичность:"
 
-#: dialog/BudgetEntryDialog.cpp:156
+#: dialog/BudgetEntryDialog.cpp:155
 msgid "Specify the income or expense frequency"
 msgstr ""
 
-#: dialog/BudgetEntryDialog.cpp:159 import_export/univcsvdialog.cpp:543
+#: dialog/BudgetEntryDialog.cpp:158 import_export/univcsvdialog.cpp:543
 msgid "Amount:"
 msgstr "Сумма:"
 
-#: dialog/BudgetEntryDialog.cpp:167
+#: dialog/BudgetEntryDialog.cpp:166
 msgid "Enter the amount budgeted for this category."
 msgstr "Введите размер бюджета для данной категории."
 
-#: dialog/BudgetEntryDialog.cpp:177 manager/PayeeManager.cpp:121
+#: dialog/BudgetEntryDialog.cpp:176 manager/PayeeManager.cpp:120
 msgid "Enter notes to describe this budget entry"
 msgstr "Введите примечания для этой записи в бюджете"
 
@@ -2586,10 +2584,10 @@ msgstr "Добавить &месяц"
 msgid "Add a new budget month"
 msgstr "Добавить новый бюджет на месяц"
 
-#: dialog/BudgetYearDialog.cpp:107 dialog/CurrencyChoiceDialog.cpp:325
-#: dialog/StockDialog.cpp:278 manager/CategoryManager.cpp:344
+#: dialog/BudgetYearDialog.cpp:107 dialog/CurrencyChoiceDialog.cpp:324
+#: dialog/StockDialog.cpp:277 manager/CategoryManager.cpp:349
 #: manager/TagManager.cpp:160 panel/AssetPanel.cpp:188
-#: panel/JournalPanel.cpp:368 panel/SchedPanel.cpp:173 panel/StockPanel.cpp:209
+#: panel/JournalPanel.cpp:367 panel/SchedPanel.cpp:178 panel/StockPanel.cpp:209
 msgid "&Delete "
 msgstr "&Удалить"
 
@@ -2637,197 +2635,198 @@ msgstr "Укажите год, на котором базируется новы
 msgid "Budget Year already exists"
 msgstr "Бюджет на этот год уже существует"
 
-#: dialog/CurrencyChoiceDialog.cpp:79
+#: dialog/CurrencyChoiceDialog.cpp:78
 msgid "Code"
 msgstr "Код"
 
-#: dialog/CurrencyChoiceDialog.cpp:81
+#: dialog/CurrencyChoiceDialog.cpp:80
 msgid "Fixed Rate"
 msgstr "Фиксированная ставка"
 
-#: dialog/CurrencyChoiceDialog.cpp:81
+#: dialog/CurrencyChoiceDialog.cpp:80
 msgid "Last Rate"
 msgstr "Последний курс"
 
-#: dialog/CurrencyChoiceDialog.cpp:150
+#: dialog/CurrencyChoiceDialog.cpp:149
 msgid "N/A"
 msgstr "Н/Д"
 
-#: dialog/CurrencyChoiceDialog.cpp:187 dialog/CurrencyChoiceDialog.cpp:508
+#: dialog/CurrencyChoiceDialog.cpp:186 dialog/CurrencyChoiceDialog.cpp:507
 msgid "Online update currency rate"
 msgstr "Онлайн обновление курсов валют"
 
-#: dialog/CurrencyChoiceDialog.cpp:190
+#: dialog/CurrencyChoiceDialog.cpp:189
 msgid "Online Update"
 msgstr "Обновить онлайн"
 
-#: dialog/CurrencyChoiceDialog.cpp:193 manager/CategoryManager.cpp:290
+#: dialog/CurrencyChoiceDialog.cpp:192 manager/CategoryManager.cpp:295
 msgid "&Show All"
 msgstr "&Показать все"
 
-#: dialog/CurrencyChoiceDialog.cpp:194
+#: dialog/CurrencyChoiceDialog.cpp:193
 msgid "Show all even the unused currencies"
 msgstr "Показать полный список валют, включая неиспользуемые"
 
-#: dialog/CurrencyChoiceDialog.cpp:229 manager/CategoryManager.cpp:325
+#: dialog/CurrencyChoiceDialog.cpp:228 manager/CategoryManager.cpp:330
 #: manager/TagManager.cpp:140 panel/AssetPanel.cpp:204 panel/AssetPanel.cpp:206
-#: panel/JournalPanel.cpp:435
+#: panel/JournalPanel.cpp:434
 msgid "Search"
 msgstr "Поиск"
 
-#: dialog/CurrencyChoiceDialog.cpp:245 manager/CategoryManager.cpp:351
+#: dialog/CurrencyChoiceDialog.cpp:244 manager/CategoryManager.cpp:356
 msgid "&Select"
 msgstr "&Выбрать"
 
-#: dialog/CurrencyChoiceDialog.cpp:261
+#: dialog/CurrencyChoiceDialog.cpp:260
 msgid "Historical Currency Options"
 msgstr "История курса валюты"
 
-#: dialog/CurrencyChoiceDialog.cpp:279 dialog/StockDialog.cpp:240
-#: dialog/StockDialog.cpp:263 dialog/StockDialog.cpp:728
+#: dialog/CurrencyChoiceDialog.cpp:278 dialog/StockDialog.cpp:239
+#: dialog/StockDialog.cpp:262 dialog/StockDialog.cpp:727
 #: panel/StockPanel.cpp:328
 msgid "Price"
 msgstr "Цена"
 
-#: dialog/CurrencyChoiceDialog.cpp:284 dialog/SchedDialog.cpp:382
-#: dialog/TrxDialog.cpp:285 dialog/TrxFilterDialog.cpp:68
-#: dialog/TrxFilterDialog.cpp:672 dialog/TrxFilterDialog.cpp:1086
-#: dialog/TrxFilterDialog.cpp:1960 dialog/TrxLinkDialog.cpp:151
-#: dialog/TrxUpdateDialog.cpp:180 import_export/qif_export.cpp:135
+#: dialog/CurrencyChoiceDialog.cpp:283 dialog/TrxFilterDialog.cpp:64
+#: dialog/TrxFilterDialog.cpp:668 dialog/TrxFilterDialog.cpp:1082
+#: dialog/TrxFilterDialog.cpp:1962 dialog/TrxLinkDialog.cpp:149
+#: dialog/TrxUpdateDialog.cpp:177 import_export/qif_export.cpp:135
 #: import_export/qif_export.cpp:676 import_export/qif_import_gui.cpp:111
 #: import_export/qif_import_gui.cpp:306 import_export/univcsvdialog.cpp:109
 #: import_export/webappdialog.cpp:146 manager/FieldManager.cpp:54
 #: model/TrxFilter.cpp:209 panel/AssetList.cpp:63 panel/DashboardWidget.cpp:460
 #: report/InExReport.cpp:111 report/TrxReport.cpp:242
+#: util/mmTrxDialogBase.cpp:111
 msgid "Type"
 msgstr "Тип"
 
-#: dialog/CurrencyChoiceDialog.cpp:298
+#: dialog/CurrencyChoiceDialog.cpp:297
 msgid "Specify the date of currency value"
 msgstr "Укажите дату"
 
-#: dialog/CurrencyChoiceDialog.cpp:301 import_export/qif_import_gui.cpp:114
+#: dialog/CurrencyChoiceDialog.cpp:300 import_export/qif_import_gui.cpp:114
 #: panel/AssetPanel.cpp:560
 msgid "Value"
 msgstr "Стоимость"
 
-#: dialog/CurrencyChoiceDialog.cpp:308
+#: dialog/CurrencyChoiceDialog.cpp:307
 msgid "Enter the currency value"
 msgstr "Введите стоимость"
 
-#: dialog/CurrencyChoiceDialog.cpp:318
+#: dialog/CurrencyChoiceDialog.cpp:317
 msgid "Download Currency Values history"
 msgstr "Загрузить историю валют"
 
-#: dialog/CurrencyChoiceDialog.cpp:321
+#: dialog/CurrencyChoiceDialog.cpp:320
 msgid "Add/&Update "
 msgstr "Добавить/&Обновить "
 
-#: dialog/CurrencyChoiceDialog.cpp:322
+#: dialog/CurrencyChoiceDialog.cpp:321
 msgid "Add Currency Values to history"
 msgstr "Добавить цену в историю"
 
-#: dialog/CurrencyChoiceDialog.cpp:326
+#: dialog/CurrencyChoiceDialog.cpp:325
 msgid "Delete selected Currency Values"
 msgstr "Удалить отмеченные значения"
 
-#: dialog/CurrencyChoiceDialog.cpp:330
+#: dialog/CurrencyChoiceDialog.cpp:329
 msgid "Delete Historical Currency Values for unused currencies and days"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:391
+#: dialog/CurrencyChoiceDialog.cpp:390
 msgid "Do you want to delete the selected currency?"
 msgstr "Вы хотите удалить выбранную валюту?"
 
-#: dialog/CurrencyChoiceDialog.cpp:421
+#: dialog/CurrencyChoiceDialog.cpp:420
 msgid "Base Currency Selection"
 msgstr "Выбор базовой валюты"
 
-#: dialog/CurrencyChoiceDialog.cpp:465
+#: dialog/CurrencyChoiceDialog.cpp:464
 #, c-format
 msgid "Historical rates for %1$s found, but “Use historical currency” in options is disabled:\n"
 "click No and enable it or click Yes to remove all historical rates for %2$s"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:479
+#: dialog/CurrencyChoiceDialog.cpp:478
 #, c-format
 msgid "Currency History Options: %s"
 msgstr "Настройки истории валют: %s"
 
-#: dialog/CurrencyChoiceDialog.cpp:537
+#: dialog/CurrencyChoiceDialog.cpp:536
 msgid "Unable to update historical currency rates. Please update them manually!"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:538 dialog/CurrencyChoiceDialog.cpp:758
-#: dialog/CurrencyChoiceDialog.cpp:767
+#: dialog/CurrencyChoiceDialog.cpp:537 dialog/CurrencyChoiceDialog.cpp:757
+#: dialog/CurrencyChoiceDialog.cpp:766
 msgid "Historical currency error"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:570
+#: dialog/CurrencyChoiceDialog.cpp:569
 msgid "Set as Base Currency"
 msgstr "Установить основной валютой"
 
-#: dialog/CurrencyChoiceDialog.cpp:571
+#: dialog/CurrencyChoiceDialog.cpp:570
 msgid "Online Update Currency Rate"
 msgstr "&Обновить курсы валют онлайн"
 
-#: dialog/CurrencyChoiceDialog.cpp:670 dialog/ReconcileDialog.cpp:183
-#: dialog/SchedDialog.cpp:388 dialog/SplitDialog.cpp:95
-#: dialog/SplitDialog.cpp:221 dialog/TrxDialog.cpp:302
-#: dialog/TrxFilterDialog.cpp:1118 dialog/TrxFilterDialog.cpp:1129
-#: dialog/TrxLinkDialog.cpp:155 dialog/TrxUpdateDialog.cpp:202
-#: import_export/ofx_import_gui.cpp:1937 import_export/qif_export.cpp:680
-#: import_export/univcsvdialog.cpp:112 import_export/webappdialog.cpp:149
-#: model/TrxFilter.cpp:210 panel/BudgetList.cpp:38
-#: panel/DashboardWidget.cpp:382 panel/DashboardWidget.cpp:462
-#: panel/JournalList.cpp:1571 report/CategoryReport.cpp:248
-#: report/FlowReport.cpp:417 report/InExReport.cpp:112 report/TrxReport.cpp:244
+#: dialog/CurrencyChoiceDialog.cpp:669 dialog/ReconcileDialog.cpp:181
+#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:220
+#: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
+#: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
+#: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
+#: import_export/qif_export.cpp:680 import_export/univcsvdialog.cpp:112
+#: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
+#: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
+#: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
+#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: report/InExReport.cpp:112 report/TrxReport.cpp:244
+#: util/mmTrxDialogBase.cpp:949
 msgid "Amount"
 msgstr "Сумма"
 
-#: dialog/CurrencyChoiceDialog.cpp:670 import_export/univcsvdialog.cpp:3115
-#: manager/CurrencyManager.cpp:351 manager/CurrencyManager.cpp:361
-#: manager/CurrencyManager.cpp:387 util/_simple.cpp:217
+#: dialog/CurrencyChoiceDialog.cpp:669 import_export/univcsvdialog.cpp:3115
+#: manager/CurrencyManager.cpp:349 manager/CurrencyManager.cpp:359
+#: manager/CurrencyManager.cpp:385 util/_simple.cpp:216
 msgid "Invalid Entry"
 msgstr "Неверная запись."
 
-#: dialog/CurrencyChoiceDialog.cpp:711
+#: dialog/CurrencyChoiceDialog.cpp:710
 msgid "No currency selected!"
 msgstr "Валюта не выбрана!"
 
-#: dialog/CurrencyChoiceDialog.cpp:712 dialog/CurrencyChoiceDialog.cpp:899
+#: dialog/CurrencyChoiceDialog.cpp:711 dialog/CurrencyChoiceDialog.cpp:898
 msgid "Currency history error"
 msgstr "Ошибка истории валют"
 
-#: dialog/CurrencyChoiceDialog.cpp:723
+#: dialog/CurrencyChoiceDialog.cpp:722
 msgid "Do you want to add dates without any details?"
 msgstr "Хотите добавить даты без каких-либо деталей?"
 
-#: dialog/CurrencyChoiceDialog.cpp:755
+#: dialog/CurrencyChoiceDialog.cpp:754
 #, c-format
 msgid "Unable to download %s currency rates"
 msgstr "Невозможно загрузить курсы для %s"
 
-#: dialog/CurrencyChoiceDialog.cpp:764
+#: dialog/CurrencyChoiceDialog.cpp:763
 #, c-format
 msgid "Unable to download history for symbol %s. Historical rates unavailable!"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:856 pref/GeneralPref.cpp:345
+#: dialog/CurrencyChoiceDialog.cpp:855 pref/GeneralPref.cpp:345
 msgid "Changing base currency will delete all historical rates, proceed?"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:875
+#: dialog/CurrencyChoiceDialog.cpp:874
 msgid "Do you want to update the currency rates?"
 msgstr "Вы хотите обновить курсы валют?"
 
-#: dialog/CurrencyChoiceDialog.cpp:898
+#: dialog/CurrencyChoiceDialog.cpp:897
 #, c-format
 msgid "Unable to download history for base symbol %s. Historical rates unavailable!"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:942 panel/StockPanel.cpp:593
-#: util/_util.cpp:782
+#: dialog/CurrencyChoiceDialog.cpp:941 panel/StockPanel.cpp:593
+#: util/_util.cpp:775
 msgid "Unable to find base currency symbol!"
 msgstr ""
 
@@ -2839,9 +2838,9 @@ msgstr "Изменить диапазон дат"
 msgid "New date range"
 msgstr "Новый диапазон дат"
 
-#: dialog/DateRangeDialog.cpp:68 dialog/TrxFilterDialog.cpp:243
-#: dialog/TrxFilterDialog.cpp:594 dialog/TrxFilterDialog.cpp:933
-#: dialog/TrxFilterDialog.cpp:2347 import_export/qif_export.cpp:80
+#: dialog/DateRangeDialog.cpp:68 dialog/TrxFilterDialog.cpp:239
+#: dialog/TrxFilterDialog.cpp:590 dialog/TrxFilterDialog.cpp:929
+#: dialog/TrxFilterDialog.cpp:2349 import_export/qif_export.cpp:80
 #: import_export/qif_export.cpp:81 import_export/qif_export.cpp:155
 #: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:58
 #: model/PrefModel.cpp:92 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
@@ -2849,7 +2848,7 @@ msgstr "Новый диапазон дат"
 msgid "All"
 msgstr "Все"
 
-#: dialog/DateRangeDialog.cpp:69 dialog/TrxFilterDialog.cpp:68
+#: dialog/DateRangeDialog.cpp:69 dialog/TrxFilterDialog.cpp:64
 #: model/PrefModel.cpp:46
 msgid "Year"
 msgstr "Год"
@@ -2858,7 +2857,7 @@ msgstr "Год"
 msgid "Quarter"
 msgstr "Квартал"
 
-#: dialog/DateRangeDialog.cpp:71 dialog/TrxFilterDialog.cpp:68
+#: dialog/DateRangeDialog.cpp:71 dialog/TrxFilterDialog.cpp:64
 #: model/PrefModel.cpp:45
 msgid "Month"
 msgstr "Месяц"
@@ -2884,8 +2883,8 @@ msgstr ""
 msgid "Range:"
 msgstr "Диапазон:"
 
-#: dialog/DateRangeDialog.cpp:93 dialog/SchedDialog.cpp:825
-#: dialog/SchedDialog.cpp:846 dialog/TrxDialog.cpp:598 dialog/TrxDialog.cpp:607
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
+#: util/mmTrxDialogBase.cpp:438
 msgid "From"
 msgstr "Из"
 
@@ -2897,8 +2896,9 @@ msgstr " до "
 msgid "Range code:"
 msgstr ""
 
-#: dialog/DateRangeDialog.cpp:121 dialog/TrxDialog.cpp:490
-#: manager/DateRangeManager.cpp:164
+#: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
+#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
+#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "&Сохранить"
 
@@ -2927,10 +2927,10 @@ msgstr ""
 msgid "Diagnostics"
 msgstr "Диагностика"
 
-#: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:138
+#: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
-#: dialog/SplitDialog.cpp:284 dialog/TreeListDialog.cpp:110
-#: manager/ThemeManager.cpp:200
+#: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
+#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "&Закрыть"
 
@@ -3018,9 +3018,9 @@ msgstr "Столбец панели"
 msgid "Select a value to represent the item on a panel"
 msgstr "Выберите значение для представления элемента на панели"
 
-#: dialog/FieldDialog.cpp:231 dialog/TrxFilterDialog.cpp:1037
-#: dialog/TrxFilterDialog.cpp:1070 dialog/TrxFilterDialog.cpp:1101
-#: dialog/TrxFilterDialog.cpp:1733 import_export/webappdialog.cpp:189
+#: dialog/FieldDialog.cpp:231 dialog/TrxFilterDialog.cpp:1033
+#: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1097
+#: dialog/TrxFilterDialog.cpp:1735 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 report/UsageReport.cpp:105
 msgid "Empty value"
 msgstr "Пустое значение"
@@ -3041,30 +3041,30 @@ msgstr ""
 msgid "New/Edit Custom Field"
 msgstr "Редактор пользовательских полей"
 
-#: dialog/FieldValueDialog.cpp:79
+#: dialog/FieldValueDialog.cpp:78
 msgid "Custom fields"
 msgstr "Настраиваемые поля"
 
-#: dialog/FieldValueDialog.cpp:182
+#: dialog/FieldValueDialog.cpp:180
 msgid "False"
 msgstr "Ложь"
 
-#: dialog/FieldValueDialog.cpp:186
+#: dialog/FieldValueDialog.cpp:184
 msgid "True"
 msgstr "Истина"
 
-#: dialog/FieldValueDialog.cpp:366
+#: dialog/FieldValueDialog.cpp:364
 msgid "Please select"
 msgstr "Пожалуйста выберите"
 
-#: dialog/FieldValueDialog.cpp:824
+#: dialog/FieldValueDialog.cpp:822
 #, c-format
 msgid "Unable to save custom field \"%1$s\":\n"
 "value \"%2$s\" does not match RegEx validation \"%3$s\""
 msgstr "Не удается сохранить настраиваемое поле \"%1$s\":\n"
 "значение \"%2$s\" не соответствует проверке RegEx \"%3$s\""
 
-#: dialog/FieldValueDialog.cpp:829
+#: dialog/FieldValueDialog.cpp:827
 msgid "CustomField validation error"
 msgstr "Ошибка проверки CustomField"
 
@@ -3114,68 +3114,68 @@ msgstr ""
 msgid "Select icon"
 msgstr ""
 
-#: dialog/MergeCategoryDialog.cpp:92 dialog/MergeCategoryDialog.h:45
-#: manager/CategoryManager.cpp:280
+#: dialog/MergeCategoryDialog.cpp:91 dialog/MergeCategoryDialog.h:45
+#: manager/CategoryManager.cpp:285
 msgid "Merge Categories"
 msgstr "Объединить категории"
 
-#: dialog/MergeCategoryDialog.cpp:105
+#: dialog/MergeCategoryDialog.cpp:104
 msgid "&Delete source category after merge (if source category has no subcategories)"
 msgstr "&Удалить исходную категорию после слияния (если у исходной категории нет подкатегорий)"
 
-#: dialog/MergeCategoryDialog.cpp:122 dialog/MergePayeeDialog.cpp:116
+#: dialog/MergeCategoryDialog.cpp:121 dialog/MergePayeeDialog.cpp:116
 #: dialog/MergeTagDialog.cpp:133
 msgid "Source:"
 msgstr "Источник:"
 
-#: dialog/MergeCategoryDialog.cpp:123 dialog/MergePayeeDialog.cpp:117
+#: dialog/MergeCategoryDialog.cpp:122 dialog/MergePayeeDialog.cpp:117
 #: dialog/MergeTagDialog.cpp:134
 msgid "Target:"
 msgstr "Цель:"
 
-#: dialog/MergeCategoryDialog.cpp:153 dialog/MergePayeeDialog.cpp:153
+#: dialog/MergeCategoryDialog.cpp:152 dialog/MergePayeeDialog.cpp:153
 #: dialog/MergeTagDialog.cpp:172
 #, c-format
 msgid "From %1$s to %2$s"
 msgstr "С %1$s по %2$s"
 
-#: dialog/MergeCategoryDialog.cpp:158 dialog/MergePayeeDialog.cpp:158
+#: dialog/MergeCategoryDialog.cpp:157 dialog/MergePayeeDialog.cpp:158
 #: dialog/MergeTagDialog.cpp:178
 msgid "Please Confirm:"
 msgstr "Подтвердите:"
 
-#: dialog/MergeCategoryDialog.cpp:159
+#: dialog/MergeCategoryDialog.cpp:158
 msgid "Merge categories confirmation"
 msgstr "Подтверждение слияния категорий"
 
-#: dialog/MergeCategoryDialog.cpp:263 dialog/MergePayeeDialog.cpp:221
+#: dialog/MergeCategoryDialog.cpp:262 dialog/MergePayeeDialog.cpp:221
 #: dialog/MergeTagDialog.cpp:250
 #, c-format
 msgid "Records found in transactions: %i"
 msgstr "Найдено транзакций в счетах: %i"
 
-#: dialog/MergeCategoryDialog.cpp:264 dialog/MergeTagDialog.cpp:251
+#: dialog/MergeCategoryDialog.cpp:263 dialog/MergeTagDialog.cpp:251
 #, c-format
 msgid "Records found in split transactions: %i"
 msgstr "Найдено транзакций в разделённых: %i"
 
-#: dialog/MergeCategoryDialog.cpp:265 dialog/MergePayeeDialog.cpp:222
+#: dialog/MergeCategoryDialog.cpp:264 dialog/MergePayeeDialog.cpp:222
 #: dialog/MergeTagDialog.cpp:252
 #, c-format
 msgid "Records found in scheduled transactions: %i"
 msgstr "Найдено транзакций среди запланированных: %i"
 
-#: dialog/MergeCategoryDialog.cpp:266 dialog/MergeTagDialog.cpp:253
+#: dialog/MergeCategoryDialog.cpp:265 dialog/MergeTagDialog.cpp:253
 #, c-format
 msgid "Records found in scheduled split transactions: %i"
 msgstr "Найдено транзакций среди повторяющихся разделённых: %i"
 
-#: dialog/MergeCategoryDialog.cpp:267
+#: dialog/MergeCategoryDialog.cpp:266
 #, c-format
 msgid "Records found as default payee category: %i"
 msgstr "Найдено записей привязанных к получателю: %i"
 
-#: dialog/MergeCategoryDialog.cpp:268
+#: dialog/MergeCategoryDialog.cpp:267
 #, c-format
 msgid "Records found in budget: %i"
 msgstr "Найдено записей в бюджете: %i"
@@ -3212,12 +3212,12 @@ msgstr ""
 msgid "Selection name"
 msgstr ""
 
-#: dialog/NavigatorDialog.cpp:69 dialog/ReconcileDialog.cpp:147
+#: dialog/NavigatorDialog.cpp:69 dialog/ReconcileDialog.cpp:145
 #: manager/DateRangeManager.cpp:139
 msgid "&Edit"
 msgstr "&Редактировать"
 
-#: dialog/NavigatorDialog.cpp:77 dialog/ReconcileDialog.cpp:154
+#: dialog/NavigatorDialog.cpp:77 dialog/ReconcileDialog.cpp:152
 #: manager/DateRangeManager.cpp:155
 msgid "&New"
 msgstr "С&оздать"
@@ -3246,410 +3246,288 @@ msgstr ""
 msgid "Show"
 msgstr "Показать"
 
-#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:525
+#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:524
 #: import_export/univcsvdialog.cpp:125 panel/StockList.cpp:76
 #: report/StocksReport.cpp:123
 msgid "Symbol"
 msgstr "Тикер"
 
-#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:293
+#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:292
 #: manager/GeneralReportManager.cpp:471
 msgid "&Save "
 msgstr "&Сохранить"
 
-#: dialog/ReconcileDialog.cpp:56
+#: dialog/ReconcileDialog.cpp:55
 msgid "Reconcile account"
 msgstr "Сверка счета"
 
-#: dialog/ReconcileDialog.cpp:121 dialog/ReconcileDialog.cpp:289
+#: dialog/ReconcileDialog.cpp:120 dialog/ReconcileDialog.cpp:287
 msgid "Statement ending balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:141 dialog/SchedDialog.cpp:423
-#: dialog/TrxDialog.cpp:309
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
 msgid "Open Calculator"
 msgstr "Открыть калькулятор"
 
-#: dialog/ReconcileDialog.cpp:159
+#: dialog/ReconcileDialog.cpp:157
 msgid "&All (un)cleared"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:181 dialog/SchedDialog.cpp:525
-#: dialog/TrxDialog.cpp:419 dialog/TrxFilterDialog.cpp:704
-#: dialog/TrxFilterDialog.cpp:1985 dialog/TrxLinkDialog.cpp:227
+#: dialog/ReconcileDialog.cpp:179 dialog/TrxFilterDialog.cpp:700
+#: dialog/TrxFilterDialog.cpp:1987 dialog/TrxLinkDialog.cpp:224
 #: import_export/qif_export.cpp:682 import_export/qif_import_gui.cpp:109
 #: import_export/univcsvdialog.cpp:117 model/TrxFilter.cpp:204
 #: panel/JournalList.cpp:102 panel/SchedList.cpp:88 report/TrxReport.cpp:230
+#: util/mmTrxDialogBase.cpp:262
 msgid "Number"
 msgstr "№"
 
-#: dialog/ReconcileDialog.cpp:184 dialog/SchedDialog.cpp:346
-#: dialog/TrxDialog.cpp:399 dialog/TrxFilterDialog.cpp:660
-#: dialog/TrxFilterDialog.cpp:1081 dialog/TrxFilterDialog.cpp:1951
-#: dialog/TrxLinkDialog.cpp:195 dialog/TrxUpdateDialog.cpp:160
+#: dialog/ReconcileDialog.cpp:182 dialog/TrxFilterDialog.cpp:656
+#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1953
+#: dialog/TrxLinkDialog.cpp:192 dialog/TrxUpdateDialog.cpp:157
 #: import_export/qif_export.cpp:675 import_export/qif_import_gui.cpp:308
 #: import_export/qif_import_gui.cpp:319 import_export/qif_import_gui.cpp:329
 #: import_export/univcsvdialog.cpp:108 import_export/univcsvdialog.cpp:645
 #: import_export/univcsvdialog.cpp:655 import_export/webappdialog.cpp:145
 #: model/TrxFilter.cpp:207 panel/JournalList.cpp:105 panel/SchedList.cpp:79
-#: report/TrxReport.cpp:236 wizard/wizard_update.cpp:141
+#: report/TrxReport.cpp:236 util/mmTrxDialogBase.cpp:245
+#: wizard/wizard_update.cpp:141
 msgid "Status"
 msgstr "Статус"
 
-#: dialog/ReconcileDialog.cpp:194
+#: dialog/ReconcileDialog.cpp:192
 msgid "Withdrawals"
 msgstr "Снятие"
 
-#: dialog/ReconcileDialog.cpp:222
+#: dialog/ReconcileDialog.cpp:220
 msgid "Deposits"
 msgstr "Пополнение"
 
-#: dialog/ReconcileDialog.cpp:261
+#: dialog/ReconcileDialog.cpp:259
 msgid "Statement opening balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:275
+#: dialog/ReconcileDialog.cpp:273
 msgid "Cleared balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:302 panel/DashboardWidget.cpp:472
+#: dialog/ReconcileDialog.cpp:300 panel/DashboardWidget.cpp:472
 #: report/InExReport.cpp:120
 msgid "Difference:"
 msgstr "Баланс:"
 
-#: dialog/ReconcileDialog.cpp:324
+#: dialog/ReconcileDialog.cpp:322
 msgid "&Finish later"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:327
+#: dialog/ReconcileDialog.cpp:325
 msgid "&Done"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:650
+#: dialog/ReconcileDialog.cpp:648
 msgid "Show &status column"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:651
+#: dialog/ReconcileDialog.cpp:649
 msgid "Show &number column"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:653
+#: dialog/ReconcileDialog.cpp:651
 msgid "Include &void transactions"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:654
+#: dialog/ReconcileDialog.cpp:652
 msgid "Include &duplicate transactions"
 msgstr ""
 
-#: dialog/SchedDialog.cpp:206
-msgid "Scheduled Transaction Details"
-msgstr "Детали запланированной транзакции"
-
-#: dialog/SchedDialog.cpp:221
-msgid "Specify the date when this bill or deposit is due"
-msgstr "Определите дату следующего начисления"
-
-#: dialog/SchedDialog.cpp:222 panel/SchedList.cpp:76
-msgid "Date Due"
-msgstr "Дата возвращения"
-
-#: dialog/SchedDialog.cpp:227 dialog/SchedDialog.cpp:1039
-msgid "Repeats"
-msgstr "Повторы"
-
-#: dialog/SchedDialog.cpp:236
-msgid "Back to the last occurring date with the specified values"
-msgstr "Вернуться к последней дате с указанными значениями"
-
-#: dialog/SchedDialog.cpp:255
-msgid "Advance the next occurring date with the specified values"
-msgstr "Перейдите к следующей дате с указанными значениями"
-
-#: dialog/SchedDialog.cpp:268 dialog/SchedDialog.cpp:1057
-#: dialog/SchedDialog.cpp:1062
-msgid "Payments Left"
-msgstr "Платежей всего"
-
-#: dialog/SchedDialog.cpp:289
-msgid "Request user to enter payment"
-msgstr "Пользователь должен ввести оплату"
-
-#: dialog/SchedDialog.cpp:293
-msgid "User requested to enter this transaction on the 'Date Paid'"
-msgstr "Пользователь должен ввести транзакцию на 'Дата Оплаты'"
-
-#: dialog/SchedDialog.cpp:298
-msgid "Grant automatic execute"
-msgstr "Автоматическое разрешение на выполнение"
-
-#: dialog/SchedDialog.cpp:302
-msgid "The requested payment will occur without user interaction"
-msgstr "Автовыполнение будет происходить без участия пользователя"
-
-#: dialog/SchedDialog.cpp:311 dialog/TrxDialog.cpp:238 model/TrxFilter.cpp:192
-msgid "Transaction Details"
-msgstr "Детали транзакции"
-
-#: dialog/SchedDialog.cpp:326
-msgid "Specify the date the user is requested to enter this transaction"
-msgstr "Укажите дату, когда пользователю предлагается ввести эту транзакцию"
-
-#: dialog/SchedDialog.cpp:328 panel/SchedList.cpp:75
-msgid "Date Paid"
-msgstr "Дата оплаты"
-
-#: dialog/SchedDialog.cpp:344 dialog/TrxDialog.cpp:1014
-#: dialog/TrxFilterDialog.cpp:669
-msgid "Specify the status for the transaction"
-msgstr "Выберите статус проводки"
-
-#: dialog/SchedDialog.cpp:364 dialog/TrxDialog.cpp:1015
-msgid "Specify the type of transactions to be created."
-msgstr "Выберите тип новой проводки."
-
-#: dialog/SchedDialog.cpp:370 dialog/TrxDialog.cpp:279
-msgid "&Advanced"
-msgstr "Доп."
-
-#: dialog/SchedDialog.cpp:375 dialog/TrxDialog.cpp:1018
-msgid "Allows the setting of different amounts in the FROM and TO accounts."
-msgstr "Определите сумму которая будет переведена на другой счёт"
-
-#: dialog/SchedDialog.cpp:407 dialog/TrxDialog.cpp:1001
-msgid "Specify the transfer amount in the To Account"
-msgstr "Задайте сумму для счёта в который производится перевод"
-
-#: dialog/SchedDialog.cpp:442
-msgid "Specify the Account that will own the scheduled transaction"
-msgstr "Укажите счёт для данной повторяющейся транзакции"
-
-#: dialog/SchedDialog.cpp:451 dialog/TrxDialog.cpp:338 dialog/TrxDialog.cpp:599
-msgid "To"
-msgstr "В"
-
-#: dialog/SchedDialog.cpp:461
-msgid "Specify which account the transfer is going to"
-msgstr "Укажите счёт куда будет произведено перечисление"
-
-#: dialog/SchedDialog.cpp:487 dialog/SchedDialog.cpp:1307
-#: dialog/SplitDialog.cpp:88 dialog/SplitDialog.cpp:219
-#: dialog/TrxDialog.cpp:364 dialog/TrxDialog.cpp:823 dialog/TrxDialog.cpp:1311
-#: dialog/TrxFilterDialog.cpp:68 dialog/TrxFilterDialog.cpp:637
-#: dialog/TrxFilterDialog.cpp:1070 dialog/TrxFilterDialog.cpp:1075
-#: dialog/TrxFilterDialog.cpp:1925 dialog/TrxLinkDialog.cpp:206
-#: dialog/TrxUpdateDialog.cpp:239 import_export/ofx_import_gui.cpp:1942
-#: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
-#: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
-#: import_export/univcsvdialog.cpp:650 import_export/webappdialog.cpp:148
-#: manager/PayeeManager.cpp:203 model/TrxFilter.cpp:208 panel/BudgetList.cpp:36
-#: panel/DashboardWidget.cpp:209 panel/JournalList.cpp:106
-#: panel/SchedList.cpp:80 report/CategoryReport.cpp:247
-#: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
-#: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
-#: report/budgetingperf.cpp:123
-msgid "Category"
-msgstr "Категория"
-
-#: dialog/SchedDialog.cpp:499 dialog/SchedDialog.cpp:911
-#: dialog/TrxDialog.cpp:375 dialog/TrxDialog.cpp:974
-msgid "Use split Categories"
-msgstr "Разделить по категориям"
-
-#: dialog/SchedDialog.cpp:507 dialog/SchedDialog.cpp:1317
-#: dialog/SplitDialog.cpp:223 dialog/SplitDialog.cpp:571
-#: dialog/TrxDialog.cpp:383 dialog/TrxDialog.cpp:790
-#: dialog/TrxFilterDialog.cpp:653 dialog/TrxFilterDialog.cpp:1094
-#: dialog/TrxFilterDialog.cpp:1102 dialog/TrxFilterDialog.cpp:1704
-#: dialog/TrxFilterDialog.cpp:1716 dialog/TrxFilterDialog.cpp:1808
-#: dialog/TrxFilterDialog.cpp:1823 dialog/TrxFilterDialog.cpp:1991
-#: dialog/TrxUpdateDialog.cpp:250 dialog/TrxUpdateDialog.cpp:386
-#: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
-#: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-msgid "Tags"
-msgstr "Теги"
-
-#: dialog/SchedDialog.cpp:522 dialog/TrxDialog.cpp:1016
-msgid "Specify any associated check number or transaction number"
-msgstr "Введите номер чека или номер сделки"
-
-#: dialog/SchedDialog.cpp:536 dialog/TrxDialog.cpp:430
-#: dialog/TrxLinkDialog.cpp:242
-msgid "Select one of the frequently used notes"
-msgstr "Часто используемые заметки"
-
-#: dialog/SchedDialog.cpp:547 dialog/TrxDialog.cpp:439
-#: dialog/TrxUpdateDialog.cpp:266
-msgid "User Colors"
-msgstr "Цвета пользователя"
-
-#: dialog/SchedDialog.cpp:555
-msgid "Organize attachments of this scheduled transaction"
-msgstr "Организовать вложения этой запланированной транзакции"
-
-#: dialog/SchedDialog.cpp:566 dialog/TrxDialog.cpp:456
-#: dialog/TrxFilterDialog.cpp:725 dialog/TrxFilterDialog.cpp:2013
-#: dialog/TrxUpdateDialog.cpp:263 dialog/TrxUpdateDialog.cpp:461
-#: import_export/qif_import_gui.cpp:400 import_export/univcsvdialog.cpp:586
-#: import_export/univcsvdialog.cpp:1464 model/TrxFilter.cpp:202
-#: report/TrxReport.cpp:224
-msgid "Color"
-msgstr "Цвет"
-
-#: dialog/SchedDialog.cpp:579 dialog/TrxDialog.cpp:467
-#: dialog/TrxDialog.cpp:1017 dialog/TrxLinkDialog.cpp:249
-msgid "Specify any text notes you want to add to this transaction."
-msgstr "Введите текстовые примечания к этой проводке."
-
-#: dialog/SchedDialog.cpp:602 dialog/TrxDialog.cpp:484
-#: dialog/TrxFilterDialog.cpp:854 dialog/TrxUpdateDialog.cpp:304
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
+#: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "Показать/Скрыть окно пользовательских полей"
 
-#: dialog/SchedDialog.cpp:699 dialog/SchedDialog.h:173 panel/SchedPanel.cpp:160
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
+msgid "Configure this dialog"
+msgstr ""
+
+#: dialog/SchedDialog.cpp:275
+msgid "Scheduled Transaction Details"
+msgstr "Детали запланированной транзакции"
+
+#: dialog/SchedDialog.cpp:283
+msgid "Specify the date when this bill or deposit is due"
+msgstr "Определите дату следующего начисления"
+
+#: dialog/SchedDialog.cpp:284 panel/SchedList.cpp:76
+msgid "Date Due"
+msgstr "Дата возвращения"
+
+#: dialog/SchedDialog.cpp:289 dialog/SchedDialog.cpp:501
+msgid "Repeats"
+msgstr "Повторы"
+
+#: dialog/SchedDialog.cpp:298
+msgid "Back to the last occurring date with the specified values"
+msgstr "Вернуться к последней дате с указанными значениями"
+
+#: dialog/SchedDialog.cpp:317
+msgid "Advance the next occurring date with the specified values"
+msgstr "Перейдите к следующей дате с указанными значениями"
+
+#: dialog/SchedDialog.cpp:329 dialog/SchedDialog.cpp:519
+#: dialog/SchedDialog.cpp:524
+msgid "Payments Left"
+msgstr "Платежей всего"
+
+#: dialog/SchedDialog.cpp:349
+msgid "Request user to enter payment"
+msgstr "Пользователь должен ввести оплату"
+
+#: dialog/SchedDialog.cpp:353
+msgid "User requested to enter this transaction on the 'Date Paid'"
+msgstr "Пользователь должен ввести транзакцию на 'Дата Оплаты'"
+
+#: dialog/SchedDialog.cpp:358
+msgid "Grant automatic execute"
+msgstr "Автоматическое разрешение на выполнение"
+
+#: dialog/SchedDialog.cpp:362
+msgid "The requested payment will occur without user interaction"
+msgstr "Автовыполнение будет происходить без участия пользователя"
+
+#: dialog/SchedDialog.cpp:410 dialog/SchedDialog.h:122 panel/SchedPanel.cpp:165
 msgid "New Scheduled Transaction"
 msgstr "Новая запланированная транзакция"
 
-#: dialog/SchedDialog.cpp:701 panel/SchedPanel.cpp:169
+#: dialog/SchedDialog.cpp:412 panel/SchedPanel.cpp:174
 msgid "Duplicate Scheduled Transaction"
 msgstr "Дублировать запланированную транзакцию"
 
-#: dialog/SchedDialog.cpp:703 panel/SchedPanel.cpp:164
+#: dialog/SchedDialog.cpp:414 panel/SchedPanel.cpp:169
 msgid "Edit Scheduled Transaction"
 msgstr "Редактировать запланированную транзакцию"
 
-#: dialog/SchedDialog.cpp:707
+#: dialog/SchedDialog.cpp:418
 msgid "Enter Scheduled Transaction"
 msgstr "Введите запланированную транзакцию"
 
-#: dialog/SchedDialog.cpp:847 dialog/TrxDialog.cpp:1009
-msgid "Specify where the transaction is coming from"
-msgstr "Укажите откуда будет произведено перечисление"
-
-#: dialog/SchedDialog.cpp:918 dialog/SplitDialog.h:84 dialog/TrxDialog.cpp:693
-#: dialog/TrxLinkDialog.cpp:291 dialog/TrxLinkDialog.cpp:611
-msgid "Split Transaction"
-msgstr "Разделить транзакцию"
-
-#: dialog/SchedDialog.cpp:1029
-msgid "Specify the transfer amount in the From Account"
-msgstr "Определите сумму которая будет переведена на другой счёт"
-
-#: dialog/SchedDialog.cpp:1045
+#: dialog/SchedDialog.cpp:507
 msgid "Period: Days"
 msgstr "Период: дней"
 
-#: dialog/SchedDialog.cpp:1046
+#: dialog/SchedDialog.cpp:508
 msgid "Specify period in Days."
 msgstr "Укажите период в днях."
 
-#: dialog/SchedDialog.cpp:1052
+#: dialog/SchedDialog.cpp:514
 msgid "Period: Months"
 msgstr "Период: месяцев"
 
-#: dialog/SchedDialog.cpp:1053
+#: dialog/SchedDialog.cpp:515
 msgid "Specify period in Months."
 msgstr "Укажите период в месяцах."
 
-#: dialog/SchedDialog.cpp:1058
+#: dialog/SchedDialog.cpp:520
 msgid "Ignored (leave blank)."
 msgstr "Игнорируется (оставьте пустым)."
 
-#: dialog/SchedDialog.cpp:1063
+#: dialog/SchedDialog.cpp:525
 msgid "Specify the number of payments to be made.\n"
 "Leave blank if the payments continue forever."
 msgstr "Введите количество повторов. Оставьте поле пустым, если бесконечно."
 
-#: dialog/SchedDialog.cpp:1230
+#: dialog/SchedDialog.cpp:573
 msgid "The payment date is after the due date. Is this intended?"
 msgstr "Дата платежа позже даты погашения. Так и задумано?"
 
-#: dialog/SchedDialog.cpp:1231
+#: dialog/SchedDialog.cpp:574
 msgid "Looks like a late payment"
 msgstr "Похоже, что это запоздалый платеж"
 
-#: dialog/SchedDialog.cpp:1286 dialog/TrxDialog.cpp:847
-#: dialog/TrxUpdateDialog.cpp:366
-#, c-format
-msgid "Payee name has not been used before. Is the name correct?\n"
-"%s"
-msgstr ""
-
-#: dialog/SchedDialog.cpp:1287 dialog/TrxDialog.cpp:848
-#: dialog/TrxUpdateDialog.cpp:367
-msgid "Confirm payee name"
-msgstr "Подтвердите имя получателя"
-
-#: dialog/SchedDialog.cpp:1306 dialog/SchedDialog.cpp:1316
-#: dialog/SchedDialog.cpp:1597 dialog/SplitDialog.cpp:571
-#: dialog/TrxDialog.cpp:789 dialog/TrxDialog.cpp:798 dialog/TrxDialog.cpp:822
-#: dialog/TrxDialog.cpp:1310 dialog/TrxFilterDialog.cpp:1001
-#: dialog/TrxFilterDialog.cpp:1014 dialog/TrxFilterDialog.cpp:1025
-#: dialog/TrxFilterDialog.cpp:1057 dialog/TrxFilterDialog.cpp:1075
-#: dialog/TrxFilterDialog.cpp:1081 dialog/TrxFilterDialog.cpp:1086
-#: dialog/TrxFilterDialog.cpp:1093 dialog/TrxFilterDialog.cpp:1117
-#: dialog/TrxFilterDialog.cpp:1128 dialog/TrxFilterDialog.cpp:1146
-#: dialog/TrxFilterDialog.cpp:1155 dialog/TrxFilterDialog.cpp:1163
-#: dialog/TrxUpdateDialog.cpp:385 dialog/TrxUpdateDialog.cpp:461
-#: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:203
-#: manager/PayeeManager.cpp:208 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:875
+#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:553
+#: dialog/TrxFilterDialog.cpp:997 dialog/TrxFilterDialog.cpp:1010
+#: dialog/TrxFilterDialog.cpp:1021 dialog/TrxFilterDialog.cpp:1053
+#: dialog/TrxFilterDialog.cpp:1071 dialog/TrxFilterDialog.cpp:1077
+#: dialog/TrxFilterDialog.cpp:1082 dialog/TrxFilterDialog.cpp:1089
+#: dialog/TrxFilterDialog.cpp:1111 dialog/TrxFilterDialog.cpp:1119
+#: dialog/TrxFilterDialog.cpp:1132 dialog/TrxFilterDialog.cpp:1148
+#: dialog/TrxFilterDialog.cpp:1157 dialog/TrxFilterDialog.cpp:1165
+#: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
+#: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
+#: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1265
 msgid "Invalid value"
 msgstr "Неверное значение"
 
-#: dialog/SchedDialog.cpp:1398 dialog/SchedDialog.cpp:1405
-#: dialog/StockDialog.cpp:533 dialog/TrxDialog.cpp:813 dialog/TrxDialog.cpp:890
-#: dialog/TrxLinkDialog.cpp:537 import_export/univcsvdialog.cpp:1539
-#: import_export/webapp.cpp:600
-msgid "The opening date for the account is later than the date of this transaction"
-msgstr "Дата открытия счета позже даты этой транзакции"
-
-#: dialog/SchedDialog.h:100
-msgid "Specify where the transaction is going to"
-msgstr "Укажите счёт куда будет произведено перечисление"
-
-#: dialog/SchedDialog.h:101 dialog/TrxDialog.cpp:1004
-#: dialog/TrxLinkDialog.cpp:162
-msgid "Specify the amount for this transaction"
-msgstr "Введите сумму для данной проводки"
-
-#: dialog/SchedDialog.h:102
-msgid "Specify the amount to be transferred"
-msgstr "Сумма, которая будет переведена"
-
-#: dialog/SplitDialog.cpp:59
+#: dialog/SplitDialog.cpp:58
 msgid "Edit Split Detail"
 msgstr "Изменить детали разделённой транзакции"
 
-#: dialog/SplitDialog.cpp:106
+#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:218
+#: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
+#: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
+#: dialog/TrxFilterDialog.cpp:1927 dialog/TrxLinkDialog.cpp:203
+#: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1942
+#: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
+#: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
+#: import_export/univcsvdialog.cpp:650 import_export/webappdialog.cpp:148
+#: manager/PayeeManager.cpp:202 model/TrxFilter.cpp:208 panel/BudgetList.cpp:36
+#: panel/DashboardWidget.cpp:209 panel/JournalList.cpp:106
+#: panel/SchedList.cpp:80 report/CategoryReport.cpp:247
+#: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
+#: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
+#: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
+#: util/mmTrxDialogBase.cpp:1197
+msgid "Category"
+msgstr "Категория"
+
+#: dialog/SplitDialog.cpp:105
 msgid "Enter notes to describe this split transaction"
 msgstr "Введите заметки для этой разделённой транзакции"
 
-#: dialog/SplitDialog.cpp:246
+#: dialog/SplitDialog.cpp:222 dialog/SplitDialog.cpp:553
+#: dialog/TrxFilterDialog.cpp:649 dialog/TrxFilterDialog.cpp:1090
+#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1706
+#: dialog/TrxFilterDialog.cpp:1718 dialog/TrxFilterDialog.cpp:1810
+#: dialog/TrxFilterDialog.cpp:1825 dialog/TrxFilterDialog.cpp:1993
+#: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
+#: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
+#: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
+msgid "Tags"
+msgstr "Теги"
+
+#: dialog/SplitDialog.cpp:245
 msgid "&Add Split"
 msgstr "&Добавить строку"
 
-#: dialog/SplitDialog.cpp:250
+#: dialog/SplitDialog.cpp:249
 msgid "&Remove Split"
 msgstr "&Убрать строку"
 
-#: dialog/SplitDialog.cpp:257 panel/DashboardWidget.cpp:159
+#: dialog/SplitDialog.cpp:256 panel/DashboardWidget.cpp:159
 #: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
 #: report/InExReport.cpp:292 report/PayeeReport.cpp:222
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr "Всего:"
 
-#: dialog/SplitDialog.cpp:412
+#: dialog/SplitDialog.cpp:411
 msgid "Invalid Total Amount"
 msgstr "Введена неправильная сумма"
 
-#: dialog/SplitDialog.cpp:593 util/mmTextCtrl.cpp:92
+#: dialog/SplitDialog.cpp:575 util/mmTextCtrl.cpp:223
 msgid "Invalid Value"
 msgstr "Неверное значение"
 
-#: dialog/SplitDialog.cpp:593
+#: dialog/SplitDialog.cpp:575
 msgid "Please enter a valid monetary amount"
 msgstr "Пожалуйста, введите правильную денежную сумму"
+
+#: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
+msgid "Split Transaction"
+msgstr "Разделить транзакцию"
 
 #: dialog/StartupDialog.cpp:122
 msgid "Open Last Opened &Database"
@@ -3696,227 +3574,233 @@ msgstr "Открыть снова базу данных: %s"
 msgid "User Interface Language"
 msgstr "Язык интерфейса"
 
-#: dialog/StockDialog.cpp:121 dialog/TrxShareDialog.cpp:165
+#: dialog/StockDialog.cpp:120 dialog/TrxShareDialog.cpp:164
 msgid "Stock Investment Details"
 msgstr "Детали по ценным бумагам"
 
-#: dialog/StockDialog.cpp:132 dialog/TrxShareDialog.cpp:175
+#: dialog/StockDialog.cpp:131 dialog/TrxShareDialog.cpp:174
 #: import_export/univcsvdialog.cpp:124 panel/StockList.cpp:75
 msgid "Company Name"
 msgstr "Название Организации"
 
-#: dialog/StockDialog.cpp:135 dialog/TrxShareDialog.cpp:179
+#: dialog/StockDialog.cpp:134 dialog/TrxShareDialog.cpp:178
 msgid "Enter the stock company name"
 msgstr "Введите название акционерной компании"
 
-#: dialog/StockDialog.cpp:138 dialog/TrxShareDialog.cpp:182
+#: dialog/StockDialog.cpp:137 dialog/TrxShareDialog.cpp:181
 msgid "Stock Symbol"
 msgstr "Тикер"
 
-#: dialog/StockDialog.cpp:145 dialog/TrxShareDialog.cpp:189
+#: dialog/StockDialog.cpp:144 dialog/TrxShareDialog.cpp:188
 msgid "Enter the stock symbol. (Optional) Include exchange. eg: IBM.BE"
 msgstr "Введите тикер ценной бумаги (необязательно), например: GAZP.ME"
 
-#: dialog/StockDialog.cpp:148 panel/StockList.cpp:74
+#: dialog/StockDialog.cpp:147 panel/StockList.cpp:74
 msgid "*Date"
 msgstr "*Дата"
 
-#: dialog/StockDialog.cpp:153
+#: dialog/StockDialog.cpp:152
 msgid "Specify the initial date of the stock investment\n"
 "Used when creating the initial Share transaction."
 msgstr "Укажите начальную дату вложения в акции\n"
 "Используется при создании начальной транзакции."
 
-#: dialog/StockDialog.cpp:157
+#: dialog/StockDialog.cpp:156
 msgid "*Share Number"
 msgstr "* Numero Azione"
 
-#: dialog/StockDialog.cpp:164
+#: dialog/StockDialog.cpp:163
 msgid "Enter number of shares.\n"
 "Used when creating the initial Share transaction."
 msgstr "Общее количество акций.\n"
 "Используется при создании начальной транзакции."
 
-#: dialog/StockDialog.cpp:168
+#: dialog/StockDialog.cpp:167
 msgid "*Share Price"
 msgstr "* Prezzo Azione"
 
-#: dialog/StockDialog.cpp:175
+#: dialog/StockDialog.cpp:174
 msgid "Enter the initial price per share.\n"
 "Used when creating the initial Share transaction."
 msgstr "Начальная цена покупки акции.\n"
 "Используется при создании начальной транзакции."
 
-#: dialog/StockDialog.cpp:178 dialog/TrxShareDialog.cpp:229
+#: dialog/StockDialog.cpp:177 dialog/TrxShareDialog.cpp:228
 msgid "Deductible Comm."
 msgstr ""
 
-#: dialog/StockDialog.cpp:183
+#: dialog/StockDialog.cpp:182
 msgid "Enter any commission paid.\n"
 "Used when creating the initial Share transaction."
 msgstr "Введите сумму уплаченой комиссии.\n"
 "Используется при создании начальной транзакции."
 
-#: dialog/StockDialog.cpp:186 panel/StockList.cpp:82
+#: dialog/StockDialog.cpp:185 panel/StockList.cpp:82
 msgid "Curr. Share Price"
 msgstr "Текущая цена"
 
-#: dialog/StockDialog.cpp:190
+#: dialog/StockDialog.cpp:189
 msgid "Enter current stock/share price."
 msgstr "Введите текущую цену акций."
 
-#: dialog/StockDialog.cpp:204 dialog/TrxShareDialog.cpp:256
+#: dialog/StockDialog.cpp:203 dialog/TrxShareDialog.cpp:255
 msgid "Manage stock attachments"
 msgstr "Управление вложениями активов"
 
-#: dialog/StockDialog.cpp:206 dialog/TrxShareDialog.cpp:264
+#: dialog/StockDialog.cpp:205 dialog/TrxShareDialog.cpp:263
 msgid "Display the web page for the specified Stock symbol"
 msgstr "Отобразит веб-страницу для выбранного тикера "
 
-#: dialog/StockDialog.cpp:213 dialog/TrxShareDialog.cpp:279
+#: dialog/StockDialog.cpp:212 dialog/TrxShareDialog.cpp:278
 msgid "Enter notes associated with this investment"
 msgstr "Введите примечания, связанные с этими инвестициями"
 
-#: dialog/StockDialog.cpp:221
+#: dialog/StockDialog.cpp:220
 msgid "Stock History Options"
 msgstr "Опции истории котировок"
 
-#: dialog/StockDialog.cpp:228
+#: dialog/StockDialog.cpp:227
 msgid "Stock Price History"
 msgstr "История котировок"
 
-#: dialog/StockDialog.cpp:252 panel/StockList.cpp:84
+#: dialog/StockDialog.cpp:251 panel/StockList.cpp:84
 msgid "Price Date"
 msgstr "Дата покупки"
 
-#: dialog/StockDialog.cpp:260
+#: dialog/StockDialog.cpp:259
 msgid "Specify the stock/share price date."
 msgstr "Укажите дату приобретения актива."
 
-#: dialog/StockDialog.cpp:275
+#: dialog/StockDialog.cpp:274
 msgid "Download Stock Price history"
 msgstr "Загрузить историю котировок"
 
-#: dialog/StockDialog.cpp:277
+#: dialog/StockDialog.cpp:276
 msgid "Import Stock Price history (CSV Format)"
 msgstr "Импорт истории котировок (CSV)"
 
-#: dialog/StockDialog.cpp:279
+#: dialog/StockDialog.cpp:278
 msgid "Delete selected Stock Price"
 msgstr "Удалить отмеченную котировку"
 
-#: dialog/StockDialog.cpp:281
+#: dialog/StockDialog.cpp:280
 msgid "Add Stock Price to history"
 msgstr "Добавить цену в историю котировок"
 
-#: dialog/StockDialog.cpp:339 panel/StockPanel.cpp:205
+#: dialog/StockDialog.cpp:338 panel/StockPanel.cpp:205
 msgid "Edit Stock Investment"
 msgstr "Редактирование инвестиции"
 
-#: dialog/StockDialog.cpp:340 panel/StockPanel.cpp:191
+#: dialog/StockDialog.cpp:339 panel/StockPanel.cpp:191
 msgid "New Stock Investment"
 msgstr "Добавление новой инвестиции"
 
-#: dialog/StockDialog.cpp:518
+#: dialog/StockDialog.cpp:517
 msgid "Held At"
 msgstr "Биржа"
 
-#: dialog/StockDialog.cpp:637 import_export/univcsvdialog.cpp:695
+#: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
+#: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
+#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
+msgid "The opening date for the account is later than the date of this transaction"
+msgstr "Дата открытия счета позже даты этой транзакции"
+
+#: dialog/StockDialog.cpp:636 import_export/univcsvdialog.cpp:695
 #: import_export/univcsvdialog.cpp:2592
 msgid "Choose CSV data file to import"
 msgstr "Выберите файл CSV для экспорта"
 
-#: dialog/StockDialog.cpp:650
+#: dialog/StockDialog.cpp:649
 msgid "Stock History CSV Import"
 msgstr "CSV импорт истории котировок"
 
-#: dialog/StockDialog.cpp:651 dialog/StockDialog.cpp:671
+#: dialog/StockDialog.cpp:650 dialog/StockDialog.cpp:670
 msgid "Quotes imported from CSV: "
 msgstr "Котировок импортировано из CSV:"
 
-#: dialog/StockDialog.cpp:724 import_export/univcsvdialog.cpp:1606
+#: dialog/StockDialog.cpp:723 import_export/univcsvdialog.cpp:1606
 #, c-format
 msgid "Total lines: %ld"
 msgstr ""
 
-#: dialog/StockDialog.cpp:726
+#: dialog/StockDialog.cpp:725
 #, c-format
 msgid "Total imported: %ld"
 msgstr ""
 
-#: dialog/StockDialog.cpp:732 import_export/univcsvdialog.cpp:1620
+#: dialog/StockDialog.cpp:731 import_export/univcsvdialog.cpp:1620
 msgid "Please confirm saving"
 msgstr "Пожалуйста, подтвердите сохранение"
 
-#: dialog/StockDialog.cpp:735
+#: dialog/StockDialog.cpp:734
 msgid "Importing CSV"
 msgstr "Импорт CSV"
 
-#: dialog/StockDialog.cpp:764 dialog/StockDialog.cpp:796
+#: dialog/StockDialog.cpp:763 dialog/StockDialog.cpp:795
 msgid "5 Days"
 msgstr "5 дней"
 
-#: dialog/StockDialog.cpp:765 dialog/StockDialog.cpp:798
+#: dialog/StockDialog.cpp:764 dialog/StockDialog.cpp:797
 msgid "1 Month"
 msgstr "1 месяц"
 
-#: dialog/StockDialog.cpp:766 dialog/StockDialog.cpp:799
+#: dialog/StockDialog.cpp:765 dialog/StockDialog.cpp:798
 msgid "3 Months"
 msgstr "3 месяца"
 
-#: dialog/StockDialog.cpp:767
+#: dialog/StockDialog.cpp:766
 msgid "6 Months"
 msgstr "6 месяцев"
 
-#: dialog/StockDialog.cpp:768
+#: dialog/StockDialog.cpp:767
 msgid "1 Year"
 msgstr "1 год"
 
-#: dialog/StockDialog.cpp:769
+#: dialog/StockDialog.cpp:768
 msgid "2 Years"
 msgstr "2 года"
 
-#: dialog/StockDialog.cpp:770
+#: dialog/StockDialog.cpp:769
 msgid "5 Years"
 msgstr "5 лет"
 
-#: dialog/StockDialog.cpp:771
+#: dialog/StockDialog.cpp:770
 msgid "10 Years"
 msgstr "10 лет"
 
-#: dialog/StockDialog.cpp:772 util/mmDateRange.cpp:174
+#: dialog/StockDialog.cpp:771 util/mmDateRange.cpp:174
 msgid "Current Year to Date"
 msgstr "Текущий год по сегодня"
 
-#: dialog/StockDialog.cpp:773
+#: dialog/StockDialog.cpp:772
 msgid "Max"
 msgstr "Макс."
 
-#: dialog/StockDialog.cpp:780
+#: dialog/StockDialog.cpp:779
 msgid "Specify type frequency of stock history"
 msgstr "Выберите период истории котировок"
 
-#: dialog/StockDialog.cpp:781 dialog/StockDialog.cpp:807
+#: dialog/StockDialog.cpp:780 dialog/StockDialog.cpp:806
 msgid "Stock History Update"
 msgstr "Обновить историю котировок"
 
-#: dialog/StockDialog.cpp:795
+#: dialog/StockDialog.cpp:794
 msgid "1 Day"
 msgstr "1 день"
 
-#: dialog/StockDialog.cpp:797
+#: dialog/StockDialog.cpp:796
 msgid "1 Week"
 msgstr "1 неделя"
 
-#: dialog/StockDialog.cpp:806
+#: dialog/StockDialog.cpp:805
 msgid "Specify interval of stock history"
 msgstr "Укажите интервал для истории акций"
 
-#: dialog/StockDialog.cpp:824 dialog/StockDialog.cpp:828
+#: dialog/StockDialog.cpp:823 dialog/StockDialog.cpp:827
 msgid "Stock history not found."
 msgstr "Истории котировок не найдена."
 
-#: dialog/StockDialog.cpp:825 dialog/StockDialog.cpp:932
+#: dialog/StockDialog.cpp:824 dialog/StockDialog.cpp:931
 msgid "Stock History Error"
 msgstr "Ошибка истории котировок"
 
@@ -3973,267 +3857,207 @@ msgid "Do you really want to restore the default values?\n\n"
 "All customization will be lost!"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:214 panel/JournalPanel.cpp:373 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "Новая транзакция"
 
-#: dialog/TrxDialog.cpp:215
+#: dialog/TrxDialog.cpp:193
 msgid "Duplicate Transaction"
 msgstr "Дублировать транзакцию"
 
-#: dialog/TrxDialog.cpp:216
+#: dialog/TrxDialog.cpp:194
 msgid "Enter Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:217
+#: dialog/TrxDialog.cpp:195
 msgid "Edit Transaction"
 msgstr "Редактирование транзакции"
 
-#: dialog/TrxDialog.cpp:258
-msgid "Set date to today (Ctrl+;)"
+#: dialog/TrxDialog.cpp:196
+msgid "View Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:334
-msgid "Exchange to and from accounts"
-msgstr ""
-
-#: dialog/TrxDialog.cpp:417
-msgid "Populate Transaction #"
-msgstr "Присвоить номер"
-
-#: dialog/TrxDialog.cpp:446 dialog/TrxLinkDialog.cpp:235
-msgid "Manage transaction attachments"
-msgstr "Управление вложениями транзакций"
-
-#: dialog/TrxDialog.cpp:495
+#: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:659 dialog/TrxDialog.cpp:662 dialog/TrxDialog.cpp:667
-#: dialog/TrxDialog.cpp:1031 dialog/TrxDialog.cpp:1035
-#: import_export/qif_import_gui.cpp:451 import_export/qif_import_gui.cpp:454
-#: import_export/qif_import_gui.cpp:530 import_export/qif_import_gui.cpp:679
-#: import_export/qif_import_gui.cpp:844 import_export/qif_import_gui.cpp:1590
-#: import_export/univcsvdialog.cpp:1137 import_export/univcsvdialog.cpp:1374
-#: import_export/univcsvdialog.cpp:1377 import_export/univcsvdialog.cpp:1396
-#: import_export/univcsvdialog.cpp:1403 import_export/univcsvdialog.cpp:2053
-#: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
-#: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
-#: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240
-msgid "Unknown"
-msgstr "Неизвестно"
-
-#: dialog/TrxDialog.cpp:906
-#, c-format
-msgid "Lock transaction to date: %s"
-msgstr ""
-
-#: dialog/TrxDialog.cpp:908 dialog/TrxDialog.cpp:931 panel/JournalList.cpp:1206
-msgid "MMEX Transaction Check"
-msgstr "Проверка транзакций"
-
-#: dialog/TrxDialog.cpp:929
-msgid "The transaction will exceed the account limit."
-msgstr ""
-
-#: dialog/TrxDialog.cpp:996
-msgid "Specify account the money is taken from"
-msgstr "Определите счёт откуда будет произведено перечисление"
-
-#: dialog/TrxDialog.cpp:997
-msgid "Specify account the money is moved to"
-msgstr "Укажите счёт куда будет произведено перечисление"
-
-#: dialog/TrxDialog.cpp:998
-msgid "Specify the transfer amount in the From Account."
-msgstr "Specificare l'importo da trasferire dal Conto Origine."
-
-#: dialog/TrxDialog.cpp:1005
-msgid "Specify account for the transaction"
-msgstr "Выберите счёт транзакции"
-
-#: dialog/TrxDialog.cpp:1007
-msgid "Specify to whom the transaction is going to"
-msgstr "Укажите кому будет произведено перечисление"
-
-#: dialog/TrxDialog.cpp:1013 dialog/TrxLinkDialog.cpp:111
-msgid "Specify the date of the transaction"
-msgstr "Укажите дату проводки"
-
-#: dialog/TrxDialog.cpp:1429
-msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
-msgstr ""
-
-#: dialog/TrxDialog.cpp:1430
-msgid "Currencies are different"
-msgstr "Валюты отличаются"
-
-#: dialog/TrxDialog.h:177
+#: dialog/TrxDialog.h:110
 msgid "Transactions Dialog"
 msgstr "Диалог транзакций"
 
-#: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:1949
+#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1951
 msgid "All Except Reconciled"
 msgstr "Кроме выверенных"
 
-#: dialog/TrxFilterDialog.cpp:68 model/PrefModel.cpp:43
+#: dialog/TrxFilterDialog.cpp:64 model/PrefModel.cpp:43
 msgid "Day"
 msgstr "день"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Bar"
 msgstr "Бар"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Donut"
 msgstr "Кольцо"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Line"
 msgstr "Линия"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Line DateTime"
 msgstr "Линия Дата/Время"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Pie"
 msgstr "Пирог"
 
-#: dialog/TrxFilterDialog.cpp:72
+#: dialog/TrxFilterDialog.cpp:68
 msgid "Radar"
 msgstr "Радар"
 
-#: dialog/TrxFilterDialog.cpp:73
+#: dialog/TrxFilterDialog.cpp:69
 msgid "Bar Line"
 msgstr "Линия бара"
 
-#: dialog/TrxFilterDialog.cpp:73
+#: dialog/TrxFilterDialog.cpp:69
 msgid "Stacked Area"
 msgstr "Диаграмма с областями с накоплением"
 
-#: dialog/TrxFilterDialog.cpp:73
+#: dialog/TrxFilterDialog.cpp:69
 msgid "Stacked Bar Line"
 msgstr "Накопленная линия"
 
-#: dialog/TrxFilterDialog.cpp:531
+#: dialog/TrxFilterDialog.cpp:527
 msgid "Last Unsaved Filter"
 msgstr "Последний несохраненный фильтр"
 
-#: dialog/TrxFilterDialog.cpp:574 dialog/TrxUpdateDialog.cpp:134
+#: dialog/TrxFilterDialog.cpp:570 dialog/TrxUpdateDialog.cpp:131
 msgid "Specify"
 msgstr "Укажите"
 
-#: dialog/TrxFilterDialog.cpp:602
+#: dialog/TrxFilterDialog.cpp:598
 msgid "Period Range"
 msgstr "Период"
 
-#: dialog/TrxFilterDialog.cpp:614 util/mmDateRange.cpp:36
+#: dialog/TrxFilterDialog.cpp:610 util/mmDateRange.cpp:36
 msgid "Date Range"
 msgstr "Диапазон дат"
 
-#: dialog/TrxFilterDialog.cpp:646 dialog/TrxFilterDialog.cpp:1938
+#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1940
 msgid "Include all subcategories"
 msgstr "Включить все подкатегории"
 
-#: dialog/TrxFilterDialog.cpp:679 dialog/TrxFilterDialog.cpp:927
-#: dialog/TrxFilterDialog.cpp:1682 dialog/TrxFilterDialog.cpp:1782
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
+msgid "Specify the status for the transaction"
+msgstr "Выберите статус проводки"
+
+#: dialog/TrxFilterDialog.cpp:675 dialog/TrxFilterDialog.cpp:923
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 msgid "Transfer Out"
 msgstr "Перевод в"
 
-#: dialog/TrxFilterDialog.cpp:680 dialog/TrxFilterDialog.cpp:1680
-#: dialog/TrxFilterDialog.cpp:1780
+#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1682
+#: dialog/TrxFilterDialog.cpp:1782
 msgid "Transfer In"
 msgstr "Перевод из"
 
-#: dialog/TrxFilterDialog.cpp:691
+#: dialog/TrxFilterDialog.cpp:687
 msgid "Amount Range"
 msgstr "Диапазон цен"
 
-#: dialog/TrxFilterDialog.cpp:716
+#: dialog/TrxFilterDialog.cpp:712
 msgid "Enter any string to find it in transaction notes."
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:717 manager/PayeeManager.cpp:139
-#: panel/AssetPanel.cpp:210 panel/JournalPanel.cpp:439
+#: dialog/TrxFilterDialog.cpp:713 manager/PayeeManager.cpp:138
+#: panel/AssetPanel.cpp:210 panel/JournalPanel.cpp:438
 msgid "Tip: Wildcard characters such as the question mark (?) and the asterisk (*) can be used in search criteria."
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:718 manager/PayeeManager.cpp:140
+#: dialog/TrxFilterDialog.cpp:714 manager/PayeeManager.cpp:139
 msgid "The question mark (?) matches a single character, for example \"s?t\" finds both \"sat\" and \"set\"."
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:719 manager/PayeeManager.cpp:141
+#: dialog/TrxFilterDialog.cpp:715 manager/PayeeManager.cpp:140
 msgid "The asterisk (*) matches any number of characters, for example \"s*d\" finds both \"sad\" and \"started\"."
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:720 manager/PayeeManager.cpp:143
-#: panel/JournalPanel.cpp:443
+#: dialog/TrxFilterDialog.cpp:716 manager/PayeeManager.cpp:142
+#: panel/JournalPanel.cpp:442
 msgid "Use regex: to match using regular expressions."
 msgstr "Используйте регулярное выражение: для сопоставления с использованием регулярных выражений."
 
-#: dialog/TrxFilterDialog.cpp:733 import_export/webappdialog.cpp:151
-#: manager/PrefManager.cpp:41 pref/AttachmentPref.cpp:70
+#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2015
+#: dialog/TrxUpdateDialog.cpp:260 dialog/TrxUpdateDialog.cpp:458
+#: import_export/qif_import_gui.cpp:400 import_export/univcsvdialog.cpp:586
+#: import_export/univcsvdialog.cpp:1464 model/TrxFilter.cpp:202
+#: report/TrxReport.cpp:224 util/mmTrxDialogBase.cpp:289
+msgid "Color"
+msgstr "Цвет"
+
+#: dialog/TrxFilterDialog.cpp:729 import_export/webappdialog.cpp:151
+#: manager/PrefManager.cpp:42 pref/AttachmentPref.cpp:70
 msgid "Attachments"
 msgstr "Вложения"
 
-#: dialog/TrxFilterDialog.cpp:736
+#: dialog/TrxFilterDialog.cpp:732
 msgid "No"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:740
+#: dialog/TrxFilterDialog.cpp:736
 msgid "Yes"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:761
+#: dialog/TrxFilterDialog.cpp:757
 msgid "Presentation Options"
 msgstr "Параметры отбражения"
 
-#: dialog/TrxFilterDialog.cpp:775 dialog/TrxFilterDialog.cpp:1147
-#: dialog/TrxFilterDialog.cpp:1813 dialog/TrxFilterDialog.cpp:2041
+#: dialog/TrxFilterDialog.cpp:771 dialog/TrxFilterDialog.cpp:1149
+#: dialog/TrxFilterDialog.cpp:1815 dialog/TrxFilterDialog.cpp:2043
 msgid "Hide Columns"
 msgstr "Скрыть столбцы"
 
-#: dialog/TrxFilterDialog.cpp:784 dialog/TrxFilterDialog.cpp:1156
-#: dialog/TrxFilterDialog.cpp:2052
+#: dialog/TrxFilterDialog.cpp:780 dialog/TrxFilterDialog.cpp:1158
+#: dialog/TrxFilterDialog.cpp:2054
 msgid "Group By"
 msgstr "Группировка по"
 
-#: dialog/TrxFilterDialog.cpp:792
+#: dialog/TrxFilterDialog.cpp:788
 msgid "Specify how the report should be grouped"
 msgstr "Укажите, как следует сгруппировать отчет"
 
-#: dialog/TrxFilterDialog.cpp:795 dialog/TrxFilterDialog.cpp:1163
-#: dialog/TrxFilterDialog.cpp:2061
+#: dialog/TrxFilterDialog.cpp:791 dialog/TrxFilterDialog.cpp:1165
+#: dialog/TrxFilterDialog.cpp:2063
 msgid "Chart"
 msgstr "График"
 
-#: dialog/TrxFilterDialog.cpp:803
+#: dialog/TrxFilterDialog.cpp:799
 msgid "Specify which chart will be included in the report"
 msgstr "Укажите, какой график будет включен в отчет"
 
-#: dialog/TrxFilterDialog.cpp:806 dialog/TrxFilterDialog.cpp:2069
+#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2071
 msgid "Combine Splits"
 msgstr "Объеденить сплиты"
 
-#: dialog/TrxFilterDialog.cpp:809
+#: dialog/TrxFilterDialog.cpp:805
 msgid "Display split transactions as a single row"
 msgstr "Показывать разделенные транзакции в одной строке"
 
-#: dialog/TrxFilterDialog.cpp:830
+#: dialog/TrxFilterDialog.cpp:826
 msgid "Save active values into current Preset selection"
 msgstr "Сохранить активные значения в текущий пресет"
 
-#: dialog/TrxFilterDialog.cpp:834
+#: dialog/TrxFilterDialog.cpp:830
 msgid "Delete current Preset selection"
 msgstr "Удалить выбранный пресет"
 
-#: dialog/TrxFilterDialog.cpp:862
+#: dialog/TrxFilterDialog.cpp:858
 msgid "&Reset "
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:1053
+#: dialog/TrxFilterDialog.cpp:1049
 #, c-format
 msgid "This name does not currently match any payees.\n"
 "Do you want to continue to use it?\n"
@@ -4242,71 +4066,71 @@ msgstr "Это имя в настоящее время не соответств
 "Вы хотите продолжить его использование?\n"
 "%s"
 
-#: dialog/TrxFilterDialog.cpp:1248
+#: dialog/TrxFilterDialog.cpp:1250
 msgid "Hide Report Columns"
 msgstr "Скрыть столбцы отчёта"
 
-#: dialog/TrxFilterDialog.cpp:1381
+#: dialog/TrxFilterDialog.cpp:1383
 msgid "The selected item will be deleted"
 msgstr "Выбранный элемент будет удален"
 
-#: dialog/TrxFilterDialog.cpp:1742
+#: dialog/TrxFilterDialog.cpp:1744
 msgid "Filtering Details: "
 msgstr "Детали фильтра: "
 
-#: dialog/TrxFilterDialog.cpp:1870
+#: dialog/TrxFilterDialog.cpp:1872
 msgid "Label"
 msgstr "Метка"
 
-#: dialog/TrxFilterDialog.cpp:1898
+#: dialog/TrxFilterDialog.cpp:1900
 msgid "Since"
 msgstr "С"
 
-#: dialog/TrxFilterDialog.cpp:1900
+#: dialog/TrxFilterDialog.cpp:1902
 msgid "Before"
 msgstr "По"
 
-#: dialog/TrxFilterDialog.cpp:1910
+#: dialog/TrxFilterDialog.cpp:1912
 msgid "Period"
 msgstr "Период"
 
-#: dialog/TrxFilterDialog.cpp:1970
+#: dialog/TrxFilterDialog.cpp:1972
 msgid "Amount Min."
 msgstr "Сумма Мин."
 
-#: dialog/TrxFilterDialog.cpp:1977
+#: dialog/TrxFilterDialog.cpp:1979
 msgid "Amount Max."
 msgstr "Сумма Макс."
 
-#: dialog/TrxFilterDialog.cpp:2019 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1211 panel/JournalPanel.cpp:1229
+#: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
+#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
 msgid "Attachment"
 msgstr "Вложение"
 
-#: dialog/TrxFilterDialog.cpp:2240 import_export/univcsvdialog.cpp:1221
+#: dialog/TrxFilterDialog.cpp:2242 import_export/univcsvdialog.cpp:1221
 msgid "The entered name is already in use"
 msgstr "Введенное имя уже используется"
 
-#: dialog/TrxFilterDialog.cpp:2240 import_export/qif_import_gui.cpp:819
+#: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
 #: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
 #: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
 msgid "Warning"
 msgstr "Внимание"
 
-#: dialog/TrxFilterDialog.cpp:2269
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Do you want to save them before continuing?"
 msgstr "Сохранить изменения?"
 
-#: dialog/TrxFilterDialog.cpp:2269
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Filter settings have changed"
 msgstr "Настройки фильтра изменены"
 
-#: dialog/TrxFilterDialog.cpp:2269
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Please confirm"
 msgstr "Пожалуйста, подтвердите"
 
-#: dialog/TrxFilterDialog.cpp:2319 report/_ReportBase.cpp:111
+#: dialog/TrxFilterDialog.cpp:2321 report/_ReportBase.cpp:111
 msgid "Choose Accounts"
 msgstr "Выберите счёта"
 
@@ -4314,55 +4138,75 @@ msgstr "Выберите счёта"
 msgid "Customize Transaction Report"
 msgstr "Настроить отчет по транзакциям"
 
-#: dialog/TrxLinkDialog.cpp:121
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
+msgid "Specify the date of the transaction"
+msgstr "Укажите дату проводки"
+
+#: dialog/TrxLinkDialog.cpp:119
 msgid "Select Account"
 msgstr "Выберите счёт"
 
-#: dialog/TrxLinkDialog.cpp:123
+#: dialog/TrxLinkDialog.cpp:121
 msgid "Specify the associated Account that will contain this transaction"
 msgstr "Укажите счёт для данной транзакции"
 
-#: dialog/TrxLinkDialog.cpp:136
+#: dialog/TrxLinkDialog.cpp:134
 msgid "Withdraw funds from or deposit funds to this Account."
 msgstr "Вывод средств из или ввод средств на этот счет."
 
-#: dialog/TrxLinkDialog.cpp:140
+#: dialog/TrxLinkDialog.cpp:138
 msgid "&Transfer"
 msgstr "Перевод"
 
-#: dialog/TrxLinkDialog.cpp:145
+#: dialog/TrxLinkDialog.cpp:143
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "Перечисление средств с/на этот счет. Снимите флажок, чтобы установить в качестве расходов/доходов."
 
-#: dialog/TrxLinkDialog.cpp:170
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
+msgid "Specify the amount for this transaction"
+msgstr "Введите сумму для данной проводки"
+
+#: dialog/TrxLinkDialog.cpp:167
 msgid "Currency used for this transaction."
 msgstr "Укажите валюту, которая будет использоваться для этой транзакции."
 
-#: dialog/TrxLinkDialog.cpp:193
+#: dialog/TrxLinkDialog.cpp:190
 msgid "Specify the status for this transaction"
 msgstr "Выберите статус транзакции"
 
-#: dialog/TrxLinkDialog.cpp:200
+#: dialog/TrxLinkDialog.cpp:197
 msgid "Select Payee"
 msgstr "Выберите получателя"
 
-#: dialog/TrxLinkDialog.cpp:201
+#: dialog/TrxLinkDialog.cpp:198
 msgid "Specify a person, Company or Organisation for this transaction."
 msgstr "Укажите лицо, компанию или организацию для этой транзакции."
 
-#: dialog/TrxLinkDialog.cpp:210
+#: dialog/TrxLinkDialog.cpp:207
 msgid "Specify the category for this transaction"
 msgstr "Выберите категорию данной проводки"
 
-#: dialog/TrxLinkDialog.cpp:225
+#: dialog/TrxLinkDialog.cpp:222
 msgid "Specify a transaction code or associated check details"
 msgstr "Укажите код транзакции или связанные с ней детали чека"
 
-#: dialog/TrxLinkDialog.cpp:363
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
+msgid "Manage transaction attachments"
+msgstr "Управление вложениями транзакций"
+
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
+msgid "Select one of the frequently used notes"
+msgstr "Часто используемые заметки"
+
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
+msgid "Specify any text notes you want to add to this transaction."
+msgstr "Введите текстовые примечания к этой проводке."
+
+#: dialog/TrxLinkDialog.cpp:360
 msgid "Select the required account"
 msgstr "Выберите требуемый счёт"
 
-#: dialog/TrxLinkDialog.cpp:364
+#: dialog/TrxLinkDialog.cpp:361
 msgid "Account Selection"
 msgstr "Выбор счёта"
 
@@ -4370,76 +4214,90 @@ msgstr "Выбор счёта"
 msgid "Transaction Link Dialog"
 msgstr ""
 
-#: dialog/TrxShareDialog.cpp:59
+#: dialog/TrxShareDialog.cpp:58
 msgid "Add Share Transaction"
 msgstr "Новая транзакция"
 
-#: dialog/TrxShareDialog.cpp:72 dialog/TrxShareDialog.h:93
+#: dialog/TrxShareDialog.cpp:71 dialog/TrxShareDialog.h:93
 msgid "Edit Share Transaction"
 msgstr "Редактирование транзакции"
 
-#: dialog/TrxShareDialog.cpp:192
+#: dialog/TrxShareDialog.cpp:191
 msgid "Share Lot"
 msgstr "Лот"
 
-#: dialog/TrxShareDialog.cpp:199
+#: dialog/TrxShareDialog.cpp:198
 msgid "Enter the LOT that this parcel os shares belong to"
 msgstr "Введите лот которому этот пакет акций принадлежит"
 
-#: dialog/TrxShareDialog.cpp:202
+#: dialog/TrxShareDialog.cpp:201
 msgid "Share Number"
 msgstr "Количество"
 
-#: dialog/TrxShareDialog.cpp:209
+#: dialog/TrxShareDialog.cpp:208
 msgid "Enter number of shares held"
 msgstr "Введите количество ценных бумаг"
 
-#: dialog/TrxShareDialog.cpp:215
+#: dialog/TrxShareDialog.cpp:214
 msgid "Share Price"
 msgstr "Покупная цена"
 
-#: dialog/TrxShareDialog.cpp:223
+#: dialog/TrxShareDialog.cpp:222
 msgid "Enter the current value for a single share unit"
 msgstr "Введите текущую цену актива"
 
-#: dialog/TrxShareDialog.cpp:239
+#: dialog/TrxShareDialog.cpp:238
 msgid "Enter any commission paid"
 msgstr "Введите сумму комиссионного сбора"
 
-#: dialog/TrxShareDialog.cpp:243 dialog/TrxShareDialog.cpp:591
+#: dialog/TrxShareDialog.cpp:242 dialog/TrxShareDialog.cpp:590
 msgid "Use Deductible Comm. split Categories"
 msgstr ""
 
-#: dialog/TrxShareDialog.cpp:284
+#: dialog/TrxShareDialog.cpp:283
 msgid "Add Transaction Details"
 msgstr "Добавить детали транзакции"
 
-#: dialog/TrxShareDialog.cpp:561 dialog/TrxShareDialog.cpp:565
+#: dialog/TrxShareDialog.cpp:560 dialog/TrxShareDialog.cpp:564
 #: table/CategoryTable.cpp:213 util/mmNavigatorList.cpp:64
 msgid "Investment"
 msgstr "Инвестиционный"
 
-#: dialog/TrxUpdateDialog.cpp:227
+#: dialog/TrxUpdateDialog.cpp:224
 msgid "Transfer To"
 msgstr "Перевод в"
 
-#: dialog/TrxUpdateDialog.cpp:251 dialog/TrxUpdateDialog.cpp:274
+#: dialog/TrxUpdateDialog.cpp:248 dialog/TrxUpdateDialog.cpp:271
 msgid "Append"
 msgstr "Присоединять"
 
-#: dialog/TrxUpdateDialog.cpp:564
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
+msgid "User Colors"
+msgstr "Цвета пользователя"
+
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
+#, c-format
+msgid "Payee name has not been used before. Is the name correct?\n"
+"%s"
+msgstr ""
+
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
+msgid "Confirm payee name"
+msgstr "Подтвердите имя получателя"
+
+#: dialog/TrxUpdateDialog.cpp:561
 msgid "This is due to some elements of the transaction or account detail not allowing the update"
 msgstr "Это вызвано некоторыми элементами транзакции или деталей счета, не позволяющих обновление"
 
-#: dialog/TrxUpdateDialog.cpp:565
+#: dialog/TrxUpdateDialog.cpp:562
 msgid "Updated"
 msgstr "Обновленно"
 
-#: dialog/TrxUpdateDialog.cpp:567
+#: dialog/TrxUpdateDialog.cpp:564
 msgid "Not updated"
 msgstr "Не обновлено"
 
-#: dialog/TrxUpdateDialog.cpp:571
+#: dialog/TrxUpdateDialog.cpp:568
 msgid "Unable to update some transactions."
 msgstr "Не удается обновить некоторые транзакции."
 
@@ -4711,7 +4569,7 @@ msgid "0 sec"
 msgstr ""
 
 #: import_export/parsers.cpp:48 import_export/univcsvdialog.cpp:2626
-#: util/_simple.cpp:227
+#: util/_simple.cpp:226
 msgid "Unable to open file."
 msgstr "Невозможно открыть файл."
 
@@ -4902,7 +4760,7 @@ msgstr ""
 msgid "Action"
 msgstr "Действие"
 
-#: import_export/qif_import_gui.cpp:249
+#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:271
 msgid "Skip"
 msgstr "Пропустить"
 
@@ -4931,9 +4789,24 @@ msgid "Add match details to Notes"
 msgstr "Добавить в заметки совпадения"
 
 #: import_export/qif_import_gui.cpp:388 import_export/univcsvdialog.cpp:554
-#: manager/CurrencyManager.cpp:192
+#: manager/CurrencyManager.cpp:191
 msgid "Decimal Char:"
 msgstr ""
+
+#: import_export/qif_import_gui.cpp:451 import_export/qif_import_gui.cpp:454
+#: import_export/qif_import_gui.cpp:530 import_export/qif_import_gui.cpp:679
+#: import_export/qif_import_gui.cpp:844 import_export/qif_import_gui.cpp:1590
+#: import_export/univcsvdialog.cpp:1137 import_export/univcsvdialog.cpp:1374
+#: import_export/univcsvdialog.cpp:1377 import_export/univcsvdialog.cpp:1396
+#: import_export/univcsvdialog.cpp:1403 import_export/univcsvdialog.cpp:2053
+#: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
+#: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
+#: import_export/webapp.cpp:456 import_export/webapp.cpp:465
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
+#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
+#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
+msgid "Unknown"
+msgstr "Неизвестно"
 
 #: import_export/qif_import_gui.cpp:468
 msgid "Scanning"
@@ -5313,7 +5186,7 @@ msgstr "Сохранить пресет"
 msgid "Invalid Date."
 msgstr "Неверная дата."
 
-#: import_export/univcsvdialog.cpp:1362 util/mmTextCtrl.cpp:121
+#: import_export/univcsvdialog.cpp:1362 util/mmTextCtrl.cpp:254
 msgid "Invalid Amount."
 msgstr "Неверное значение."
 
@@ -5419,7 +5292,7 @@ msgstr ""
 msgid "Destination file error"
 msgstr "Ошибка в файле назначения"
 
-#: import_export/univcsvdialog.cpp:1711 util/_simple.cpp:235
+#: import_export/univcsvdialog.cpp:1711 util/_simple.cpp:234
 msgid "Invalid Account"
 msgstr "Неверный счёт"
 
@@ -5574,11 +5447,11 @@ msgstr "Импортирую WebApp транзакции"
 msgid "Network status (click to refresh)"
 msgstr "Состояние сети (нажмите, чтобы обновить)"
 
-#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:77
+#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:78
 msgid "URL"
 msgstr "URL"
 
-#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:84
+#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:85
 msgid "GUID"
 msgstr "GUID"
 
@@ -5618,89 +5491,89 @@ msgstr ""
 msgid "Im&port and open"
 msgstr ""
 
-#: manager/CategoryManager.cpp:282
+#: manager/CategoryManager.cpp:287
 msgid "C&ollapse All"
 msgstr "&Свернуть все"
 
-#: manager/CategoryManager.cpp:286
+#: manager/CategoryManager.cpp:291
 msgid "E&xpand All"
 msgstr "&Развернуть все"
 
-#: manager/CategoryManager.cpp:292
+#: manager/CategoryManager.cpp:297
 msgid "Show all hidden categories"
 msgstr "Показать скрытые категории"
 
-#: manager/CategoryManager.cpp:294
+#: manager/CategoryManager.cpp:299
 msgid "Clear Settings"
 msgstr "Очистить настройки"
 
-#: manager/CategoryManager.cpp:295
+#: manager/CategoryManager.cpp:300
 msgid "Remove hidden setting from all categories"
 msgstr ""
 
-#: manager/CategoryManager.cpp:336 panel/AssetPanel.cpp:164
-#: panel/JournalPanel.cpp:372 panel/SchedPanel.cpp:159 panel/StockPanel.cpp:190
+#: manager/CategoryManager.cpp:341 panel/AssetPanel.cpp:164
+#: panel/JournalPanel.cpp:371 panel/SchedPanel.cpp:164 panel/StockPanel.cpp:190
 msgid "&New "
 msgstr "С&оздать"
 
-#: manager/CategoryManager.cpp:338
+#: manager/CategoryManager.cpp:343
 msgid "New category"
 msgstr "Новая категория"
 
-#: manager/CategoryManager.cpp:342
+#: manager/CategoryManager.cpp:347
 msgid "Edit category"
 msgstr "Редактировать категорию"
 
-#: manager/CategoryManager.cpp:346
+#: manager/CategoryManager.cpp:351
 msgid "Delete category. The category is unable to be used by existing transactions."
 msgstr ""
 
-#: manager/CategoryManager.cpp:353
+#: manager/CategoryManager.cpp:358
 msgid "Select the currently selected category as the selected category for the transaction"
 msgstr "Выбор выделенной категории для текущей проводки."
 
-#: manager/CategoryManager.cpp:365
+#: manager/CategoryManager.cpp:370
 msgid "Name contains category delimiter."
 msgstr "Имя содержит разделитель категорий."
 
-#: manager/CategoryManager.cpp:366
+#: manager/CategoryManager.cpp:371
 msgid "The colon (:) character is used to separate categories and subcategories and therefore should not be used in the name"
 msgstr "Символ двоеточия (:) используется для разделения категорий и подкатегорий и поэтому не следует использовать в названии"
 
-#: manager/CategoryManager.cpp:368
+#: manager/CategoryManager.cpp:373
 msgid "Category Manager: Invalid Name"
 msgstr "Менеджер категорий: Неверное имя"
 
-#: manager/CategoryManager.cpp:376
+#: manager/CategoryManager.cpp:381
 msgid "Enter the name for the new category:"
 msgstr "Введите имя новой категории:"
 
-#: manager/CategoryManager.cpp:377
+#: manager/CategoryManager.cpp:382
 msgid "Add Category"
 msgstr "Добавить категорию"
 
-#: manager/CategoryManager.cpp:392 manager/CategoryManager.cpp:406
-#: manager/CategoryManager.cpp:679
+#: manager/CategoryManager.cpp:397 manager/CategoryManager.cpp:411
+#: manager/CategoryManager.cpp:684
 msgid "A category with this name already exists for the parent"
 msgstr "Категория с таким названием уже существует"
 
-#: manager/CategoryManager.cpp:393 manager/CategoryManager.cpp:407
+#: manager/CategoryManager.cpp:398 manager/CategoryManager.cpp:412
 msgid "Category Manager: Adding Error"
 msgstr "Менеджер категорий: Ошибка добавления"
 
-#: manager/CategoryManager.cpp:472
+#: manager/CategoryManager.cpp:477
 msgid "Unable to move a subcategory to a category that already has a subcategory with that name. Consider renaming before moving."
 msgstr "Нельзя переместить подкатегорию в категорию, уже имеющую подкатегорию с таким именем. Попробуйте переименовать её перед перемещением."
 
-#: manager/CategoryManager.cpp:473
+#: manager/CategoryManager.cpp:478
 msgid "A subcategory with this name already exists"
 msgstr "Подкатегория с таким именем уже существует"
 
-#: manager/CategoryManager.cpp:488
+#: manager/CategoryManager.cpp:493
 msgid "Target category is a descendant"
 msgstr "Целевая категория является потомком"
 
-#: manager/CategoryManager.cpp:496
+#: manager/CategoryManager.cpp:501
 #, c-format
 msgid "Do you want to move\n"
 "“%1$s”\n"
@@ -5708,185 +5581,185 @@ msgid "Do you want to move\n"
 "“%2$s”?"
 msgstr "Вы хотите переместить \"%1$s\" в \"%2$s\"?"
 
-#: manager/CategoryManager.cpp:498
+#: manager/CategoryManager.cpp:503
 msgid "Top level"
 msgstr "Верхний уровень"
 
-#: manager/CategoryManager.cpp:501
+#: manager/CategoryManager.cpp:506
 msgid "Confirm Move"
 msgstr "Подтвердите перемещение"
 
-#: manager/CategoryManager.cpp:520
+#: manager/CategoryManager.cpp:525
 msgid "Category in use."
 msgstr "Категория используется."
 
-#: manager/CategoryManager.cpp:520
+#: manager/CategoryManager.cpp:525
 msgid "Subcategory in use."
 msgstr "Подкатегория используется."
 
-#: manager/CategoryManager.cpp:522
+#: manager/CategoryManager.cpp:527
 msgid "Tip: Change all transactions using this Category to\n"
 "another Category using the merge command:"
 msgstr "Совет. Измените все транзакции, использующие эту подкатегорию, на\n"
 "другую подкатегорию с помощью команды слияния:"
 
-#: manager/CategoryManager.cpp:525
+#: manager/CategoryManager.cpp:530
 msgid "Tip: Change all transactions using this Subcategory to\n"
 "another Category using the merge command:"
 msgstr "Подсказка: Измените все транзакции, использующие эту подкатегорию, на\n"
 "другую категорию, используя команду слияния:"
 
-#: manager/CategoryManager.cpp:528
+#: manager/CategoryManager.cpp:533
 msgid "Tools → Merge → Categories"
 msgstr "Инструменты → Объединить → Категории"
 
-#: manager/CategoryManager.cpp:530
+#: manager/CategoryManager.cpp:535
 msgid "Category Manager: Delete Error"
 msgstr "Менеджер категорий: Ошибка удаления"
 
-#: manager/CategoryManager.cpp:564
+#: manager/CategoryManager.cpp:569
 msgid "Deleted transactions exist which use this category or one of its descendants."
 msgstr "Существуют удаленные транзакции, которые используют эту категорию или одного из ее потомков."
 
-#: manager/CategoryManager.cpp:565
+#: manager/CategoryManager.cpp:570
 msgid "Deleting the category will also automatically purge the associated deleted transactions."
 msgstr "Удаление категории также автоматически очистит связанные удалённые транзакции."
 
-#: manager/CategoryManager.cpp:567
+#: manager/CategoryManager.cpp:572
 msgid "Confirm Category Deletion"
 msgstr "Подтвердите удаление категории"
 
-#: manager/CategoryManager.cpp:665 manager/TagManager.cpp:282
+#: manager/CategoryManager.cpp:670 manager/TagManager.cpp:282
 #, c-format
 msgid "Enter a new name for '%s'"
 msgstr "Введите новое имя для '%s'"
 
-#: manager/CategoryManager.cpp:666
+#: manager/CategoryManager.cpp:671
 msgid "Edit Category"
 msgstr "Редактировать категорию"
 
-#: manager/CategoryManager.cpp:680
+#: manager/CategoryManager.cpp:685
 msgid "Category Manager: Editing Error"
 msgstr "Менеджер категорий: Ошибка редактирования"
 
-#: manager/CategoryManager.cpp:831
+#: manager/CategoryManager.cpp:836
 msgid "Do you want to show all categories?"
 msgstr ""
 
-#: manager/CategoryManager.cpp:832
+#: manager/CategoryManager.cpp:837
 msgid "Show all categories"
 msgstr ""
 
-#: manager/CategoryManager.cpp:849
+#: manager/CategoryManager.cpp:854
 msgid "&Edit Category…"
 msgstr ""
 
-#: manager/CategoryManager.cpp:851
+#: manager/CategoryManager.cpp:856
 msgid "&Hide Selected Category"
 msgstr ""
 
-#: manager/CategoryManager.cpp:852
+#: manager/CategoryManager.cpp:857
 msgid "&Show Selected Category"
 msgstr ""
 
-#: manager/CategoryManager.cpp:854
+#: manager/CategoryManager.cpp:859
 msgid "&Remove Category"
 msgstr ""
 
-#: manager/CategoryManager.cpp:856
+#: manager/CategoryManager.cpp:861
 msgid "&New Category…"
 msgstr ""
 
-#: manager/CurrencyManager.cpp:121
+#: manager/CurrencyManager.cpp:120
 msgid "Currency name"
 msgstr "Название валюты"
 
-#: manager/CurrencyManager.cpp:156
+#: manager/CurrencyManager.cpp:155
 msgid "Currency Name"
 msgstr "Название валюты"
 
-#: manager/CurrencyManager.cpp:161
+#: manager/CurrencyManager.cpp:160
 msgid "Currency Code"
 msgstr "Код валюты"
 
-#: manager/CurrencyManager.cpp:167
+#: manager/CurrencyManager.cpp:166
 msgid "Currency Symbol"
 msgstr "Обозначение валюты"
 
-#: manager/CurrencyManager.cpp:174
+#: manager/CurrencyManager.cpp:173
 msgid "Symbol Location"
 msgstr "Расположение символа"
 
-#: manager/CurrencyManager.cpp:178
+#: manager/CurrencyManager.cpp:177
 msgid "Prefix"
 msgstr "Префикс"
 
-#: manager/CurrencyManager.cpp:183
+#: manager/CurrencyManager.cpp:182
 msgid "Suffix"
 msgstr "Суффикс"
 
-#: manager/CurrencyManager.cpp:197 manager/CurrencyManager.cpp:207
+#: manager/CurrencyManager.cpp:196 manager/CurrencyManager.cpp:206
 msgid "Dot"
 msgstr "Точка"
 
-#: manager/CurrencyManager.cpp:198 manager/CurrencyManager.cpp:208
+#: manager/CurrencyManager.cpp:197 manager/CurrencyManager.cpp:207
 msgid "Comma"
 msgstr "Запятая"
 
-#: manager/CurrencyManager.cpp:201
+#: manager/CurrencyManager.cpp:200
 msgid "Grouping Char"
 msgstr "Разделитель групп"
 
-#: manager/CurrencyManager.cpp:210
+#: manager/CurrencyManager.cpp:209
 msgid "Apostrophe"
 msgstr ""
 
-#: manager/CurrencyManager.cpp:212
+#: manager/CurrencyManager.cpp:211
 msgid "Space"
 msgstr "Пробел"
 
-#: manager/CurrencyManager.cpp:217
+#: manager/CurrencyManager.cpp:216
 msgid "Scale"
 msgstr "Дробных"
 
-#: manager/CurrencyManager.cpp:227 manager/CurrencyManager.cpp:362
+#: manager/CurrencyManager.cpp:226 manager/CurrencyManager.cpp:360
 msgid "Conversion to Base Rate"
 msgstr "Обменный курс"
 
-#: manager/CurrencyManager.cpp:244
+#: manager/CurrencyManager.cpp:242
 msgid "Conversion rate will be used in case no currency history has been found for the currency"
 msgstr "Коэффициент конвертации будет использоваться в случае, если история валюты не была найдена для валюты"
 
-#: manager/CurrencyManager.cpp:246
+#: manager/CurrencyManager.cpp:244
 msgid "Fixed conversion rate"
 msgstr "Фиксированный обменный курс"
 
-#: manager/CurrencyManager.cpp:252
+#: manager/CurrencyManager.cpp:250
 msgid "Currency Format Sample:"
 msgstr "Образец формата валюты:"
 
-#: manager/CurrencyManager.cpp:269
+#: manager/CurrencyManager.cpp:267
 msgid "Save any changes made"
 msgstr "Сохранить все изменения"
 
-#: manager/CurrencyManager.cpp:273
+#: manager/CurrencyManager.cpp:271
 msgid "Any changes will be lost without update"
 msgstr "Все изменения будут потеряны без обновления"
 
-#: manager/CurrencyManager.cpp:352
+#: manager/CurrencyManager.cpp:350
 msgid "Grouping character is unable to be the same as the decimal character"
 msgstr ""
 
-#: manager/CurrencyManager.cpp:388
+#: manager/CurrencyManager.cpp:386
 msgid "Grouping character shall not be the same as the decimal character"
 msgstr ""
 
-#: manager/CurrencyManager.cpp:410
+#: manager/CurrencyManager.cpp:408
 #, c-format
 msgid "%.2f Shown As: %s"
 msgstr "%.2f отобразится как: %s"
 
-#: manager/CurrencyManager.cpp:415
+#: manager/CurrencyManager.cpp:413
 msgid "(Using Locale)"
 msgstr "(Используется локаль)"
 
@@ -5927,7 +5800,7 @@ msgstr ""
 msgid "Default date ranges"
 msgstr ""
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1411
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr ""
@@ -6198,172 +6071,176 @@ msgstr "Скопировать все названия столбцов"
 msgid "Copy as SQL SELECT"
 msgstr "Копировать как SQL SELECT"
 
-#: manager/PayeeManager.cpp:56
+#: manager/PayeeManager.cpp:55
 msgid "Edit Payee"
 msgstr "Изменить получателя"
 
-#: manager/PayeeManager.cpp:87
+#: manager/PayeeManager.cpp:86
 msgid "Enter the Name of the Payee. This name can be renamed at any time."
 msgstr "Введите имя получателя. Это имя можно изменить в любое время."
 
-#: manager/PayeeManager.cpp:91 manager/PayeeManager.cpp:576
+#: manager/PayeeManager.cpp:90 manager/PayeeManager.cpp:566
 msgid "Hidden"
 msgstr "Скрыто"
 
-#: manager/PayeeManager.cpp:93
+#: manager/PayeeManager.cpp:92
 msgid "Indicate whether the payee should hidden and not presented in the payee list for new transactions"
 msgstr "Укажите, скрыть ли получателя и не отображать далее в списке получателей для новых транзакций"
 
-#: manager/PayeeManager.cpp:98 manager/PayeeManager.cpp:577
+#: manager/PayeeManager.cpp:97 manager/PayeeManager.cpp:567
 msgid "Default Category"
 msgstr "Categoria predefinita:"
 
-#: manager/PayeeManager.cpp:98 manager/PayeeManager.cpp:577
+#: manager/PayeeManager.cpp:97 manager/PayeeManager.cpp:567
 msgid "Last Used Category"
 msgstr "Последняя используемая категория"
 
-#: manager/PayeeManager.cpp:101
+#: manager/PayeeManager.cpp:100
 msgid "The category used as default for this payee"
 msgstr "Категория, используемая по умолчанию для этого получателя"
 
-#: manager/PayeeManager.cpp:105 manager/PayeeManager.cpp:579
+#: manager/PayeeManager.cpp:104 manager/PayeeManager.cpp:569
 msgid "Reference"
 msgstr "Ссылка"
 
-#: manager/PayeeManager.cpp:107
+#: manager/PayeeManager.cpp:106
 msgid "A reference to be used for the payee, e.g. bank account number"
 msgstr "Ссылка на получателя, например номер банковского счета"
 
-#: manager/PayeeManager.cpp:111 manager/PayeeManager.cpp:580
+#: manager/PayeeManager.cpp:110 manager/PayeeManager.cpp:570
 msgid "Website"
 msgstr "Web-сайт"
 
-#: manager/PayeeManager.cpp:113
+#: manager/PayeeManager.cpp:112
 msgid "Website URL associated with the payee"
 msgstr "URL сайта, связанный с получателем платежа"
 
-#: manager/PayeeManager.cpp:124
+#: manager/PayeeManager.cpp:123
 msgid "Match Patterns\n"
 "on Import"
 msgstr "Шаблон соответствия\n"
 "при импорте"
 
-#: manager/PayeeManager.cpp:138
+#: manager/PayeeManager.cpp:137
 msgid "Enter any string to match this payee on import.\n"
 "Patterns are tested in the order entered here."
 msgstr "Введите любую строку для соответствия этому получателю при импорте.\n"
 "Шаблоны проверяются в порядке, указанном здесь."
 
-#: manager/PayeeManager.cpp:142 panel/AssetPanel.cpp:213
-#: panel/JournalPanel.cpp:442
+#: manager/PayeeManager.cpp:141 panel/AssetPanel.cpp:213
+#: panel/JournalPanel.cpp:441
 msgid "Use the asterisk (*) at the beginning to find any string in the middle of the sentence."
 msgstr ""
 
-#: manager/PayeeManager.cpp:249
+#: manager/PayeeManager.cpp:248
 msgid "A payee with this name already exists"
 msgstr "Получатель с таким именем уже существует"
 
-#: manager/PayeeManager.cpp:582
+#: manager/PayeeManager.cpp:572
 msgid "Match Pattern"
 msgstr "Шаблон соответствия"
 
-#: manager/PayeeManager.cpp:583
+#: manager/PayeeManager.cpp:573
 msgid "Used"
 msgstr ""
 
-#: manager/PayeeManager.cpp:600
-msgid "Show &hidden"
-msgstr ""
-
-#: manager/PayeeManager.cpp:603
-msgid "Show hidden payees"
-msgstr ""
-
-#: manager/PayeeManager.cpp:609
+#: manager/PayeeManager.cpp:587
 msgid "&Search"
 msgstr ""
 
-#: manager/PayeeManager.cpp:778
+#: manager/PayeeManager.cpp:597
+msgid "Show &hidden"
+msgstr ""
+
+#: manager/PayeeManager.cpp:600
+msgid "Show hidden payees"
+msgstr ""
+
+#: manager/PayeeManager.cpp:770
 msgid "Payee in use."
 msgstr "Получатель используется"
 
-#: manager/PayeeManager.cpp:783
+#: manager/PayeeManager.cpp:775
 msgid "It will be not removed"
 msgstr "Не будет удален"
 
-#: manager/PayeeManager.cpp:785
+#: manager/PayeeManager.cpp:777
 msgid "Tip: Change all transactions using this Payee to another Payee using the merge command:"
 msgstr "Совет: измените все транзакции с помощью этого получателя на другого получателя, используя команду слияния:"
 
-#: manager/PayeeManager.cpp:787
+#: manager/PayeeManager.cpp:779
 msgid "Tools → Merge → Payees"
 msgstr "Инструменты → Слияние → Получатели"
 
-#: manager/PayeeManager.cpp:790
+#: manager/PayeeManager.cpp:782
 msgid "Payee Manager: Delete Error"
 msgstr "Менеджер получателя: Ошибка удаления"
 
-#: manager/PayeeManager.cpp:803
+#: manager/PayeeManager.cpp:795
 msgid "Deleted transactions exist which use this payee."
 msgstr "Существуют удаленные транзакции, которые используют этого получателя."
 
-#: manager/PayeeManager.cpp:804
+#: manager/PayeeManager.cpp:796
 msgid "Deleting the payee will also automatically purge the associated deleted transactions."
 msgstr "Удаление получателя будет также автоматически очищать связанные удалённые транзакции."
 
-#: manager/PayeeManager.cpp:806
+#: manager/PayeeManager.cpp:798
 msgid "Confirm Payee Deletion"
 msgstr "Подтвердите удаление получателя"
 
-#: manager/PayeeManager.cpp:962
+#: manager/PayeeManager.cpp:954
 msgid "&Hide Selected"
 msgstr ""
 
-#: manager/PayeeManager.cpp:963
+#: manager/PayeeManager.cpp:955
 msgid "&Show Selected"
 msgstr ""
 
-#: manager/PayeeManager.cpp:969
+#: manager/PayeeManager.cpp:961
 msgid "Define &Category"
 msgstr "&Определить категорию"
 
-#: manager/PayeeManager.cpp:970
+#: manager/PayeeManager.cpp:962
 msgid "Remove Categor&y"
 msgstr ""
 
-#: manager/PayeeManager.cpp:972
+#: manager/PayeeManager.cpp:964
 msgid "Attachment &Manager"
 msgstr ""
 
-#: manager/PayeeManager.cpp:974
+#: manager/PayeeManager.cpp:966
 msgid "Merge &Payee"
 msgstr "Объединить &получателей"
 
-#: manager/PayeeManager.cpp:975
+#: manager/PayeeManager.cpp:967
 msgid "&Transaction Report"
 msgstr ""
 
-#: manager/PrefManager.cpp:41 util/mmNavigatorList.cpp:54
+#: manager/PrefManager.cpp:42 util/mmNavigatorList.cpp:54
 msgid "Dashboard"
 msgstr "Сводная панель"
 
-#: manager/PrefManager.cpp:41
+#: manager/PrefManager.cpp:42
 msgid "General"
 msgstr "Основные"
 
-#: manager/PrefManager.cpp:41
+#: manager/PrefManager.cpp:42
 msgid "Network"
 msgstr "Сеть"
 
-#: manager/PrefManager.cpp:41 pref/ViewPref.cpp:76 report/BalanceReport.cpp:41
+#: manager/PrefManager.cpp:42
+msgid "PocketBase"
+msgstr ""
+
+#: manager/PrefManager.cpp:42 pref/ViewPref.cpp:76 report/BalanceReport.cpp:41
 msgid "View"
 msgstr "Вид"
 
-#: manager/PrefManager.cpp:168
+#: manager/PrefManager.cpp:172
 msgid "&Apply "
 msgstr "&Применить "
 
-#: manager/PrefManager.cpp:222
+#: manager/PrefManager.cpp:226
 #, c-format
 msgid "%s page has been saved."
 msgstr "%s страница сохранена."
@@ -6681,6 +6558,11 @@ msgstr "Проверка запланированной транзакции"
 msgid "Stock Error"
 msgstr "Ошибка инвестиции"
 
+#: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
+#: util/mmTrxDialogBase.cpp:418
+msgid "Transaction Details"
+msgstr "Детали транзакции"
+
 #: model/TrxFilter.cpp:195
 msgid "Back"
 msgstr "Назад"
@@ -6719,7 +6601,7 @@ msgid "&Delete Asset…"
 msgstr "Удалить актив…"
 
 #: panel/AssetList.cpp:121 panel/JournalList.cpp:1367 panel/SchedList.cpp:200
-#: panel/StockList.cpp:167
+#: panel/StockList.cpp:168
 msgid "&Organize Attachments…"
 msgstr "&Редактор вложений…"
 
@@ -6751,7 +6633,7 @@ msgstr "Показать транзакции актива"
 msgid "Delete Asset"
 msgstr "Удаление актива"
 
-#: panel/AssetPanel.cpp:197 panel/JournalPanel.cpp:404 panel/SchedPanel.cpp:192
+#: panel/AssetPanel.cpp:197 panel/JournalPanel.cpp:403 panel/SchedPanel.cpp:197
 #: panel/StockPanel.cpp:223
 msgid "Open attachments"
 msgstr "Открыть вложения"
@@ -6760,15 +6642,15 @@ msgstr "Открыть вложения"
 msgid "Enter any string to find related assets"
 msgstr "Введите любой текст для поиска актива"
 
-#: panel/AssetPanel.cpp:211 panel/JournalPanel.cpp:440
+#: panel/AssetPanel.cpp:211 panel/JournalPanel.cpp:439
 msgid "The question mark (?) is used to match a single character, for example \"s?t\" finds both \"sat\" and \"set\"."
 msgstr ""
 
-#: panel/AssetPanel.cpp:212 panel/JournalPanel.cpp:441
+#: panel/AssetPanel.cpp:212 panel/JournalPanel.cpp:440
 msgid "The asterisk (*) is used to match any number of characters, for example \"s*d\" finds both \"sad\" and \"started\"."
 msgstr ""
 
-#: panel/AssetPanel.cpp:310 panel/StockList.cpp:771 panel/StockPanel.cpp:521
+#: panel/AssetPanel.cpp:310 panel/StockList.cpp:780 panel/StockPanel.cpp:521
 #, c-format
 msgid "Total: %s"
 msgstr "Всего: %s"
@@ -6930,7 +6812,7 @@ msgstr "Сумма"
 msgid "Top Withdrawals: %s"
 msgstr "Самые расходные: %s"
 
-#: panel/DashboardWidget.cpp:325 panel/SchedPanel.cpp:355
+#: panel/DashboardWidget.cpp:325 panel/SchedPanel.cpp:360
 #, c-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -6939,7 +6821,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] "%s дней"
 
-#: panel/DashboardWidget.cpp:327 panel/SchedPanel.cpp:351
+#: panel/DashboardWidget.cpp:327 panel/SchedPanel.cpp:356
 #, c-format
 msgid "%d day delay"
 msgid_plural "%d days delay"
@@ -6948,7 +6830,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:346
+#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:351
 #, c-format
 msgid "%d day overdue"
 msgid_plural "%d days overdue"
@@ -7065,6 +6947,11 @@ msgid "Locked transaction to date: %s\n\n"
 "Reconciled transactions."
 msgstr "Заблокирована транзакция с: %s\n\n"
 "Выверенные транзакции."
+
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
+#: util/mmTrxDialogBase.cpp:1239
+msgid "MMEX Transaction Check"
+msgstr "Проверка транзакций"
 
 #: panel/JournalList.cpp:1306
 msgid "New &Withdrawal…"
@@ -7226,16 +7113,16 @@ msgstr[1] "Хотите удалить %i выделенные транзакц�
 msgstr[2] "Хотите удалить %i выделенных транзакций?"
 msgstr[3] "Хотите удалить %i выделенных транзакций?"
 
-#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2233
+#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2229
 msgid "Unable to undo this action."
 msgstr "Невозможно отменить это действие."
 
-#: panel/JournalList.cpp:1779 panel/JournalList.cpp:2232
+#: panel/JournalList.cpp:1779 panel/JournalList.cpp:2230
 msgid "Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view."
 msgstr "Удаленные транзакции будут временно сохранены и могут быть восстановлены из корзины."
 
-#: panel/JournalList.cpp:1783 panel/JournalList.cpp:2237
-#: panel/JournalList.cpp:2249 panel/JournalList.cpp:2261
+#: panel/JournalList.cpp:1783 panel/JournalList.cpp:2234
+#: panel/JournalList.cpp:2246 panel/JournalList.cpp:2258
 msgid "Confirm Transaction Deletion"
 msgstr "Подтверждение удаления проводки"
 
@@ -7278,7 +7165,7 @@ msgstr "Перемещение транзакции в…"
 msgid "Moving %i transactions to…"
 msgstr "Перемещение %i транзакций в…"
 
-#: panel/JournalList.cpp:2030 panel/StockList.cpp:375
+#: panel/JournalList.cpp:2030 panel/StockList.cpp:387
 msgid "Select the destination Account "
 msgstr "Выберите счёт назначения "
 
@@ -7306,154 +7193,154 @@ msgstr "Запланированная транзакция сохранена."
 msgid "All Transactions"
 msgstr "Все транзакции"
 
+#: panel/JournalList.cpp:2226
+msgid "Do you want to permanently delete all the transactions shown?"
+msgstr "Хотите полностью удалить все показанные транзакции?"
+
 #: panel/JournalList.cpp:2227
 msgid "Do you want to delete all the transactions shown?"
 msgstr "Хотите удалить все показанные транзакции?"
 
-#: panel/JournalList.cpp:2228
-msgid "Do you want to permanently delete all the transactions shown?"
-msgstr "Хотите полностью удалить все показанные транзакции?"
-
-#: panel/JournalList.cpp:2246 panel/JournalList.cpp:2258
+#: panel/JournalList.cpp:2243 panel/JournalList.cpp:2255
 #, c-format
 msgid "Do you want to delete all the “%s” transactions shown?"
 msgstr ""
 
-#: panel/JournalPanel.cpp:153
+#: panel/JournalPanel.cpp:152
 #, c-format
 msgid "Account View: %s"
 msgstr "Просмотр счёта: %s"
 
-#: panel/JournalPanel.cpp:275
+#: panel/JournalPanel.cpp:274
 msgid "Filter…"
 msgstr "Фильтр…"
 
-#: panel/JournalPanel.cpp:287 panel/ReportPanel.cpp:450
+#: panel/JournalPanel.cpp:286 panel/ReportPanel.cpp:450
 #: panel/StockPanel.cpp:135
 msgid "Reset filter"
 msgstr ""
 
-#: panel/JournalPanel.cpp:316
+#: panel/JournalPanel.cpp:315
 msgid "Reconcile"
 msgstr "Выверено"
 
-#: panel/JournalPanel.cpp:369
+#: panel/JournalPanel.cpp:368
 msgid "Delete all selected transactions"
 msgstr "Удалить все выбранные транзакции"
 
-#: panel/JournalPanel.cpp:377
+#: panel/JournalPanel.cpp:376
 msgid "Edit all selected transactions"
 msgstr "Редактировать все выбранные транзакции"
 
-#: panel/JournalPanel.cpp:381 panel/SchedPanel.cpp:168
+#: panel/JournalPanel.cpp:380 panel/SchedPanel.cpp:173
 msgid "D&uplicate "
 msgstr "Повтор"
 
-#: panel/JournalPanel.cpp:382
+#: panel/JournalPanel.cpp:381
 msgid "Duplicate selected transaction"
 msgstr "Повторить отмеченную транзакцию"
 
-#: panel/JournalPanel.cpp:389 panel/SchedPanel.cpp:178
+#: panel/JournalPanel.cpp:388 panel/SchedPanel.cpp:183
 msgid "Ente&r"
 msgstr "Вво&д"
 
-#: panel/JournalPanel.cpp:390 panel/SchedPanel.cpp:179
+#: panel/JournalPanel.cpp:389 panel/SchedPanel.cpp:184
 msgid "Enter Next Scheduled Transaction Occurrence"
 msgstr "Введите следующую запланированную транзакцию"
 
-#: panel/JournalPanel.cpp:394 panel/SchedPanel.cpp:183
+#: panel/JournalPanel.cpp:393 panel/SchedPanel.cpp:188
 msgid "&Skip"
 msgstr "Пропус&тить"
 
-#: panel/JournalPanel.cpp:395 panel/SchedPanel.cpp:184
+#: panel/JournalPanel.cpp:394 panel/SchedPanel.cpp:189
 msgid "Skip Next Scheduled Transaction Occurrence"
 msgstr "Пропустить следующую запланированную транзакцию"
 
-#: panel/JournalPanel.cpp:420
+#: panel/JournalPanel.cpp:419
 msgid "&Restore "
 msgstr "&Восстановить "
 
-#: panel/JournalPanel.cpp:421
+#: panel/JournalPanel.cpp:420
 msgid "Restore selected transaction"
 msgstr "Восстановить выбранную транзакцию"
 
-#: panel/JournalPanel.cpp:438
+#: panel/JournalPanel.cpp:437
 msgid "Enter any string to find it in the nearest transaction data"
 msgstr "Введите любую строку, чтобы найти ее в ближайших транзакциях"
 
-#: panel/JournalPanel.cpp:456
+#: panel/JournalPanel.cpp:455
 msgid "Click to copy to clipboard"
 msgstr ""
 
-#: panel/JournalPanel.cpp:1030
+#: panel/JournalPanel.cpp:1029
 msgid "Account Bal: "
 msgstr "Баланс счёта: "
 
-#: panel/JournalPanel.cpp:1034
+#: panel/JournalPanel.cpp:1033
 msgid "Reconciled Bal: "
 msgstr "Выверенный бал.:"
 
-#: panel/JournalPanel.cpp:1039
+#: panel/JournalPanel.cpp:1038
 msgid "Diff: "
 msgstr "Разница: "
 
-#: panel/JournalPanel.cpp:1046
+#: panel/JournalPanel.cpp:1045
 msgid "Filtered Flow: "
 msgstr ""
 
-#: panel/JournalPanel.cpp:1067
+#: panel/JournalPanel.cpp:1066
 msgid "Market Value: "
 msgstr ""
 
-#: panel/JournalPanel.cpp:1074
+#: panel/JournalPanel.cpp:1073
 msgid "Invested: "
 msgstr ""
 
-#: panel/JournalPanel.cpp:1113 panel/JournalPanel.cpp:1121
+#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr ""
 
-#: panel/JournalPanel.cpp:1160
+#: panel/JournalPanel.cpp:1159
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr ""
 
-#: panel/JournalPanel.cpp:1160
+#: panel/JournalPanel.cpp:1159
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr ""
 
-#: panel/JournalPanel.cpp:1161
+#: panel/JournalPanel.cpp:1160
 msgid "Click to hide scheduled transactions."
 msgstr ""
 
-#: panel/JournalPanel.cpp:1292
+#: panel/JournalPanel.cpp:1291
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "Транзакций выделено: %zu"
 
-#: panel/JournalPanel.cpp:1295
+#: panel/JournalPanel.cpp:1294
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr ""
 
-#: panel/JournalPanel.cpp:1300
+#: panel/JournalPanel.cpp:1299
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "Дней между выбранными транзакциями: %d"
 
-#: panel/JournalPanel.cpp:1418 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr ""
 
-#: panel/JournalPanel.cpp:1566
+#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "&Новый снятие…"
 
-#: panel/JournalPanel.cpp:1567
+#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "&Новый депозит…"
 
-#: panel/JournalPanel.cpp:1568
+#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "Новый перевод…"
 
@@ -7493,6 +7380,10 @@ msgstr ""
 msgid "Report"
 msgstr "Отчет"
 
+#: panel/SchedList.cpp:75
+msgid "Date Paid"
+msgstr "Дата оплаты"
+
 #: panel/SchedList.cpp:85
 msgid "Repetitions"
 msgstr "Повторения"
@@ -7525,23 +7416,23 @@ msgstr "Дублировать запланированную транзакци
 msgid "&Delete Scheduled Transaction…"
 msgstr "&Удалить запланированную операцию…"
 
-#: panel/SchedList.cpp:299
+#: panel/SchedList.cpp:304
 msgid "Do you want to delete the scheduled transaction?"
 msgstr "Вы хотите удалить запланированную транзакцию?"
 
-#: panel/SchedList.cpp:300
+#: panel/SchedList.cpp:305
 msgid "Confirm Deletion"
 msgstr "Подтвердите удаление"
 
-#: panel/SchedPanel.cpp:54
+#: panel/SchedPanel.cpp:59
 msgid "MMEX allows regular payments to be set up as transactions. These transactions can also be regular deposits, or transfers that will occur at some future time. These transactions act as a reminder that an event is about to occur, and appears on the Dashboard 14 days before the transaction is due."
 msgstr "MMEX позволяет устанавливать регулярные платежи в качестве транзакций. Эти операции также могут быть регулярными депозитами или переводами, которые будут происходить в будущем. Эти транзакции служат напоминанием о том, что событие вот-вот произойдет и появляется на панели инструментов за 14 дней до начала транзакции."
 
-#: panel/SchedPanel.cpp:57
+#: panel/SchedPanel.cpp:62
 msgid "Tip: These transactions can be set up to activate - allowing the user to adjust any values on the due date."
 msgstr "Подсказка: Эти операции можно настроить для автоматической активации, позволяя пользователю настроить любые значения в срок."
 
-#: panel/SchedPanel.cpp:174
+#: panel/SchedPanel.cpp:179
 msgid "Delete Scheduled Transaction"
 msgstr "Удалить запланированную транзакцию"
 
@@ -7549,44 +7440,44 @@ msgstr "Удалить запланированную транзакцию"
 msgid "Curr. Total Value"
 msgstr "Текущая сумма"
 
-#: panel/StockList.cpp:158
+#: panel/StockList.cpp:159
 msgid "&New Stock Investment…"
 msgstr "&Добавление новой инвестиции…"
 
-#: panel/StockList.cpp:160
+#: panel/StockList.cpp:161
 msgid "&Adjust Trade"
 msgstr ""
 
-#: panel/StockList.cpp:161
+#: panel/StockList.cpp:162
 msgid "&View Stock Transactions"
 msgstr "Показать транзакции"
 
-#: panel/StockList.cpp:163
+#: panel/StockList.cpp:164
 msgid "&Edit Stock Investment…"
 msgstr "&Редактирование инвестиции…"
 
-#: panel/StockList.cpp:165
+#: panel/StockList.cpp:166
 msgid "&Delete Stock Investment…"
 msgstr "&Удаление инвестиции…"
 
-#: panel/StockList.cpp:168
+#: panel/StockList.cpp:169
 msgid "Stock &Web Page"
 msgstr "Web-страница котировок"
 
-#: panel/StockList.cpp:341
+#: panel/StockList.cpp:353
 msgid "Do you want to delete the stock investment?"
 msgstr ""
 
-#: panel/StockList.cpp:342
+#: panel/StockList.cpp:354
 msgid "Confirm Stock Investment Deletion"
 msgstr "Подтвердите удаление инвестиции"
 
-#: panel/StockList.cpp:371
+#: panel/StockList.cpp:383
 #, c-format
 msgid "Moving Transaction from %s to"
 msgstr "Перенос транзакций из %s в"
 
-#: panel/StockList.cpp:770
+#: panel/StockList.cpp:779
 #, c-format
 msgid "Symbol: %s"
 msgstr "Тикер: %s"
@@ -7674,7 +7565,7 @@ msgstr ""
 msgid "Last updated %s"
 msgstr "Последнее обновление %s"
 
-#: panel/StockPanel.cpp:598 util/_util.cpp:808 util/_util.cpp:1003
+#: panel/StockPanel.cpp:598 util/_util.cpp:801 util/_util.cpp:996
 msgid "Nothing to update"
 msgstr "Нечего обновлять"
 
@@ -7717,6 +7608,25 @@ msgstr ""
 #: panel/_ListBase.cpp:616
 msgid "Reset column widths"
 msgstr "Сбросить ширину колонок"
+
+#: pocketbase/PocketBaseSync.cpp:146
+#, c-format
+msgid "Downloading %s, page %d"
+msgstr ""
+
+#: pocketbase/PocketBaseSync.cpp:462
+#, c-format
+msgid "Uploading %s"
+msgstr ""
+
+#: pocketbase/PocketBaseSync.cpp:498
+msgid "Uploading transaction group"
+msgstr ""
+
+#: pocketbase/PocketBaseSync.cpp:550
+#, c-format
+msgid "Checking %s"
+msgstr ""
 
 #: pref/AttachmentPref.cpp:76
 #, c-format
@@ -7933,83 +7843,83 @@ msgstr "Пример валютного значения: %s"
 msgid "Bad locale name"
 msgstr "Неверное название локали"
 
-#: pref/NetworkPref.cpp:69
+#: pref/NetworkPref.cpp:70
 msgid "WebApp"
 msgstr "WebApp"
 
-#: pref/NetworkPref.cpp:81
+#: pref/NetworkPref.cpp:82
 msgid "Specify the Web App URL without final slash"
 msgstr "Укажите Web App URL без / в конце"
 
-#: pref/NetworkPref.cpp:88
+#: pref/NetworkPref.cpp:89
 msgid "Specify the Web App GUID"
 msgstr "Задайте Web App GUID"
 
-#: pref/NetworkPref.cpp:92
+#: pref/NetworkPref.cpp:93
 msgid "More information about WebApp"
 msgstr "Дополнительная информация о WebApp"
 
-#: pref/NetworkPref.cpp:96 pref/NetworkPref.cpp:113
+#: pref/NetworkPref.cpp:97 pref/NetworkPref.cpp:114
 msgid "Proxy"
 msgstr "Прокси"
 
-#: pref/NetworkPref.cpp:103
+#: pref/NetworkPref.cpp:104
 msgid "Specify the proxy IP address"
 msgstr "Задайте адрес прокси"
 
-#: pref/NetworkPref.cpp:109
+#: pref/NetworkPref.cpp:110
 msgid "Specify proxy port number"
 msgstr "Задайте номер порта"
 
-#: pref/NetworkPref.cpp:115
+#: pref/NetworkPref.cpp:116
 msgid "Port"
 msgstr "Порт"
 
-#: pref/NetworkPref.cpp:121
+#: pref/NetworkPref.cpp:122
 msgid "Usage Statistics"
 msgstr "Статистика использования"
 
-#: pref/NetworkPref.cpp:138
+#: pref/NetworkPref.cpp:139
 msgid "Check for latest news on startup"
 msgstr "Проверять последние новости при запуске"
 
-#: pref/NetworkPref.cpp:140
+#: pref/NetworkPref.cpp:141
 msgid "Enable to allow news to be checked on application start"
 msgstr "Включите, чтобы разрешить проверять новости при запуске приложения"
 
-#: pref/NetworkPref.cpp:145
+#: pref/NetworkPref.cpp:146
 msgid "Timeout"
 msgstr "Таймаут"
 
-#: pref/NetworkPref.cpp:153
+#: pref/NetworkPref.cpp:154
 msgid "Specify a network communication timeout value to use."
 msgstr "Задайте таймаут для сетевых соединений."
 
-#: pref/NetworkPref.cpp:156
+#: pref/NetworkPref.cpp:157
 msgid "Seconds"
 msgstr "Сек."
 
-#: pref/NetworkPref.cpp:162
+#: pref/NetworkPref.cpp:163
 msgid "Updates"
 msgstr "Обновления"
 
-#: pref/NetworkPref.cpp:167
+#: pref/NetworkPref.cpp:168
 msgid "Check for updates at StartUp"
 msgstr "Проверить наличие обновлений при запуске"
 
-#: pref/NetworkPref.cpp:169
+#: pref/NetworkPref.cpp:170
 msgid "Enable to automatically check if new MMEX version is available at StartUp"
 msgstr "Автоматически проверить, если новая MMEX версия доступна при запуске"
 
-#: pref/NetworkPref.cpp:172 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:173 wizard/wizard_update.cpp:114
 msgid "Stable"
 msgstr "Стабильный"
 
-#: pref/NetworkPref.cpp:173 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:174 wizard/wizard_update.cpp:114
 msgid "Unstable"
 msgstr "Не стабильный"
 
-#: pref/NetworkPref.cpp:178
+#: pref/NetworkPref.cpp:179
 msgid "Updates source"
 msgstr "Источник обновлений"
 
@@ -8091,6 +8001,131 @@ msgstr ""
 
 #: pref/OtherPref.cpp:196
 msgid "Store filter values per account or report and not globally"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:46
+msgid "Instance URL"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:50
+msgid "Account email"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:54
+msgid "Password"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:59
+msgid "Check session"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:59
+msgid "Sign in"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:60
+msgid "Sign out"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:67
+msgid "Not signed in"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:67
+msgid "Saved session available"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:71
+msgid "Sync currencies"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:72
+msgid "Sync accounts"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:73
+msgid "Sync categories"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:74
+msgid "Sync payees"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:75
+msgid "Sync transactions"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:76
+msgid "Sync investments"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:86
+msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:89
+msgid "Use HTTPS for remote instances."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:92
+msgid "Missing records are not treated as deletions and may be imported again."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:96
+msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:232
+msgid "Connecting"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:232
+msgid "PocketBase synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:245
+msgid "Resolve synchronization conflict"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:249
+#, c-format
+msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:253
+msgid "The chosen version also determines whether this transaction is deleted or restored."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:255
+msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:260
+msgid "Local"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:260
+msgid "Remote"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:269
+msgid "Use local"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:270
+msgid "Use remote"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:284
+msgid "PocketBase synchronization needs attention"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:285
+msgid "PocketBase synchronization failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:288
+msgid "Some changes may already have been applied. Check both sides before retrying."
 msgstr ""
 
 #: pref/TrxPref.cpp:69
@@ -9699,167 +9734,167 @@ msgstr "Вт"
 msgid "Wed"
 msgstr "Ср"
 
-#: util/_simple.cpp:216
+#: util/_simple.cpp:215
 #, c-format
 msgid "Entry %s is invalid"
 msgstr "Запись %s неверная."
 
-#: util/_simple.cpp:222
+#: util/_simple.cpp:221
 msgid "Invalid Category"
 msgstr "Неверная категория"
 
-#: util/_simple.cpp:222
+#: util/_simple.cpp:221
 msgid "Please select an existing category"
 msgstr "Пожалуйста, выберите существующую категорию"
 
-#: util/_simple.cpp:227
+#: util/_simple.cpp:226
 msgid "File name is empty."
 msgstr "Файл не указан."
 
-#: util/_simple.cpp:228
+#: util/_simple.cpp:227
 msgid "Please select the file for this operation."
 msgstr "Пожалуйста, выберите файл для этой операции."
 
-#: util/_simple.cpp:238
+#: util/_simple.cpp:237
 msgid "Please select the account for this transaction."
 msgstr "Пожалуйста, выберите счёт для данной транзакции."
 
-#: util/_simple.cpp:240
+#: util/_simple.cpp:239
 msgid "Please specify which account the transfer is going to."
 msgstr "Укажите счёт куда будет произведено перечисление."
 
-#: util/_simple.cpp:242
+#: util/_simple.cpp:241
 msgid "Selection can be made by using the dropdown button."
 msgstr "Выбор может быть сделан через выпадающее меню."
 
-#: util/_simple.cpp:245
+#: util/_simple.cpp:244
 msgid "Activating the button will provide a selection box where the account can be selected."
 msgstr "Активация кнопки предоставляет окно выбора, в котором можно выбрать счёт."
 
-#: util/_simple.cpp:254
+#: util/_simple.cpp:253
 msgid "Invalid Payee"
 msgstr "Неверный получатель"
 
-#: util/_simple.cpp:255
+#: util/_simple.cpp:254
 msgid "Please type in a new payee,\n"
 "or make a selection using the dropdown button."
 msgstr "Пожалуйста, введите название нового получателя\n"
 "или выберите получателя из выпадающего списка."
 
-#: util/_simple.cpp:263 util/_simple.cpp:275
+#: util/_simple.cpp:262 util/_simple.cpp:274
 msgid "Invalid Name"
 msgstr "Неверное название"
 
-#: util/_simple.cpp:266 util/_simple.cpp:278
+#: util/_simple.cpp:265 util/_simple.cpp:277
 msgid "Already exist!"
 msgstr "Уже существует!"
 
-#: util/_simple.cpp:268
+#: util/_simple.cpp:267
 msgid "Please type in a non empty name."
 msgstr "Пожалуйста введите не пустое имя."
 
-#: util/_simple.cpp:280
+#: util/_simple.cpp:279
 msgid "Please type in a non empty symbol."
 msgstr "Пожалуйста введите не пустое значение."
 
-#: util/_simple.cpp:332
+#: util/_simple.cpp:333
 msgid "Enter tags to search, optionally separated by the operators '&' and '|'."
 msgstr "Введите теги для поиска, разделенные операторами '&' и '|'."
 
-#: util/_simple.cpp:333
+#: util/_simple.cpp:334
 msgid "The default operator between consecutive tags is AND, use '|' to change the operator to OR."
 msgstr "Оператор по умолчанию между последовательными тегами AND, используйте '|' для изменения оператора на OR."
 
-#: util/_simple.cpp:936
+#: util/_simple.cpp:977
 #, c-format
 msgid "Create new tag '%s'?"
 msgstr "Создать новый тег '%s'?"
 
-#: util/_simple.cpp:937
+#: util/_simple.cpp:978
 msgid "New tag entered"
 msgstr "Введен новый тег"
 
-#: util/_util.cpp:850
+#: util/_util.cpp:843
 msgid "Currency rates have been updated"
 msgstr "Курсы валют обновлены"
 
-#: util/_util.cpp:966 util/_util.cpp:1069 util/_util.cpp:1075
-#: util/_util.cpp:1106 util/_util.cpp:1173
+#: util/_util.cpp:959 util/_util.cpp:1062 util/_util.cpp:1068
+#: util/_util.cpp:1099 util/_util.cpp:1166
 msgid "JSON Parse Error"
 msgstr "Ошибка анализа JSON"
 
-#: util/_util.cpp:1114 util/_util.cpp:1181
+#: util/_util.cpp:1107 util/_util.cpp:1174
 msgid "Expected response to contain a data or error string"
 msgstr "Ожидался ответ на запрос содержащий строку данных или ошибки"
 
-#: util/_util.cpp:1145
+#: util/_util.cpp:1138
 msgid "Unable to find asset for symbol."
 msgstr ""
 
-#: util/_util.cpp:1188
+#: util/_util.cpp:1181
 msgid "Unable to get base currency!"
 msgstr "Не удалось получить базовую валюту!"
 
-#: util/_util.cpp:1194
+#: util/_util.cpp:1187
 msgid "USD"
 msgstr "USD"
 
-#: util/_util.cpp:1197
+#: util/_util.cpp:1190
 msgid "Unable to find currency 'USD', required for converting historical prices"
 msgstr ""
 
-#: util/_util.cpp:1222
+#: util/_util.cpp:1215
 msgid "Unable to parse price in asset history"
 msgstr "Не удалось определить цену из истории активов"
 
-#: util/_util.cpp:1593 wizard/wizard_update.cpp:183
+#: util/_util.cpp:1586 wizard/wizard_update.cpp:183
 #, c-format
 msgid "Version: %s"
 msgstr "Версия %s"
 
-#: util/_util.cpp:1594
+#: util/_util.cpp:1587
 #, c-format
 msgid "Built on: %1$s %2$s"
 msgstr "Собрано: %1$s %2$s"
 
-#: util/_util.cpp:1595
+#: util/_util.cpp:1588
 #, c-format
 msgid "Database version: %d"
 msgstr "Версия базы данных: %d"
 
-#: util/_util.cpp:1602
+#: util/_util.cpp:1595
 #, c-format
 msgid "Git commit: %1$s (%2$s)"
 msgstr "Git коммит: %1$s (%2$s)"
 
-#: util/_util.cpp:1605
+#: util/_util.cpp:1598
 #, c-format
 msgid "Git branch: %s"
 msgstr "Ветка в Git: %s"
 
-#: util/_util.cpp:1609
+#: util/_util.cpp:1602
 msgid "MMEX is using the following support products:"
 msgstr "MMEX использует следующие продукты:"
 
-#: util/_util.cpp:1626
+#: util/_util.cpp:1619
 msgid "Built with:"
 msgstr "Встроен с:"
 
-#: util/_util.cpp:1645
+#: util/_util.cpp:1638
 msgid "Running on:"
 msgstr "Запущено на:"
 
-#: util/_util.cpp:1659
+#: util/_util.cpp:1652
 #, c-format
 msgid "System Locale: %s"
 msgstr "Язык системы: %s"
 
-#: util/_util.cpp:1660
+#: util/_util.cpp:1653
 #, c-format
 msgid "User Interface Language: %s"
 msgstr "Язык интерфейса: %s"
 
-#: util/_util.cpp:1828
+#: util/_util.cpp:1821
 msgid "The complete list of closed issues is available at this link"
 msgstr "Полный список закрытых задач доступен по этой ссылке"
 
@@ -10115,19 +10150,179 @@ msgstr ""
 msgid "Deleted Transactions"
 msgstr "Удаленные транзакции"
 
-#: util/mmTextCtrl.cpp:118
+#: util/mmTextCtrl.cpp:251
 msgid "Please enter a calculated value."
 msgstr "Пожалуйста введите арифметическое выражение."
 
-#: util/mmTextCtrl.cpp:118
+#: util/mmTextCtrl.cpp:251
 msgid "Please enter a positive or calculated value."
 msgstr "Пожалуйста введите положительное число или арифметическое выражение."
 
-#: util/mmTextCtrl.cpp:120
+#: util/mmTextCtrl.cpp:253
 msgid "Tip: For calculations, enter expressions like (2+2)*(2+2)\n"
 "Calculations will be evaluated and the result used as the entry."
 msgstr "Совет: Введите выражение, например (2+2)*(2+2)\n"
 "Произойдёт вычисление и результат будет использован."
+
+#: util/mmTrxDialogBase.cpp:129
+msgid "&Advanced"
+msgstr "Доп."
+
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
+msgid "To"
+msgstr "В"
+
+#: util/mmTrxDialogBase.cpp:537
+#, c-format
+msgid "Should the selected category \n\n"
+"'%s'\n\n"
+" be used as standard category for payee '%s' ?"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:538
+msgid "Set standard category"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:680
+msgid "Show type selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:681
+msgid "Show extended type checkbox"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:682
+msgid "Show own account"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:683
+msgid "Show tag selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:684
+msgid "Show status selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:685
+msgid "Show number selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:686
+msgid "Show notes"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:687
+msgid "Show frequently used notes"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:688
+msgid "Show color selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:689
+msgid "Show attachment selection"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:691
+msgid "&Show amount last"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:692
+msgid "Always extend custom fields"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:694
+msgid "Set to default"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1214
+#, c-format
+msgid "Lock transaction to date: %s"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1237
+msgid "The transaction will exceed the account limit."
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1254
+msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1255
+msgid "Currencies are different"
+msgstr "Валюты отличаются"
+
+#: util/mmTrxDialogBase.cpp:1278
+msgid "Set date to today (Ctrl+t)"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1281
+msgid "Specify the type of transactions to be created."
+msgstr "Выберите тип новой проводки."
+
+#: util/mmTrxDialogBase.cpp:1282
+msgid "Allows the setting of different amounts in the FROM and TO accounts."
+msgstr "Определите сумму которая будет переведена на другой счёт"
+
+#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
+msgid "Specify the transfer amount in the To Account"
+msgstr "Задайте сумму для счёта в который производится перевод"
+
+#: util/mmTrxDialogBase.cpp:1285
+msgid "Exchange to and from accounts"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1287
+msgid "Specify any associated check number or transaction number"
+msgstr "Введите номер чека или номер сделки"
+
+#: util/mmTrxDialogBase.cpp:1288
+msgid "Populate Transaction #"
+msgstr "Присвоить номер"
+
+#: util/mmTrxDialogBase.cpp:1293
+msgid "Assign one or more tags to this transaction."
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1294
+msgid "Select a category for this transaction."
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1306
+msgid "Specify the transfer amount in the From Account."
+msgstr "Specificare l'importo da trasferire dal Conto Origine."
+
+#: util/mmTrxDialogBase.cpp:1307
+msgid "Specify account the money is taken from"
+msgstr "Определите счёт откуда будет произведено перечисление"
+
+#: util/mmTrxDialogBase.cpp:1308
+msgid "Specify account the money is moved to"
+msgstr "Укажите счёт куда будет произведено перечисление"
+
+#: util/mmTrxDialogBase.cpp:1314
+msgid "Specify account for the transaction"
+msgstr "Выберите счёт транзакции"
+
+#: util/mmTrxDialogBase.cpp:1316
+msgid "Specify to whom the transaction is going to"
+msgstr "Укажите кому будет произведено перечисление"
+
+#: util/mmTrxDialogBase.cpp:1318
+msgid "Specify where the transaction is coming from"
+msgstr "Укажите откуда будет произведено перечисление"
+
+#: util/mmTrxDialogBase.cpp:1330
+msgid "Use split Categories"
+msgstr "Разделить по категориям"
+
+#: util/mmTrxDialogBase.cpp:1335
+msgid "Hint"
+msgstr ""
+
+#: util/mmTrxDialogBase.cpp:1335
+msgid "Restart dialog to use the new setting"
+msgstr ""
 
 #: wizard/wizard_newaccount.cpp:33
 msgid "Add Account Wizard"
