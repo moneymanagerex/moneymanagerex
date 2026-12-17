@@ -578,25 +578,82 @@ private:
 
 enum class ConflictResult { Resolved, Skipped, Failed };
 
+// Extract a short human-readable description from a record JSON. Returns an
+// empty string when the JSON cannot be parsed. Full payloads are never stored.
+wxString describePocketBaseRecord(const wxString& collection, const wxString& json)
+{
+    rapidjson::Document doc;
+    doc.Parse(json.c_str());
+    if (doc.HasParseError() || !doc.IsObject()) return wxString();
+    if (collection.StartsWith("CHECKINGACCOUNT")) {
+        wxString text;
+        static const std::vector<const char*> trxKeys = {"TRANSDATE", "TRANSCODE", "TRANSAMOUNT", "DESCRIPTION"};
+        for (const auto* key : trxKeys)
+            if (doc.HasMember(key) && doc[key].IsString()) {
+                if (!text.IsEmpty()) text += " ";
+                text += wxString::FromUTF8(doc[key].GetString());
+            }
+        if (!text.IsEmpty()) return text;
+    }
+    static const std::vector<const char*> nameKeys = {
+        "ACCOUNTNAME", "ASSETNAME", "SECNAME", "PAYEENAME", "CATEGNAME", "CATNAME",
+        "CURRENCYNAME", "CURRENCYCODE", "HISTNAME"};
+    for (const auto* key : nameKeys)
+        if (doc.HasMember(key) && doc[key].IsString())
+            return wxString::FromUTF8(doc[key].GetString());
+    wxString text;
+    for (auto it = doc.MemberBegin(); it != doc.MemberEnd() && text.size() < 120; ++it)
+        if (it->value.IsString()) {
+            if (!text.IsEmpty()) text += ", ";
+            text += wxString::Format("%s=%s", it->name.GetString(), it->value.GetString());
+        }
+    return text;
+}
+
+PocketBaseConflictDetail makeConflictDetail(const wxString& collection, const wxString& recordId,
+    const wxString& localJson, const wxString& remoteJson,
+    const wxString& resolution, const wxString& reason)
+{
+    PocketBaseConflictDetail detail;
+    detail.collection = collection;
+    detail.recordId = recordId;
+    detail.localDescription = describePocketBaseRecord(collection, localJson);
+    detail.remoteDescription = describePocketBaseRecord(collection, remoteJson);
+    detail.resolution = resolution;
+    detail.reason = reason;
+    return detail;
+}
+
 template<typename Data, typename Model, typename Decode, typename ValidateLocal>
 ConflictResult resolveRecordConflict(const char* collection, const wxString& keyName,
     const Data& local, const std::pair<wxString, std::string>& remote,
     Model& model, Decode decode, ValidateLocal validateLocal, PocketBaseWriter& writer,
-    const PocketBaseSyncOptions& options, wxString& error,
+    const PocketBaseSyncOptions& options, std::vector<PocketBaseConflictDetail>& details,
+    wxString& error,
     const wxString& uploadPayload = wxString(),
     const std::function<bool(const Data&, const rapidjson::Value&)>& representable = {})
 {
     rapidjson::Document remoteRecord;
     remoteRecord.Parse(remote.second.c_str());
-    if (remoteRecord.HasParseError() || !remoteRecord.IsObject() || !options.resolveConflict)
+    if (remoteRecord.HasParseError() || !remoteRecord.IsObject() || !options.resolveConflict) {
+        details.push_back(makeConflictDetail(wxString::FromUTF8(collection),
+            wxString::Format("%lld", local.id().GetValue()), local.to_json(), remote.second,
+            "Skipped", options.resolveConflict ? "The remote record could not be parsed."
+                                               : "No conflict resolver is available."));
         return ConflictResult::Skipped;
+    }
 
     const wxString payload = local.to_json();
     const auto choice = options.resolveConflict(wxString::FromUTF8(collection),
         wxString::Format("%lld", local.id().GetValue()), payload, prettyPocketBaseJson(remoteRecord));
-    if (choice == PocketBaseConflictChoice::Skip)
+    if (choice == PocketBaseConflictChoice::Skip) {
+        details.push_back(makeConflictDetail(wxString::FromUTF8(collection),
+            wxString::Format("%lld", local.id().GetValue()), payload, remote.second,
+            "Skipped", "Skipped by the user."));
         return ConflictResult::Skipped;
+    }
 
+    const auto outcome = [&]() -> ConflictResult {
     Data replacement;
     if (choice == PocketBaseConflictChoice::Local) {
         if (!validateLocal(local)) {
@@ -641,6 +698,18 @@ ConflictResult resolveRecordConflict(const char* collection, const wxString& key
         }
     }
     return ConflictResult::Resolved;
+    }();
+
+    details.push_back(makeConflictDetail(wxString::FromUTF8(collection),
+        wxString::Format("%lld", local.id().GetValue()), payload, remote.second,
+        outcome == ConflictResult::Resolved
+            ? (choice == PocketBaseConflictChoice::Local ? "Resolved using local version"
+                                                         : "Resolved using remote version")
+            : "Failed",
+        outcome == ConflictResult::Resolved
+            ? wxString()
+            : (error.empty() ? wxString("The selected version could not be applied.") : error)));
+    return outcome;
 }
 
 template<typename Data, typename Model, typename Decode>
@@ -661,6 +730,8 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
         Data row;
         if (!decode(record, id, row)) {
             ++result.conflicts;
+            result.conflictDetails.push_back(makeConflictDetail(collection, wxString::Format("%lld", id),
+                wxString(), item.second, "Unresolved", "The record could not be decoded."));
             continue;
         }
         if (resolveConflicts) {
@@ -669,11 +740,18 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
             roundTrip.Parse(payload.data());
             if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record, false)) {
                 ++result.conflicts;
+                result.conflictDetails.push_back(makeConflictDetail(collection, wxString::Format("%lld", id),
+                    row.to_json(), item.second, "Unresolved",
+                    "The record could not be represented locally without loss."));
                 continue;
             }
         }
         if (model.import_data_n(row, id)) ++result.imported;
-        else ++result.conflicts;
+        else {
+            ++result.conflicts;
+            result.conflictDetails.push_back(makeConflictDetail(collection, wxString::Format("%lld", id),
+                row.to_json(), item.second, "Unresolved", "The record could not be imported locally."));
+        }
     }
     PocketBaseWriter writer(base, token, options);
     for (const auto& row : local) {
@@ -682,6 +760,9 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
         localRecord.Parse(payload.data());
         if (localRecord.HasParseError() || !localRecord.IsObject()) {
             ++result.conflicts;
+            result.conflictDetails.push_back(makeConflictDetail(collection,
+                wxString::Format("%lld", row.id().GetValue()), wxString(), wxString(), "Unresolved",
+                "The local record could not be serialized."));
             continue;
         }
         const auto found = remote.find(row.id().GetValue());
@@ -689,10 +770,16 @@ bool syncPortfolioCollection(const wxString& base, const wxString& token,
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(found->second.second.c_str());
             if (!remoteRecord.HasParseError() && PocketBaseRecordEqual(localRecord, remoteRecord)) ++result.unchanged;
-            else if (!resolveConflicts) ++result.conflicts;
+            else if (!resolveConflicts) {
+                ++result.conflicts;
+                result.conflictDetails.push_back(makeConflictDetail(collection,
+                    wxString::Format("%lld", row.id().GetValue()), payload, found->second.second,
+                    "Unresolved", "A conflict resolver is not available."));
+            }
             else {
                 const auto outcome = resolveRecordConflict(collection, wxString::FromUTF8(keyField),
-                    row, found->second, model, decode, [](const Data&) { return true; }, writer, options, error);
+                    row, found->second, model, decode, [](const Data&) { return true; }, writer, options,
+                    result.conflictDetails, error);
                 if (outcome == ConflictResult::Resolved) ++result.updated;
                 else if (outcome == ConflictResult::Skipped) ++result.conflicts;
                 else return false;
@@ -726,11 +813,28 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
         if (localIds.count(businessId)) continue;
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
-        if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
+        if (record.HasParseError() || !record.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CURRENCYFORMATS_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The remote record could not be parsed."));
+            continue;
+        }
         CurrencyData currency;
-        if (!decodeCurrency(record, businessId, currency)) { ++conflicts; continue; }
+        if (!decodeCurrency(record, businessId, currency)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CURRENCYFORMATS_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The record could not be decoded."));
+            continue;
+        }
         if (CurrencyModel::instance().import_data_n(currency, businessId)) ++imported;
-        else ++conflicts;
+        else {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CURRENCYFORMATS_V1",
+                wxString::Format("%lld", businessId), currency.to_json(), remote.second, "Unresolved",
+                "The record could not be imported locally."));
+        }
     }
     PocketBaseWriter writer(base, token, options);
     for (const auto& currency : currencies) {
@@ -741,7 +845,14 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(currency.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
+        if (localRecord.HasParseError() || !localRecord.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CURRENCYFORMATS_V1",
+                wxString::Format("%lld", currency.id().GetValue()), wxString(),
+                exists ? foundRecord->second.second : wxString(), "Unresolved",
+                "The local record could not be serialized."));
+            continue;
+        }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
@@ -749,8 +860,15 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
                 ++skipped;
                 continue;
             }
+            const auto currencyDetail = [&](const wxString& resolution, const wxString& reason) {
+                result.conflictDetails.push_back(makeConflictDetail("CURRENCYFORMATS_V1",
+                    wxString::Format("%lld", currency.id().GetValue()), payload, foundRecord->second.second,
+                    resolution, reason));
+            };
             if (remoteRecord.HasParseError() || !remoteRecord.IsObject() || !options.resolveConflict) {
                 ++conflicts;
+                currencyDetail("Skipped", options.resolveConflict ? "The remote record could not be parsed."
+                                                                  : "No conflict resolver is available.");
                 continue;
             }
             const auto choice = options.resolveConflict("CURRENCYFORMATS_V1",
@@ -758,10 +876,12 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
                 prettyPocketBaseJson(remoteRecord));
             if (choice == PocketBaseConflictChoice::Skip) {
                 ++conflicts;
+                currencyDetail("Skipped", "Skipped by the user.");
                 continue;
             }
             std::string currentJson;
             if (!writer.get("CURRENCYFORMATS_V1", foundRecord->second.first, currentJson, result.message)) {
+                currencyDetail("Failed", result.message);
                 failed = true;
                 break;
             }
@@ -772,11 +892,13 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
             if (currentRemote.HasParseError() || currentRemote != remoteRecord
                 || currentLocal.size() != 1 || !currentLocal.front().equals(&currency)) {
                 result.message = "Currency changed while resolving the conflict. Sync again.";
+                currencyDetail("Failed", result.message);
                 failed = true;
                 break;
             }
             if (choice == PocketBaseConflictChoice::Local) {
                 if (!writer.patch("CURRENCYFORMATS_V1", foundRecord->second.first, payload, result.message)) {
+                    currencyDetail("Failed", result.message);
                     failed = true;
                     break;
                 }
@@ -784,15 +906,19 @@ PocketBaseSyncResult PocketBaseSyncService::syncCurrencies(const wxString& base,
                 CurrencyData replacement;
                 if (!decodeCurrency(remoteRecord, currency.id(), replacement, true)) {
                     result.message = "The remote currency cannot be safely converted. The conflict was not resolved.";
+                    currencyDetail("Failed", result.message);
                     failed = true;
                     break;
                 }
                 if (!CurrencyModel::instance().update_data_n(replacement)) {
                     result.message = "Could not update the local currency. The conflict was not resolved.";
+                    currencyDetail("Failed", result.message);
                     failed = true;
                     break;
                 }
             }
+            currencyDetail(choice == PocketBaseConflictChoice::Local ? "Resolved using local version"
+                                                                     : "Resolved using remote version", wxString());
             ++updated;
             continue;
         }
@@ -829,15 +955,38 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
         if (localAccountIds.count(businessId)) continue;
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
-        if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
+        if (record.HasParseError() || !record.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("ACCOUNTLIST_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The remote record could not be parsed."));
+            continue;
+        }
         AccountData account;
-        if (!decodeAccount(record, businessId, account)) { ++conflicts; continue; }
+        if (!decodeAccount(record, businessId, account)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("ACCOUNTLIST_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The record could not be decoded."));
+            continue;
+        }
         rapidjson::Document roundTrip;
         const auto json = account.to_json().utf8_string();
         roundTrip.Parse(json.data());
-        if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record, false)) { ++conflicts; continue; }
+        if (roundTrip.HasParseError() || !PocketBaseRecordEqual(roundTrip, record, false)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("ACCOUNTLIST_V1",
+                wxString::Format("%lld", businessId), account.to_json(), remote.second, "Unresolved",
+                "The record could not be represented locally without loss."));
+            continue;
+        }
         if (AccountModel::instance().import_data_n(account, businessId)) ++imported;
-        else ++conflicts;
+        else {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("ACCOUNTLIST_V1",
+                wxString::Format("%lld", businessId), account.to_json(), remote.second, "Unresolved",
+                "The record could not be imported locally."));
+        }
     }
     PocketBaseWriter writer(base, token, options);
     const auto currencyMatches = [&](int64 currencyId) {
@@ -867,7 +1016,14 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(account.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
+        if (localRecord.HasParseError() || !localRecord.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("ACCOUNTLIST_V1",
+                wxString::Format("%lld", account.id().GetValue()), wxString(),
+                exists ? foundRecord->second.second : wxString(), "Unresolved",
+                "The local record could not be serialized."));
+            continue;
+        }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
@@ -881,7 +1037,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncAccounts(const wxString& base, c
                     return decodeAccount(record, id, replacement) && currencyMatches(replacement.m_currency_id);
                 },
                 [&currencyMatches](const AccountData& local) { return currencyMatches(local.m_currency_id); },
-                writer, options, result.message);
+                writer, options, result.conflictDetails, result.message);
             if (outcome == ConflictResult::Resolved) ++updated;
             else if (outcome == ConflictResult::Skipped) ++conflicts;
             else { failed = true; break; }
@@ -936,16 +1092,33 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
         if (localIds.count(businessId)) continue;
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
-        if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
+        if (record.HasParseError() || !record.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CATEGORY_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The remote record could not be parsed."));
+            continue;
+        }
         CategoryData category;
         category.id(businessId);
         category.m_name = record.HasMember("CATEGNAME") && record["CATEGNAME"].IsString()
             ? wxString::FromUTF8(record["CATEGNAME"].GetString()) : wxString();
         category.m_active = !record.HasMember("ACTIVE") || !record["ACTIVE"].IsNumber() || record["ACTIVE"].GetInt() != 0;
         category.m_parent_id_n = record.HasMember("PARENTID") && record["PARENTID"].IsInt64() ? int64(record["PARENTID"].GetInt64()) : int64(-1);
-        if (!parentsMatch(category.m_parent_id_n)) { ++conflicts; continue; }
+        if (!parentsMatch(category.m_parent_id_n)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CATEGORY_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The parent category is missing locally. Sync categories again."));
+            continue;
+        }
         if (CategoryModel::instance().import_data_n(category, businessId)) ++imported;
-        else ++conflicts;
+        else {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CATEGORY_V1",
+                wxString::Format("%lld", businessId), category.to_json(), remote.second, "Unresolved",
+                "The record could not be imported locally."));
+        }
     }
     PocketBaseWriter writer(base, token, options);
     for (const auto& category : categories) {
@@ -956,7 +1129,14 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(category.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
+        if (localRecord.HasParseError() || !localRecord.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CATEGORY_V1",
+                wxString::Format("%lld", category.id().GetValue()), wxString(),
+                exists ? foundRecord->second.second : wxString(), "Unresolved",
+                "The local record could not be serialized."));
+            continue;
+        }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
@@ -1000,7 +1180,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
                         parent = record["PARENTID"].GetInt64();
                     }
                     return true;
-                }, writer, options, result.message);
+                }, writer, options, result.conflictDetails, result.message);
             if (outcome == ConflictResult::Resolved) {
                 ++updated;
                 std::string currentJson;
@@ -1014,7 +1194,13 @@ PocketBaseSyncResult PocketBaseSyncService::syncCategories(const wxString& base,
             else { failed = true; break; }
             continue;
         }
-        if (!parentsMatch(category.m_parent_id_n)) { ++conflicts; continue; }
+        if (!parentsMatch(category.m_parent_id_n)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("CATEGORY_V1",
+                wxString::Format("%lld", category.id().GetValue()), payload, wxString(), "Unresolved",
+                "The parent category is missing locally. Sync categories again."));
+            continue;
+        }
         if (!writer.post("CATEGORY_V1", payload, result.message)) { failed = true; break; }
         ++created;
         remoteRecords.emplace(category.id().GetValue(), std::make_pair(wxString(), std::string(payloadUtf8.data())));
@@ -1049,7 +1235,13 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
         if (localIds.count(businessId)) continue;
         rapidjson::Document record;
         record.Parse(remote.second.c_str());
-        if (record.HasParseError() || !record.IsObject()) { ++conflicts; continue; }
+        if (record.HasParseError() || !record.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("PAYEE_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The remote record could not be parsed."));
+            continue;
+        }
         PayeeData payee;
         payee.id(businessId);
         payee.m_name = record.HasMember("PAYEENAME") && record["PAYEENAME"].IsString() ? wxString::FromUTF8(record["PAYEENAME"].GetString()) : wxString();
@@ -1059,9 +1251,20 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
         payee.m_pattern = record.HasMember("PATTERN") && record["PATTERN"].IsString() ? wxString::FromUTF8(record["PATTERN"].GetString()) : wxString();
         payee.m_active = !record.HasMember("ACTIVE") || !record["ACTIVE"].IsNumber() || record["ACTIVE"].GetInt() != 0;
         payee.m_category_id_n = record.HasMember("CATEGID") && record["CATEGID"].IsInt64() ? int64(record["CATEGID"].GetInt64()) : int64(-1);
-        if (payee.m_category_id_n > 0 && !CategoryModel::instance().get_idN_data_n(payee.m_category_id_n)) { ++conflicts; continue; }
+        if (payee.m_category_id_n > 0 && !CategoryModel::instance().get_idN_data_n(payee.m_category_id_n)) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("PAYEE_V1",
+                wxString::Format("%lld", businessId), wxString(), remote.second, "Unresolved",
+                "The payee's category is missing locally. Sync categories first."));
+            continue;
+        }
         if (PayeeModel::instance().import_data_n(payee, businessId)) ++imported;
-        else ++conflicts;
+        else {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("PAYEE_V1",
+                wxString::Format("%lld", businessId), payee.to_json(), remote.second, "Unresolved",
+                "The record could not be imported locally."));
+        }
     }
     PocketBaseWriter writer(base, token, options);
     for (const auto& payee : payees) {
@@ -1072,7 +1275,14 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
         localRecord.Parse(payloadUtf8.data());
         const auto foundRecord = remoteRecords.find(payee.id().GetValue());
         const bool exists = foundRecord != remoteRecords.end();
-        if (localRecord.HasParseError() || !localRecord.IsObject()) { ++conflicts; continue; }
+        if (localRecord.HasParseError() || !localRecord.IsObject()) {
+            ++conflicts;
+            result.conflictDetails.push_back(makeConflictDetail("PAYEE_V1",
+                wxString::Format("%lld", payee.id().GetValue()), wxString(),
+                exists ? foundRecord->second.second : wxString(), "Unresolved",
+                "The local record could not be serialized."));
+            continue;
+        }
         if (exists) {
             rapidjson::Document remoteRecord;
             remoteRecord.Parse(foundRecord->second.second.c_str());
@@ -1096,7 +1306,7 @@ PocketBaseSyncResult PocketBaseSyncService::syncPayees(const wxString& base, con
                             || !CategoryModel::instance().find_data_a(
                                 CategoryCol::WHERE_CATEGID(OP_EQ, replacement.m_category_id_n)).empty());
                 },
-                [](const PayeeData&) { return true; }, writer, options, result.message);
+                [](const PayeeData&) { return true; }, writer, options, result.conflictDetails, result.message);
             if (outcome == ConflictResult::Resolved) ++updated;
             else if (outcome == ConflictResult::Skipped) ++conflicts;
             else { failed = true; break; }
@@ -1345,7 +1555,8 @@ bool addBatchRequest(rapidjson::Document& batch, const char* method, const char*
 }
 
 PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& token,
-    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options);
+    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options,
+    size_t* knownCommissionSkips = nullptr);
 
 PocketBaseSyncResult syncInvestmentTransactionLinks(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
 {
@@ -1416,6 +1627,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
         total.unchanged += result.unchanged;
         total.skipped += result.skipped;
         total.conflicts += result.conflicts;
+        total.conflictDetails.insert(total.conflictDetails.end(),
+            result.conflictDetails.begin(), result.conflictDetails.end());
         if (!result.ok) {
             total.message = wxString::Format("Investment sync stopped at %s: %s", name, result.message);
             return false;
@@ -1428,6 +1641,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
         return true;
     };
     bool currencies, accounts, categories, payees, assets, stocks, history, transactions, links, shares;
+    size_t commissionSkips = 0;
+    bool onlyCommissionSkips = false;
     if (!runStep("currencies", true, &PocketBaseSyncService::syncCurrencies, currencies)
         || !runStep("accounts", currencies, &PocketBaseSyncService::syncAccounts, accounts)
         || !runStep("categories", true, &PocketBaseSyncService::syncCategories, categories)
@@ -1436,16 +1651,23 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
         || !runStep("stocks", accounts, &PocketBaseSyncService::syncStocks, stocks)
         || !runStep("stock price history", true, &PocketBaseSyncService::syncStockHistory, history)
         || !runStep("investment transactions", accounts && categories && payees && assets && stocks,
-            [](const wxString& instance, const wxString& auth, const PocketBaseSyncOptions& opts) {
-                return syncTransactionsImpl(instance, auth, true, opts);
+            [&](const wxString& instance, const wxString& auth, const PocketBaseSyncOptions& opts) {
+                const auto txnResult = syncTransactionsImpl(instance, auth, true, opts, &commissionSkips);
+                // Known share-commission skips are intentional and permanent; they must not
+                // block dependent steps. Any conflict, transport failure, or other skip still does.
+                onlyCommissionSkips = txnResult.ok && txnResult.conflicts == 0
+                    && commissionSkips > 0 && commissionSkips == txnResult.skipped;
+                return txnResult;
             }, transactions)
-        || !runStep("investment transaction links", transactions, &syncInvestmentTransactionLinks, links)
+        || !runStep("investment transaction links", transactions || onlyCommissionSkips, &syncInvestmentTransactionLinks, links)
         || !runStep("investment share details", links, &syncInvestmentShareDetails, shares))
         return total;
     total.ok = true;
     total.message = wxString::Format("Investment sync finished: %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped, %zu conflicts.", total.imported, total.created, total.updated, total.unchanged, total.skipped, total.conflicts);
     if (!unresolvedSteps.empty())
         total.message += "\nUnresolved records:\n" + unresolvedSteps;
+    if (onlyCommissionSkips)
+        total.message += "\nKnown share-commission records were intentionally skipped; dependent investment steps were still run.";
     if (!blockedSteps.empty())
         total.message += "\nDependent steps not run: " + blockedSteps + ". Review earlier conflicts or skipped records before syncing again.";
     return total;
@@ -1453,7 +1675,8 @@ PocketBaseSyncResult PocketBaseSyncService::syncInvestments(const wxString& base
 
 namespace {
 PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& token,
-    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options)
+    bool includeInvestmentTransactions, const PocketBaseSyncOptions& options,
+    size_t* knownCommissionSkips)
 {
     PocketBaseSyncResult result;
     if (token.empty()) {
@@ -1576,8 +1799,9 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     std::map<int64, std::pair<wxString, std::string>> remoteByBusinessId;
     size_t conflicts = 0, skipped = 0, imported = 0, created = 0, updated = 0, unchanged = 0;
     size_t skippedShareSplitGroups = 0;
+    size_t skippedKnownCommission = 0;
     wxString unresolvedDetails;
-    const auto noteUnresolved = [&](const char* kind, int64 id, const char* reason) {
+    const auto noteUnresolved = [&](const char* kind, int64 id, const wxString& reason) {
         unresolvedDetails += wxString::Format("\n%s %lld: %s", kind, id.GetValue(), reason);
     };
     for (const auto& json : transactionRecords) {
@@ -1686,7 +1910,9 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
         record.Parse(remote.second.c_str());
         if (remoteUnsupported.count(businessId) || !supportedTransaction(record)) {
             ++skipped;
-            noteUnresolved("Remote transaction", businessId, shareCommissionTransactions.count(businessId)
+            const bool commissionSkip = shareCommissionTransactions.count(businessId) > 0;
+            if (commissionSkip) ++skippedKnownCommission;
+            noteUnresolved("Remote transaction", businessId, commissionSkip
                 ? "associated share commission split group cannot be synchronized."
                 : "unsupported type or investment details.");
             continue;
@@ -1799,38 +2025,73 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     if (includeInvestmentTransactions) {
         for (const auto& transaction : transactions) {
             if (failed) break;
-            if (!shareCommissionTransactions.count(transaction.id())
-                || !localStocksLinked.count(transaction.id()) || localInvalidLinks.count(transaction.id()))
+            if (!shareCommissionTransactions.count(transaction.id())) continue;
+            const auto reject = [&transaction, &noteUnresolved](const wxString& reason) {
+                noteUnresolved("Share commission transaction", transaction.id(), reason);
+            };
+            if (!localStocksLinked.count(transaction.id()) || localInvalidLinks.count(transaction.id())) {
+                reject("not linked to a stock, or its stock link is invalid.");
                 continue;
+            }
             const auto links = TrxLinkModel::instance().find_data_a(
                 TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
             const auto shares = TrxShareModel::instance().find_data_a(
                 TrxShareCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
-            if (links.size() != 1 || shares.size() != 1 || links.front().m_ref_type.id_n() != RefTypeN::e_stock)
+            if (links.size() != 1 || shares.size() != 1 || links.front().m_ref_type.id_n() != RefTypeN::e_stock) {
+                reject("expected exactly one stock link and one share record for this transaction.");
                 continue;
+            }
             const auto& link = links.front();
             const auto& share = shares.front();
             const auto splitGroup = localSplitGroups.find(share.id());
-            if (splitGroup == localSplitGroups.end() || splitGroup->second.empty()
-                || localSplitGroups.count(transaction.id())
-                || remoteSplitGroups.count(transaction.id()) || localIds.count(share.id())
-                || remoteByBusinessId.count(share.id())
-                || !supportedTransaction(transaction)
-                || !validTransactionAccounts(transaction, localAccounts, true)
-                || (transaction.m_payee_id_n > 0 && !localPayees.count(transaction.m_payee_id_n))
-                || (transaction.m_category_id_n > 0 && !localCategories.count(transaction.m_category_id_n)))
+            if (splitGroup == localSplitGroups.end() || splitGroup->second.empty()) {
+                reject("no split group found for the share commission.");
                 continue;
+            }
+            if (localSplitGroups.count(transaction.id()) || remoteSplitGroups.count(transaction.id())) {
+                reject("unexpected split group keyed by the transaction id.");
+                continue;
+            }
+            if (localIds.count(share.id()) || remoteByBusinessId.count(share.id())) {
+                reject("the share info id collides with a transaction id.");
+                continue;
+            }
+            if (!supportedTransaction(transaction)) {
+                reject("transaction type or status is not supported.");
+                continue;
+            }
+            if (!validTransactionAccounts(transaction, localAccounts, true)) {
+                reject("account reference is invalid or missing.");
+                continue;
+            }
+            if (transaction.m_payee_id_n > 0 && !localPayees.count(transaction.m_payee_id_n)) {
+                reject("payee is missing locally.");
+                continue;
+            }
+            if (transaction.m_category_id_n > 0 && !localCategories.count(transaction.m_category_id_n)) {
+                reject("category is missing locally.");
+                continue;
+            }
             TrxData commissionTotal = transaction;
             commissionTotal.m_amount = share.m_commission;
             if (!std::isfinite(share.m_number) || !std::isfinite(share.m_price)
-                || !std::isfinite(share.m_commission) || !splitTotalMatches(commissionTotal, splitGroup->second))
+                || !std::isfinite(share.m_commission)) {
+                reject("share number, price or commission is not a finite value.");
                 continue;
+            }
+            if (!splitTotalMatches(commissionTotal, splitGroup->second)) {
+                reject("the split totals do not equal the share commission amount.");
+                continue;
+            }
             bool validSplits = true;
             for (const auto& [splitId, split] : splitGroup->second) {
                 if (splitId <= 0 || split.m_trx_id != share.id() || split.m_category_id <= 0
                     || !std::isfinite(split.m_amount)) validSplits = false;
             }
-            if (!validSplits) continue;
+            if (!validSplits) {
+                reject("a split record is invalid or references the wrong transaction.");
+                continue;
+            }
 
             const auto remoteParent = remoteByBusinessId.find(transaction.id());
             if (remoteParent != remoteByBusinessId.end()) {
@@ -1839,10 +2100,16 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 localRecord.Parse(json.data());
                 remoteRecord.Parse(remoteParent->second.second.c_str());
                 if (localRecord.HasParseError() || remoteRecord.HasParseError()
-                    || !localRecord.IsObject() || !remoteRecord.IsObject()) continue;
+                    || !localRecord.IsObject() || !remoteRecord.IsObject()) {
+                    reject("a remote transaction record could not be parsed.");
+                    continue;
+                }
                 normalizeTransactionRecord(localRecord, localRecord.GetAllocator());
                 normalizeTransactionRecord(remoteRecord, remoteRecord.GetAllocator());
-                if (!PocketBaseRecordEqual(localRecord, remoteRecord)) continue;
+                if (!PocketBaseRecordEqual(localRecord, remoteRecord)) {
+                    reject("the remote transaction record differs from the local one.");
+                    continue;
+                }
             }
             if (remoteParent != remoteByBusinessId.end()
                 && remoteLinked.count(transaction.id()) && remoteShares.count(transaction.id())
@@ -1878,19 +2145,50 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 }
                 continue;
             }
-            if (remoteSplitGroups.count(share.id()) || remoteLinked.count(transaction.id())
-                || remoteShares.count(transaction.id()) || remoteShareIds.count(share.id()))
+            std::map<long long, std::pair<wxString, std::string>> remoteLinks, remoteShareRows;
+            bool linksAlreadySynced = false, sharesAlreadySynced = false;
+            if (remoteSplitGroups.count(share.id())) {
+                // A full comparison already ran above and found a mismatch.
+                reject("PocketBase already contains related records for this share commission that cannot be reconciled automatically.");
                 continue;
+            }
+            if (remoteLinked.count(transaction.id()) || remoteShares.count(transaction.id())
+                || remoteShareIds.count(share.id())) {
+                // The links/share-details steps may have uploaded these rows already.
+                // They may only be treated as synced when they equal the local records.
+                const auto relatedFilter = wxString::Format("CHECKINGACCOUNTID = %lld", transaction.id().GetValue());
+                if (!loadPocketBaseRecords(base, token, "TRANSLINK_V1", "TRANSLINKID", remoteLinks, result.message, options, relatedFilter)
+                    || !loadPocketBaseRecords(base, token, "SHAREINFO_V1", "SHAREINFOID", remoteShareRows, result.message, options, relatedFilter)) {
+                    failed = true;
+                    break;
+                }
+                linksAlreadySynced = remoteLinks.size() == 1 && matchesSnapshot(links, remoteLinks, link.id());
+                sharesAlreadySynced = remoteShareRows.size() == 1 && matchesSnapshot(shares, remoteShareRows, share.id());
+                if (!linksAlreadySynced || !sharesAlreadySynced) {
+                    reject(wxString::Format("PocketBase already contains related investment records that do not match this transaction (remote links: %zu, remote share rows: %zu).",
+                        remoteLinks.size(), remoteShareRows.size()));
+                    continue;
+                }
+            }
             for (const auto& [splitId, split] : splitGroup->second) {
                 if (remoteSplitOwners.count(splitId)) validSplits = false;
             }
-            if (!validSplits) continue;
+            if (!validSplits) {
+                reject("a split record is already owned by another PocketBase record.");
+                continue;
+            }
             if (!loadDependencies()) { failed = true; break; }
-            if (!referencesMatchSnapshot(transaction)) continue;
+            if (!referencesMatchSnapshot(transaction)) {
+                reject("a referenced account, currency, payee or category is missing or differs.");
+                continue;
+            }
             for (const auto& [splitId, split] : splitGroup->second) {
                 if (!categoryMatchesSnapshot(split.m_category_id)) validSplits = false;
             }
-            if (!validSplits) continue;
+            if (!validSplits) {
+                reject("a split category is missing or differs between local and PocketBase.");
+                continue;
+            }
             std::map<long long, std::pair<wxString, std::string>> remoteStock;
             if (!loadPocketBaseRecords(base, token, "STOCK_V1", "STOCKID", remoteStock, result.message,
                     options, wxString::Format("STOCKID = %lld", link.m_ref_id.GetValue()))) {
@@ -1898,7 +2196,10 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 break;
             }
             const auto stock = StockModel::instance().find_data_a(StockCol::WHERE_STOCKID(OP_EQ, link.m_ref_id));
-            if (!matchesSnapshot(stock, remoteStock, link.m_ref_id)) continue;
+            if (!matchesSnapshot(stock, remoteStock, link.m_ref_id)) {
+                reject("the stock record is missing in PocketBase or differs.");
+                continue;
+            }
 
             const auto remoteEmpty = [&](const char* collection, const char* key, const wxString& filter) {
                 std::map<long long, std::pair<wxString, std::string>> records;
@@ -1909,13 +2210,24 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 return records.empty();
             };
             const auto byTransaction = wxString::Format("CHECKINGACCOUNTID = %lld", transaction.id().GetValue());
-            if (!remoteEmpty("TRANSLINK_V1", "TRANSLINKID", byTransaction)
-                || !remoteEmpty("TRANSLINK_V1", "TRANSLINKID", wxString::Format("TRANSLINKID = %lld", link.id().GetValue()))
-                || !remoteEmpty("SHAREINFO_V1", "SHAREINFOID", byTransaction)
-                || !remoteEmpty("SHAREINFO_V1", "SHAREINFOID", wxString::Format("SHAREINFOID = %lld", share.id().GetValue()))
-                || !remoteEmpty("SPLITTRANSACTIONS_V1", "SPLITTRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()))
-                || !remoteEmpty("CHECKINGACCOUNT_V1", "TRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()))) {
-                if (failed) break;
+            bool remoteSlotsFree = true;
+            const auto slotFree = [&](const char* collection, const char* key, const wxString& filter) {
+                if (!remoteSlotsFree) return;
+                remoteSlotsFree = remoteEmpty(collection, key, filter);
+            };
+            if (!linksAlreadySynced) {
+                slotFree("TRANSLINK_V1", "TRANSLINKID", byTransaction);
+                slotFree("TRANSLINK_V1", "TRANSLINKID", wxString::Format("TRANSLINKID = %lld", link.id().GetValue()));
+            }
+            if (!sharesAlreadySynced) {
+                slotFree("SHAREINFO_V1", "SHAREINFOID", byTransaction);
+                slotFree("SHAREINFO_V1", "SHAREINFOID", wxString::Format("SHAREINFOID = %lld", share.id().GetValue()));
+            }
+            slotFree("SPLITTRANSACTIONS_V1", "SPLITTRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()));
+            slotFree("CHECKINGACCOUNT_V1", "TRANSID", wxString::Format("TRANSID = %lld", share.id().GetValue()));
+            if (failed) break;
+            if (!remoteSlotsFree) {
+                reject("PocketBase already contains records for this transaction or share.");
                 continue;
             }
             for (const auto& [splitId, split] : splitGroup->second) {
@@ -1926,7 +2238,10 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 }
             }
             if (failed) break;
-            if (!validSplits) continue;
+            if (!validSplits) {
+                reject("a split record already exists in PocketBase.");
+                continue;
+            }
             std::map<long long, std::pair<wxString, std::string>> currentParent;
             if (!loadPocketBaseRecords(base, token, "CHECKINGACCOUNT_V1", "TRANSID", currentParent,
                     result.message, options, wxString::Format("TRANSID = %lld", transaction.id().GetValue()))) {
@@ -1934,15 +2249,24 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 break;
             }
             if (remoteParent == remoteByBusinessId.end()) {
-                if (!currentParent.empty()) continue;
+                if (!currentParent.empty()) {
+                    reject("the transaction appeared in PocketBase during this sync.");
+                    continue;
+                }
             } else {
                 const auto current = currentParent.find(transaction.id().GetValue());
                 if (currentParent.size() != 1 || current == currentParent.end()
-                    || current->second.first != remoteParent->second.first) continue;
+                    || current->second.first != remoteParent->second.first) {
+                    reject("the remote transaction changed during this sync.");
+                    continue;
+                }
                 rapidjson::Document before, after;
                 before.Parse(remoteParent->second.second.c_str());
                 after.Parse(current->second.second.c_str());
-                if (before.HasParseError() || after.HasParseError() || before != after) continue;
+                if (before.HasParseError() || after.HasParseError() || before != after) {
+                    reject("the remote transaction changed during this sync.");
+                    continue;
+                }
             }
             const auto currentTransaction = TrxModel::instance().find_data_a(TrxCol::WHERE_TRANSID(OP_EQ, transaction.id()));
             const auto currentLinks = TrxLinkModel::instance().find_data_a(TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, transaction.id()));
@@ -1952,12 +2276,18 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 || currentLinks.size() != 1 || !currentLinks.front().equals(&link)
                 || currentShares.size() != 1 || !currentShares.front().equals(&share)
                 || currentSplits.size() != splitGroup->second.size()
-                || TrxModel::instance().find_count(TrxCol::WHERE_TRANSID(OP_EQ, share.id()))) continue;
+                || TrxModel::instance().find_count(TrxCol::WHERE_TRANSID(OP_EQ, share.id()))) {
+                reject("local transaction, link, share or split data changed during this sync.");
+                continue;
+            }
             for (const auto& split : currentSplits) {
                 const auto found = splitGroup->second.find(split.id());
                 if (found == splitGroup->second.end() || !split.equals(&found->second)) validSplits = false;
             }
-            if (!validSplits) continue;
+            if (!validSplits) {
+                reject("local split data changed during this sync.");
+                continue;
+            }
 
             rapidjson::Document batch;
             batch.SetObject();
@@ -1980,8 +2310,8 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                     break;
                 }
             }
-            if (!addBatchRequest(batch, "POST", "TRANSLINK_V1", "", link.to_json(), result.message)
-                || !addBatchRequest(batch, "POST", "SHAREINFO_V1", "", share.to_json(), result.message)) {
+            if ((!linksAlreadySynced && !addBatchRequest(batch, "POST", "TRANSLINK_V1", "", link.to_json(), result.message))
+                || (!sharesAlreadySynced && !addBatchRequest(batch, "POST", "SHAREINFO_V1", "", share.to_json(), result.message))) {
                 failed = true;
                 break;
             }
@@ -2013,6 +2343,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
         if (localShareIds.count(id) || remoteShareIds.count(id)) {
             ++skipped;
             ++skippedShareSplitGroups;
+            ++skippedKnownCommission;
             noteUnresolved("Split group ID (matches SHAREINFOID)", id,
                 "may be a share commission split group; this group cannot be synchronized safely.");
             continue;
@@ -2026,6 +2357,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
         const auto remoteParent = remoteByBusinessId.find(id);
         const bool hasLocal = localParent != localTransactions.end();
         const bool hasRemote = remoteParent != remoteByBusinessId.end();
+        bool splitConflictResolved = false;
         const auto localGroup = localSplitGroups[id];
         const auto remoteGroup = remoteSplitGroups[id];
         if ((!hasLocal && !localGroup.empty()) || (!hasRemote && !remoteGroup.empty())
@@ -2110,8 +2442,12 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
             if (choice == PocketBaseConflictChoice::Skip) {
                 ++conflicts;
                 noteUnresolved("Split transaction", id, "conflict skipped.");
+                result.conflictDetails.push_back(makeConflictDetail("CHECKINGACCOUNT_V1_SPLIT_GROUP",
+                    wxString::Format("%lld", id.GetValue()), localParent->second.to_json(), remoteTransaction.to_json(),
+                    "Skipped", "Skipped by the user."));
                 continue;
             }
+            splitConflictResolved = true;
         }
         const auto& selectedTransaction = choice == PocketBaseConflictChoice::Local ? localParent->second : remoteTransaction;
         const auto& selectedSplits = choice == PocketBaseConflictChoice::Local ? localGroup : remoteRows;
@@ -2283,6 +2619,10 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 break;
             }
             if (hasRemote) ++updated; else ++created;
+            if (splitConflictResolved)
+                result.conflictDetails.push_back(makeConflictDetail("CHECKINGACCOUNT_V1_SPLIT_GROUP",
+                    wxString::Format("%lld", id.GetValue()), localParent->second.to_json(), remoteTransaction.to_json(),
+                    "Resolved using local version", wxString()));
         } else {
             auto& model = TrxModel::instance();
             auto& splits = TrxSplitModel::instance();
@@ -2326,6 +2666,10 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                 break;
             }
             if (hasLocal) ++updated; else ++imported;
+            if (splitConflictResolved)
+                result.conflictDetails.push_back(makeConflictDetail("CHECKINGACCOUNT_V1_SPLIT_GROUP",
+                    wxString::Format("%lld", id.GetValue()), localParent->second.to_json(), remoteTransaction.to_json(),
+                    "Resolved using remote version", wxString()));
         }
     }
 
@@ -2335,7 +2679,9 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
         if (localSplitGroups.count(transaction.id()) || remoteSplitGroups.count(transaction.id())) continue;
         if (localUnsupported.count(transaction.m_id) || !supportedTransaction(transaction)) {
             ++skipped;
-            noteUnresolved("Local transaction", transaction.m_id, shareCommissionTransactions.count(transaction.m_id)
+            const bool commissionSkip = shareCommissionTransactions.count(transaction.m_id) > 0;
+            if (commissionSkip) ++skippedKnownCommission;
+            noteUnresolved("Local transaction", transaction.m_id, commissionSkip
                 ? "associated share commission split group cannot be synchronized."
                 : "unsupported type or investment details.");
             continue;
@@ -2409,7 +2755,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
                     return decodeTransaction(record, id, replacement, accounts, payees, categories)
                         && referencesMatch(replacement, {}, false);
                 }, [&](const TrxData& candidate) { return referencesMatch(candidate, {}, false); },
-                writer, options, result.message, uploadPayload,
+                writer, options, result.conflictDetails, result.message, uploadPayload,
                 std::function<bool(const TrxData&, const rapidjson::Value&)>(transactionRepresentable));
             if (outcome == ConflictResult::Resolved) ++updated;
             else if (outcome == ConflictResult::Skipped) {
@@ -2451,6 +2797,7 @@ PocketBaseSyncResult syncTransactionsImpl(const wxString& base, const wxString& 
     result.skipped = skipped;
     result.conflicts = conflicts;
     result.ok = !failed;
+    if (knownCommissionSkips) *knownCommissionSkips = skippedKnownCommission;
     return result;
 }
 }
@@ -2459,3 +2806,74 @@ PocketBaseSyncResult PocketBaseSyncService::syncTransactions(const wxString& bas
 {
     return syncTransactionsImpl(base, token, false, options);
 }
+
+PocketBaseSyncAllResult PocketBaseSyncService::syncAll(const wxString& base, const wxString& token, const PocketBaseSyncOptions& options)
+{
+    PocketBaseSyncAllResult all;
+    if (token.empty()) {
+        all.total.message = "Sign in before syncing.";
+        return all;
+    }
+    std::map<wxString, bool> completed;
+    const auto runStep = [&](const char* name, const std::vector<const char*>& prerequisites,
+                             PocketBaseSyncResult (*sync)(const wxString&, const wxString&, const PocketBaseSyncOptions&)) {
+        PocketBaseSyncStepResult step;
+        step.name = wxString::FromUTF8(name);
+        wxString missing;
+        for (const auto* prerequisite : prerequisites)
+            if (!completed.count(wxString::FromUTF8(prerequisite))) {
+                if (!missing.IsEmpty()) missing += ", ";
+                missing += wxString::FromUTF8(prerequisite);
+            }
+        if (!missing.IsEmpty()) {
+            step.message = wxString::Format("Not attempted because %s failed. Resolve that first.", missing);
+            all.steps.push_back(step);
+            return;
+        }
+        step.attempted = true;
+        const auto result = sync(base, token, options);
+        step.ok = result.ok;
+        step.imported = result.imported;
+        step.created = result.created;
+        step.updated = result.updated;
+        step.unchanged = result.unchanged;
+        step.skipped = result.skipped;
+        step.conflicts = result.conflicts;
+        step.message = result.message;
+        step.conflictDetails = result.conflictDetails;
+        all.total.imported += result.imported;
+        all.total.created += result.created;
+        all.total.updated += result.updated;
+        all.total.unchanged += result.unchanged;
+        all.total.skipped += result.skipped;
+        all.total.conflicts += result.conflicts;
+        all.steps.push_back(step);
+        if (result.ok) completed.emplace(step.name, true);
+    };
+    // Order matches the audited dependency chain: accounts need currencies,
+    // payees need categories, transactions need accounts, categories and
+    // payees. syncInvestments re-runs the earlier entities internally (with
+    // its own readiness gating), which is safe and idempotent; keep it as is.
+    runStep("Currencies", {}, &PocketBaseSyncService::syncCurrencies);
+    runStep("Accounts", {"Currencies"}, &PocketBaseSyncService::syncAccounts);
+    runStep("Categories", {}, &PocketBaseSyncService::syncCategories);
+    runStep("Payees", {"Categories"}, &PocketBaseSyncService::syncPayees);
+    runStep("Transactions", {"Accounts", "Categories", "Payees"}, &PocketBaseSyncService::syncTransactions);
+    runStep("Investments", {"Currencies", "Accounts", "Categories", "Payees"}, &PocketBaseSyncService::syncInvestments);
+
+    size_t done = 0;
+    for (const auto& step : all.steps)
+        if (step.attempted && step.ok) ++done;
+    all.total.ok = done > 0;
+    all.total.message = wxString::Format("Sync all finished: %zu of %zu steps completed, %zu downloaded, %zu created, %zu updated, %zu unchanged, %zu skipped, %zu conflicts.",
+        done, all.steps.size(), all.total.imported, all.total.created, all.total.updated,
+        all.total.unchanged, all.total.skipped, all.total.conflicts);
+    if (done == 0)
+        all.outcome = PocketBaseSyncAllResult::Outcome::Failed;
+    else if (done == all.steps.size() && all.total.conflicts == 0 && all.total.skipped == 0)
+        all.outcome = PocketBaseSyncAllResult::Outcome::Success;
+    else
+        all.outcome = PocketBaseSyncAllResult::Outcome::PartialSuccess;
+    return all;
+}
+
