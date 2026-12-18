@@ -406,6 +406,13 @@ void mmTrxDialogBase::DataToControls(MODE mode, wxDateTime sdate)
     setCategoryLabel();
 }
 
+void mmTrxDialogBase::SetFocusOnPayee()
+{
+    // only for deposit/withdrawal: a transfer has no payee field
+    if (w_payee_text && w_payee_text->IsShown() && w_payee_text->IsEnabled())
+        w_payee_text->SetFocus();
+}
+
 void mmTrxDialogBase::ReInitNew()
 {
     w_amount_text->ChangeValue("");
