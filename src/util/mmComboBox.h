@@ -29,6 +29,7 @@ class mmComboBox : public wxComboBox
 {
 protected:
     bool m_is_initialized;
+    bool m_search_contains = false;   // filter list by "contains" instead of "starts with"
     std::map<wxString, int64> m_name_id_m;
 
 public:
@@ -59,6 +60,8 @@ protected:
 
 private:
     void initAutocomplete();
+    void filterContains(const wxString& typedText);
+    bool selectFirstFiltered();
 };
 
 //----------------------------------------------------------------

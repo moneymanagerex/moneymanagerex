@@ -97,6 +97,7 @@ private:
     bool m_show_moneytips = true;                       // IGNORE_SHOW_MONEYTIPS
     bool m_use_trans_datetime = false;                  // TRANSACTION_USE_DATE_TIME
     bool m_treat_date_as_SN = true;                     // TRANSACTION_TREAT_DATE_AS_SN
+    bool m_category_search_contains = false;            // CATEGORY_SEARCH_CONTAINS
     bool m_show_navigator_cashLedger = true;            // NAVIGATOR_SHOW_CASHLEDGER
 
     int m_trans_payee_none = PrefModel::NONE;              // TRANSACTION_PAYEE_NONE
@@ -248,6 +249,11 @@ public:
     void loadTreatDateAsSN();
     bool saveTreatDateAsSN(const bool value);
     bool getTreatDateAsSN() const noexcept;
+
+    // m_category_search_contains
+    void loadCategorySearchContains();
+    bool saveCategorySearchContains(const bool value);
+    bool getCategorySearchContains() const noexcept;
 
 
     // m_budget_deduct_monthly: Deduct monthly budget from yearly budget
@@ -541,6 +547,11 @@ inline bool PrefModel::getUseTransDateTime() const noexcept
 inline bool PrefModel::getTreatDateAsSN() const noexcept
 {
     return m_treat_date_as_SN;
+}
+
+inline bool PrefModel::getCategorySearchContains() const noexcept
+{
+    return m_category_search_contains;
 }
 
 inline bool PrefModel::getBudgetOverride() const noexcept
