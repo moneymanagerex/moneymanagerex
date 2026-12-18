@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-09 22:56+0000\n"
-"PO-Revision-Date: 2026-12-11 10:36\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -1246,7 +1246,7 @@ msgstr "%s 파일을 찾을 수 없습니다."
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
-#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:576
+#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr "오류"
 
@@ -2105,7 +2105,8 @@ msgstr "자주 사용하는 계정인지 선택하세요. 이것은 계정 표�
 #: manager/PayeeManager.cpp:116 manager/PayeeManager.cpp:571
 #: model/TrxFilter.cpp:211 panel/AssetList.cpp:66 panel/BudgetList.cpp:41
 #: panel/JournalList.cpp:112 panel/SchedList.cpp:89 panel/StockList.cpp:86
-#: report/TrxReport.cpp:248 util/mmTrxDialogBase.cpp:301
+#: pref/PocketBasePref.cpp:161 report/TrxReport.cpp:248
+#: util/mmTrxDialogBase.cpp:301
 msgid "Notes"
 msgstr "노트"
 
@@ -3346,7 +3347,7 @@ msgstr "사용자 지정 필드 창 표시/숨기기"
 
 #: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
 msgid "Configure this dialog"
-msgstr ""
+msgstr "이 대화 상자 구성하기"
 
 #: dialog/SchedDialog.cpp:275
 msgid "Scheduled Transaction Details"
@@ -3880,7 +3881,7 @@ msgstr "거래 편집"
 
 #: dialog/TrxDialog.cpp:196
 msgid "View Transaction"
-msgstr ""
+msgstr "거래 보기"
 
 #: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
@@ -4118,8 +4119,8 @@ msgstr "이미 사용 중인 이름입니다"
 
 #: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
-#: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
-#: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
+#: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
+#: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "경고"
 
@@ -4771,7 +4772,7 @@ msgstr "금액 및 근처 날짜별"
 msgid "Action"
 msgstr "실행"
 
-#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:271
+#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:372
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -6236,7 +6237,7 @@ msgstr "네트워크"
 
 #: manager/PrefManager.cpp:42
 msgid "PocketBase"
-msgstr ""
+msgstr "PocketBase"
 
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:76 report/BalanceReport.cpp:41
 msgid "View"
@@ -7592,21 +7593,21 @@ msgstr "열 너비 초기화"
 #: pocketbase/PocketBaseSync.cpp:146
 #, c-format
 msgid "Downloading %s, page %d"
-msgstr ""
+msgstr "%s 다운로드 중, %d 페이지"
 
 #: pocketbase/PocketBaseSync.cpp:462
 #, c-format
 msgid "Uploading %s"
-msgstr ""
+msgstr "%s 업로드 중"
 
 #: pocketbase/PocketBaseSync.cpp:498
 msgid "Uploading transaction group"
-msgstr ""
+msgstr "거래 그룹 업로드 중"
 
 #: pocketbase/PocketBaseSync.cpp:550
 #, c-format
 msgid "Checking %s"
-msgstr ""
+msgstr "%s 확인 중"
 
 #: pref/AttachmentPref.cpp:76
 #, c-format
@@ -7983,129 +7984,254 @@ msgstr "계정 또는 보고서별로 날짜 범위 필터 활성화"
 msgid "Store filter values per account or report and not globally"
 msgstr "필터 값을 계정별 또는 보고서별로 저장하고 전역으로 저장하지 않음"
 
-#: pref/PocketBasePref.cpp:46
+#: pref/PocketBasePref.cpp:24
+msgid "Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:25
+msgid "Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:26
+msgid "Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
+msgid "ID:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:55
+msgid "already listed under an earlier step."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:61
+msgid "Local:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:63
+msgid "Remote:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:64
+msgid "Resolution:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:66
+msgid "Reason:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:93
+msgid "Connection"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
-msgstr ""
+msgstr "인스턴스 URL"
 
-#: pref/PocketBasePref.cpp:50
+#: pref/PocketBasePref.cpp:103
 msgid "Account email"
-msgstr ""
+msgstr "계정 이메일"
 
-#: pref/PocketBasePref.cpp:54
+#: pref/PocketBasePref.cpp:107
 msgid "Password"
+msgstr "비밀번호"
+
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
+msgid "Check connection"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:59
-msgid "Check session"
-msgstr ""
-
-#: pref/PocketBasePref.cpp:59
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
-msgstr ""
+msgstr "로그인"
 
-#: pref/PocketBasePref.cpp:60
+#: pref/PocketBasePref.cpp:113
 msgid "Sign out"
-msgstr ""
+msgstr "로그아웃"
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Not signed in"
-msgstr ""
+msgstr "로그인하지 않음"
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Saved session available"
+msgstr "저장된 세션 있음"
+
+#: pref/PocketBasePref.cpp:125
+msgid "Synchronization"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:71
+#: pref/PocketBasePref.cpp:134
+msgid "Sync all"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
-msgstr ""
+msgstr "통화 동기화"
 
-#: pref/PocketBasePref.cpp:72
+#: pref/PocketBasePref.cpp:138
 msgid "Sync accounts"
-msgstr ""
+msgstr "계정 동기화"
 
-#: pref/PocketBasePref.cpp:73
+#: pref/PocketBasePref.cpp:139
 msgid "Sync categories"
-msgstr ""
+msgstr "범주 동기화"
 
-#: pref/PocketBasePref.cpp:74
+#: pref/PocketBasePref.cpp:140
 msgid "Sync payees"
-msgstr ""
+msgstr "거래처 동기화"
 
-#: pref/PocketBasePref.cpp:75
+#: pref/PocketBasePref.cpp:141
 msgid "Sync transactions"
-msgstr ""
+msgstr "거래 동기화"
 
-#: pref/PocketBasePref.cpp:76
+#: pref/PocketBasePref.cpp:142
 msgid "Sync investments"
+msgstr "투자 동기화"
+
+#: pref/PocketBasePref.cpp:153
+msgid "Results"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:86
+#: pref/PocketBasePref.cpp:156
+msgid "No synchronization has been run in this session."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
-msgstr ""
+msgstr "투자 항목에는 자산, 주식, 가격 이력, 연계 거래 및 주식 단위 세부 정보가 포함됩니다."
 
-#: pref/PocketBasePref.cpp:89
+#: pref/PocketBasePref.cpp:168
 msgid "Use HTTPS for remote instances."
-msgstr ""
+msgstr "원격 인스턴스에는 HTTPS를 사용하세요."
 
-#: pref/PocketBasePref.cpp:92
+#: pref/PocketBasePref.cpp:171
 msgid "Missing records are not treated as deletions and may be imported again."
-msgstr ""
+msgstr "누락된 레코드는 삭제로 처리되지 않으며 다시 가져올 수 있습니다."
 
-#: pref/PocketBasePref.cpp:96
+#: pref/PocketBasePref.cpp:175
 msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
+msgstr "통화, 계정, 범주, 거래처, 거래 내역 및 주식 시세 이력의 충돌은 여기에서 해결할 수 있습니다. 투자와 연결된 충돌 및 지원되지 않는 주식 수수료 그룹은 변경되지 않은 채 유지되며, 별개의 동기화 단계는 계속 진행됩니다."
+
+#: pref/PocketBasePref.cpp:266
+msgid "The saved session has expired. Enter your password and try again."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "Connecting"
+#: pref/PocketBasePref.cpp:267
+msgid "PocketBase rejected the email or password."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "PocketBase synchronization"
+#: pref/PocketBasePref.cpp:287
+msgid "Signed in. Session saved in this MMEX database."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:245
+#: pref/PocketBasePref.cpp:302
+msgid "Signed out."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
-msgstr ""
+msgstr "동기화 충돌 해결"
 
-#: pref/PocketBasePref.cpp:249
+#: pref/PocketBasePref.cpp:350
 #, c-format
 msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
-msgstr ""
+msgstr "%s(%s) 레코드가 일치하지 않습니다. 동일한 ID가 서로 다른 레코드를 나타낼 수 있습니다. 이를 교체하면 관련 레코드에도 영향을 미칩니다. 두 데이터베이스를 모두 백업하고 다른 클라이언트들을 중지하십시오. 서버가 이 레코드를 잠글 수 없습니다."
 
-#: pref/PocketBasePref.cpp:253
+#: pref/PocketBasePref.cpp:354
 msgid "The chosen version also determines whether this transaction is deleted or restored."
-msgstr ""
+msgstr "선택한 버전에 따라 이 거래의 삭제 또는 복원 여부도 결정됩니다."
 
-#: pref/PocketBasePref.cpp:255
+#: pref/PocketBasePref.cpp:356
 msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
-msgstr ""
+msgstr "선택한 버전으로 전체 거래와 분할 상세 내역이 모두 대체됩니다. 반대쪽에 추가로 존재하는 분할 레코드는 삭제됩니다. 태그가 지정된 분할 항목은 제거할 수 없습니다."
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Local"
-msgstr ""
+msgstr "로컬"
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Remote"
-msgstr ""
+msgstr "원격"
 
-#: pref/PocketBasePref.cpp:269
+#: pref/PocketBasePref.cpp:370
 msgid "Use local"
-msgstr ""
+msgstr "로컬 사용"
 
-#: pref/PocketBasePref.cpp:270
+#: pref/PocketBasePref.cpp:371
 msgid "Use remote"
+msgstr "원격 사용"
+
+#: pref/PocketBasePref.cpp:400
+msgid "Overall result: Success"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:284
+#: pref/PocketBasePref.cpp:401
+msgid "Overall result: Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:402
+msgid "Overall result: Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "completed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
+#: pref/PocketBasePref.cpp:466
+msgid "Conflicting records:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "Connecting"
+msgstr "연결 중"
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "PocketBase synchronization"
+msgstr "PocketBase 동기화"
+
+#: pref/PocketBasePref.cpp:447
+msgid "Overall result: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
+msgid "Session expired. Sign in again before synchronizing."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
-msgstr ""
+msgstr "PocketBase 동기화에 주의가 필요함"
 
-#: pref/PocketBasePref.cpp:285
+#: pref/PocketBasePref.cpp:462 pref/PocketBasePref.cpp:510
 msgid "PocketBase synchronization failed"
-msgstr ""
+msgstr "PocketBase 동기화 실패"
 
-#: pref/PocketBasePref.cpp:288
+#: pref/PocketBasePref.cpp:470 pref/PocketBasePref.cpp:513
 msgid "Some changes may already have been applied. Check both sides before retrying."
+msgstr "일부 변경 사항이 이미 적용되었을 수 있습니다. 다시 시도하기 전에 양쪽 모두 확인하세요."
+
+#: pref/PocketBasePref.cpp:481
+msgid "Sign in before synchronizing."
 msgstr ""
 
 #: pref/TrxPref.cpp:69
@@ -10041,41 +10167,41 @@ msgstr "1개월 추가"
 msgid "Add one year"
 msgstr "1년 추가"
 
-#: util/mmImage.cpp:347
+#: util/mmImage.cpp:348
 #, c-format
 msgid "Metadata JSON in Theme “%s” is unable to be parsed and looks badly constructed, please correct."
 msgstr "테마 “%s”의 메타데이터 JSON을 구문 분석할 수 없으며 구성이 잘못된 것 같습니다. 수정해 주세요."
 
-#: util/mmImage.cpp:439
+#: util/mmImage.cpp:440
 #, c-format
 msgid "File '%1$s' missing or invalid in chosen theme '%2$s'"
 msgstr "선택한 '%2$s' 테마에서 '%1$s' 파일이 누락되었거나 유효하지 않습니다"
 
-#: util/mmImage.cpp:454
+#: util/mmImage.cpp:455
 #, c-format
 msgid "Metadata '%1$s' missing in chosen theme '%2$s'"
 msgstr "선택한 '%2$s' 테마에 '%1$s' 메타데이터가 없습니다"
 
-#: util/mmImage.cpp:487
+#: util/mmImage.cpp:488
 msgid "and more…"
 msgstr "그리고 더…"
 
-#: util/mmImage.cpp:490
+#: util/mmImage.cpp:491
 #, c-format
 msgid "There are %1$d missing or invalid icons in chosen theme '%2$s': %3$s"
 msgstr "선택한 '%2$s' 테마에 %1$d개의 누락되거나 잘못된 아이콘이 있습니다: %3$s"
 
-#: util/mmImage.cpp:554
+#: util/mmImage.cpp:555
 #, c-format
 msgid "Theme %s not found; it may no longer be supported. Reverting to the default theme."
 msgstr "%s 테마를 찾을 수 없습니다. 더 이상 지원되지 않을 수 있습니다. 기본 테마로 되돌립니다."
 
-#: util/mmImage.cpp:565
+#: util/mmImage.cpp:566
 #, c-format
 msgid "Theme %s has missing items and is incompatible. Reverting to default theme"
 msgstr "%s 테마에 누락된 항목이 있으며 호환되지 않습니다. 기본 테마로 되돌립니다"
 
-#: util/mmImage.cpp:575
+#: util/mmImage.cpp:576
 msgid "No workable theme found, the installation may be corrupt"
 msgstr "실행 가능한 테마를 찾을 수 없습니다. 설치가 손상되었을 수 있습니다"
 
@@ -10154,63 +10280,65 @@ msgstr "입금 계정"
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
-msgstr ""
+msgstr "선택한 \n\n"
+"'%s'\n\n"
+"범주를 수취인 '%s'에 대한 기본 범주로 사용하시겠습니까?"
 
 #: util/mmTrxDialogBase.cpp:538
 msgid "Set standard category"
-msgstr ""
+msgstr "표준 범주 설정"
 
 #: util/mmTrxDialogBase.cpp:680
 msgid "Show type selection"
-msgstr ""
+msgstr "유형 선택 보이기"
 
 #: util/mmTrxDialogBase.cpp:681
 msgid "Show extended type checkbox"
-msgstr ""
+msgstr "확장 유형 체크박스 보이기"
 
 #: util/mmTrxDialogBase.cpp:682
 msgid "Show own account"
-msgstr ""
+msgstr "내 계정 보이기"
 
 #: util/mmTrxDialogBase.cpp:683
 msgid "Show tag selection"
-msgstr ""
+msgstr "태그 선택 보이기"
 
 #: util/mmTrxDialogBase.cpp:684
 msgid "Show status selection"
-msgstr ""
+msgstr "상태 선택 보이기"
 
 #: util/mmTrxDialogBase.cpp:685
 msgid "Show number selection"
-msgstr ""
+msgstr "번호 선택 보히기"
 
 #: util/mmTrxDialogBase.cpp:686
 msgid "Show notes"
-msgstr ""
+msgstr "노트 보이기"
 
 #: util/mmTrxDialogBase.cpp:687
 msgid "Show frequently used notes"
-msgstr ""
+msgstr "자주 사용하는 노트 보이기"
 
 #: util/mmTrxDialogBase.cpp:688
 msgid "Show color selection"
-msgstr ""
+msgstr "색상 선택 보이기"
 
 #: util/mmTrxDialogBase.cpp:689
 msgid "Show attachment selection"
-msgstr ""
+msgstr "첨부 파일 선택 보이기"
 
 #: util/mmTrxDialogBase.cpp:691
 msgid "&Show amount last"
-msgstr ""
+msgstr "마지막 금액 보이기(&S)"
 
 #: util/mmTrxDialogBase.cpp:692
 msgid "Always extend custom fields"
-msgstr ""
+msgstr "사용자 지정 필드 항상 확장"
 
 #: util/mmTrxDialogBase.cpp:694
 msgid "Set to default"
-msgstr ""
+msgstr "기본값으로 설정"
 
 #: util/mmTrxDialogBase.cpp:1214
 #, c-format
@@ -10231,7 +10359,7 @@ msgstr "통화가 다릅니다"
 
 #: util/mmTrxDialogBase.cpp:1278
 msgid "Set date to today (Ctrl+t)"
-msgstr ""
+msgstr "날짜를 오늘로 설정 (Ctrl+t)"
 
 #: util/mmTrxDialogBase.cpp:1281
 msgid "Specify the type of transactions to be created."
@@ -10259,11 +10387,11 @@ msgstr "거래 채우기 #"
 
 #: util/mmTrxDialogBase.cpp:1293
 msgid "Assign one or more tags to this transaction."
-msgstr ""
+msgstr "이 거래에 하나 이상의 태그를 지정합니다."
 
 #: util/mmTrxDialogBase.cpp:1294
 msgid "Select a category for this transaction."
-msgstr ""
+msgstr "이 거래의 범주를 선택합니다."
 
 #: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the transfer amount in the From Account."
@@ -10295,11 +10423,11 @@ msgstr "분할 범주 사용"
 
 #: util/mmTrxDialogBase.cpp:1335
 msgid "Hint"
-msgstr ""
+msgstr "힌트"
 
 #: util/mmTrxDialogBase.cpp:1335
 msgid "Restart dialog to use the new setting"
-msgstr ""
+msgstr "새 설정을 적용하려면 대화 상자 다시 시작"
 
 #: wizard/wizard_newaccount.cpp:33
 msgid "Add Account Wizard"

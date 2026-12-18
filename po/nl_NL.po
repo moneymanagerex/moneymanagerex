@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-09 22:56+0000\n"
-"PO-Revision-Date: 2026-12-11 10:36\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -1244,7 +1244,7 @@ msgstr "Bestand %s niet gevonden."
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
-#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:576
+#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr "Fout"
 
@@ -2103,7 +2103,8 @@ msgstr "Vink aan om deze rekening weer te geven in de lijst met Favorieten."
 #: manager/PayeeManager.cpp:116 manager/PayeeManager.cpp:571
 #: model/TrxFilter.cpp:211 panel/AssetList.cpp:66 panel/BudgetList.cpp:41
 #: panel/JournalList.cpp:112 panel/SchedList.cpp:89 panel/StockList.cpp:86
-#: report/TrxReport.cpp:248 util/mmTrxDialogBase.cpp:301
+#: pref/PocketBasePref.cpp:161 report/TrxReport.cpp:248
+#: util/mmTrxDialogBase.cpp:301
 msgid "Notes"
 msgstr "Notities"
 
@@ -4116,8 +4117,8 @@ msgstr "De ingevoerde naam is al in gebruik"
 
 #: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
-#: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
-#: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
+#: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
+#: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "Waarschuwing"
 
@@ -4769,7 +4770,7 @@ msgstr "Op bedrag en datum in de buurt"
 msgid "Action"
 msgstr "Actie"
 
-#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:271
+#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:372
 msgid "Skip"
 msgstr "Overslaan"
 
@@ -7993,129 +7994,254 @@ msgstr "Filter datumbereik per account of rapport inschakelen"
 msgid "Store filter values per account or report and not globally"
 msgstr "Sla filterwaarden op per account of per rapport en niet globaal"
 
-#: pref/PocketBasePref.cpp:46
+#: pref/PocketBasePref.cpp:24
+msgid "Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:25
+msgid "Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:26
+msgid "Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
+msgid "ID:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:55
+msgid "already listed under an earlier step."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:61
+msgid "Local:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:63
+msgid "Remote:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:64
+msgid "Resolution:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:66
+msgid "Reason:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:93
+msgid "Connection"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:50
+#: pref/PocketBasePref.cpp:103
 msgid "Account email"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:54
+#: pref/PocketBasePref.cpp:107
 msgid "Password"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:59
-msgid "Check session"
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
+msgid "Check connection"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:59
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:60
+#: pref/PocketBasePref.cpp:113
 msgid "Sign out"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Not signed in"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Saved session available"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:71
+#: pref/PocketBasePref.cpp:125
+msgid "Synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:134
+msgid "Sync all"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:72
+#: pref/PocketBasePref.cpp:138
 msgid "Sync accounts"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:73
+#: pref/PocketBasePref.cpp:139
 msgid "Sync categories"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:74
+#: pref/PocketBasePref.cpp:140
 msgid "Sync payees"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:75
+#: pref/PocketBasePref.cpp:141
 msgid "Sync transactions"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:76
+#: pref/PocketBasePref.cpp:142
 msgid "Sync investments"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:86
+#: pref/PocketBasePref.cpp:153
+msgid "Results"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:156
+msgid "No synchronization has been run in this session."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:89
+#: pref/PocketBasePref.cpp:168
 msgid "Use HTTPS for remote instances."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:92
+#: pref/PocketBasePref.cpp:171
 msgid "Missing records are not treated as deletions and may be imported again."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:96
+#: pref/PocketBasePref.cpp:175
 msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "Connecting"
+#: pref/PocketBasePref.cpp:266
+msgid "The saved session has expired. Enter your password and try again."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "PocketBase synchronization"
+#: pref/PocketBasePref.cpp:267
+msgid "PocketBase rejected the email or password."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:245
+#: pref/PocketBasePref.cpp:287
+msgid "Signed in. Session saved in this MMEX database."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:302
+msgid "Signed out."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:249
+#: pref/PocketBasePref.cpp:350
 #, c-format
 msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:253
+#: pref/PocketBasePref.cpp:354
 msgid "The chosen version also determines whether this transaction is deleted or restored."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:255
+#: pref/PocketBasePref.cpp:356
 msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:269
+#: pref/PocketBasePref.cpp:370
 msgid "Use local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:270
+#: pref/PocketBasePref.cpp:371
 msgid "Use remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:284
+#: pref/PocketBasePref.cpp:400
+msgid "Overall result: Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:401
+msgid "Overall result: Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:402
+msgid "Overall result: Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "completed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
+#: pref/PocketBasePref.cpp:466
+msgid "Conflicting records:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "Connecting"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "PocketBase synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:447
+msgid "Overall result: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
+msgid "Session expired. Sign in again before synchronizing."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:285
+#: pref/PocketBasePref.cpp:462 pref/PocketBasePref.cpp:510
 msgid "PocketBase synchronization failed"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:288
+#: pref/PocketBasePref.cpp:470 pref/PocketBasePref.cpp:513
 msgid "Some changes may already have been applied. Check both sides before retrying."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:481
+msgid "Sign in before synchronizing."
 msgstr ""
 
 #: pref/TrxPref.cpp:69
@@ -10052,41 +10178,41 @@ msgstr "Eén maand toevoegen"
 msgid "Add one year"
 msgstr "Eén jaar toevoegen"
 
-#: util/mmImage.cpp:347
+#: util/mmImage.cpp:348
 #, c-format
 msgid "Metadata JSON in Theme “%s” is unable to be parsed and looks badly constructed, please correct."
 msgstr "Metadata JSON in Thema '%s' kan niet verwerkt worden, de opbouw ziet er slecht uit, graag corrigeren."
 
-#: util/mmImage.cpp:439
+#: util/mmImage.cpp:440
 #, c-format
 msgid "File '%1$s' missing or invalid in chosen theme '%2$s'"
 msgstr "Bestand '%1$s' ontbreekt of is ongeldig in het gekozen thema '%2$s'"
 
-#: util/mmImage.cpp:454
+#: util/mmImage.cpp:455
 #, c-format
 msgid "Metadata '%1$s' missing in chosen theme '%2$s'"
 msgstr "Metadata '%1$s' ontbreekt in het gekozen thema '%2$s'"
 
-#: util/mmImage.cpp:487
+#: util/mmImage.cpp:488
 msgid "and more…"
 msgstr "en meer…"
 
-#: util/mmImage.cpp:490
+#: util/mmImage.cpp:491
 #, c-format
 msgid "There are %1$d missing or invalid icons in chosen theme '%2$s': %3$s"
 msgstr "Er zijn %1$d ontbrekende of ongeldige pictogrammen in het gekozen thema '%2$s': %3$s"
 
-#: util/mmImage.cpp:554
+#: util/mmImage.cpp:555
 #, c-format
 msgid "Theme %s not found; it may no longer be supported. Reverting to the default theme."
 msgstr "Thema %s niet gevonden; het wordt mogelijk niet meer ondersteund. Het standaardthema wordt teruggezet."
 
-#: util/mmImage.cpp:565
+#: util/mmImage.cpp:566
 #, c-format
 msgid "Theme %s has missing items and is incompatible. Reverting to default theme"
 msgstr "Thema %s heeft ontbrekende items en is niet compatibel. Het standaardthema wordt teruggezet"
 
-#: util/mmImage.cpp:575
+#: util/mmImage.cpp:576
 msgid "No workable theme found, the installation may be corrupt"
 msgstr "Geen werkbaar thema gevonden, de installatie kan corrupt zijn"
 

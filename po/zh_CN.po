@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-09 22:56+0000\n"
-"PO-Revision-Date: 2026-12-11 10:36\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -1245,7 +1245,7 @@ msgstr "找不到文件 %s。"
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
-#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:576
+#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr "错误"
 
@@ -2104,7 +2104,8 @@ msgstr "请选择此账户是否为常用账户。此选项用于筛选账户的
 #: manager/PayeeManager.cpp:116 manager/PayeeManager.cpp:571
 #: model/TrxFilter.cpp:211 panel/AssetList.cpp:66 panel/BudgetList.cpp:41
 #: panel/JournalList.cpp:112 panel/SchedList.cpp:89 panel/StockList.cpp:86
-#: report/TrxReport.cpp:248 util/mmTrxDialogBase.cpp:301
+#: pref/PocketBasePref.cpp:161 report/TrxReport.cpp:248
+#: util/mmTrxDialogBase.cpp:301
 msgid "Notes"
 msgstr "备注"
 
@@ -3345,7 +3346,7 @@ msgstr "显示/隐藏自定义字段窗口"
 
 #: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
 msgid "Configure this dialog"
-msgstr ""
+msgstr "配置此对话框"
 
 #: dialog/SchedDialog.cpp:275
 msgid "Scheduled Transaction Details"
@@ -3879,7 +3880,7 @@ msgstr "编辑交易"
 
 #: dialog/TrxDialog.cpp:196
 msgid "View Transaction"
-msgstr ""
+msgstr "查看交易"
 
 #: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
@@ -4117,8 +4118,8 @@ msgstr "输入的名称已在使用中"
 
 #: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
-#: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
-#: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
+#: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
+#: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "警告"
 
@@ -4770,7 +4771,7 @@ msgstr "按金额和近期日期"
 msgid "Action"
 msgstr "操作"
 
-#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:271
+#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:372
 msgid "Skip"
 msgstr "跳过"
 
@@ -6235,7 +6236,7 @@ msgstr "网络"
 
 #: manager/PrefManager.cpp:42
 msgid "PocketBase"
-msgstr ""
+msgstr "PocketBase"
 
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:76 report/BalanceReport.cpp:41
 msgid "View"
@@ -7589,21 +7590,21 @@ msgstr "重置列宽度"
 #: pocketbase/PocketBaseSync.cpp:146
 #, c-format
 msgid "Downloading %s, page %d"
-msgstr ""
+msgstr "正在下载 %s，第 %d 页"
 
 #: pocketbase/PocketBaseSync.cpp:462
 #, c-format
 msgid "Uploading %s"
-msgstr ""
+msgstr "正在上传 %s"
 
 #: pocketbase/PocketBaseSync.cpp:498
 msgid "Uploading transaction group"
-msgstr ""
+msgstr "正在上传交易组"
 
 #: pocketbase/PocketBaseSync.cpp:550
 #, c-format
 msgid "Checking %s"
-msgstr ""
+msgstr "正在检查 %s"
 
 #: pref/AttachmentPref.cpp:76
 #, c-format
@@ -7980,129 +7981,254 @@ msgstr "为每个账户或报表启用日期范围筛选"
 msgid "Store filter values per account or report and not globally"
 msgstr "按账户或报表单独存储过滤值（非全局存储）"
 
-#: pref/PocketBasePref.cpp:46
+#: pref/PocketBasePref.cpp:24
+msgid "Failed"
+msgstr "失败"
+
+#: pref/PocketBasePref.cpp:25
+msgid "Partial success"
+msgstr "部分成功"
+
+#: pref/PocketBasePref.cpp:26
+msgid "Success"
+msgstr "成功"
+
+#: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
+msgid "ID:"
+msgstr "ID："
+
+#: pref/PocketBasePref.cpp:55
+msgid "already listed under an earlier step."
+msgstr "已在前一步中列出。"
+
+#: pref/PocketBasePref.cpp:61
+msgid "Local:"
+msgstr "本地："
+
+#: pref/PocketBasePref.cpp:63
+msgid "Remote:"
+msgstr "远程："
+
+#: pref/PocketBasePref.cpp:64
+msgid "Resolution:"
+msgstr "分辨率："
+
+#: pref/PocketBasePref.cpp:66
+msgid "Reason:"
+msgstr "原因："
+
+#: pref/PocketBasePref.cpp:93
+msgid "Connection"
+msgstr "连接"
+
+#: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
-msgstr ""
+msgstr "实例 URL"
 
-#: pref/PocketBasePref.cpp:50
+#: pref/PocketBasePref.cpp:103
 msgid "Account email"
-msgstr ""
+msgstr "账户邮箱"
 
-#: pref/PocketBasePref.cpp:54
+#: pref/PocketBasePref.cpp:107
 msgid "Password"
-msgstr ""
+msgstr "密码"
 
-#: pref/PocketBasePref.cpp:59
-msgid "Check session"
-msgstr ""
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
+msgid "Check connection"
+msgstr "检查连接"
 
-#: pref/PocketBasePref.cpp:59
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
-msgstr ""
+msgstr "登录"
 
-#: pref/PocketBasePref.cpp:60
+#: pref/PocketBasePref.cpp:113
 msgid "Sign out"
-msgstr ""
+msgstr "注销"
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Not signed in"
-msgstr ""
+msgstr "未登录"
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Saved session available"
-msgstr ""
+msgstr "已保存的会话可用"
 
-#: pref/PocketBasePref.cpp:71
+#: pref/PocketBasePref.cpp:125
+msgid "Synchronization"
+msgstr "同步"
+
+#: pref/PocketBasePref.cpp:134
+msgid "Sync all"
+msgstr "同步全部"
+
+#: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
-msgstr ""
+msgstr "同步货币"
 
-#: pref/PocketBasePref.cpp:72
+#: pref/PocketBasePref.cpp:138
 msgid "Sync accounts"
-msgstr ""
+msgstr "同步账户"
 
-#: pref/PocketBasePref.cpp:73
+#: pref/PocketBasePref.cpp:139
 msgid "Sync categories"
-msgstr ""
+msgstr "同步类别"
 
-#: pref/PocketBasePref.cpp:74
+#: pref/PocketBasePref.cpp:140
 msgid "Sync payees"
-msgstr ""
+msgstr "同步收款人"
 
-#: pref/PocketBasePref.cpp:75
+#: pref/PocketBasePref.cpp:141
 msgid "Sync transactions"
-msgstr ""
+msgstr "同步交易"
 
-#: pref/PocketBasePref.cpp:76
+#: pref/PocketBasePref.cpp:142
 msgid "Sync investments"
-msgstr ""
+msgstr "同步投资"
 
-#: pref/PocketBasePref.cpp:86
+#: pref/PocketBasePref.cpp:153
+msgid "Results"
+msgstr "结果"
+
+#: pref/PocketBasePref.cpp:156
+msgid "No synchronization has been run in this session."
+msgstr "此会话中没有同步运行。"
+
+#: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
-msgstr ""
+msgstr "投资包括资产、股票、价格记录、关联交易和股份细节。"
 
-#: pref/PocketBasePref.cpp:89
+#: pref/PocketBasePref.cpp:168
 msgid "Use HTTPS for remote instances."
-msgstr ""
+msgstr "远程实例请使用 HTTPS。"
 
-#: pref/PocketBasePref.cpp:92
+#: pref/PocketBasePref.cpp:171
 msgid "Missing records are not treated as deletions and may be imported again."
-msgstr ""
+msgstr "缺少的记录不被视为删除，可能会再次导入。"
 
-#: pref/PocketBasePref.cpp:96
+#: pref/PocketBasePref.cpp:175
 msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
-msgstr ""
+msgstr "货币、账户、类别、收款人、交易和股票价格历史冲突可以在这里解决。 与投资相关的冲突和不支持的共享佣金组保持不变；独立同步步骤继续进行。"
 
-#: pref/PocketBasePref.cpp:232
-msgid "Connecting"
-msgstr ""
+#: pref/PocketBasePref.cpp:266
+msgid "The saved session has expired. Enter your password and try again."
+msgstr "保存的会话已过期。请输入您的密码，然后重试。"
 
-#: pref/PocketBasePref.cpp:232
-msgid "PocketBase synchronization"
-msgstr ""
+#: pref/PocketBasePref.cpp:267
+msgid "PocketBase rejected the email or password."
+msgstr "PocketBase 拒绝了该邮箱或密码。"
 
-#: pref/PocketBasePref.cpp:245
+#: pref/PocketBasePref.cpp:287
+msgid "Signed in. Session saved in this MMEX database."
+msgstr "登录。会话保存到此 MMEX 数据库。"
+
+#: pref/PocketBasePref.cpp:302
+msgid "Signed out."
+msgstr "已退出登录。"
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: "
+msgstr "最后一次尝试： "
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: Never"
+msgstr "最后一次尝试：从不"
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: "
+msgstr "最后一次同步成功全部："
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: Never"
+msgstr "最后一次成功同步：从不"
+
+#: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
-msgstr ""
+msgstr "解决同步冲突"
 
-#: pref/PocketBasePref.cpp:249
+#: pref/PocketBasePref.cpp:350
 #, c-format
 msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
-msgstr ""
+msgstr "记录 %s (%s) 不同。相同的 ID 可能代表不同的记录。 替换它也会影响相关的记录。备份数据库并停止其他客户端；服务器无法锁定此记录。"
 
-#: pref/PocketBasePref.cpp:253
+#: pref/PocketBasePref.cpp:354
 msgid "The chosen version also determines whether this transaction is deleted or restored."
-msgstr ""
+msgstr "所选的版本也决定该交易是否被删除或还原。"
 
-#: pref/PocketBasePref.cpp:255
+#: pref/PocketBasePref.cpp:356
 msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:269
+#: pref/PocketBasePref.cpp:370
 msgid "Use local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:270
+#: pref/PocketBasePref.cpp:371
 msgid "Use remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:284
+#: pref/PocketBasePref.cpp:400
+msgid "Overall result: Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:401
+msgid "Overall result: Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:402
+msgid "Overall result: Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "completed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
+#: pref/PocketBasePref.cpp:466
+msgid "Conflicting records:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "Connecting"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "PocketBase synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:447
+msgid "Overall result: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
+msgid "Session expired. Sign in again before synchronizing."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:285
+#: pref/PocketBasePref.cpp:462 pref/PocketBasePref.cpp:510
 msgid "PocketBase synchronization failed"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:288
+#: pref/PocketBasePref.cpp:470 pref/PocketBasePref.cpp:513
 msgid "Some changes may already have been applied. Check both sides before retrying."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:481
+msgid "Sign in before synchronizing."
 msgstr ""
 
 #: pref/TrxPref.cpp:69
@@ -10037,41 +10163,41 @@ msgstr "添加一个月"
 msgid "Add one year"
 msgstr "添加一年"
 
-#: util/mmImage.cpp:347
+#: util/mmImage.cpp:348
 #, c-format
 msgid "Metadata JSON in Theme “%s” is unable to be parsed and looks badly constructed, please correct."
 msgstr "主题 \"%s\" 中的元数据 JSON 无法解析，且结构似乎存在问题，请进行修正。"
 
-#: util/mmImage.cpp:439
+#: util/mmImage.cpp:440
 #, c-format
 msgid "File '%1$s' missing or invalid in chosen theme '%2$s'"
 msgstr "所选主题 '%2$s' 中的文件 '%1$s' 丢失或无效"
 
-#: util/mmImage.cpp:454
+#: util/mmImage.cpp:455
 #, c-format
 msgid "Metadata '%1$s' missing in chosen theme '%2$s'"
 msgstr "所选主题 '%2$s' 中缺少元数据 '%1$s'"
 
-#: util/mmImage.cpp:487
+#: util/mmImage.cpp:488
 msgid "and more…"
 msgstr "以及更多…"
 
-#: util/mmImage.cpp:490
+#: util/mmImage.cpp:491
 #, c-format
 msgid "There are %1$d missing or invalid icons in chosen theme '%2$s': %3$s"
 msgstr "所选主题 ’%2$s‘ 中有 %1$d 个图标缺失或无效：%3$s"
 
-#: util/mmImage.cpp:554
+#: util/mmImage.cpp:555
 #, c-format
 msgid "Theme %s not found; it may no longer be supported. Reverting to the default theme."
 msgstr "找不到主题 %s；它可能不再受到支持。将恢复到默认主题。"
 
-#: util/mmImage.cpp:565
+#: util/mmImage.cpp:566
 #, c-format
 msgid "Theme %s has missing items and is incompatible. Reverting to default theme"
 msgstr "主题 %s 缺少项且不兼容。将恢复到默认主题"
 
-#: util/mmImage.cpp:575
+#: util/mmImage.cpp:576
 msgid "No workable theme found, the installation may be corrupt"
 msgstr "未找到可用的主题，安装文件可能已损坏"
 
