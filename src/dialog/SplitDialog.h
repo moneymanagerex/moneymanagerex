@@ -99,6 +99,10 @@ private:
     void UpdateExtraInfo(int row);
 
     void OnOk(wxCommandEvent& event);
+    void OnCancel(wxCommandEvent& event);
+    void OnClose(wxCloseEvent& event);
+    bool confirmDiscard();
+    wxString getDataSnapshot() const;
     void OnAddRow(wxCommandEvent& event);
     void OnNewTagCreated(wxListEvent& event);
     void OnRemoveRow(wxCommandEvent&);
@@ -121,6 +125,7 @@ private:
     int m_row_num = 0;
     const CurrencyData* m_currency_n = nullptr;
     bool m_is_view_only;
+    wxString m_snapshot;    // data as shown when the dialog was opened
 
     //wxButton* itemButtonOK_ = nullptr;
     wxScrolledWindow* slider_ = nullptr;
