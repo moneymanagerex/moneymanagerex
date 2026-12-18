@@ -312,7 +312,8 @@ void SplitDialog::FillRow(int row)
     m_splits_widgets.at(row).category->ChangeValue(
         CategoryModel::instance().get_id_fullname(m_splits.at(row).m_category_id)
     );
-    if (m_splits.at(row).m_category_id == -1)
+    // leave the amount empty when there is no category or the amount is zero
+    if (m_splits.at(row).m_category_id == -1 || m_splits.at(row).m_amount == 0.0)
         m_splits_widgets.at(row).amount->SetValue("");
     else
         m_splits_widgets.at(row).amount->SetValue(m_splits.at(row).m_amount);
