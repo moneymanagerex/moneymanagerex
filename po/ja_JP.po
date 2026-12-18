@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-09 22:56+0000\n"
-"PO-Revision-Date: 2026-12-11 10:36\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
@@ -139,15 +139,15 @@ msgstr "QIF ファイル(&Q)…"
 
 #: app/mmFrame.cpp:1704
 msgid "&Customize Report…"
-msgstr "レポートをカスタマイズする(&C)…"
+msgstr "レポートをカスタマイズ(&C)…"
 
 #: app/mmFrame.cpp:1705
 msgid "&Rename Report…"
-msgstr "レポートの名前を変更する(&R)…"
+msgstr "レポートの名前を変更(&R)…"
 
 #: app/mmFrame.cpp:1706
 msgid "&Delete Report…"
-msgstr "レポートを削除する(&D)…"
+msgstr "レポートを削除(&D)…"
 
 #: app/mmFrame.cpp:1722 app/mmFrame.cpp:1741
 msgid "&Reconcile Account"
@@ -221,7 +221,7 @@ msgstr "ナビゲーター設定(&N)…"
 
 #: app/mmFrame.cpp:1818 app/mmFrame.cpp:2142
 msgid "T&heme Manager…"
-msgstr ""
+msgstr "テーマ設定(&H)…"
 
 #: app/mmFrame.cpp:1860
 msgid "&New Database…"
@@ -274,11 +274,11 @@ msgstr "OFX ファイルからインポート"
 
 #: app/mmFrame.cpp:1883
 msgid "&WebApp…"
-msgstr ""
+msgstr "ウェブアプリ(&W)…"
 
 #: app/mmFrame.cpp:1883
 msgid "Import from the WebApp"
-msgstr ""
+msgstr "ウェブアプリからインポートする"
 
 #: app/mmFrame.cpp:1887 import_export/qif_export.cpp:55
 #: import_export/univcsvdialog.cpp:142
@@ -340,7 +340,7 @@ msgstr "ナビゲーター(&N)"
 
 #: app/mmFrame.cpp:1921
 msgid "Show/Hide Navigator"
-msgstr ""
+msgstr "ナビゲーターを表示・非表示"
 
 #: app/mmFrame.cpp:1927
 msgid "&Display Share Accounts"
@@ -352,11 +352,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:1934
 msgid "&Display Deleted Transactions"
-msgstr ""
+msgstr "取り消した取引を表示(&D)"
 
 #: app/mmFrame.cpp:1935
 msgid "Show/Hide Deleted Transactions in Navigator"
-msgstr ""
+msgstr "ナビゲーターで取り消した取引を表示・非表示"
 
 #: app/mmFrame.cpp:1941
 msgid "Budgets: As Financial &Years"
@@ -384,11 +384,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:1962
 msgid "Ignore F&uture Transactions"
-msgstr "将来の取引を無視する(&F)"
+msgstr "将来の取引を無視(&F)"
 
 #: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
 msgid "Ignore Future Transactions"
-msgstr "将来の取引を無視する"
+msgstr "将来の取引を無視"
 
 #: app/mmFrame.cpp:1969
 msgid "Show T&ooltips"
@@ -463,7 +463,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:2085
 msgid "Download Currency and Stock Rates"
-msgstr ""
+msgstr "株価・為替の情報をダウンロードする"
 
 #: app/mmFrame.cpp:2091
 msgid "&Payee Manager…"
@@ -475,11 +475,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:2095
 msgid "&Category Manager…"
-msgstr "カテゴリ設定(&T)"
+msgstr "カテゴリー設定(&T)"
 
 #: app/mmFrame.cpp:2095 manager/CategoryManager.h:71
 msgid "Category Manager"
-msgstr "カテゴリ設定"
+msgstr "カテゴリー設定"
 
 #: app/mmFrame.cpp:2099
 msgid "&Tag Manager…"
@@ -503,11 +503,11 @@ msgstr "通貨マネージャー"
 
 #: app/mmFrame.cpp:2107
 msgid "&Categories…"
-msgstr "カテゴリ(&C)"
+msgstr "カテゴリー(&C)"
 
 #: app/mmFrame.cpp:2108
 msgid "Merge categories"
-msgstr "カテゴリを統合する"
+msgstr "カテゴリーを統合"
 
 #: app/mmFrame.cpp:2110
 msgid "&Payees…"
@@ -515,7 +515,7 @@ msgstr "支払先(&P)..."
 
 #: app/mmFrame.cpp:2111
 msgid "Merge payees"
-msgstr "支払先を統合する"
+msgstr "支払先を統合"
 
 #: app/mmFrame.cpp:2113
 msgid "&Tags…"
@@ -523,16 +523,16 @@ msgstr "タグ(&T)…"
 
 #: app/mmFrame.cpp:2114
 msgid "Merge tags"
-msgstr "タグを統合する"
+msgstr "タグを統合"
 
 #: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:136
 #: dialog/MergePayeeDialog.cpp:135 dialog/MergeTagDialog.cpp:152
 msgid "&Merge"
-msgstr "統合する(&M)"
+msgstr "統合(&M)"
 
 #: app/mmFrame.cpp:2117
 msgid "Merge categories, payees, and tags"
-msgstr "カテゴリ、支払先、タグを統合する"
+msgstr "カテゴリー、支払先、タグを統合"
 
 #: app/mmFrame.cpp:2128
 msgid "&Budget Planner…"
@@ -544,7 +544,7 @@ msgstr "予算プランナー"
 
 #: app/mmFrame.cpp:2132
 msgid "&Scheduled Transactions"
-msgstr "予定された取引(&S)"
+msgstr "予定取引(&S)"
 
 #: app/mmFrame.cpp:2132
 msgid "Bills and Deposits"
@@ -599,15 +599,15 @@ msgstr ""
 
 #: app/mmFrame.cpp:2166
 msgid "Refresh &WebApp…"
-msgstr ""
+msgstr "ウェブアプリを更新する(&W)…"
 
 #: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
 msgid "Refresh WebApp"
-msgstr ""
+msgstr "ウェブアプリを更新する"
 
 #: app/mmFrame.cpp:2171
 msgid "&Settings…"
-msgstr ""
+msgstr "設定(&S)…"
 
 #: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
 #: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
@@ -629,11 +629,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:2182
 msgid "Change the password of an encrypted database"
-msgstr "暗号化されたデータベースのパスワードを変更する"
+msgstr "暗号化されたデータベースのパスワードを変更"
 
 #: app/mmFrame.cpp:2184
 msgid "&Optimize Database…"
-msgstr "データベースを最適化する(&O)…"
+msgstr "データベースを最適化(&O)…"
 
 #: app/mmFrame.cpp:2185
 msgid "Optimize database for space and performance"
@@ -649,11 +649,11 @@ msgstr "データベースレポートの生成またはエラーの修正を行
 
 #: app/mmFrame.cpp:2190
 msgid "Reset Web API Cookies…"
-msgstr "ウェブAPIクッキーを初期化する…"
+msgstr "ウェブ API クッキーを初期化…"
 
 #: app/mmFrame.cpp:2191
 msgid "Used to reset stored cookies for web API access"
-msgstr "ウェブAPIアクセスのために保存されたクッキーの初期化に利用されます"
+msgstr "ウェブ API アクセスのために保存されたクッキーの初期化に利用されます"
 
 #: app/mmFrame.cpp:2197
 msgid "&Database"
@@ -693,7 +693,7 @@ msgstr "&Crowdin"
 
 #: app/mmFrame.cpp:2215
 msgid "Help translate MMEX on Crowdin"
-msgstr "Crowdin で MMEX の翻訳に協力する"
+msgstr "Crowdin で MMEX の翻訳に協力"
 
 #: app/mmFrame.cpp:2217
 msgid "&X"
@@ -701,7 +701,7 @@ msgstr "&X"
 
 #: app/mmFrame.cpp:2217
 msgid "Follow MMEX on X"
-msgstr "MMEX を X でフォローする"
+msgstr "MMEX を X でフォロー"
 
 #: app/mmFrame.cpp:2219
 msgid "&YouTube"
@@ -729,7 +729,7 @@ msgstr "オープンソースコードリポジトリにアクセスし、報告
 
 #: app/mmFrame.cpp:2225
 msgid "Read and update MMEX wiki"
-msgstr "MMEX ウィキを閲覧・更新する"
+msgstr "MMEX ウィキを閲覧・更新"
 
 #: app/mmFrame.cpp:2225
 msgid "Wi&ki"
@@ -741,7 +741,7 @@ msgstr "フォーラム(&F)"
 
 #: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:149
 msgid "Visit MMEX forum to read and post comments and for support"
-msgstr "コメントの閲覧・投稿、または支援のために MMEX フォーラム に移動する"
+msgstr "コメントの閲覧・投稿、または支援のために MMEX フォーラムに移動"
 
 #: app/mmFrame.cpp:2230
 msgid "MMEX for &iOS"
@@ -773,7 +773,7 @@ msgstr "＆RSS フィード"
 
 #: app/mmFrame.cpp:2239
 msgid "Connect RSS web feed to news aggregator"
-msgstr "RSS フィードをニュースアグリゲータに接続する"
+msgstr "RSS フィードをニュースアグリゲータに接続"
 
 #: app/mmFrame.cpp:2241
 msgid "Make a &Donation"
@@ -785,11 +785,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:2244
 msgid "&Buy us a Coffee"
-msgstr "コーヒーをごちそうする"
+msgstr "Buy me a coffee で支援"
 
 #: app/mmFrame.cpp:2245
 msgid "Buy a key developer a coffee"
-msgstr "メインデベロッパーにコーヒーをごちそうする"
+msgstr "Buy me a coffee でメインデベロッパーを支援"
 
 #: app/mmFrame.cpp:2248
 msgid "&Community"
@@ -797,7 +797,7 @@ msgstr "コミュニティ(&C)"
 
 #: app/mmFrame.cpp:2249
 msgid "Stay in touch with MMEX community"
-msgstr ""
+msgstr "MMEX コミュニティについて"
 
 #: app/mmFrame.cpp:2274
 msgid "Report a &Bug"
@@ -805,7 +805,7 @@ msgstr "バグを報告(&B)"
 
 #: app/mmFrame.cpp:2275
 msgid "Report an error in application to the developers"
-msgstr "アプリケーションのエラーを開発者に報告する"
+msgstr "アプリケーションのエラーを開発者に報告"
 
 #: app/mmFrame.cpp:2279
 msgid "View &Diagnostics"
@@ -813,19 +813,19 @@ msgstr "診断を表示(&D)"
 
 #: app/mmFrame.cpp:2280
 msgid "Help provide information to the developers"
-msgstr ""
+msgstr "開発者に情報提供する"
 
 #: app/mmFrame.cpp:2284
 msgid "&Show App Start Dialog"
-msgstr ""
+msgstr "開始ダイアログを表示する(&S)"
 
 #: app/mmFrame.cpp:2284
 msgid "App Start Dialog"
-msgstr ""
+msgstr "開始ダイアログ"
 
 #: app/mmFrame.cpp:2288
 msgid "Check For Updates"
-msgstr ""
+msgstr "アップデートを確認"
 
 #: app/mmFrame.cpp:2288
 msgid "Check for &Updates"
@@ -837,7 +837,7 @@ msgstr "&このアプリについて"
 
 #: app/mmFrame.cpp:2292
 msgid "About dialog"
-msgstr ""
+msgstr "ダイアログについて"
 
 #: app/mmFrame.cpp:2296
 msgid "&File"
@@ -872,7 +872,7 @@ msgstr "MMEX: 暗号化されたデータベース"
 
 #: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
-msgstr ""
+msgstr "MMEX データベースを開く – エラー"
 
 #: app/mmFrame.cpp:2486
 msgid "Have MMEX support provided a debug/patch file?"
@@ -880,7 +880,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:2486
 msgid "MMEX upgrade"
-msgstr ""
+msgstr "MMEX のアップグレード"
 
 #: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
 msgid "No File opened"
@@ -888,7 +888,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:2512
 msgid "Sorry. The Database version is too old or Database password is incorrect"
-msgstr ""
+msgstr "データベースのバージョンが古すぎるか、データベースのパスワードが間違っています"
 
 #: app/mmFrame.cpp:2577
 msgid "&Next →"
@@ -1002,7 +1002,9 @@ msgstr "データベースの最適化"
 msgid "Database Optimization Completed!\n\n"
 "Size before: %1$s\n"
 "Size after: %2$s\n"
-msgstr ""
+msgstr "データベースの最適化が完了しました\n\n"
+"最適化前: %1$s\n"
+"最適化後: %2$s\n"
 
 #: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
@@ -1039,15 +1041,15 @@ msgstr "はい(&Y)"
 
 #: app/mmFrame.cpp:2918
 msgid "Reset cookies used for Web API access."
-msgstr ""
+msgstr "ウェブ API アクセスに使用されているクッキーを初期化します。"
 
 #: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
 msgid "Cookie Reset"
-msgstr ""
+msgstr "クッキーを初期化する"
 
 #: app/mmFrame.cpp:2925
 msgid "Cookies have been reset"
-msgstr ""
+msgstr "クッキーが初期化されました"
 
 #: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
 msgid "Save database file as"
@@ -1105,11 +1107,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:3396
 msgid "Settings have been updated."
-msgstr ""
+msgstr "設定が更新されました。"
 
 #: app/mmFrame.cpp:3397
 msgid "Some settings take effect only after an application restart."
-msgstr ""
+msgstr "一部の設定はアプリケーションの再起動後にのみ有効になります。"
 
 #: app/mmFrame.cpp:3453
 msgid "Accounts, Payees, and Categories Updated"
@@ -1127,7 +1129,7 @@ msgstr "レポート"
 
 #: app/mmFrame.cpp:3608
 msgid "Choose HTML file to export"
-msgstr ""
+msgstr "エクスポートする HTML ファイルを選択してください"
 
 #: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
@@ -1135,7 +1137,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
 msgid "Downloading stock prices from Yahoo"
-msgstr ""
+msgstr "Yahoo! から株価をダウンロード中"
 
 #: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
@@ -1234,7 +1236,7 @@ msgstr "ファイル %s が見つかりません."
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
-#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:576
+#: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr "エラー"
 
@@ -1307,7 +1309,7 @@ msgstr "毎年"
 
 #: app/mmFrame.cpp:4638
 msgid "Budgets"
-msgstr ""
+msgstr "予算"
 
 #: app/mmFrame.cpp:4641
 msgid "Budget Performance"
@@ -1319,11 +1321,11 @@ msgstr ""
 
 #: app/mmFrame.cpp:4657
 msgid "Stocks Report"
-msgstr ""
+msgstr "株式レポート"
 
 #: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
 msgid "Hide"
-msgstr ""
+msgstr "非表示"
 
 #: base/_constants.cpp:89 import_export/qif_import_gui.cpp:817
 #: import_export/qif_import_gui.cpp:846 import_export/qif_import_gui.cpp:870
@@ -1353,7 +1355,7 @@ msgstr "キャンセル"
 #: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:320
 #: dialog/TrxShareDialog.cpp:313
 msgid "&Cancel "
-msgstr "キャンセル(&C) "
+msgstr "キャンセル(&C)"
 
 #: base/_constants.cpp:101
 msgid "Close"
@@ -1445,11 +1447,11 @@ msgstr ""
 
 #: base/mmTips.h:29
 msgid "Tip: MMEX supports printing of all reports that can be viewed. The print options are available under the menu, File → Print."
-msgstr ""
+msgstr "ヒント: MMEX は表示可能なすべてのレポートの印刷をサポートしています。印刷オプションはメニューからファイル → 印刷で使用できます。"
 
 #: base/mmTips.h:30
 msgid "Tip: MMEX runtime behavior can be changed by modifying the settings in Options."
-msgstr ""
+msgstr "ヒント: MMEX のランタイム動作はオプション設定によって変更することができます。"
 
 #: base/mmTips.h:31
 msgid "Tip: To print a statement with transactions from any arbitrary set of criteria, use the transaction filter to select the transactions required and then select print from the menu."
@@ -1457,11 +1459,11 @@ msgstr ""
 
 #: base/mmTips.h:32
 msgid "Tip: Set the currency exchange rates if there are accounts with different currencies."
-msgstr ""
+msgstr "ヒント: 異なる通貨の口座がある場合は、為替レートを設定しましょう。"
 
 #: base/mmTips.h:34
 msgid "Category Manager tip: Pressing the “H” key will cycle through all categories starting with the letter h."
-msgstr ""
+msgstr "カテゴリー設定に関するヒント: h キーを押すことで、h から始まるカテゴリーについて、順に選択することができます。"
 
 #: base/mmTips.h:35
 msgid "Category Manager tip: Pressing 2 key combination will cycle through all categories starting with that key combination. Example: Pressing ho will select Homeneeds, Home, House Tax, etc…"
@@ -1481,7 +1483,7 @@ msgstr ""
 
 #: base/mmTips.h:41
 msgid "Grocery tip: Buy fruits and vegetables in season."
-msgstr ""
+msgstr "食料品について: 旬の野菜と果物を購入しましょう。"
 
 #: base/mmTips.h:42
 msgid "Grocery tip: Ensure your family consumes everything you purchase. Every month or so, hold a pantry challenge during which you use up as many pantry goods as possible before you shop again. A pantry challenge cuts down on waste and lets you get a sense of how much you are overbuying."
@@ -1497,11 +1499,11 @@ msgstr ""
 
 #: base/mmTips.h:46
 msgid "Cut back on subscriptions. Is a subscription to every streaming service required? Is the paid service expense required, or is an advertising-supported free service sufficient? Is the book club membership required, or is a visit to the library once per month sufficient?"
-msgstr ""
+msgstr "サブスクを減らしましょう。そのストリーミングサービスへのサブスクは本当に必要ですか？　その有料サービスへの支払いは本当に必要ですか？　広告収入で賄われている無料サービスで十分ではありませんか？　ブッククラブのメンバーシップが本当に必要ですか？　月に一度の図書館への訪問で十分ではありませんか？"
 
 #: base/mmTips.h:47
 msgid "Use open source alternatives to proprietary software. Search at https://www.opensourcealternative.to/"
-msgstr ""
+msgstr "プロプライエタリソフトウェアの代わりにオープンソースソフトウェアを利用しましょう。https://www.opensourcealternative.to/ で探してみてください。"
 
 #: base/mmTips.h:49
 msgid "Parent tip: If you are asked to be a guarantor for a loan for your college student, first check to see if your child has maxed out federal loan, grant, and scholarship options."
@@ -1869,11 +1871,11 @@ msgstr ""
 
 #: data/_DataEnum.cpp:141
 msgid "Online"
-msgstr ""
+msgstr "オンライン"
 
 #: data/_DataEnum.h:370
 msgid "Buy"
-msgstr ""
+msgstr "購入"
 
 #: data/_DataEnum.h:370
 msgid "Revalue"
@@ -1886,7 +1888,7 @@ msgstr ""
 #: db/dbupgrade.cpp:73
 #, c-format
 msgid "MMEX database upgrade to version %i failed!"
-msgstr ""
+msgstr "MMEX データベースのバージョン %i へのアップグレードに失敗しました!"
 
 #: db/dbupgrade.cpp:74
 msgid "Please restore DB from autocreated pre-upgrade backup and retry or contact MMEX support"
@@ -1894,47 +1896,49 @@ msgstr ""
 
 #: db/dbupgrade.cpp:75 db/dbupgrade.cpp:109 db/dbupgrade.cpp:122
 msgid "MMEX database upgrade"
-msgstr ""
+msgstr "MMEX データベースのアップグレード"
 
 #: db/dbupgrade.cpp:107
 msgid "MMEX database error!"
-msgstr ""
+msgstr "MMEX データベースエラー！"
 
 #: db/dbupgrade.cpp:108
 #, c-format
 msgid "MMEX database version %i doesn't work with this MMEX version.\n"
 "Please upgrade MMEX to newer version."
-msgstr ""
+msgstr "MMEX データベースのバージョン %i はこの MMEX バージョンでは動作しません。\n"
+"MMEX を新しいバージョンにアップグレードしてください。"
 
 #: db/dbupgrade.cpp:120
 #, c-format
 msgid "MMEX database succesfully upgraded to version %i"
-msgstr ""
+msgstr "MMEX データベースは正常にバージョン %i にアップグレードされました"
 
 #: db/dbupgrade.cpp:121
 msgid "It is recommended to optimize the database with Tools → Database → Optimize Database…"
-msgstr ""
+msgstr "ツール→データベース→データベースの最適化からデータベースを最適化することをおすすめします…"
 
 #: db/dbupgrade.cpp:183
 msgid "Load debug file"
-msgstr ""
+msgstr "デバッグファイルを読み込む"
 
 #: db/dbupgrade.cpp:190
 msgid "Wrong file type!"
-msgstr ""
+msgstr "ファイル形式が間違っています"
 
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:289
 msgid "Invalid file content, please contact MMEX support!"
-msgstr ""
+msgstr "無効なファイル形式です。MMEX サポートにお問い合わせください。"
 
 #: db/dbupgrade.cpp:241
 msgid "Send this log to MMEX support team:\n"
 "press OK to save to file or Cancel to exit"
-msgstr ""
+msgstr "このログを MMEX サポートチームに送信する:\n"
+"ファイルに保存する場合は OK、やめる場合はキャンセルを押してください"
 
 #: db/dbupgrade.cpp:242 db/dbupgrade.cpp:285
 msgid "MMEX debug"
-msgstr ""
+msgstr "MMEX デバッグ"
 
 #: db/dbupgrade.cpp:245
 msgid "Save debug file"
@@ -1946,7 +1950,7 @@ msgstr "データベースのメンテナンスが完了しました。MMEX を�
 
 #: db/dbwrapper.cpp:79
 msgid "The default cipher algorithm has changed from AES-128 to AES-256 for compatibility with the MMEX mobile apps."
-msgstr ""
+msgstr "MMEX モバイルアプリとの互換性のため、デフォルトの暗号化アルゴリズムが AES-128 から AES-256 に変更されました。"
 
 #: db/dbwrapper.cpp:80
 msgid "Rekeying with the new cipher will prevent opening this database in older versions of MMEX."
@@ -1982,7 +1986,7 @@ msgstr ""
 #: import_export/webapp.cpp:128
 #, c-format
 msgid "Error: %s"
-msgstr ""
+msgstr "エラー: %s"
 
 #: dialog/AboutDialog.cpp:52
 msgid "License agreement"
@@ -2089,7 +2093,8 @@ msgstr "よく使う口座を選択してください。これは口座を表示
 #: manager/PayeeManager.cpp:116 manager/PayeeManager.cpp:571
 #: model/TrxFilter.cpp:211 panel/AssetList.cpp:66 panel/BudgetList.cpp:41
 #: panel/JournalList.cpp:112 panel/SchedList.cpp:89 panel/StockList.cpp:86
-#: report/TrxReport.cpp:248 util/mmTrxDialogBase.cpp:301
+#: pref/PocketBasePref.cpp:161 report/TrxReport.cpp:248
+#: util/mmTrxDialogBase.cpp:301
 msgid "Notes"
 msgstr "メモ"
 
@@ -2254,7 +2259,7 @@ msgstr ""
 #: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
 #: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
-msgstr ""
+msgstr "無効な日付"
 
 #: dialog/AccountDialog.cpp:637
 msgid "Transactions for this account already exist before this date"
@@ -2371,11 +2376,11 @@ msgstr ""
 
 #: dialog/AssetDialog.cpp:271 dialog/TrxShareDialog.cpp:282
 msgid "Edit Transaction Details"
-msgstr ""
+msgstr "取引の詳細を編集"
 
 #: dialog/AssetDialog.cpp:520 dialog/TrxShareDialog.cpp:524
 msgid "Invalid Transaction"
-msgstr ""
+msgstr "無効な取引"
 
 #: dialog/AssetDialog.cpp:530
 msgid "Asset account not found."
@@ -2383,7 +2388,7 @@ msgstr ""
 
 #: dialog/AssetDialog.cpp:530
 msgid "Do you want to create one?"
-msgstr ""
+msgstr "作成しますか？"
 
 #: dialog/AttachmentDialog.cpp:66 manager/GeneralReportManager.cpp:516
 msgid "Description"
@@ -2552,7 +2557,7 @@ msgstr "予算エディター"
 
 #: dialog/BudgetYearDialog.cpp:97
 msgid "Add &Year"
-msgstr ""
+msgstr "年度を追加(&Y)"
 
 #: dialog/BudgetYearDialog.cpp:99
 msgid "Add a new budget year"
@@ -2560,7 +2565,7 @@ msgstr "新しい予算年度を追加します"
 
 #: dialog/BudgetYearDialog.cpp:102
 msgid "Add &Month"
-msgstr ""
+msgstr "月を追加(&M)"
 
 #: dialog/BudgetYearDialog.cpp:104
 msgid "Add a new budget month"
@@ -2631,7 +2636,7 @@ msgstr ""
 
 #: dialog/CurrencyChoiceDialog.cpp:149
 msgid "N/A"
-msgstr ""
+msgstr "該当なし"
 
 #: dialog/CurrencyChoiceDialog.cpp:186 dialog/CurrencyChoiceDialog.cpp:507
 msgid "Online update currency rate"
@@ -2859,11 +2864,11 @@ msgstr ""
 
 #: dialog/DateRangeDialog.cpp:81
 msgid "Name:"
-msgstr ""
+msgstr "名前:"
 
 #: dialog/DateRangeDialog.cpp:92
 msgid "Range:"
-msgstr ""
+msgstr "期間:"
 
 #: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
 #: util/mmTrxDialogBase.cpp:438
@@ -2882,12 +2887,12 @@ msgstr ""
 #: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
 #: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
 msgid "&Save"
-msgstr ""
+msgstr "保存(&S)"
 
 #: dialog/DateRangeDialog.cpp:122 import_export/ofx_import_gui.cpp:816
 #: import_export/ofx_import_gui.cpp:997 manager/DateRangeManager.cpp:166
 msgid "&Cancel"
-msgstr ""
+msgstr "キャンセル(&C)"
 
 #: dialog/DateRangeDialog.cpp:145
 msgid "Range is ok:"
@@ -2907,7 +2912,7 @@ msgstr ""
 
 #: dialog/DiagnosticsDialog.cpp:59
 msgid "Diagnostics"
-msgstr ""
+msgstr "診断"
 
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
@@ -2946,15 +2951,15 @@ msgstr ""
 
 #: dialog/FieldDialog.cpp:157
 msgid "Tooltip"
-msgstr ""
+msgstr "ツールヒント"
 
 #: dialog/FieldDialog.cpp:159
 msgid "Enter the tooltip that will be shown"
-msgstr ""
+msgstr "表示されるツールヒントを入力してください"
 
 #: dialog/FieldDialog.cpp:162
 msgid "RegEx"
-msgstr ""
+msgstr "正規表現"
 
 #: dialog/FieldDialog.cpp:164
 msgid "Enter the RegEx to validate field"
@@ -3051,25 +3056,25 @@ msgstr ""
 
 #: dialog/IconManagerDialog.cpp:304
 msgid "Custom icons"
-msgstr ""
+msgstr "カスタムアイコン"
 
 #: dialog/IconManagerDialog.cpp:335
 msgid "&Rename"
-msgstr ""
+msgstr "名前の変更(&R)"
 
 #: dialog/IconManagerDialog.cpp:336 dialog/NavigatorDialog.cpp:81
 #: dialog/ToolbarDialog.cpp:106 import_export/webappdialog.cpp:409
 #: manager/DateRangeManager.cpp:158 manager/ThemeManager.cpp:196
 msgid "&Delete"
-msgstr ""
+msgstr "削除(&D)"
 
 #: dialog/IconManagerDialog.cpp:341
 msgid "&Add Icon"
-msgstr ""
+msgstr "アイコンを追加(&A)"
 
 #: dialog/IconManagerDialog.cpp:342
 msgid "Add &Favicon"
-msgstr ""
+msgstr "ファビコンを追加(&F)"
 
 #: dialog/IconManagerDialog.cpp:523
 msgid "URL entry"
@@ -3077,28 +3082,28 @@ msgstr ""
 
 #: dialog/IconManagerDialog.cpp:539
 msgid "Please enter URL again"
-msgstr ""
+msgstr "URL をもう一度入力してください"
 
 #: dialog/IconManagerDialog.cpp:558
 msgid "Could not download Favicon!"
-msgstr ""
+msgstr "ファビコンのダウンロードに失敗しました"
 
 #: dialog/IconManagerDialog.cpp:579
 msgid "Icon can not be added!"
-msgstr ""
+msgstr "アイコンを追加できません"
 
 #: dialog/IconManagerDialog.cpp:579
 msgid "Invalid icon file format"
-msgstr ""
+msgstr "無効なアイコンファイル形式"
 
 #: dialog/IconManagerDialog.cpp:647
 msgid "Select icon"
-msgstr ""
+msgstr "アイコンを選択"
 
 #: dialog/MergeCategoryDialog.cpp:91 dialog/MergeCategoryDialog.h:45
 #: manager/CategoryManager.cpp:285
 msgid "Merge Categories"
-msgstr ""
+msgstr "カテゴリを統合"
 
 #: dialog/MergeCategoryDialog.cpp:104
 msgid "&Delete source category after merge (if source category has no subcategories)"
@@ -3107,7 +3112,7 @@ msgstr ""
 #: dialog/MergeCategoryDialog.cpp:121 dialog/MergePayeeDialog.cpp:116
 #: dialog/MergeTagDialog.cpp:133
 msgid "Source:"
-msgstr ""
+msgstr "ソース:"
 
 #: dialog/MergeCategoryDialog.cpp:122 dialog/MergePayeeDialog.cpp:117
 #: dialog/MergeTagDialog.cpp:134
@@ -3175,7 +3180,7 @@ msgstr ""
 
 #: dialog/MergeTagDialog.cpp:91 dialog/MergeTagDialog.h:41
 msgid "Merge Tags"
-msgstr ""
+msgstr "タグを統合"
 
 #: dialog/MergeTagDialog.cpp:119
 msgid "&Delete source tag after merge"
@@ -3196,12 +3201,12 @@ msgstr ""
 #: dialog/NavigatorDialog.cpp:69 dialog/ReconcileDialog.cpp:145
 #: manager/DateRangeManager.cpp:139
 msgid "&Edit"
-msgstr ""
+msgstr "編集(&E)"
 
 #: dialog/NavigatorDialog.cpp:77 dialog/ReconcileDialog.cpp:152
 #: manager/DateRangeManager.cpp:155
 msgid "&New"
-msgstr ""
+msgstr "新規(&N)"
 
 #: dialog/NavigatorDialog.cpp:88
 msgid "Re&store default names"
@@ -3377,19 +3382,19 @@ msgstr ""
 
 #: dialog/SchedDialog.cpp:410 dialog/SchedDialog.h:122 panel/SchedPanel.cpp:165
 msgid "New Scheduled Transaction"
-msgstr ""
+msgstr "新しい予定取引"
 
 #: dialog/SchedDialog.cpp:412 panel/SchedPanel.cpp:174
 msgid "Duplicate Scheduled Transaction"
-msgstr ""
+msgstr "予定取引を複製"
 
 #: dialog/SchedDialog.cpp:414 panel/SchedPanel.cpp:169
 msgid "Edit Scheduled Transaction"
-msgstr ""
+msgstr "予定取引を編集"
 
 #: dialog/SchedDialog.cpp:418
 msgid "Enter Scheduled Transaction"
-msgstr ""
+msgstr "予定取引を入力"
 
 #: dialog/SchedDialog.cpp:507
 msgid "Period: Days"
@@ -3540,11 +3545,11 @@ msgstr "ユーザーマニュアルを読む"
 
 #: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:212
 msgid "&Show this dialog box at startup"
-msgstr ""
+msgstr "起動時にこのダイアログボックスを表示(&S)"
 
 #: dialog/StartupDialog.cpp:173
 msgid "E&xit "
-msgstr ""
+msgstr "終了(&X)"
 
 #: dialog/StartupDialog.cpp:185
 #, c-format
@@ -4088,8 +4093,8 @@ msgstr ""
 
 #: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
-#: util/mmImage.cpp:348 util/mmImage.cpp:443 util/mmImage.cpp:458
-#: util/mmImage.cpp:495 util/mmImage.cpp:557 util/mmImage.cpp:568
+#: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
+#: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "警告"
 
@@ -4159,7 +4164,7 @@ msgstr ""
 
 #: dialog/TrxLinkDialog.cpp:207
 msgid "Specify the category for this transaction"
-msgstr "この取引のカテゴリーを指定します"
+msgstr "この取引の種類を指定します"
 
 #: dialog/TrxLinkDialog.cpp:222
 msgid "Specify a transaction code or associated check details"
@@ -4735,7 +4740,7 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:271
+#: import_export/qif_import_gui.cpp:249 pref/PocketBasePref.cpp:372
 msgid "Skip"
 msgstr ""
 
@@ -7925,129 +7930,254 @@ msgstr ""
 msgid "Store filter values per account or report and not globally"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:46
+#: pref/PocketBasePref.cpp:24
+msgid "Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:25
+msgid "Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:26
+msgid "Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
+msgid "ID:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:55
+msgid "already listed under an earlier step."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:61
+msgid "Local:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:63
+msgid "Remote:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:64
+msgid "Resolution:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:66
+msgid "Reason:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:93
+msgid "Connection"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:50
+#: pref/PocketBasePref.cpp:103
 msgid "Account email"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:54
+#: pref/PocketBasePref.cpp:107
 msgid "Password"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:59
-msgid "Check session"
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
+msgid "Check connection"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:59
+#: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:60
+#: pref/PocketBasePref.cpp:113
 msgid "Sign out"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Not signed in"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:67
+#: pref/PocketBasePref.cpp:120
 msgid "Saved session available"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:71
+#: pref/PocketBasePref.cpp:125
+msgid "Synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:134
+msgid "Sync all"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:72
+#: pref/PocketBasePref.cpp:138
 msgid "Sync accounts"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:73
+#: pref/PocketBasePref.cpp:139
 msgid "Sync categories"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:74
+#: pref/PocketBasePref.cpp:140
 msgid "Sync payees"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:75
+#: pref/PocketBasePref.cpp:141
 msgid "Sync transactions"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:76
+#: pref/PocketBasePref.cpp:142
 msgid "Sync investments"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:86
+#: pref/PocketBasePref.cpp:153
+msgid "Results"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:156
+msgid "No synchronization has been run in this session."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:89
+#: pref/PocketBasePref.cpp:168
 msgid "Use HTTPS for remote instances."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:92
+#: pref/PocketBasePref.cpp:171
 msgid "Missing records are not treated as deletions and may be imported again."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:96
+#: pref/PocketBasePref.cpp:175
 msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "Connecting"
+#: pref/PocketBasePref.cpp:266
+msgid "The saved session has expired. Enter your password and try again."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:232
-msgid "PocketBase synchronization"
+#: pref/PocketBasePref.cpp:267
+msgid "PocketBase rejected the email or password."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:245
+#: pref/PocketBasePref.cpp:287
+msgid "Signed in. Session saved in this MMEX database."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:302
+msgid "Signed out."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:320
+msgid "Last attempt: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:322
+msgid "Last successful Sync All: Never"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:249
+#: pref/PocketBasePref.cpp:350
 #, c-format
 msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:253
+#: pref/PocketBasePref.cpp:354
 msgid "The chosen version also determines whether this transaction is deleted or restored."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:255
+#: pref/PocketBasePref.cpp:356
 msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:260
+#: pref/PocketBasePref.cpp:361
 msgid "Remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:269
+#: pref/PocketBasePref.cpp:370
 msgid "Use local"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:270
+#: pref/PocketBasePref.cpp:371
 msgid "Use remote"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:284
+#: pref/PocketBasePref.cpp:400
+msgid "Overall result: Success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:401
+msgid "Overall result: Partial success"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:402
+msgid "Overall result: Failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "completed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:412
+msgid "failed"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
+#: pref/PocketBasePref.cpp:466
+msgid "Conflicting records:"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "Connecting"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
+msgid "PocketBase synchronization"
+msgstr ""
+
+#: pref/PocketBasePref.cpp:447
+msgid "Overall result: "
+msgstr ""
+
+#: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
+msgid "Session expired. Sign in again before synchronizing."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:285
+#: pref/PocketBasePref.cpp:462 pref/PocketBasePref.cpp:510
 msgid "PocketBase synchronization failed"
 msgstr ""
 
-#: pref/PocketBasePref.cpp:288
+#: pref/PocketBasePref.cpp:470 pref/PocketBasePref.cpp:513
 msgid "Some changes may already have been applied. Check both sides before retrying."
+msgstr ""
+
+#: pref/PocketBasePref.cpp:481
+msgid "Sign in before synchronizing."
 msgstr ""
 
 #: pref/TrxPref.cpp:69
@@ -9982,41 +10112,41 @@ msgstr ""
 msgid "Add one year"
 msgstr ""
 
-#: util/mmImage.cpp:347
+#: util/mmImage.cpp:348
 #, c-format
 msgid "Metadata JSON in Theme “%s” is unable to be parsed and looks badly constructed, please correct."
 msgstr ""
 
-#: util/mmImage.cpp:439
+#: util/mmImage.cpp:440
 #, c-format
 msgid "File '%1$s' missing or invalid in chosen theme '%2$s'"
 msgstr ""
 
-#: util/mmImage.cpp:454
+#: util/mmImage.cpp:455
 #, c-format
 msgid "Metadata '%1$s' missing in chosen theme '%2$s'"
 msgstr ""
 
-#: util/mmImage.cpp:487
+#: util/mmImage.cpp:488
 msgid "and more…"
 msgstr ""
 
-#: util/mmImage.cpp:490
+#: util/mmImage.cpp:491
 #, c-format
 msgid "There are %1$d missing or invalid icons in chosen theme '%2$s': %3$s"
 msgstr ""
 
-#: util/mmImage.cpp:554
+#: util/mmImage.cpp:555
 #, c-format
 msgid "Theme %s not found; it may no longer be supported. Reverting to the default theme."
 msgstr ""
 
-#: util/mmImage.cpp:565
+#: util/mmImage.cpp:566
 #, c-format
 msgid "Theme %s has missing items and is incompatible. Reverting to default theme"
 msgstr ""
 
-#: util/mmImage.cpp:575
+#: util/mmImage.cpp:576
 msgid "No workable theme found, the installation may be corrupt"
 msgstr ""
 
