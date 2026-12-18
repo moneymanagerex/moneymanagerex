@@ -72,6 +72,7 @@ private:
     wxCheckBox* m_ignore_future_transactions = nullptr;
     wxCheckBox* m_use_trans_date_time = nullptr;
     wxCheckBox* m_treat_date_as_SN = nullptr;
+    wxCheckBox* m_category_search_contains = nullptr;
     wxSpinCtrl* m_budget_days_offset = nullptr;
     wxSpinCtrl* m_reporting_firstday = nullptr;
     wxChoice* m_reporting_first_weekday = nullptr;
