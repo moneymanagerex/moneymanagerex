@@ -877,14 +877,10 @@ void JournalPanel::filterList()
         if (isGroup()) {
             if (accountInGroup) {
                 journal_dx.PAYEENAME = journal_dx.real_payee_name(m_account_id);
-                if (!toAccountInGroup) {
-                    journal_dx.m_account_d_id_n = -1; journal_dx.m_amount_d = 0.0;
-                }
             }
             else if (toAccountInGroup) {
                 journal_dx.PAYEENAME = "< " + journal_dx.ACCOUNTNAME;
                 journal_dx.ACCOUNTNAME = journal_dx.TOACCOUNTNAME;
-                journal_dx.m_account_w_id_n = -1; journal_dx.m_amount_w = 0.0;
             }
         }
         else {
@@ -892,12 +888,6 @@ void JournalPanel::filterList()
         }
 
         if (isAccount()) {
-            if (journal_dx.m_account_w_id_n != m_account_id) {
-                journal_dx.m_account_w_id_n = -1; journal_dx.m_amount_w = 0.0;
-            }
-            if (journal_dx.m_account_d_id_n != m_account_id) {
-                journal_dx.m_account_d_id_n = -1; journal_dx.m_amount_d = 0.0;
-            }
             journal_dx.m_account_flow = account_flow;
             journal_dx.m_account_balance = m_balance;
         }
