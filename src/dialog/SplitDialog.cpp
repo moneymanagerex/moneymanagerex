@@ -141,6 +141,8 @@ void mmEditSplitOther::OnCancel(wxCommandEvent& /*event*/)
 wxBEGIN_EVENT_TABLE(SplitDialog, wxDialog)
 EVT_CHILD_FOCUS(SplitDialog::OnFocusChange)
 EVT_BUTTON(wxID_OK, SplitDialog::OnOk)
+EVT_BUTTON(wxID_CANCEL, SplitDialog::OnCancel)
+EVT_CLOSE(SplitDialog::OnClose)
 EVT_BUTTON(mmID_SPLIT, SplitDialog::OnAddRow)
 EVT_BUTTON(mmID_REMOVE, SplitDialog::OnRemoveRow)
 EVT_LIST_INSERT_ITEM(wxID_ANY, SplitDialog::OnNewTagCreated)
@@ -192,6 +194,7 @@ bool SplitDialog::Create(wxWindow* parent
     CreateControls();
     mmThemeAutoColour(this);
     FillControls();
+    m_snapshot = getDataSnapshot();
     mmSetSize(this);
     Centre();
     SetIcon(mmPath::getProgramIcon());
@@ -421,6 +424,49 @@ void SplitDialog::OnOk( wxCommandEvent& /*event*/ )
 
     m_orig_splits = m_splits;
     EndModal(wxID_OK);
+}
+
+// Text representation of the data currently in the dialog, used to detect changes
+wxString SplitDialog::getDataSnapshot() const
+{
+    wxString s;
+    for (int row = 0; row < static_cast<int>(m_splits.size()) && row < static_cast<int>(m_splits_widgets.size()); row++) {
+        const auto& w = m_splits_widgets.at(row);
+        s << w.category->GetValue() << "\t" << w.amount->GetValue() << "\t";
+        for (const auto& tag_id : w.tags->GetTagIDs())
+            s << tag_id << ",";
+        s << "\t" << m_splits.at(row).m_notes << "\n";
+    }
+    return s;
+}
+
+// Ask before throwing away changes; returns true if the dialog may be closed
+bool SplitDialog::confirmDiscard()
+{
+    if (m_is_view_only || getDataSnapshot() == m_snapshot)
+        return true;
+
+    return wxMessageBox(
+        _t("Are you sure you want to close the window? All data will not be saved."),
+        _t("Split Transaction"),
+        wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION,
+        this
+    ) == wxYES;
+}
+
+void SplitDialog::OnCancel(wxCommandEvent& /*event*/)
+{
+    if (confirmDiscard())
+        EndModal(wxID_CANCEL);
+}
+
+void SplitDialog::OnClose(wxCloseEvent& event)
+{
+    if (event.CanVeto() && !confirmDiscard()) {
+        event.Veto();
+        return;
+    }
+    EndModal(wxID_CANCEL);
 }
 
 void SplitDialog::OnAddRow(wxCommandEvent& event)
