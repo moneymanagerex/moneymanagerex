@@ -124,6 +124,16 @@ void TrxPref::Create()
     newTransflexGridSizer->Add(new wxStaticText(transSettingsStaticBox, wxID_STATIC, _t("Default Status")), g_flagsH);
     newTransflexGridSizer->Add(default_status, g_flagsExpand);
 
+    m_category_search_contains = new wxCheckBox(transSettingsStaticBox, wxID_ANY,
+        _t("Category search: match text anywhere in the name"),
+        wxDefaultPosition, wxDefaultSize, wxCHK_2STATE
+    );
+    m_category_search_contains->SetValue(PrefModel::instance().getCategorySearchContains());
+    mmToolTip(m_category_search_contains,
+        _t("When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it")
+    );
+    transSettingsStaticBoxSizer->Add(m_category_search_contains, g_flagsV);
+
     // transaction
     wxStaticBox* transactionCopyStaticBox = new wxStaticBox(home_panel, wxID_STATIC, _t("Transaction"));
     wxStaticBoxSizer* transactionCopyStaticBoxSizer = new wxStaticBoxSizer(transactionCopyStaticBox, wxVERTICAL);
@@ -333,6 +343,7 @@ bool TrxPref::SaveSettings()
     PrefModel::instance().saveIgnoreFutureTransactions(m_ignore_future_transactions->GetValue());
     PrefModel::instance().saveUseTransDateTime(m_use_trans_date_time->GetValue());
     PrefModel::instance().saveTreatDateAsSN(m_treat_date_as_SN->GetValue());
+    PrefModel::instance().saveCategorySearchContains(m_category_search_contains->GetValue());
 
     mmUserColor::s_color1 = m_UDFCB1->GetBackgroundColour();
     mmUserColor::s_color2 = m_UDFCB2->GetBackgroundColour();

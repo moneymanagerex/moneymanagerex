@@ -27,6 +27,7 @@
 #include "model/AccountModel.h"
 #include "model/CategoryModel.h"
 #include "model/PayeeModel.h"
+#include "model/PrefModel.h"
 
 #include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
@@ -128,7 +129,12 @@ void mmComboBox::initAutocomplete()
         }
         auto_complete.Sort(CaseInsensitiveLocaleCmp);
 
-       this->AutoComplete(auto_complete);
+       // In "contains" mode the list is filtered while typing (see filterContains),
+       // so the native "starts with" autocomplete must be disabled.
+       if (m_search_contains)
+           this->AutoComplete(wxArrayString());
+       else
+           this->AutoComplete(auto_complete);
        if (!auto_complete.empty()) {
            wxString selection = GetValue();
            Set(auto_complete);
@@ -165,6 +171,12 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
         else
             this->Dismiss();
     }
+#else
+    if (m_search_contains) {
+        if (!m_is_initialized)
+            initAutocomplete();
+        filterContains(typedText);
+    }
 #endif
     for (const auto& item : m_name_id_m) {
         if ((item.first.CmpNoCase(typedText) == 0) && (item.first.Cmp(typedText) != 0)) {
@@ -179,19 +191,74 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
     event.Skip();
 }
 
+// Filter the drop down list: show only the entries containing typedText (case insensitive)
+void mmComboBox::filterContains(const wxString& typedText)
+{
+    // Entry selected from the list (mouse or arrow keys): keep list as it is
+    if (m_name_id_m.count(typedText) == 1) {
+        return;
+    }
+
+    const wxString needle = typedText.Lower();
+    wxArrayString filtered;
+    for (const auto& item : m_name_id_m) {
+        if (needle.IsEmpty() || item.first.Lower().Contains(needle))
+            filtered.Add(item.first);
+    }
+    filtered.Sort(CaseInsensitiveLocaleCmp);
+
+    Dismiss();                  // close the list so it can be reopened with the right height
+    Set(filtered);              // Set() also clears the text: restore it below
+    ChangeValue(typedText);
+    SetInsertionPointEnd();
+
+    if (!typedText.IsEmpty() && !filtered.IsEmpty()) {
+        Popup();
+        // opening the list may replace the text with a "starts with" match: restore it
+        ChangeValue(typedText);
+        SetInsertionPointEnd();
+    }
+}
+
+// "contains" mode: on Enter take the first entry of the filtered list
+bool mmComboBox::selectFirstFiltered()
+{
+    const wxString text = GetValue();
+    if (text.IsEmpty() || GetCount() == 0)
+        return false;
+    int sel = GetSelection();
+    if (sel == wxNOT_FOUND || sel >= static_cast<int>(GetCount()))
+        sel = 0;
+    const wxString name = GetString(sel);
+    if (m_name_id_m.count(name) != 1)
+        return false;
+    Dismiss();
+    ChangeValue(name);
+    SetInsertionPointEnd();
+    wxCommandEvent evt(wxEVT_COMBOBOX, this->GetId());
+    AddPendingEvent(evt);
+    return true;
+}
+
 void mmComboBox::onCharHook(wxKeyEvent& event)
 {
-    switch (event.GetKeyCode()) {
-        case WXK_RETURN:
-            auto text = GetValue();
-            for (const auto& [name, id] : m_name_id_m) {
-                if (name.CmpNoCase(text) == 0) {
-                    ChangeValue(name);
-                    Dismiss();
-                    break;
-                }
+    const int key = event.GetKeyCode();
+    if (key == WXK_RETURN || key == WXK_NUMPAD_ENTER) {
+        auto text = GetValue();
+        bool found = false;
+        for (const auto& [name, id] : m_name_id_m) {
+            if (name.CmpNoCase(text) == 0) {
+                ChangeValue(name);
+                Dismiss();
+                found = true;
+                break;
             }
-            break;
+        }
+
+        if (!found && m_search_contains && !event.ShiftDown() && !event.AltDown()) {
+            if (selectFirstFiltered())
+                return;  // consumed
+        }
     }
     event.Skip();
 }
@@ -291,6 +358,7 @@ mmComboBoxCategory::mmComboBoxCategory(
     m_cat_id(cat_id),
     m_only_active(only_active)
 {
+    m_search_contains = PrefModel::instance().getCategorySearchContains();
     Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onCatKeyDown, this);
 
     if (!fillComboBox)
