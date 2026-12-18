@@ -408,6 +408,7 @@ void mmTrxDialogBase::DataToControls(MODE mode, wxDateTime sdate)
 
 void mmTrxDialogBase::ReInitNew()
 {
+    m_split_a.clear();  // reset splits of the previously saved transaction
     w_amount_text->ChangeValue("");
     w_payee_text->ChangeValue("");
 }
