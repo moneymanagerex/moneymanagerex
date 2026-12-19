@@ -602,6 +602,19 @@ void mmUnivCSVDialog::CreateControls()
             , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
         payeeMatchSizer->Add(payeeMatchAddNotes_, g_flagsV);
         payeeMatchAddNotes_->Disable();
+
+        payeeMatchUseUnknown_ = new wxCheckBox(scrolledWindow, wxID_ANY, _t("Use Unknown for unmatched Payees")
+            , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
+        payeeMatchUseUnknown_->SetToolTip(_t("Use Unknown instead of creating a new Payee if neither a pattern nor an existing name matches."));
+        payeeMatchSizer->Add(payeeMatchUseUnknown_, g_flagsV);
+        payeeMatchUseUnknown_->Disable();
+
+        payeeCopyToNotes_ = new wxCheckBox(scrolledWindow, wxID_ANY, _t("Copy original Payee text to Notes")
+            , wxDefaultPosition, wxDefaultSize, wxCHK_2STATE);
+        payeeCopyToNotes_->SetToolTip(_t("Preserve the original text from the imported Payee field in the transaction Notes, even when a Payee is matched."));
+        payeeMatchSizer->Add(payeeCopyToNotes_, g_flagsV);
+        payeeCopyToNotes_->Disable();
+
         itemBoxSizer111->Add(payeeMatchSizer, wxSizerFlags(g_flagsH).Border(wxLEFT, 10));
 
         // "Ignore last" title, spin and event handler.
@@ -818,6 +831,11 @@ void mmUnivCSVDialog::SetSettings(const wxString &json_data)
             if (account)
                 m_choice_account_->SetStringSelection(account->m_name);
         }
+        if (IsImporter()) {
+            payeeMatchUseUnknown_->SetValue(false);
+            payeeCopyToNotes_->SetValue(false);
+            updatePayeeOptions();
+        }
         if (m_file_path != wxEmptyString)
             update_preview();
         return;
@@ -999,6 +1017,18 @@ void mmUnivCSVDialog::SetSettings(const wxString &json_data)
         else
             payeeMatchAddNotes_->SetValue(false);
 
+        payeeMatchUseUnknown_->SetValue(
+            json_doc.HasMember("PAYEE_PATTERN_MATCH_USE_UNKNOWN") &&
+            json_doc["PAYEE_PATTERN_MATCH_USE_UNKNOWN"].IsBool() &&
+            json_doc["PAYEE_PATTERN_MATCH_USE_UNKNOWN"].GetBool()
+        );
+
+        payeeCopyToNotes_->SetValue(
+            json_doc.HasMember("PAYEE_COPY_TO_NOTES") &&
+            json_doc["PAYEE_COPY_TO_NOTES"].IsBool() &&
+            json_doc["PAYEE_COPY_TO_NOTES"].GetBool()
+        );
+
         if (json_doc.HasMember("APPLY_COLOR")) {
             colorCheckBox_->SetValue(json_doc["APPLY_COLOR"].GetBool());
             colorButton_->Enable(colorCheckBox_->IsChecked());
@@ -1066,12 +1096,7 @@ void mmUnivCSVDialog::OnAdd(wxCommandEvent& WXUNUSED(event))
                 evt.SetId(wxID_REPLACE);
                 GetEventHandler()->AddPendingEvent(evt);
             }
-            else if (i->getIndex() == UNIV_CSV_PAYEE)
-            {
-                payeeMatchCheckBox_->Enable();
-                payeeMatchAddNotes_->Enable();
-            }
-
+            updatePayeeOptions();
         }
 
         this->update_preview();
@@ -1105,16 +1130,12 @@ void mmUnivCSVDialog::OnRemove(wxCommandEvent& WXUNUSED(event))
                 m_choiceAmountFieldSign->Delete(DefindByType);
                 m_choiceAmountFieldSign->SetSelection(PositiveIsDeposit);
             }
-            else if (item_index == UNIV_CSV_PAYEE) {
-                payeeMatchCheckBox_->SetValue(false);
-                payeeMatchCheckBox_->Disable();
-                payeeMatchAddNotes_->SetValue(false);
-                payeeMatchAddNotes_->Disable();
-            }
         }
 
         csvListBox_->Delete(index);
         csvFieldOrder_.erase(csvFieldOrder_.begin() + index);
+        if (IsImporter())
+            updatePayeeOptions();
 
         if (static_cast<size_t>(index) < csvListBox_->GetCount()) {
             csvListBox_->SetSelection(index, true);
@@ -1160,12 +1181,10 @@ void mmUnivCSVDialog::OnLoad()
                 }
                 m_choiceAmountFieldSign->SetSelection(DefindByType);
             }
-            if (entry.first == UNIV_CSV_PAYEE) {
-                payeeMatchCheckBox_->Enable();
-                payeeMatchAddNotes_->Enable();
-            }
         }
     }
+    if (IsImporter())
+        updatePayeeOptions();
     // update csvFieldCandicate_
     csvFieldCandicate_->Clear();
     for (const auto& entry : CSVFieldName_) {
@@ -1290,6 +1309,12 @@ void mmUnivCSVDialog::OnSettingsSave(wxCommandEvent& WXUNUSED(event))
 
         json_writer.Key("PAYEE_PATTERN_MATCH_ADD_NOTES");
         json_writer.Bool(payeeMatchAddNotes_->IsChecked());
+
+        json_writer.Key("PAYEE_PATTERN_MATCH_USE_UNKNOWN");
+        json_writer.Bool(payeeMatchUseUnknown_->IsChecked());
+
+        json_writer.Key("PAYEE_COPY_TO_NOTES");
+        json_writer.Bool(payeeCopyToNotes_->IsChecked());
 
         json_writer.Key("APPLY_COLOR");
         json_writer.Bool(colorCheckBox_->IsChecked());
@@ -1557,6 +1582,16 @@ void mmUnivCSVDialog::OnImport(wxCommandEvent& WXUNUSED(event))
         new_trx_d.m_to_amount       = holder.ToAmount;
         new_trx_d.m_number          = holder.Number;
         new_trx_d.m_notes           = holder.Notes;
+
+        // Append only after all mapped Notes fields have been processed.
+        if (!holder.OriginalPayeeText.IsEmpty()) {
+            const wxString notes = wxString("\n") + new_trx_d.m_notes + "\n";
+            const wxString original = wxString("\n") + holder.OriginalPayeeText + "\n";
+            if (notes.find(original) == wxString::npos)
+                new_trx_d.m_notes.Append(
+                    (new_trx_d.m_notes.IsEmpty() ? "" : "\n") + holder.OriginalPayeeText
+                );
+        }
 
         if (payeeMatchAddNotes_->IsChecked() && !holder.PayeeMatchNotes.IsEmpty())
             new_trx_d.m_notes.Append(
@@ -2449,6 +2484,8 @@ void mmUnivCSVDialog::refreshTabs(int tabs) {
                         std::get<2>(m_CSVpayeeNames[payee])
                     )));
             }
+            else if (useUnknownForUnmatchedPayees())
+                data.push_back(wxVariant(wxString::Format(_t("Assigned to %s"), _t("Unknown"))));
             else
                 data.push_back(wxVariant(_t("Missing")));
             payeeListBox_->AppendItem(data, static_cast<wxUIntPtr>(num++));
@@ -2543,6 +2580,8 @@ void mmUnivCSVDialog::OnStandard(wxCommandEvent& WXUNUSED(event))
         );
     }
 
+    if (IsImporter())
+        updatePayeeOptions();
     update_preview();
 }
 
@@ -2717,6 +2756,28 @@ void mmUnivCSVDialog::OnDecimalChange(wxCommandEvent& event)
     event.Skip();
 }
 
+void mmUnivCSVDialog::updatePayeeOptions()
+{
+    const bool hasPayee = isIndexPresent(UNIV_CSV_PAYEE);
+    if (!hasPayee) {
+        payeeMatchCheckBox_->SetValue(false);
+        payeeMatchAddNotes_->SetValue(false);
+        payeeMatchUseUnknown_->SetValue(false);
+        payeeCopyToNotes_->SetValue(false);
+    }
+
+    payeeMatchCheckBox_->Enable(hasPayee);
+    const bool patternMatch = hasPayee && payeeMatchCheckBox_->IsChecked();
+    payeeMatchAddNotes_->Enable(patternMatch);
+    payeeMatchUseUnknown_->Enable(patternMatch);
+    payeeCopyToNotes_->Enable(hasPayee);
+}
+
+bool mmUnivCSVDialog::useUnknownForUnmatchedPayees() const
+{
+    return payeeMatchCheckBox_->IsChecked() && payeeMatchUseUnknown_->IsChecked();
+}
+
 void mmUnivCSVDialog::compilePayeeRegEx() {
     // pre-compile all payee match strings if not already done
     if (!payeeMatchCheckBox_->IsChecked() || payeeRegExInitialized_)
@@ -2751,46 +2812,36 @@ void mmUnivCSVDialog::compilePayeeRegEx() {
     payeeRegExInitialized_ = true;
 }
 
-void mmUnivCSVDialog::validatePayees() {
-    if (!payeeRegExInitialized_)
+std::tuple<int64, wxString, wxString> mmUnivCSVDialog::resolvePayee(const wxString& payee_name)
+{
+    // Preserve the existing priority: pattern first, then an existing name.
+    if (payeeMatchCheckBox_->IsChecked()) {
         compilePayeeRegEx();
+        for (const auto& payeeId : payeeMatchPatterns_) {
+            for (const auto& pattern : payeeId.second) {
+                bool match = false;
+                if (pattern.second.first.StartsWith("regex:"))
+                    match = pattern.second.second.Matches(payee_name);
+                else
+                    match = payee_name.Lower().Matches(pattern.second.first.Lower());
 
-    for (const auto& payee_name : m_payee_names) {
-        bool payee_found = false;
-        // initialize
-        m_CSVpayeeNames[payee_name] = std::make_tuple(-1, "", "");
-        // perform pattern match
-        if (payeeMatchCheckBox_->IsChecked()) {
-            // loop over all the precompiled patterns
-            for (const auto& payeeId : payeeMatchPatterns_) {
-                for (const auto& pattern : payeeId.second) {
-                    bool match = false;
-                    // match against regex if the pattern begins with "regex:"
-                    if (pattern.second.first.StartsWith("regex:"))
-                        match = pattern.second.second.Matches(payee_name);
-                    else // use the normal wxString match for non-regex patterns
-                        match = payee_name.Lower().Matches(pattern.second.first.Lower());
-                    if (match) {
-                        payee_found = true;
-                        // save the target payee ID, name, and match details
-                        m_CSVpayeeNames[payee_name] = std::make_tuple(
-                            payeeId.first.first, payeeId.first.second, pattern.second.first
-                        );
-                        break;
-                    }
-                }
-                if (payee_found) break;
-            }
-        }
-        if (!payee_found) {
-            const PayeeData* payee_n = PayeeModel::instance().get_name_data_n(payee_name);
-            if (payee_n) {
-                m_CSVpayeeNames[payee_name] = std::make_tuple(
-                    payee_n->m_id, payee_n->m_name, ""
-                );
+                if (match)
+                    return std::make_tuple(payeeId.first.first, payeeId.first.second, pattern.second.first);
             }
         }
     }
+
+    const PayeeData* payee_n = PayeeModel::instance().get_name_data_n(payee_name);
+    if (payee_n)
+        return std::make_tuple(payee_n->m_id, payee_n->m_name, wxEmptyString);
+
+    return std::make_tuple(int64(-1), wxEmptyString, wxEmptyString);
+}
+
+void mmUnivCSVDialog::validatePayees()
+{
+    for (const auto& payee_name : m_payee_names)
+        m_CSVpayeeNames[payee_name] = resolvePayee(payee_name);
 }
 
 void mmUnivCSVDialog::validateCategories()
@@ -2832,27 +2883,43 @@ void mmUnivCSVDialog::parseToken(int index, const wxString& orig_token, tran_hol
             holder.valid = false;
         break;
     }
-    case UNIV_CSV_PAYEE:
-        if (m_CSVpayeeNames.find(token) != m_CSVpayeeNames.end() &&
-            std::get<0>(m_CSVpayeeNames[token]) != -1
-        ) {
-            holder.PayeeID = std::get<0>(m_CSVpayeeNames[token]);
-            if (payeeMatchAddNotes_->IsChecked() &&
-                !std::get<2>(m_CSVpayeeNames[token]).IsEmpty()
-            ) {
-                holder.PayeeMatchNotes = wxString::Format(_t("%1$s matched by %2$s"),
-                    token, std::get<2>(m_CSVpayeeNames[token])
-                );
+    case UNIV_CSV_PAYEE: {
+        if (token.IsEmpty())
+            break;
+
+        if (payeeCopyToNotes_->IsChecked()) {
+            holder.OriginalPayeeText = token;
+            holder.OriginalPayeeText.Replace("\\n", "\n");
+        }
+
+        // Resolve values not present in the preview using the same matching rules.
+        auto payee = m_CSVpayeeNames.find(token);
+        if (payee == m_CSVpayeeNames.end())
+            payee = m_CSVpayeeNames.emplace(token, resolvePayee(token)).first;
+
+        if (std::get<0>(payee->second) != -1) {
+            holder.PayeeID = std::get<0>(payee->second);
+            const wxString& pattern = std::get<2>(payee->second);
+            if (payeeMatchAddNotes_->IsChecked() && !pattern.IsEmpty()) {
+                // Avoid repeating the original text when it is already copied to Notes.
+                holder.PayeeMatchNotes = payeeCopyToNotes_->IsChecked()
+                    ? wxString::Format(_t("Matched by pattern %s"), pattern)
+                    : wxString::Format(_t("%1$s matched by %2$s"), token, pattern);
             }
+        }
+        else if (useUnknownForUnmatchedPayees()) {
+            // validateData() finds or creates the existing localized Unknown Payee.
+            holder.PayeeID = -1;
         }
         else {
             PayeeData new_payee_d = PayeeData();
             new_payee_d.m_name = token;
             PayeeModel::instance().add_data_n(new_payee_d);
             holder.PayeeID = new_payee_d.m_id;
-            m_CSVpayeeNames[token] = std::make_tuple(holder.PayeeID, token, wxEmptyString);
+            payee->second = std::make_tuple(holder.PayeeID, token, wxEmptyString);
         }
         break;
+    }
 
     case UNIV_CSV_AMOUNT:
         mmTrimAmount(token, decimal_, ".").ToCDouble(&amount);
@@ -3179,8 +3246,11 @@ void mmUnivCSVDialog::OnCheckboxClick(wxCommandEvent& event)
         if (id == mmID_COLOR && colorButton_)
             colorButton_->Enable(colorCheckBox_->IsChecked());
         else if (id == mmID_PAYEE) {
-            payeeMatchAddNotes_->Enable(payeeMatchCheckBox_->IsChecked());
             payeeMatchAddNotes_->SetValue(false);
+            updatePayeeOptions();
+            refreshTabs(PAYEE_TAB);
+        }
+        else if (event.GetEventObject() == payeeMatchUseUnknown_) {
             refreshTabs(PAYEE_TAB);
         }
     }
