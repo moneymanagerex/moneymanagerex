@@ -401,8 +401,7 @@ mmTagTextCtrl::mmTagTextCtrl(
     createDropButton(btnSize);
 
     btn_dropdown_->Bind(wxEVT_BUTTON, &mmTagTextCtrl::OnDropDown, this);
-    btn_dropdown_->Bind(wxEVT_NAVIGATION_KEY, [this](wxNavigationKeyEvent& event) {
-        wxLogDebug("btn_dropdown:wxEVT_NAVIGATION_KEY direction %b, tab %b", event.GetDirection(), event.IsFromTab());
+    btn_dropdown_->Bind(wxEVT_NAVIGATION_KEY, [this](wxNavigationKeyEvent& WXUNUSED(event)) {
         textCtrl_->SetFocus();
     });
 
@@ -416,7 +415,6 @@ mmTagTextCtrl::mmTagTextCtrl(
     btn_dropdown_->Bind(wxEVT_LEAVE_WINDOW, &mmTagTextCtrl::OnMouseCaptureChange, this);
     btn_dropdown_->Bind(wxEVT_SET_FOCUS, &mmTagTextCtrl::OnFocusChange, this);
     btn_dropdown_->Bind(wxEVT_ENTER_WINDOW, &mmTagTextCtrl::OnMouseCaptureChange, this);
-    btn_dropdown_->Bind(wxEVT_KILL_FOCUS, &mmTagTextCtrl::OnFocusKill, this);
 #endif
 
     v_sizer->Add(h_sizer, 1, wxEXPAND, 0);
@@ -603,28 +601,8 @@ void mmTagTextCtrl::OnMouseCaptureChange(wxMouseEvent& event)
 
 void mmTagTextCtrl::OnFocusChange(wxFocusEvent& event)
 {
-    int winID = event.GetWindow() != nullptr ? event.GetWindow()->GetId() : -1;
-    wxLogDebug("mmTagTextCtrl::OnFocusChange: Txt %b, Btn %b, Win %d", textCtrl_->HasFocus(), btn_dropdown_->HasFocus(), winID);
-    if (btn_dropdown_->HasFocus()){
-        textCtrl_->SetFocus();
-    }
-    else {
-        textCtrl_->Refresh(false);
-        event.Skip();
-    }
-}
-
-void mmTagTextCtrl::OnFocusKill(wxFocusEvent& event)
-{
-    int winID = event.GetWindow() != nullptr ? event.GetWindow()->GetId() : -1;
-    wxLogDebug("mmTagTextCtrl::OnFocusChange: Txt %b, Btn %b, Win %d", textCtrl_->HasFocus(), btn_dropdown_->HasFocus(), winID);
-    if (btn_dropdown_->HasFocus()){
-        textCtrl_->SetFocus();
-    }
-    else {
-        textCtrl_->Refresh(false);
-        event.Skip();
-    }
+    textCtrl_->Refresh(false);
+    event.Skip();
 }
 
 
@@ -668,7 +646,6 @@ void mmTagTextCtrl::OnKeyPressed(wxKeyEvent& event)
 {
     int keyCode = event.GetKeyCode();
     bool handled = true;
-    //wxLogDebug("mmTagTextCtrl::OnKeyPressed: Key %d", keyCode);
     if (keyCode == WXK_RETURN || keyCode == WXK_NUMPAD_ENTER) {
         int ip = textCtrl_->GetInsertionPoint();
         if (textCtrl_->GetText().IsEmpty() ||
@@ -705,7 +682,6 @@ void mmTagTextCtrl::OnKeyPressed(wxKeyEvent& event)
                     ? next_control->GetPrevSibling()
                     : next_control->GetNextSibling();
             if (next_control) {
-                //wxLogDebug("mmTagTextCtrl::OnKeyPressed: NextCtrl Key %d, WIn %d", keyCode, next_control->GetId());
                 next_control->SetFocus();
             }
             else
@@ -720,10 +696,8 @@ void mmTagTextCtrl::OnKeyPressed(wxKeyEvent& event)
     else {
         handled = false;
     }
-    if (!handled) {
-        //wxLogDebug("mmTagTextCtrl::OnKeyPressed: Key %d not handled", keyCode);
+    if (!handled)
         event.Skip();
-    }
 }
 
 void mmTagTextCtrl::init()
