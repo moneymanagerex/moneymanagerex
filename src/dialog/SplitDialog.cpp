@@ -312,8 +312,7 @@ void SplitDialog::FillRow(int row)
     m_splits_widgets.at(row).category->ChangeValue(
         CategoryModel::instance().get_id_fullname(m_splits.at(row).m_category_id)
     );
-    // leave the amount empty when there is no category or the amount is zero
-    if (m_splits.at(row).m_category_id == -1 || m_splits.at(row).m_amount == 0.0)
+    if (m_splits.at(row).m_category_id == -1)
         m_splits_widgets.at(row).amount->SetValue("");
     else
         m_splits_widgets.at(row).amount->SetValue(m_splits.at(row).m_amount);
@@ -509,6 +508,10 @@ void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
         wxWindow* nextCtrl = event.ShiftDown() ? w->GetPrevSibling() : w->GetNextSibling();
         if (nextCtrl) {
             nextCtrl->SetFocus();
+            // SetFocus() does not select the text like the native Tab navigation:
+            // select it so that the value (e.g. 0.00) can be overwritten directly
+            if (wxTextCtrl* text = dynamic_cast<wxTextCtrl*>(nextCtrl))
+                text->SelectAll();
             return;
         }
     }
