@@ -189,6 +189,7 @@ void PrefModel::load(bool include_infotable)
     loadTransCategoryTransferNone();
     loadTrxStatus();
     loadTransDateDefault();
+    loadTransInitialFocus();
     loadSendUsageStats();
     loadCheckNews();
 
@@ -639,6 +640,19 @@ void PrefModel::saveTransDateDefault(const int value)
 {
     SettingModel::instance().saveInt("TRANSACTION_DATE_DEFAULT", value);
     m_trans_date_default = value;
+}
+
+void PrefModel::loadTransInitialFocus()
+{
+    m_trans_initial_focus = SettingModel::instance().getInt(
+        "TRANSACTION_INITIAL_FOCUS",
+        PrefModel::FOCUS_FIRST
+    );
+}
+void PrefModel::saveTransInitialFocus(const int value)
+{
+    SettingModel::instance().saveInt("TRANSACTION_INITIAL_FOCUS", value);
+    m_trans_initial_focus = value;
 }
 
 void PrefModel::loadSendUsageStats()

@@ -97,7 +97,7 @@ public:
     inline wxDateTime GetDate() { return w_date_picker->GetValue(); }
     inline void SetDate(wxDateTime date) { w_date_picker->setValue(date); }
     inline void SetFocusOnStatusChoice() { w_status_choice->SetFocus(); }
-    void SetFocusOnPayee();
+    void SetInitialFocus();
     inline std::vector<Split>* GetSplitArray() { return &m_split_a; }
     inline wxChar GetHotKeyToday() { return m_hotkeyToday; }
 

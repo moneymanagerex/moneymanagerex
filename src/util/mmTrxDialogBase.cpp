@@ -406,11 +406,29 @@ void mmTrxDialogBase::DataToControls(MODE mode, wxDateTime sdate)
     setCategoryLabel();
 }
 
-void mmTrxDialogBase::SetFocusOnPayee()
+// Deterministic initial focus for a new transaction (see Options > Transactions)
+void mmTrxDialogBase::SetInitialFocus()
 {
-    // only for deposit/withdrawal: a transfer has no payee field
-    if (w_payee_text && w_payee_text->IsShown() && w_payee_text->IsEnabled())
-        w_payee_text->SetFocus();
+    auto usable = [](wxWindow* w) { return w && w->IsShown() && w->IsEnabled(); };
+
+    wxWindow* target = nullptr;
+    switch (PrefModel::instance().getTransInitialFocus()) {
+        case PrefModel::FOCUS_AMOUNT:
+            target = w_amount_text;
+            break;
+        case PrefModel::FOCUS_PAYEE:
+            // a transfer has no payee field: fall back to the first field
+            if (!m_baseData_p->is_transfer())
+                target = w_payee_text;
+            break;
+        default:
+            break;
+    }
+
+    if (!usable(target))
+        target = m_focus_seq_a.empty() ? nullptr : m_focus_seq_a.front().window;
+    if (usable(target))
+        target->SetFocus();
 }
 
 void mmTrxDialogBase::ReInitNew()
