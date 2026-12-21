@@ -158,6 +158,7 @@ private:
         wxString Notes;
         bool valid = true;
         wxString PayeeMatchNotes;
+        wxString OriginalPayeeText;
         std::map<int64, wxString> customFieldData;
     };
 private:
@@ -214,6 +215,8 @@ private:
     bool payeeRegExInitialized_ = false;
     wxCheckBox* payeeMatchCheckBox_ = nullptr;
     wxCheckBox* payeeMatchAddNotes_ = nullptr;
+    wxCheckBox* payeeMatchUseUnknown_ = nullptr;
+    wxCheckBox* payeeCopyToNotes_ = nullptr;
     wxDataViewListCtrl* payeeListBox_ = nullptr;
     wxDataViewListCtrl* categoryListBox_ = nullptr;
     std::map<wxString, wxString> m_preset_id;
@@ -270,7 +273,10 @@ private:
     void initDelimiter();
     void initDateMask();
     void refreshTabs(int tabs);
+    void updatePayeeOptions();
+    bool useUnknownForUnmatchedPayees() const;
     void compilePayeeRegEx();
+    std::tuple<int64, wxString, wxString> resolvePayee(const wxString& payee_name);
     void validatePayees();
     void validateCategories();
 
