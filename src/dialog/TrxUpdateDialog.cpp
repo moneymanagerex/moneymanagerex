@@ -1,6 +1,7 @@
 /*******************************************************
  Copyright (C) 2017 - 2022 Nikolay Akimov
  Copyright (C) 2021-2022 Mark Whalley (mark@ipx.co.uk)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -27,7 +28,6 @@
 #include "util/mmImage.h"
 #include "util/mmColorButton.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_simple.h"
 
 #include "model/AccountModel.h"
@@ -35,9 +35,6 @@
 #include "model/CurrencyModel.h"
 #include "model/PayeeModel.h"
 #include "model/TrxModel.h"
-
-#include "manager/CategoryManager.h"
-#include "manager/PayeeManager.h"
 
 #include "import_export/webapp.h"
 
@@ -205,7 +202,7 @@ void TrxUpdateDialog::CreateControls()
 
     w_amount_text = new mmTextCtrl(this, wxID_ANY, ""
         , wxDefaultPosition, wxDefaultSize
-        , wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_amount_text->Enable(false);
 
     grid_sizer->Add(w_amount_cb, g_flagsH);
@@ -461,7 +458,7 @@ void TrxUpdateDialog::OnOk(wxCommandEvent& WXUNUSED(event))
                     _t("Color"), _t("Invalid value"), wxICON_ERROR
                 );
             }
-            trx_n->m_color = color_id == 0 ? -1 : color_id ; 
+            trx_n->m_color = color_id == 0 ? -1 : color_id ;
         }
 
         if (w_notes_cb->IsChecked()) {
@@ -669,47 +666,6 @@ void TrxUpdateDialog::OnMoreFields(wxCommandEvent& WXUNUSED(event))
 
 void TrxUpdateDialog::OnComboKey(wxKeyEvent& event)
 {
-    if (event.GetKeyCode() == WXK_RETURN) {
-        auto id = event.GetId();
-        switch (id) {
-        case mmID_PAYEE:
-        {
-            const auto payeeName = w_payee_text->GetValue();
-            if (payeeName.empty()) {
-                mmPayeeDialog dlg(this, true);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_payee_text->mmDoReInitialize();
-                int64 payee_id = dlg.getPayeeId();
-                const PayeeData* payee_n = PayeeModel::instance().get_idN_data_n(payee_id);
-                if (payee_n) {
-                    w_payee_text->ChangeValue(payee_n->m_name);
-                    w_payee_text->SelectAll();
-                }
-                return;
-            }
-        }
-        break;
-        case mmID_CATEGORY:
-        {
-            auto category = w_cat_text->GetValue();
-            if (category.empty()) {
-                CategoryManager dlg(this, true, -1);
-                dlg.ShowModal();
-                if (dlg.getRefreshRequested())
-                    w_cat_text->mmDoReInitialize();
-                category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-                w_cat_text->ChangeValue(category);
-                w_cat_text->SelectAll();
-                return;
-            }
-        }
-        break;
-        default:
-            break;
-        }
-    }
-
     // The first time the ALT key is pressed accelerator hints are drawn, but custom painting on the tags button
     // is not applied. We need to refresh the tag ctrl to redraw the drop button with the correct image.
     if (event.AltDown() && !altRefreshDone) {

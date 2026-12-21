@@ -2,7 +2,7 @@
  Copyright (C) 2014 Nikolay Akimov
  Copyright (C) 2014 Gabriele-V
  Copyright (C) 2022 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -27,8 +27,6 @@
 
 class mmComboBox : public wxComboBox
 {
-    wxDECLARE_EVENT_TABLE();
-
 protected:
     bool m_is_initialized;
     std::map<wxString, int64> m_name_id_m;
@@ -37,7 +35,8 @@ public:
     mmComboBox(
         wxWindow* parent_win,
         wxWindowID win_id = wxID_ANY,
-        wxSize size = wxDefaultSize
+        wxSize size = wxDefaultSize,
+        long style = 0
     );
 
 protected:
@@ -52,11 +51,17 @@ public:
 
 protected:
     void onSetFocus(    wxFocusEvent&   event);
-    void onDropDown(    wxCommandEvent& );
+    void onKillFocus(   wxFocusEvent&   event);
+    void onDropDown(    wxCommandEvent& event);
     void onTextUpdated( wxCommandEvent& event);
-    void onKeyPressed(  wxKeyEvent&     event);
+    void onCharHook(    wxKeyEvent&     event);
+    void onKeyDown(     wxKeyEvent&     event);
+
+private:
+    void initAutocomplete();
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCurrency : public mmComboBox
 {
 public:
@@ -70,6 +75,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxAccount : public mmComboBox
 {
 private:
@@ -89,6 +95,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCategory : public mmComboBox
 {
 private:
@@ -106,18 +113,24 @@ public:
         bool fillComboBox = true
     );
 
+    int64 mmGetCategoryId() const;
+
 protected:
     virtual void init() override;
+    void onCatKeyDown(wxKeyEvent& event);
 
-public:
-    int64 mmGetCategoryId() const;
+private:
+    void openCategoryDialog();
+
 };
 
+//----------------------------------------------------------------
 class mmComboBoxPayee : public mmComboBox
 {
 private:
     int64 m_payee_id;
     bool m_only_active;
+    bool m_showPayeeManager;
 
 public:
     mmComboBoxPayee(
@@ -130,8 +143,10 @@ public:
 
 protected:
     virtual void init() override;
+    void onPayKeyDown(wxKeyEvent&  event);
 };
 
+//----------------------------------------------------------------
 class mmComboBoxUsedPayee : public mmComboBox
 {
 public:
@@ -145,6 +160,7 @@ protected:
     virtual void init() override;
 };
 
+//----------------------------------------------------------------
 class mmComboBoxCustom : public mmComboBox
 {
 public:

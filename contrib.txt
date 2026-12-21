@@ -264,6 +264,10 @@ Charles Griglak
 Eduardo Lage
 Angel Ferreira Santiago
 Nicholas Argeris
+Jean-Michel Louiset
+Adam Gallagher
+Glenn Fowler
+Thomas Parvedy
 
 ### 2025
 Renato

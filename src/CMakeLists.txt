@@ -104,8 +104,6 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     util/mmAttachment.h
     util/mmCalcPopup.cpp
     util/mmCalcPopup.h
-    util/mmCalcValidator.cpp
-    util/mmCalcValidator.h
     util/mmColorButton.cpp
     util/mmColorButton.h
     util/mmComboBox.cpp
@@ -145,6 +143,8 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     util/mmToolbarList.h
     util/mmTreeItemData.cpp
     util/mmTreeItemData.h
+    util/mmTrxDialogBase.cpp
+    util/mmTrxDialogBase.h
 
     table/AccountTable.cpp
     table/AccountTable.h
@@ -439,8 +439,10 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     pref/GeneralPref.cpp
     pref/GeneralPref.h
     pref/NetworkPref.cpp
-    pocketbase/PocketBaseSync.cpp
     pref/NetworkPref.h
+    pref/PocketBasePref.cpp
+    pref/PocketBasePref.h
+    pocketbase/PocketBaseSync.cpp
     pref/OtherPref.cpp
     pref/OtherPref.h
     pref/TrxPref.cpp

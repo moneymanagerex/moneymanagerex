@@ -2,7 +2,7 @@
  Copyright (C) 2006 Madhan Kanagavel
  Copyright (C) 2012 - 2016, 2020 - 2022 Nikolay Akimov
  Copyright (C) 2021,2022 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -65,7 +65,6 @@ private:
     void CreateControls();
     void fillControls();
     void ResizeDialog();
-    void OnComboKey(wxKeyEvent& event);
     void OnCancel(wxCommandEvent& /*event*/);
     void OnOk(wxCommandEvent& /*event*/);
     void OnMoveUp(wxCommandEvent& /*event*/);
@@ -130,7 +129,7 @@ private:
     wxColour m_hiddenColor;
     std::vector<RowData*> m_rowData;
 
-    wxListView* payeeListBox_ = nullptr;
+    wxListView* w_payeeListBox = nullptr;
     wxSearchCtrl* m_maskTextCtrl = nullptr;
     wxBitmapButton* m_magicButton = nullptr;
     wxToggleButton* m_tbShowAll = nullptr;
@@ -175,6 +174,7 @@ private:
     void OnMagicButton(wxCommandEvent& event);
     void OnSort(wxListEvent& event);
     void OnShowHiddenToggle(wxCommandEvent& event);
+    void onListFocus(wxFocusEvent& event);
 
     void ToggleHide(long idx, bool state);
     int CompareRows(RowData* r1, RowData* r2);
@@ -184,4 +184,3 @@ private:
 
 inline bool mmPayeeDialog::getRefreshRequested() const { return refreshRequested_; }
 inline bool mmPayeeDialog::getAddActionRequested() const { return m_addActionRequested;};
-

@@ -31,7 +31,6 @@
 #include "util/mmImage.h"
 #include "util/mmAttachment.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -158,7 +157,7 @@ void StockDialog::createControls()
     itemFlexGridSizer6->Add(number, g_flagsH);
     number->SetFont(this->GetFont().Bold());
     w_num_text = new mmTextCtrl(itemPanel5, ID_TEXTCTRL_NUMBER_SHARES, ""
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     itemFlexGridSizer6->Add(w_num_text, g_flagsExpand);
     w_num_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     mmToolTip(w_num_text, _t("Enter number of shares.\nUsed when creating the initial Share transaction."));
@@ -169,7 +168,7 @@ void StockDialog::createControls()
     itemFlexGridSizer6->Add(pprice, g_flagsH);
     pprice->SetFont(this->GetFont().Bold());
     w_purchase_price_text = new mmTextCtrl(itemPanel5, ID_TEXTCTRL_STOCK_PP, ""
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     itemFlexGridSizer6->Add(w_purchase_price_text, g_flagsExpand);
     w_purchase_price_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     mmToolTip(w_purchase_price_text, _t("Enter the initial price per share.\nUsed when creating the initial Share transaction."));
@@ -177,7 +176,7 @@ void StockDialog::createControls()
 
     itemFlexGridSizer6->Add(new wxStaticText(itemPanel5, wxID_STATIC, _t("Deductible Comm.")), g_flagsH);
     w_commission_text = new mmTextCtrl(itemPanel5, ID_TEXTCTRL_STOCK_COMMISSION, "0"
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     itemFlexGridSizer6->Add(w_commission_text, g_flagsExpand);
     w_commission_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     mmToolTip(w_commission_text, _t("Enter any commission paid.\nUsed when creating the initial Share transaction."));
@@ -185,7 +184,7 @@ void StockDialog::createControls()
 
     itemFlexGridSizer6->Add(new wxStaticText(itemPanel5, wxID_STATIC, _t("Curr. Share Price")), g_flagsH);
     w_current_price_text = new mmTextCtrl(itemPanel5, ID_TEXTCTRL_STOCK_CURR_PRICE, ""
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_current_price_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     mmToolTip(w_current_price_text, _t("Enter current stock/share price."));
     itemFlexGridSizer6->Add(w_current_price_text, g_flagsExpand);
@@ -262,7 +261,7 @@ void StockDialog::createControls()
     //
     date_price->Add(new wxStaticText(buttons_panel, wxID_STATIC, _t("Price")), g_flagsH);
     w_history_price_text = new mmTextCtrl(buttons_panel, ID_TEXTCTRL_STOCK_CP, ""
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_history_price_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     date_price->Add(w_history_price_text, g_flagsH);
     buttons_sizer->Add(date_price);

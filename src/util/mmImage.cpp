@@ -140,6 +140,7 @@ const std::map<std::string, std::pair<int, bool>> mmImage::iconName2enum = {
     { "VIEW.svg",               { png::VIEW,               false } },
     { "ATTACHMENTS.svg",        { png::ATTACHMENTS,        false } },
     { "NETWORK.svg",            { png::NETWORK,            false } },
+    { "POCKETBASE.svg",         { png::POCKETBASE,         false } },
     { "OTHERS.svg",             { png::OTHERS,             false } },
 
     // Extra Account Icons

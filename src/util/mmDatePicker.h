@@ -2,7 +2,7 @@
  Copyright (C) 2014 Nikolay Akimov
  Copyright (C) 2014 Gabriele-V
  Copyright (C) 2022 Mark Whalley (mark@ipx.co.uk)
- Copyright (C) 2025 Klaus Wich
+ Copyright (C) 2025, 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -69,10 +69,13 @@ public:
 private:
     auto getTextWeek() -> wxStaticText*;
     auto getSpinButton() -> wxSpinButton*;
+    void incOrDecDays(int day);
+    void setWeekDay();
 
 // -- event handlers
 
 private:
-    void onDateChanged(wxDateEvent& event);
-    void onDateSpin(wxSpinEvent&);
+    void onDateChanged(wxDateEvent&  event);
+    void onDateSpin(   wxSpinEvent&  event);
+    void onCharHook(   wxKeyEvent&   event);
 };

@@ -1,5 +1,6 @@
 /*******************************************************
  Copyright (C) 2026 George Ef (george.a.ef@gmail.com)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -19,30 +20,17 @@
 #pragma once
 
 // SchedData represents a record in table BILLSDEPOSITS_V1.
-// m_repeat contains decoded information from columns REEPATS, NUMOCCURRENCES.
+// m_repet acontains decoded information from columns REEPATS, NUMOCCURRENCES.
 
 #include "base/mmDate.h"
 #include "base/mmDateTime.h"
 #include "_DataEnum.h"
 #include "_Repeat.h"
 #include "table/SchedTable.h"
+#include "data/TrxData.h"
 
-struct SchedData
+struct SchedData: TrxBaseData
 {
-    int64      m_id;
-    mmDateTime m_datetime;
-    TrxType    m_type;
-    TrxStatus  m_status;
-    int64      m_account_id;      // non-null (> 0) after initialization
-    int64      m_to_account_id_n; // optional (can be null)
-    int64      m_payee_id_n;      // optional (can be null)
-    int64      m_category_id_n;   // optional (can be null)
-    double     m_amount;
-    double     m_to_amount;
-    wxString   m_number;
-    wxString   m_notes;
-    int64      m_followup_id;
-    int64      m_color;
     mmDate     m_due_date;
     Repeat     m_repeat;          // decoding of REEPATS, NUMOCCURRENCES
 
@@ -50,8 +38,6 @@ struct SchedData
     explicit SchedData(wxSQLite3ResultSet& q);
     SchedData(const SchedData& other) = default;
 
-    int64 id() const { return m_id; }
-    void id(const int64 id) { m_id = id; }
     SchedRow to_row() const;
     SchedData& from_row(const SchedRow& row);
     void to_insert_stmt(wxSQLite3Statement& stmt, int64 id) const;
@@ -67,18 +53,6 @@ struct SchedData
     bool equals(const SchedData* other) const;
     bool operator< (const SchedData& other) const { return id() < other.id(); }
     bool operator< (const SchedData* other) const { return id() < other->id(); }
-
-    // pseudo-member variables
-    auto m_date() const -> const mmDate& { return m_datetime.date(); }
-    auto m_isoDate() const -> const wxString { return m_datetime.isoDate(); }
-    auto m_isoTime() const -> const wxString { return m_datetime.isoTime(); }
-    auto m_isoDateTime() const -> const wxString { return m_datetime.isoDateTime(); }
-
-    bool is_withdrawal() const { return m_type.id() == TrxType::e_withdrawal; }
-    bool is_deposit()    const { return m_type.id() == TrxType::e_deposit; }
-    bool is_transfer()   const { return m_type.id() == TrxType::e_transfer; }
-    bool is_reconciled() const { return m_status.id() == TrxStatus::e_reconciled; }
-    bool is_void()       const { return m_status.id() == TrxStatus::e_void; }
 
     auto unroll(const mmDate& end_date, int limit = -1) const -> std::vector<mmDate>;
 

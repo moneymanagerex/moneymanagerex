@@ -27,7 +27,6 @@
 #include "util/mmImage.h"
 #include "util/mmAttachment.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 #include "util/_util.h"
 #include "util/_simple.h"
 
@@ -203,7 +202,7 @@ void TrxShareDialog::createControls()
     itemFlexGridSizer6->Add(number, g_flagsH);
     number->SetFont(this->GetFont().Bold());
     w_num_text = new mmTextCtrl(stock_details_panel, ID_STOCKTRANS_SHARE_NUMBER, ""
-        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_num_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     itemFlexGridSizer6->Add(w_num_text, g_flagsH);
     mmToolTip(w_num_text, _t("Enter number of shares held"));
@@ -215,7 +214,7 @@ void TrxShareDialog::createControls()
     wxStaticText* pprice = new wxStaticText(stock_details_panel, wxID_STATIC, _t("Share Price"));
     pprice->SetFont(this->GetFont().Bold());
     w_price_text = new mmTextCtrl(stock_details_panel, ID_STOCKTRANS_SHARE_PRICE, ""
-        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_price_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     w_price_text->SetMinSize(wxSize(150, -1));
     itemFlexGridSizer6->Add(pprice, g_flagsH);
@@ -232,7 +231,7 @@ void TrxShareDialog::createControls()
     itemFlexGridSizer6->Add(commission_sizer, wxSizerFlags(g_flagsExpand).Border(0));
 
     w_commission_text = new mmTextCtrl(stock_details_panel, ID_STOCKTRANS_SHARE_COMMISSION, "0"
-        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_commission_text->SetAltPrecision(PrefModel::instance().getSharePrecision());
     w_commission_text->SetMinSize(wxSize(110, -1));
     commission_sizer->Add(w_commission_text, g_flagsH);

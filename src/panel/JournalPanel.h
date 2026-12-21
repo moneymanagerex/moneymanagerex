@@ -216,6 +216,7 @@ private:
     void showTips();
     void datePickProceed();
     void displaySplitCategories(JournalKey journal_key);
+    void showTransactionSelectionPopup();
 
 // -- event handlers
 
@@ -228,7 +229,7 @@ private:
     void onFilterCancel(wxCommandEvent& event);
     void onDateRangeEdit(wxCommandEvent& event);
     void onScheduled(wxCommandEvent& event);
-    void onNewTrx(wxCommandEvent& event) { w_list->onNewTrx(event); }
+    void onNewTrx(wxCommandEvent& event);
     void onEditTrx(wxCommandEvent& event) {
         w_list->onEditTrx(event);
         w_list->SetFocus();

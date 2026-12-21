@@ -1108,7 +1108,7 @@ void JournalList::deleteTransactionsByStatus(std::optional<TrxStatus> status_n)
     TrxSplitModel::instance().db_savepoint();
     FieldValueModel::instance().db_savepoint();
     for (const auto& journal_dx : this->m_journal_xa) {
-        if (journal_dx.m_repeat_id)
+        if (journal_dx.m_repeat_id > 0)
             continue;
         if (status_n.has_value() && journal_dx.m_status.id() != status_n.value().id())
             continue;
@@ -1995,7 +1995,7 @@ void JournalList::onEditTrx(wxCommandEvent& /*event*/)
         }
     }
     else {
-        SchedDialog dlg(this, SchedDialog::MODE_UPDATE, journal_key.sid());
+        SchedDialog dlg(this, mmTrxDialogBase::MODE_UPDATE, journal_key.sid());
         if (dlg.ShowModal() == wxID_OK)
             refreshVisualList();
     }
@@ -2127,7 +2127,7 @@ void JournalList::onCreateReoccurance(wxCommandEvent& /*event*/)
     JournalKey journal_key = m_select_key_a[0];
 
     if (journal_key.is_realized()) {
-        SchedDialog sched_dlg(this, SchedDialog::MODE_ADD, -1);
+        SchedDialog sched_dlg(this, mmTrxDialogBase::MODE_ADD, -1);
         sched_dlg.setDialogParameters(journal_key.rid());
         if (sched_dlg.ShowModal() == wxID_OK)
             wxMessageBox(_t("Scheduled transaction saved."));
@@ -2220,17 +2220,14 @@ void JournalList::onMarkTrx(wxCommandEvent& event)
 void JournalList::onDeleteViewedTrx(wxCommandEvent& event)
 {
     auto i = event.GetId();
-    int retainDays = SettingModel::instance().getInt("DELETED_TRANS_RETAIN_DAYS", 30);
-
     if (i == MENU_TREEPOPUP_DELETE_VIEWED) {
-        wxString text = !(w_panel->isDeletedTrans() || retainDays == 0)
-            ? _t("Do you want to delete all the transactions shown?")
-            : _t("Do you want to permanently delete all the transactions shown?");
+        bool delPerm= w_panel->isDeletedTrans() || SettingModel::instance().getInt("DELETED_TRANS_RETAIN_DAYS", 30) == 0;
 
+        wxString text = delPerm ? _t("Do you want to permanently delete all the transactions shown?")
+                                : _t("Do you want to delete all the transactions shown?");
         text += "\n\n";
-        text += !(w_panel->isDeletedTrans() || retainDays == 0)
-            ? _t("Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view.")
-            : _t("Unable to undo this action.");
+        text += delPerm ? _t("Unable to undo this action.")
+                        : _t("Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view.");
 
         wxMessageDialog msgDlg(this,
             text,
@@ -2356,7 +2353,7 @@ void JournalList::onEnterSched(wxCommandEvent& WXUNUSED(event))
     setSelectKeyA();
     JournalKey journal_key = m_select_key_a[0];
     if (journal_key.repeat_id() == 1) {
-        SchedDialog dlg(this, SchedDialog::MODE_ENTER, journal_key.sid());
+        SchedDialog dlg(this, mmTrxDialogBase::MODE_ENTER, journal_key.sid());
         if ( dlg.ShowModal() == wxID_OK ) {
             refreshVisualList();
         }

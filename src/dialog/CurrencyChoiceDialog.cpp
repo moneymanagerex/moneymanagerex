@@ -31,7 +31,6 @@
 #include "util/_util.h"
 #include "util/_simple.h"
 #include "util/mmTextCtrl.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/_all.h"
 
@@ -302,7 +301,7 @@ void CurrencyChoiceDialog::CreateControls()
     itemBoxSizerD->Add(textBoxLabel, g_flagsH);
 
     w_value_text = new mmTextCtrl(this, wxID_ANY, wxGetEmptyString()
-        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator());
+        , wxDefaultPosition, wxDefaultSize, wxALIGN_RIGHT | wxTE_PROCESS_ENTER);
     w_value_text->SetAltPrecision(6);
     w_value_text->SetMinSize(wxSize(120, -1));
     mmToolTip(w_value_text, _t("Enter the currency value"));

@@ -23,6 +23,7 @@
 #include "model/SchedModel.h"
 #include "_ListBase.h"
 #include "dialog/TrxFilterDialog.h"
+#include "util/mmTrxDialogBase.h"
 
 class wxListEvent;
 class SchedPanel;
@@ -104,4 +105,6 @@ private:
     void OnListItemSelected(wxListEvent& event);
     void OnSetUserColour(wxCommandEvent& event);
     void onSize(wxSizeEvent& event);
+
+    void openDialog(mmTrxDialogBase::MODE mode, int64 sched_id_n, TrxType type = TrxType::e_withdrawal);
 };

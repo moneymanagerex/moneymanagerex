@@ -208,6 +208,7 @@ public:
         VIEW,
         ATTACHMENTS,
         NETWORK,
+        POCKETBASE,
         OTHERS,
 
         // Extra Account Icons

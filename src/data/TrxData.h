@@ -1,5 +1,6 @@
 /*******************************************************
  Copyright (C) 2026 George Ef (george.a.ef@gmail.com)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -24,22 +25,44 @@
 #include "_DataEnum.h"
 #include "table/TrxTable.h"
 
-struct TrxData
+
+struct TrxBaseData
 {
-    int64       m_id;
-    mmDateTime  m_datetime;
+    int64       m_id = -1;
+    mmDateTime  m_datetime = mmDateTime::invalid();
     TrxType     m_type;
     TrxStatus   m_status;
-    int64       m_account_id;      // non-null (> 0) after initialization
-    int64       m_to_account_id_n; // optional (can be null)
-    int64       m_payee_id_n;      // optional (can be null)
-    int64       m_category_id_n;   // optional (can be null)
-    double      m_amount;
-    double      m_to_amount;
+    int64       m_account_id = -1;       // non-null (> 0) after initialization
+    int64       m_to_account_id_n = -1;  // optional (can be null)
+    int64       m_payee_id_n = -1;       // optional (can be null)
+    int64       m_category_id_n = -1;    // optional (can be null)
+    double      m_amount = 0.0;
+    double      m_to_amount = 0.0;
     wxString    m_number;
     wxString    m_notes;
-    int64       m_followup_id;     // this is not a database id
-    int64       m_color;
+    int64       m_followup_id = -1;
+    int64       m_color = -1;
+
+    int64 id() const { return m_id; }
+    void id(int64 id) { m_id = id; }
+
+    // pseudo-member variables
+    auto m_date() const -> const mmDate& { return m_datetime.date(); }
+    auto m_isoDate() const -> const wxString { return m_datetime.isoDate(); }
+    auto m_isoTime() const -> const wxString { return m_datetime.isoTime(); }
+    auto m_isoDateTime() const -> const wxString { return m_datetime.isoDateTime(); }
+
+    bool is_withdrawal() const { return m_type.id() == TrxType::e_withdrawal; }
+    bool is_deposit()    const { return m_type.id() == TrxType::e_deposit; }
+    bool is_transfer()   const { return m_type.id() == TrxType::e_transfer; }
+
+    bool is_reconciled() const { return m_status.id() == TrxStatus::e_reconciled; }
+    bool is_void()       const { return m_status.id() == TrxStatus::e_void; }
+};
+
+
+struct TrxData : TrxBaseData
+{
     mmDateTimeN m_updated_utc_n;   // non-null for TrxData; null for SchedData in Journal
     mmDateTimeN m_deleted_utc_n;   // non-null for deleted transactions, null otherwise
 
@@ -47,8 +70,6 @@ struct TrxData
     explicit TrxData(wxSQLite3ResultSet& q);
     TrxData(const TrxData& other) = default;
 
-    int64 id() const { return m_id; }
-    void id(const int64 id) { m_id = id; }
     TrxRow to_row() const;
     TrxData& from_row(const TrxRow& row);
     void to_insert_stmt(wxSQLite3Statement& stmt, int64 id) const;
@@ -66,16 +87,6 @@ struct TrxData
     bool operator< (const TrxData* other) const { return id() < other->id(); }
 
     // pseudo-member variables
-    auto m_date() const -> const mmDate& { return m_datetime.date(); }
-    auto m_isoDate() const -> const wxString { return m_datetime.isoDate(); }
-    auto m_isoTime() const -> const wxString { return m_datetime.isoTime(); }
-    auto m_isoDateTime() const -> const wxString { return m_datetime.isoDateTime(); }
-
-    bool is_withdrawal() const { return m_type.id() == TrxType::e_withdrawal; }
-    bool is_deposit()    const { return m_type.id() == TrxType::e_deposit; }
-    bool is_transfer()   const { return m_type.id() == TrxType::e_transfer; }
-    bool is_reconciled() const { return m_status.id() == TrxStatus::e_reconciled; }
-    bool is_void()       const { return m_status.id() == TrxStatus::e_void; }
     bool is_deleted()    const { return m_deleted_utc_n.has_value(); }
     bool is_valid()      const { return !is_void() && !is_deleted(); }
 

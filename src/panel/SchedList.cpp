@@ -263,7 +263,12 @@ void SchedList::OnListKeyDown(wxListEvent& event)
 
 void SchedList::onNewBDSeries(wxCommandEvent& /*event*/)
 {
-    SchedDialog dlg(this, SchedDialog::MODE_ADD, -1);
+    openDialog(mmTrxDialogBase::MODE_ADD, -1);
+}
+
+void SchedList::openDialog(mmTrxDialogBase::MODE mode, int64 sched_id_n, TrxType type)
+{
+    SchedDialog dlg(this, mode, sched_id_n, type);
     if (dlg.ShowModal() == wxID_OK)
         refreshVisualList(w_panel->initList(dlg.sched_id()));
 }
@@ -273,7 +278,7 @@ void SchedList::onEditBDSeries(wxCommandEvent& /*event*/)
     if (m_select_n == -1)
         return;
 
-    SchedDialog dlg(this, SchedDialog::MODE_UPDATE, w_panel->m_sched_xa[m_select_n].m_id);
+    SchedDialog dlg(this, mmTrxDialogBase::MODE_UPDATE, w_panel->m_sched_xa[m_select_n].m_id);
     if (dlg.ShowModal() == wxID_OK)
         refreshVisualList(w_panel->initList(dlg.sched_id()));
 }
@@ -283,7 +288,7 @@ void SchedList::onDuplicateBDSeries(wxCommandEvent& /*event*/)
     if (m_select_n == -1)
         return;
 
-    SchedDialog dlg(this, SchedDialog::MODE_ADD, w_panel->m_sched_xa[m_select_n].m_id);
+    SchedDialog dlg(this, mmTrxDialogBase::MODE_ADD, w_panel->m_sched_xa[m_select_n].m_id);
     if (dlg.ShowModal() == wxID_OK)
         refreshVisualList(w_panel->initList(dlg.sched_id()));
 }
@@ -315,7 +320,7 @@ void SchedList::onEnterBDTransaction(wxCommandEvent& /*event*/)
         return;
 
     int64 sched_id = w_panel->m_sched_xa[m_select_n].m_id;
-    SchedDialog dlg(this, SchedDialog::MODE_ENTER, sched_id);
+    SchedDialog dlg(this, mmTrxDialogBase::MODE_ENTER, sched_id);
     if (dlg.ShowModal() == wxID_OK ) {
         if (++m_select_n < long(w_panel->m_sched_xa.size()))
             sched_id = w_panel->m_sched_xa[m_select_n].m_id;
@@ -363,7 +368,7 @@ void SchedList::OnListItemActivated(wxListEvent& WXUNUSED(event))
     if (m_select_n == -1)
         return;
 
-    SchedDialog dlg(this, SchedDialog::MODE_UPDATE, w_panel->m_sched_xa[m_select_n].m_id);
+    SchedDialog dlg(this, mmTrxDialogBase::MODE_UPDATE, w_panel->m_sched_xa[m_select_n].m_id);
     if (dlg.ShowModal() == wxID_OK)
         refreshVisualList(w_panel->initList(dlg.sched_id()));
 }

@@ -5,12 +5,12 @@
  it under the terms of the GNU General Public License as published by
  the Free Software Foundation; either version 2 of the License, or
  (at your option) any later version.
- 
+
  This program is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY; without even the implied warranty of
  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  GNU General Public License for more details.
- 
+
  You should have received a copy of the GNU General Public License
  along with this program; if not, write to the Free Software
  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
@@ -22,7 +22,6 @@
 #include "base/_defs.h"
 #include "util/mmPath.h"
 #include "util/_util.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/CategoryModel.h"
 #include "BudgetEntryDialog.h"
@@ -95,7 +94,7 @@ void BudgetEntryDialog::fillControls()
 }
 
 void BudgetEntryDialog::CreateControls()
-{    
+{
     wxBoxSizer* itemBoxSizer2 = new wxBoxSizer(wxVERTICAL);
     this->SetSizer(itemBoxSizer2);
 
@@ -108,13 +107,13 @@ void BudgetEntryDialog::CreateControls()
 
     wxFlexGridSizer* itemGridSizer2 = new wxFlexGridSizer(0, 2, 0, 0);
     itemPanel7->SetSizer(itemGridSizer2);
-    
+
     const CategoryData* cat_n = CategoryModel::instance().get_idN_data_n(m_budget_n->m_category_id);
     wxASSERT(cat_n);
-    
+
     wxStaticText* itemTextEstCatAmt = new wxStaticText(itemPanel7, wxID_STATIC, catEstimateAmountStr_);
     wxStaticText* itemTextActCatAmt = new wxStaticText(itemPanel7, wxID_STATIC, catActualAmountStr_);
-    
+
     itemGridSizer2->Add(new wxStaticText(itemPanel7, wxID_STATIC, _t("Category: ")), g_flagsH);
     wxString cat_fullname = CategoryModel::instance().get_data_fullname(cat_n);
     wxStaticText* w_cat_label = new wxStaticText(itemPanel7, wxID_STATIC,
@@ -132,7 +131,7 @@ void BudgetEntryDialog::CreateControls()
 
     itemGridSizer2->Add(new wxStaticText(itemPanel7, wxID_STATIC, _t("Type:")), g_flagsH);
 
-    wxArrayString itemTypeStrings;  
+    wxArrayString itemTypeStrings;
     itemTypeStrings.Add(_t("Expense"));
     itemTypeStrings.Add(_t("Income"));
 
@@ -161,7 +160,7 @@ void BudgetEntryDialog::CreateControls()
     m_textAmount = new mmTextCtrl(itemPanel7,
         wxID_ANY, "",
         wxDefaultPosition, wxDefaultSize,
-        wxALIGN_RIGHT | wxTE_PROCESS_ENTER, mmCalcValidator()
+        wxALIGN_RIGHT | wxTE_PROCESS_ENTER
     );
     itemGridSizer2->Add(m_textAmount, g_flagsExpand);
     mmToolTip(m_textAmount, _t("Enter the amount budgeted for this category."));
@@ -175,10 +174,10 @@ void BudgetEntryDialog::CreateControls()
     );
     itemStaticBoxSizer4->Add(m_Notes,0, wxGROW|wxALL, 5);
     mmToolTip(m_Notes, _t("Enter notes to describe this budget entry"));
-    
+
     wxBoxSizer* itemBoxSizer9 = new wxBoxSizer(wxHORIZONTAL);
     itemBoxSizer2->Add(itemBoxSizer9, wxSizerFlags(g_flagsV).Center());
-   
+
     wxButton* itemButton7 = new wxButton(this, wxID_OK, _t("&OK "));
     itemBoxSizer9->Add(itemButton7, g_flagsH);
 
@@ -189,7 +188,7 @@ void BudgetEntryDialog::CreateControls()
 
 void BudgetEntryDialog::OnOk(wxCommandEvent& event)
 {
-    int typeSelection = m_choiceType->GetSelection();    
+    int typeSelection = m_choiceType->GetSelection();
     int freq = m_choiceItem->GetSelection();
     double amt = 0.0;
 
@@ -202,7 +201,7 @@ void BudgetEntryDialog::OnOk(wxCommandEvent& event)
         event.Skip();
         return;
     }
-    
+
     if (amt == 0.0)
         freq = BudgetFreq::e_none;
 
@@ -221,14 +220,14 @@ void BudgetEntryDialog::onChoiceChar(wxKeyEvent& event) {
 
     int i = m_choiceItem->GetSelection();
     if (event.GetKeyCode()==WXK_DOWN) {
-        if (i < DEF_FREQ_DAILY ) 
+        if (i < DEF_FREQ_DAILY )
             m_choiceItem->SetSelection(++i);
-    } 
+    }
     else if (event.GetKeyCode()==WXK_UP) {
         if (i > DEF_FREQ_NONE)
             m_choiceItem->SetSelection(--i);
-    } 
-    else 
+    }
+    else
         event.Skip();
 
 }

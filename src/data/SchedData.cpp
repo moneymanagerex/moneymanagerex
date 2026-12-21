@@ -1,5 +1,6 @@
 /*******************************************************
  Copyright (C) 2026 George Ef (george.a.ef@gmail.com)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -18,7 +19,7 @@
 
 #include "SchedData.h"
 
-SchedData::SchedData() :
+/*SchedData::SchedData() :
     m_id(-1),
     m_datetime(mmDateTime::invalid()),
     m_type(TrxType()),
@@ -31,6 +32,12 @@ SchedData::SchedData() :
     m_to_amount(0.0),
     m_followup_id(-1),
     m_color(-1),
+    m_due_date(mmDate::invalid()),
+    m_repeat(Repeat())
+{
+}*/
+SchedData::SchedData()
+    : TrxBaseData(),
     m_due_date(mmDate::invalid()),
     m_repeat(Repeat())
 {

@@ -171,6 +171,7 @@ deploy:
   provider: GitHub
   auth_token: '%GitHub_auth_token%'
   artifact: installer,portable
+  force_update: true
   draft: true
   prerelease: true
   on:

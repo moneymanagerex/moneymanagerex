@@ -3,6 +3,7 @@
  Copyright (C) 2011 Stefano Giorgio
  Copyright (C) 2016, 2020, 2022 Nikolay Akimov
  Copyright (C) 2022 Mark Whalley (mark@ipx.co.uk)
+ Copyright (C) 2026 Klaus Wich
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -25,14 +26,12 @@
 
 #include "model/_all.h"
 
-#include "manager/CategoryManager.h"
 #include "MergeCategoryDialog.h"
 #include "import_export/webapp.h"
 
 wxIMPLEMENT_DYNAMIC_CLASS(MergeCategoryDialog, wxDialog);
 
 wxBEGIN_EVENT_TABLE(MergeCategoryDialog, wxDialog)
-    EVT_CHAR_HOOK(MergeCategoryDialog::OnComboKey)
     EVT_CHILD_FOCUS(MergeCategoryDialog::OnFocusChange)
     EVT_COMBOBOX(wxID_ANY,  MergeCategoryDialog::OnTextUpdated)
     EVT_BUTTON(wxID_OK,     MergeCategoryDialog::OnOk)
@@ -277,49 +276,6 @@ void MergeCategoryDialog::IsOkOk()
         e = false;
     wxButton* ok = wxStaticCast(FindWindow(wxID_OK), wxButton);
     ok->Enable(e);
-}
-
-void MergeCategoryDialog::OnComboKey(wxKeyEvent& event)
-{
-    if (event.GetKeyCode() != WXK_RETURN) {
-        event.Skip();
-        return;
-    }
-    
-    auto id = event.GetId();
-    switch (id)
-    {
-    case wxID_LAST: {
-        auto category = cbSourceCategory_->GetValue();
-        if (category.empty()) {
-            CategoryManager dlg(this, true, -1);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                cbSourceCategory_->mmDoReInitialize();
-            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-            cbSourceCategory_->ChangeValue(category);
-            return;
-        }
-        break;
-    }
-    case wxID_NEW: {
-        auto category = cbDestCategory_->GetValue();
-        if (category.empty()) {
-            CategoryManager dlg(this, true, -1);
-            dlg.ShowModal();
-            if (dlg.getRefreshRequested())
-                cbDestCategory_->mmDoReInitialize();
-            category = CategoryModel::instance().get_id_fullname(dlg.getCategId());
-            cbDestCategory_->ChangeValue(category);
-            return;
-        }
-        break;
-    }
-    default:
-        break;
-    }
-
-    event.Skip();
 }
 
 void MergeCategoryDialog::OnFocusChange(wxChildFocusEvent& event)

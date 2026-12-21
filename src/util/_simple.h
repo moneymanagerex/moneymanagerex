@@ -132,6 +132,7 @@ class mmTagTextCtrl : public wxPanel
 public:
     mmTagTextCtrl(wxWindow* parent, wxWindowID id = wxID_ANY,
         bool operatorAllowed = false,
+        wxWindow* prevCtrl = nullptr,
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize, long style = 0
     );
@@ -157,6 +158,7 @@ protected:
     void OnPopupCheckboxSelected(wxCommandEvent& event);
     void OnMouseCaptureChange(wxMouseEvent& event);
     void OnFocusChange(wxFocusEvent& event);
+    void OnFocusKill(wxFocusEvent& event);
 private:
     void init();
     void createDropButton(wxSize btnSize);
@@ -179,6 +181,7 @@ private:
     int panelHeight_, textOffset_;
     wxColour bgColorEnabled_ = wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOX);
     wxColour bgColorDisabled_ = wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE);
+    wxWindow* m_prevCtrl;
 };
 
 inline bool mmTagTextCtrl::IsValid() { return ValidateTagText(); }

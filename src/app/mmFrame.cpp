@@ -627,7 +627,7 @@ void mmFrame::OnAutoRepeatTransactionsTimer(wxTimerEvent& /*event*/)
         if (sched_d.m_repeat.m_mode.id() == RepeatMode::e_suggested) {
             if (is_allowed) {
                 continueExecution = true;
-                SchedDialog sched_dlg(this, SchedDialog::MODE_ENTER, sched_d.m_id);
+                SchedDialog sched_dlg(this, mmTrxDialogBase::MODE_ENTER, sched_d.m_id);
                 sched_dlg.setDialogHeader(_t("Auto Repeat Transactions"));
                 if (sched_dlg.ShowModal() == wxID_OK) {
                     refreshPanelData();
@@ -2313,8 +2313,12 @@ void mmFrame::createMenu()
 
 void mmFrame::createToolBar()
 {
-    const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND;
-
+// wx_BORDER_SUNKEN is too thick on Mac, so we use wxBORDER_SIMPLE instead
+#if defined(__WXMAC__)
+    const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SIMPLE;
+#else
+    const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SUNKEN;
+#endif
     toolBar_ = new wxAuiToolBar(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, style);
     toolBar_->SetToolBorderPadding(1);
     mmImage::themeMetaColour(toolBar_, mmImage::COLOR_LISTPANEL);

@@ -41,7 +41,6 @@
 #include "util/mmNavigatorList.h"
 #include "util/_util.h"
 #include "util/_simple.h"
-#include "util/mmCalcValidator.h"
 
 #include "model/_all.h"
 #include "model/PrefModel.h"
@@ -878,14 +877,10 @@ void JournalPanel::filterList()
         if (isGroup()) {
             if (accountInGroup) {
                 journal_dx.PAYEENAME = journal_dx.real_payee_name(m_account_id);
-                if (!toAccountInGroup) {
-                    journal_dx.m_account_d_id_n = -1; journal_dx.m_amount_d = 0.0;
-                }
             }
             else if (toAccountInGroup) {
                 journal_dx.PAYEENAME = "< " + journal_dx.ACCOUNTNAME;
                 journal_dx.ACCOUNTNAME = journal_dx.TOACCOUNTNAME;
-                journal_dx.m_account_w_id_n = -1; journal_dx.m_amount_w = 0.0;
             }
         }
         else {
@@ -893,12 +888,6 @@ void JournalPanel::filterList()
         }
 
         if (isAccount()) {
-            if (journal_dx.m_account_w_id_n != m_account_id) {
-                journal_dx.m_account_w_id_n = -1; journal_dx.m_amount_w = 0.0;
-            }
-            if (journal_dx.m_account_d_id_n != m_account_id) {
-                journal_dx.m_account_d_id_n = -1; journal_dx.m_amount_d = 0.0;
-            }
             journal_dx.m_account_flow = account_flow;
             journal_dx.m_account_balance = m_balance;
         }
@@ -1540,6 +1529,16 @@ void JournalPanel::onSearchTxtEntered(wxCommandEvent& event)
     w_list->doSearchText(search_string);
 }
 
+void JournalPanel::onNewTrx(wxCommandEvent& event)
+{
+    if (event.GetId() != wxID_NEW || SettingModel::instance().getBool("TRANSACTION_DLG_SHOW_TYPE", true)) {
+        w_list->onNewTrx(event);
+    }
+    else {  //Show popup for typ selection
+        showTransactionSelectionPopup();
+    }
+}
+
 void JournalPanel::onButtonRightDown(wxMouseEvent& event)
 {
     int id = event.GetId();
@@ -1562,15 +1561,20 @@ void JournalPanel::onButtonRightDown(wxMouseEvent& event)
         break;
     }
     case wxID_NEW: {
-        wxMenu menu;
-        menu.Append(JournalList::MENU_TREEPOPUP_WITHDRAWAL, _tu("&New Withdrawal…"));
-        menu.Append(JournalList::MENU_TREEPOPUP_DEPOSIT,    _tu("&New Deposit…"));
-        menu.Append(JournalList::MENU_TREEPOPUP_TRANSFER,   _tu("&New Transfer…"));
-        PopupMenu(&menu);
+        showTransactionSelectionPopup();
     }
     default:
         break;
     }
+}
+
+void JournalPanel::showTransactionSelectionPopup()
+{
+    wxMenu menu;
+    menu.Append(JournalList::MENU_TREEPOPUP_WITHDRAWAL, _tu("&New Withdrawal…"));
+    menu.Append(JournalList::MENU_TREEPOPUP_DEPOSIT,    _tu("&New Deposit…"));
+    menu.Append(JournalList::MENU_TREEPOPUP_TRANSFER,   _tu("&New Transfer…"));
+    PopupMenu(&menu);
 }
 
 void JournalPanel::onInfoPanelClick(wxMouseEvent& event, wxStaticText* infoPanel)
