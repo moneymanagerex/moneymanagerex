@@ -432,8 +432,13 @@ wxString SplitDialog::getDataSnapshot() const
     wxString s;
     for (int row = 0; row < static_cast<int>(m_splits.size()) && row < static_cast<int>(m_splits_widgets.size()); row++) {
         const auto& w = m_splits_widgets.at(row);
+        const wxArrayInt64 tag_id_a = w.tags->GetTagIDs();
+        // ignore empty rows: adding or removing them is not a change of the data
+        if (w.category->GetValue().IsEmpty() && w.amount->GetValue().IsEmpty() &&
+            tag_id_a.empty() && m_splits.at(row).m_notes.IsEmpty())
+            continue;
         s << w.category->GetValue() << "\t" << w.amount->GetValue() << "\t";
-        for (const auto& tag_id : w.tags->GetTagIDs())
+        for (const auto& tag_id : tag_id_a)
             s << tag_id << ",";
         s << "\t" << m_splits.at(row).m_notes << "\n";
     }
