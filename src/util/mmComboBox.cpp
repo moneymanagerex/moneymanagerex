@@ -21,12 +21,16 @@
 
 #include "mmComboBox.h"
 
+#include <wx/popupwin.h>
+#include <wx/listbox.h>
+
 #include "base/_constants.h"
 #include "_util.h"
 #include "model/CurrencyModel.h"
 #include "model/AccountModel.h"
 #include "model/CategoryModel.h"
 #include "model/PayeeModel.h"
+#include "model/PrefModel.h"
 
 #include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
@@ -110,11 +114,25 @@ void mmComboBox::onSetFocus(wxFocusEvent& event)
 void mmComboBox::onKillFocus(wxFocusEvent& event)
 {
     SetInsertionPointEnd();
+    if (isContainsPopupShown()) {
+        // if the list got the focus (e.g. click on its scrollbar) give it back,
+        // otherwise the user left the field: close the list
+        CallAfter([this]() {
+            if (!isContainsPopupShown())
+                return;
+            wxWindow* focus = wxWindow::FindFocus();
+            if (focus && (focus == m_contains_list || focus == m_contains_popup))
+                SetFocus();
+            else if (focus != this)
+                hideContainsPopup();
+        });
+    }
     event.Skip();
 }
 
 void mmComboBox::onDropDown(wxCommandEvent& event)
 {
+    hideContainsPopup();
     initAutocomplete();
     event.Skip();
 }
@@ -128,7 +146,12 @@ void mmComboBox::initAutocomplete()
         }
         auto_complete.Sort(CaseInsensitiveLocaleCmp);
 
-       this->AutoComplete(auto_complete);
+       // In "contains" mode the list is filtered while typing (see filterContains),
+       // so the native "starts with" autocomplete must be disabled.
+       if (m_search_contains)
+           this->AutoComplete(wxArrayString());
+       else
+           this->AutoComplete(auto_complete);
        if (!auto_complete.empty()) {
            wxString selection = GetValue();
            Set(auto_complete);
@@ -165,6 +188,12 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
         else
             this->Dismiss();
     }
+#else
+    if (m_search_contains) {
+        if (!m_is_initialized)
+            initAutocomplete();
+        filterContains(typedText);
+    }
 #endif
     for (const auto& item : m_name_id_m) {
         if ((item.first.CmpNoCase(typedText) == 0) && (item.first.Cmp(typedText) != 0)) {
@@ -179,19 +208,137 @@ void mmComboBox::onTextUpdated(wxCommandEvent& event)
     event.Skip();
 }
 
+// "contains" search: show the entries containing typedText (case insensitive)
+// in a popup below the control. The popup never takes the keyboard focus.
+void mmComboBox::filterContains(const wxString& typedText)
+{
+    // empty text or entry already complete: nothing to suggest
+    if (typedText.IsEmpty() || m_name_id_m.count(typedText) == 1) {
+        hideContainsPopup();
+        return;
+    }
+
+    const wxString needle = typedText.Lower();
+    wxArrayString filtered;
+    for (const auto& item : m_name_id_m) {
+        if (item.first.Lower().Contains(needle))
+            filtered.Add(item.first);
+    }
+    filtered.Sort(CaseInsensitiveLocaleCmp);
+
+    if (filtered.IsEmpty())
+        hideContainsPopup();
+    else
+        showContainsPopup(filtered);
+}
+
+void mmComboBox::showContainsPopup(const wxArrayString& items)
+{
+    if (!m_contains_popup) {
+        m_contains_popup = new wxPopupWindow(this, wxBORDER_SIMPLE);
+        m_contains_list = new wxListBox(m_contains_popup, wxID_ANY,
+            wxDefaultPosition, wxDefaultSize, 0, nullptr, wxLB_SINGLE);
+        // handle the click ourselves so that the list never gets the focus
+        m_contains_list->Bind(wxEVT_LEFT_DOWN, &mmComboBox::onContainsListMouse, this);
+    }
+
+    m_contains_list->Set(items);
+    m_contains_list->SetSelection(0);
+
+    const int max_rows = 10;
+    const int rows = std::min(static_cast<int>(items.GetCount()), max_rows);
+    const int row_height = m_contains_list->GetCharHeight() + FromDIP(4);
+    const wxSize size(GetSize().GetWidth(), rows * row_height + FromDIP(4));
+
+    m_contains_list->SetSize(size);
+    m_contains_popup->SetClientSize(size);
+    m_contains_popup->Position(GetScreenPosition(), wxSize(0, GetSize().GetHeight()));
+    if (!m_contains_popup->IsShown())
+        m_contains_popup->Show();
+}
+
+void mmComboBox::hideContainsPopup()
+{
+    if (m_contains_popup && m_contains_popup->IsShown())
+        m_contains_popup->Hide();
+}
+
+bool mmComboBox::isContainsPopupShown() const
+{
+    return m_contains_popup && m_contains_popup->IsShown();
+}
+
+void mmComboBox::acceptContainsSelection()
+{
+    int sel = m_contains_list->GetSelection();
+    if (sel == wxNOT_FOUND)
+        sel = 0;
+    const wxString name = m_contains_list->GetString(sel);
+    hideContainsPopup();
+    ChangeValue(name);
+    SetInsertionPointEnd();
+    wxCommandEvent evt(wxEVT_COMBOBOX, this->GetId());
+    AddPendingEvent(evt);
+}
+
+void mmComboBox::onContainsListMouse(wxMouseEvent& event)
+{
+    const int item = m_contains_list->HitTest(event.GetPosition());
+    if (item != wxNOT_FOUND) {
+        m_contains_list->SetSelection(item);
+        acceptContainsSelection();
+    }
+    // no event.Skip(): the list must not take the focus
+}
+
 void mmComboBox::onCharHook(wxKeyEvent& event)
 {
-    switch (event.GetKeyCode()) {
-        case WXK_RETURN:
-            auto text = GetValue();
-            for (const auto& [name, id] : m_name_id_m) {
-                if (name.CmpNoCase(text) == 0) {
-                    ChangeValue(name);
-                    Dismiss();
-                    break;
+    const int key = event.GetKeyCode();
+
+    // keys handled by the "contains" popup; the focus stays in the text field
+    if (isContainsPopupShown()) {
+        const int count = static_cast<int>(m_contains_list->GetCount());
+        const int sel = m_contains_list->GetSelection();
+        switch (key) {
+            case WXK_DOWN:
+            case WXK_NUMPAD_DOWN:
+                m_contains_list->SetSelection(std::min(sel + 1, count - 1));
+                return;
+            case WXK_UP:
+            case WXK_NUMPAD_UP:
+                m_contains_list->SetSelection(std::max(sel - 1, 0));
+                return;
+            case WXK_PAGEDOWN:
+                m_contains_list->SetSelection(std::min(sel + 10, count - 1));
+                return;
+            case WXK_PAGEUP:
+                m_contains_list->SetSelection(std::max(sel - 10, 0));
+                return;
+            case WXK_ESCAPE:
+                hideContainsPopup();
+                return;     // do not close the dialog
+            case WXK_RETURN:
+            case WXK_NUMPAD_ENTER:
+                if (!event.ShiftDown() && !event.AltDown()) {
+                    acceptContainsSelection();
+                    return;
                 }
+                break;
+            case WXK_TAB:
+                hideContainsPopup();
+                break;
+        }
+    }
+
+    if (key == WXK_RETURN || key == WXK_NUMPAD_ENTER) {
+        auto text = GetValue();
+        for (const auto& [name, id] : m_name_id_m) {
+            if (name.CmpNoCase(text) == 0) {
+                ChangeValue(name);
+                Dismiss();
+                break;
             }
-            break;
+        }
     }
     event.Skip();
 }
@@ -291,6 +438,7 @@ mmComboBoxCategory::mmComboBoxCategory(
     m_cat_id(cat_id),
     m_only_active(only_active)
 {
+    m_search_contains = PrefModel::instance().getCategorySearchContains();
     Bind(wxEVT_KEY_DOWN, &mmComboBoxCategory::onCatKeyDown, this);
 
     if (!fillComboBox)
