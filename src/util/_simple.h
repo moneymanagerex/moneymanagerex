@@ -158,7 +158,6 @@ protected:
     void OnPopupCheckboxSelected(wxCommandEvent& event);
     void OnMouseCaptureChange(wxMouseEvent& event);
     void OnFocusChange(wxFocusEvent& event);
-    void OnFocusKill(wxFocusEvent& event);
 private:
     void init();
     void createDropButton(wxSize btnSize);
