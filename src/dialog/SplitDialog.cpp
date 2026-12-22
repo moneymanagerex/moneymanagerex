@@ -434,6 +434,12 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
     if (m_splits.size() < 2)    // Should keep one split
         return;
 
+    // m_row_num can point past the last split (e.g. focus was on a row that has
+    // already been removed): erasing there is undefined behaviour and crashes.
+    const int split_count = static_cast<int>(m_splits.size());
+    if (m_row_num < 0 || m_row_num >= split_count)
+        m_row_num = split_count - 1;
+
     m_splits.erase(m_splits.begin() + m_row_num);
     // Move rows after deleted row:
     int lastid = static_cast<int>(m_splits.size());
@@ -452,6 +458,11 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
     }
     ClearRow(lastid);
     UpdateSplitTotal();
+
+    // keep the current row valid and give the focus back to it
+    if (m_row_num >= static_cast<int>(m_splits.size()))
+        m_row_num = static_cast<int>(m_splits.size()) - 1;
+    m_splits_widgets.at(m_row_num).category->SetFocus();
 }
 
 void SplitDialog::OnFocusChange(wxChildFocusEvent& event)
