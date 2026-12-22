@@ -300,8 +300,13 @@ void SplitDialog::FillControls()
             ClearRow(row);
         }
     }
-    if (!m_is_view_only)
+    if (!m_is_view_only) {
+        // Make sure autocomplete is active on the rows already filled
+        // (the focus event can arrive before the dialog is shown)
+        for (int row = 0; row < static_cast<int>(m_splits.size()); row++)
+            m_splits_widgets.at(row).category->mmInitAutocomplete(true);
         activateNewRow();
+    }
     UpdateSplitTotal();
 
     DoWindowsFreezeThaw(this);
@@ -341,7 +346,9 @@ void SplitDialog::createNewRow(const bool enabled)
     int row = m_splits_widgets.size();
     int64 catID = (row < static_cast<int>(m_splits.size())) ? m_splits.at(row).m_category_id : -1;
 
-    mmComboBoxCategory* ncbc = new mmComboBoxCategory(slider_, mmID_MAX + row, wxDefaultSize, catID, true, catID != -1);
+    // Fill the list for every active row (also the first one when no category is set yet),
+    // otherwise the autocomplete of that row stays empty.
+    mmComboBoxCategory* ncbc = new mmComboBoxCategory(slider_, mmID_MAX + row, wxDefaultSize, catID, true, enabled || catID != -1);
     ncbc->Bind(wxEVT_CHAR_HOOK, &SplitDialog::OnCharHookCategory, this);
     ncbc->SetMinSize(wxSize(250,-1));
 

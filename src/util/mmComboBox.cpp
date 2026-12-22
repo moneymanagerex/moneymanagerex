@@ -101,6 +101,15 @@ void mmComboBox::mmDoReInitialize()
     onSetFocus(evt);
 }
 
+// Public: (re)initialize the autocomplete list without waiting for a focus event.
+// Used e.g. by SplitDialog for rows that are filled before the dialog is shown.
+void mmComboBox::mmInitAutocomplete(bool force)
+{
+    if (force)
+        m_is_initialized = false;
+    initAutocomplete();
+}
+
 void mmComboBox::onSetFocus(wxFocusEvent& event)
 {
     initAutocomplete();
