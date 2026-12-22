@@ -508,6 +508,10 @@ void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
         wxWindow* nextCtrl = event.ShiftDown() ? w->GetPrevSibling() : w->GetNextSibling();
         if (nextCtrl) {
             nextCtrl->SetFocus();
+            // SetFocus() does not select the text like the native Tab navigation:
+            // select it so that the value (e.g. 0.00) can be overwritten directly
+            if (wxTextCtrl* text = dynamic_cast<wxTextCtrl*>(nextCtrl))
+                text->SelectAll();
             return;
         }
     }
