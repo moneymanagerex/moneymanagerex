@@ -799,7 +799,11 @@ void mmTrxDialogBase::onNoteSelected(wxCommandEvent& event)
 
 void mmTrxDialogBase::onAttachments(wxCommandEvent& WXUNUSED(event))
 {
-    AttachmentDialog dlg(m_parent, TrxModel::s_ref_type, m_baseData_p->m_id);
+    AttachmentDialog dlg(
+        m_parent,
+        TrxModel::s_ref_type,
+        is_edit() ? m_baseData_p->m_id : 0
+    );
     dlg.ShowModal();
 }
 
