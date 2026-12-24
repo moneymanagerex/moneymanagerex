@@ -119,6 +119,7 @@ public:
         auto checkingName() const -> const wxString;
         auto checkingDescription() const -> const wxString;
         bool hasPeriodS() const;
+        bool hasOpenEnd() const;
 
     private:
         static void scanWhiteSpace(StringIt& buffer_i, StringIt buffer_end);
@@ -259,6 +260,11 @@ inline bool mmDateRange2::Range::hasPeriodS() const
     return
         m_sp1 == mmDatePeriod::_S || m_ep1 == mmDatePeriod::_S ||
         m_sp2 == mmDatePeriod::_S || m_ep2 == mmDatePeriod::_S;
+}
+
+inline bool mmDateRange2::Range::hasOpenEnd() const
+{
+    return m_ep1 == mmDatePeriod::_A || m_ep2 == mmDatePeriod::_A;
 }
 
 inline const wxString mmDateRange2::Range::offsetStr(int offset, bool show_zero)
