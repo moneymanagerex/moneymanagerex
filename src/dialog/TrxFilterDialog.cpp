@@ -1551,8 +1551,7 @@ bool TrxFilterDialog::mmIsRecordMatches(const DATA& tran, bool mergeSplitTags)
         ok = false;
     else if (mmIsColorChecked() && (m_color_value != tran.m_color))
         ok = false;
-    else if (mmIsAttachmentChecked() &&
-                ((AttachmentModel::instance().find_ref_c(TrxModel::s_ref_type, tran.m_id)) != w_attachment_yes->GetValue()))
+    else if (mmIsAttachmentChecked() && ((AttachmentModel::instance().find_ref_c(TrxModel::s_ref_type, tran.m_id)) != (w_attachment_yes->GetValue() ? 1 : 0)))
         ok = false;
     else if (mmIsCustomFieldChecked() && !mmIsCustomFieldMatches(tran.m_id))
         ok = false;

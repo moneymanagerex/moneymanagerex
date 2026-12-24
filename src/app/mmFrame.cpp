@@ -1210,8 +1210,7 @@ wxTreeItemId mmFrame::FindItemByPath(wxTreeCtrl* tree, const std::string& path)
 
     wxTreeItemId current = tree->GetRootItem();
 
-    if (!std::getline(ss, segment, '/')) return wxTreeItemId();
-    if (tree->GetItemText(current).ToStdString() != segment)
+    if (!std::getline(ss, segment, '/'))
         return wxTreeItemId();
 
     while (std::getline(ss, segment, '/')) {
@@ -1219,10 +1218,8 @@ wxTreeItemId mmFrame::FindItemByPath(wxTreeCtrl* tree, const std::string& path)
         wxTreeItemIdValue cookie;
         wxTreeItemId child = tree->GetFirstChild(current, cookie);
 
-        while (child.IsOk())
-        {
-            if (tree->GetItemText(child).ToStdString() == segment)
-            {
+        while (child.IsOk()) {
+            if (tree->GetItemText(child).ToStdString() == segment) {
                 current = child;
                 found = true;
                 break;
@@ -1230,7 +1227,8 @@ wxTreeItemId mmFrame::FindItemByPath(wxTreeCtrl* tree, const std::string& path)
             child = tree->GetNextChild(current, cookie);
         }
 
-        if (!found) return wxTreeItemId();
+        if (!found)
+            return wxTreeItemId();
     }
 
     return current;
@@ -1318,7 +1316,8 @@ void mmFrame::collectNavTreeExpanded(wxTreeCtrl* tree, wxTreeItemId item, rapidj
     wxTreeItemIdValue cookie;
     wxTreeItemId child = tree->GetFirstChild(item, cookie);
 
-    while (child.IsOk()) {
+    while (child && child.IsOk())
+    {
         collectNavTreeExpanded(tree, child, array, alloc);
         child = tree->GetNextChild(item, cookie);
     }
@@ -1328,8 +1327,10 @@ void mmFrame::collectNavTreeExpanded(wxTreeCtrl* tree, wxTreeItemId item, rapidj
 std::string mmFrame::getNavTreeItemPath(wxTreeCtrl* tree, wxTreeItemId item)
 {
     std::vector<std::string> parts;
-    while (item.IsOk()) {
-        parts.push_back(tree->GetItemText(item).ToStdString());
+    wxTreeItemId iroot = tree->GetRootItem();
+    while (item && item.IsOk())
+    {
+        parts.push_back(item != iroot ? tree->GetItemText(item).ToStdString() : "");
         item = tree->GetItemParent(item);
     }
 
@@ -2316,8 +2317,10 @@ void mmFrame::createToolBar()
 // wx_BORDER_SUNKEN is too thick on Mac, so we use wxBORDER_SIMPLE instead
 #if defined(__WXMAC__)
     const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SIMPLE;
-#else
+#elif defined(__LINUX__)
     const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND | wxBORDER_SUNKEN;
+#else
+    const long style = wxAUI_TB_DEFAULT_STYLE | wxAUI_TB_HORIZONTAL | wxAUI_TB_PLAIN_BACKGROUND;
 #endif
     toolBar_ = new wxAuiToolBar(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, style);
     toolBar_->SetToolBorderPadding(1);

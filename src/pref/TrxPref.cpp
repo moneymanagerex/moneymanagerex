@@ -110,6 +110,19 @@ void TrxPref::Create()
     }
     default_status->SetSelection(PrefModel::instance().getTrxStatus().id());
 
+    // keep the order of PrefModel::TRX_INITIAL_FOCUS
+    wxArrayString focus_values;
+    focus_values.Add(_t("First field (Date)"));
+    focus_values.Add(_t("Amount"));
+    focus_values.Add(_t("Payee"));
+    wxChoice* initialFocusChoice = new wxChoice(transSettingsStaticBox,
+        ID_DIALOG_OPTIONS_TRANSACTION_INITIAL_FOCUS,
+        wxDefaultPosition, wxDefaultSize,
+        focus_values
+    );
+    initialFocusChoice->SetSelection(PrefModel::instance().getTransInitialFocus());
+    mmToolTip(initialFocusChoice, _t("Field that gets the focus when a new transaction is entered"));
+
     wxFlexGridSizer* newTransflexGridSizer = new wxFlexGridSizer(0, 2, 0, 0);
     newTransflexGridSizer->AddGrowableCol(1, 0);
     transSettingsStaticBoxSizer->Add(newTransflexGridSizer);
@@ -123,6 +136,8 @@ void TrxPref::Create()
     newTransflexGridSizer->Add(defaultCategoryTransferChoice, g_flagsExpand);
     newTransflexGridSizer->Add(new wxStaticText(transSettingsStaticBox, wxID_STATIC, _t("Default Status")), g_flagsH);
     newTransflexGridSizer->Add(default_status, g_flagsExpand);
+    newTransflexGridSizer->Add(new wxStaticText(transSettingsStaticBox, wxID_STATIC, _t("Initial Focus")), g_flagsH);
+    newTransflexGridSizer->Add(initialFocusChoice, g_flagsExpand);
 
     // transaction
     wxStaticBox* transactionCopyStaticBox = new wxStaticBox(home_panel, wxID_STATIC, _t("Transaction"));
@@ -374,6 +389,11 @@ bool TrxPref::SaveSettings()
         FindWindow(ID_DIALOG_OPTIONS_DEFAULT_TRANSACTION_DATE)
     );
     PrefModel::instance().saveTransDateDefault(itemChoice->GetSelection());
+
+    itemChoice = static_cast<wxChoice*>(
+        FindWindow(ID_DIALOG_OPTIONS_TRANSACTION_INITIAL_FOCUS)
+    );
+    PrefModel::instance().saveTransInitialFocus(itemChoice->GetSelection());
 
     return true;
 }
