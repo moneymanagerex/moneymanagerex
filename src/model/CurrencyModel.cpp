@@ -21,6 +21,7 @@
 
 #include "CurrencyModel.h"
 
+#include <cmath>
 #include <fmt/core.h>
 #include <fmt/format.h>
 
@@ -300,6 +301,11 @@ const wxString CurrencyModel::toString(
         break;
     default:
         s = (d == "Y") ? fmt::format(l, "{:.4Lf}", value) : fmt::format("{:.4f}", value);
+    }
+
+    // Avoid displaying negative zero (e.g. -0.00) when a tiny negative value rounds to zero
+    if (std::isfinite(value) && !s.empty() && s[0] == '-' && s.find_first_of("123456789") == std::string::npos) {
+        s.erase(0, 1);
     }
 
 #ifdef __WXMSW__
