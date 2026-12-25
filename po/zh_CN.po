@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-17 22:58+0800\n"
-"PO-Revision-Date: 2026-12-18 03:22\n"
+"POT-Creation-Date: 2026-12-20 14:32+0000\n"
+"PO-Revision-Date: 2026-12-25 03:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -44,7 +44,7 @@ msgstr "现金日记账"
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
+#: util/mmTrxDialogBase.cpp:1239 util/mmTrxDialogBase.cpp:1263
 msgid "Do you want to continue?"
 msgstr "您要继续吗？"
 
@@ -386,7 +386,7 @@ msgstr "将类别汇总纳入预算类别汇总"
 msgid "Ignore F&uture Transactions"
 msgstr "忽略未来交易(&U)"
 
-#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
+#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:262
 msgid "Ignore Future Transactions"
 msgstr "忽略未来交易"
 
@@ -1633,7 +1633,7 @@ msgid "Other"
 msgstr "其他"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:163
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "无"
@@ -1825,7 +1825,7 @@ msgstr "每 %s 天"
 msgid "Every %s Months"
 msgstr "每 %s 月"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:143
 msgid "Transaction"
 msgstr "交易"
 
@@ -1846,8 +1846,8 @@ msgstr "资产"
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
-#: util/mmTrxDialogBase.cpp:442
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:462
+#: util/mmTrxDialogBase.cpp:467
 msgid "Account"
 msgstr "账户"
 
@@ -1864,9 +1864,10 @@ msgstr "预约"
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
-#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
-#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
+#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
+#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
+#: util/mmTrxDialogBase.cpp:468
 msgid "Payee"
 msgstr "收款方"
 
@@ -2193,7 +2194,7 @@ msgstr "‌账户余额下限。设为 0 以禁用"
 msgid "Credit"
 msgstr "信用"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
 msgid "Credit Limit:"
 msgstr "信用额度："
 
@@ -2267,8 +2268,8 @@ msgstr "开户日期不能设定为未来日期"
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
-#: util/mmTrxDialogBase.cpp:1180
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1157
+#: util/mmTrxDialogBase.cpp:1205
 msgid "Invalid Date"
 msgstr "无效的日期"
 
@@ -2777,9 +2778,9 @@ msgstr "在线更新汇率"
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:949
+#: util/mmTrxDialogBase.cpp:974
 msgid "Amount"
 msgstr "金额"
 
@@ -2882,8 +2883,8 @@ msgstr "名称："
 msgid "Range:"
 msgstr "范围："
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
-#: util/mmTrxDialogBase.cpp:438
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:457
+#: util/mmTrxDialogBase.cpp:463
 msgid "From"
 msgstr "从"
 
@@ -2897,7 +2898,7 @@ msgstr "范围代码："
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
 #: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
-#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
+#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "保存(&S)"
 
@@ -2929,7 +2930,7 @@ msgstr "诊断"
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
 #: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
+#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "关闭(&C)"
 
@@ -2985,7 +2986,7 @@ msgstr "自动完成"
 msgid "Enables autocomplete on custom field"
 msgstr "启用自定义字段的自动补全功能"
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:310 util/_util.cpp:172
 msgid "Default"
 msgstr "默认"
 
@@ -3264,7 +3265,7 @@ msgstr "对账账户"
 msgid "Statement ending balance:"
 msgstr "期末余额："
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1309
 msgid "Open Calculator"
 msgstr "打开计算器"
 
@@ -3339,12 +3340,12 @@ msgstr "包含无效的交易(&V)"
 msgid "Include &duplicate transactions"
 msgstr "包含重复交易(&D)"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "显示/隐藏自定义字段窗口"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
 msgid "Configure this dialog"
 msgstr "配置此对话框"
 
@@ -3454,8 +3455,8 @@ msgstr "看起来像是逾期付款"
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
-#: util/mmTrxDialogBase.cpp:1265
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1221
+#: util/mmTrxDialogBase.cpp:1290
 msgid "Invalid value"
 msgstr "无效值"
 
@@ -3477,7 +3478,7 @@ msgstr "编辑拆分详情"
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1197
+#: util/mmTrxDialogBase.cpp:1222
 msgid "Category"
 msgstr "类别"
 
@@ -3493,7 +3494,7 @@ msgstr "输入备份以描述此拆分交易"
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1291
 msgid "Tags"
 msgstr "标签"
 
@@ -3525,7 +3526,7 @@ msgid "Please enter a valid monetary amount"
 msgstr "请输入有效的金额"
 
 #: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
-#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1108
 msgid "Split Transaction"
 msgstr "拆分交易"
 
@@ -3701,7 +3702,7 @@ msgstr "隶属于"
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
+#: util/mmTrxDialogBase.cpp:1156 util/mmTrxDialogBase.cpp:1204
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "该账户的开户日期晚于本交易日期"
 
@@ -3862,27 +3863,27 @@ msgid "Do you really want to restore the default values?\n\n"
 msgstr "你真的要恢复默认值吗？\n\n"
 "所有自定义设置将会丢失！"
 
-#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "新增交易"
 
-#: dialog/TrxDialog.cpp:193
+#: dialog/TrxDialog.cpp:197
 msgid "Duplicate Transaction"
 msgstr "重复交易"
 
-#: dialog/TrxDialog.cpp:194
+#: dialog/TrxDialog.cpp:198
 msgid "Enter Transaction"
 msgstr "输入交易"
 
-#: dialog/TrxDialog.cpp:195
+#: dialog/TrxDialog.cpp:199
 msgid "Edit Transaction"
 msgstr "编辑交易"
 
-#: dialog/TrxDialog.cpp:196
+#: dialog/TrxDialog.cpp:200
 msgid "View Transaction"
 msgstr "查看交易"
 
-#: dialog/TrxDialog.cpp:243
+#: dialog/TrxDialog.cpp:247
 msgid "Save and &New"
 msgstr "保存并新增(&N)"
 
@@ -3954,7 +3955,7 @@ msgstr "日期范围"
 msgid "Include all subcategories"
 msgstr "包括所有子类别"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1311
 msgid "Specify the status for the transaction"
 msgstr "指定交易状态"
 
@@ -4108,7 +4109,7 @@ msgid "Amount Max."
 msgstr "最高金额。"
 
 #: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
+#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
 msgid "Attachment"
 msgstr "附件"
 
@@ -4143,7 +4144,7 @@ msgstr "选择账户"
 msgid "Customize Transaction Report"
 msgstr "自定义交易报表"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1302
 msgid "Specify the date of the transaction"
 msgstr "指定交易日期"
 
@@ -4167,7 +4168,7 @@ msgstr "转账(&T)"
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "此账户资金的转入/转出。取消勾选则设置为支出/收入。"
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1338
 msgid "Specify the amount for this transaction"
 msgstr "‌请指定本笔交易金额"
 
@@ -4195,15 +4196,15 @@ msgstr "指定此交易的类别"
 msgid "Specify a transaction code or associated check details"
 msgstr "指定交易代码或关联支票明细"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1316
 msgid "Manage transaction attachments"
 msgstr "管理交易附件"
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1314
 msgid "Select one of the frequently used notes"
 msgstr "‌请选择一条常用备注"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1317
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "在此交易中添加任何文本备注。"
 
@@ -4229,11 +4230,11 @@ msgstr "编辑股份交易"
 
 #: dialog/TrxShareDialog.cpp:191
 msgid "Share Lot"
-msgstr "每手股数"
+msgstr "股份批次"
 
 #: dialog/TrxShareDialog.cpp:198
 msgid "Enter the LOT that this parcel os shares belong to"
-msgstr "‌请输入该批股份所属的交易单位"
+msgstr "请输入该股份所属的批次编号"
 
 #: dialog/TrxShareDialog.cpp:201
 msgid "Share Number"
@@ -4276,18 +4277,18 @@ msgstr "转账到"
 msgid "Append"
 msgstr "追加"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1315
 msgid "User Colors"
 msgstr "用户颜色"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1179
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr "收款方姓名此前未曾使用过。姓名是否正确？\n"
 "%s"
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1180
 msgid "Confirm payee name"
 msgstr "确认收款方姓名"
 
@@ -4813,9 +4814,9 @@ msgstr "小数点字符："
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
-#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
-#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1015
+#: util/mmTrxDialogBase.cpp:1018 util/mmTrxDialogBase.cpp:1023
+#: util/mmTrxDialogBase.cpp:1060 util/mmTrxDialogBase.cpp:1064
 msgid "Unknown"
 msgstr "未知"
 
@@ -5813,7 +5814,7 @@ msgstr "您确定要恢复默认范围吗？\n\n"
 msgid "Default date ranges"
 msgstr "默认日期范围"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr "更多日期范围..."
@@ -6567,7 +6568,7 @@ msgid "Stock Error"
 msgstr "股票错误"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:418
+#: util/mmTrxDialogBase.cpp:443
 msgid "Transaction Details"
 msgstr "交易详情"
 
@@ -6944,8 +6945,8 @@ msgid "Locked transaction to date: %s\n\n"
 msgstr "截至当前的已锁定交易：%s\n\n"
 "已对账交易。"
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
-#: util/mmTrxDialogBase.cpp:1239
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1241
+#: util/mmTrxDialogBase.cpp:1264
 msgid "MMEX Transaction Check"
 msgstr "MMEX 交易核查"
 
@@ -7250,75 +7251,75 @@ msgstr "输入任意字符串，即可在最近的交易数据中找到它"
 msgid "Click to copy to clipboard"
 msgstr "单击以复制到剪贴板"
 
-#: panel/JournalPanel.cpp:1029
+#: panel/JournalPanel.cpp:1019
 msgid "Account Bal: "
 msgstr "账户余额： "
 
-#: panel/JournalPanel.cpp:1033
+#: panel/JournalPanel.cpp:1023
 msgid "Reconciled Bal: "
 msgstr "已对账金额："
 
-#: panel/JournalPanel.cpp:1038
+#: panel/JournalPanel.cpp:1028
 msgid "Diff: "
 msgstr "差额： "
 
-#: panel/JournalPanel.cpp:1045
+#: panel/JournalPanel.cpp:1035
 msgid "Filtered Flow: "
 msgstr "筛选流水："
 
-#: panel/JournalPanel.cpp:1066
+#: panel/JournalPanel.cpp:1056
 msgid "Market Value: "
 msgstr "市场价值："
 
-#: panel/JournalPanel.cpp:1073
+#: panel/JournalPanel.cpp:1063
 msgid "Invested: "
 msgstr "已投资： "
 
-#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
+#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "日期范围"
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "单击查看预约交易。此功能在使用面向未来的筛选范围（例如 \"本月\"）时效果最佳。"
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "预约交易不可用，因为当前筛选器的时间范围截止于过去"
 
-#: panel/JournalPanel.cpp:1160
+#: panel/JournalPanel.cpp:1150
 msgid "Click to hide scheduled transactions."
 msgstr "单击以隐藏预约交易。"
 
-#: panel/JournalPanel.cpp:1291
+#: panel/JournalPanel.cpp:1281
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "所选交易：%zu"
 
-#: panel/JournalPanel.cpp:1294
+#: panel/JournalPanel.cpp:1284
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "所选交易总数：%s"
 
-#: panel/JournalPanel.cpp:1299
+#: panel/JournalPanel.cpp:1289
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "所选交易之间的天数：%d"
 
-#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "编辑日期范围…"
 
-#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "新增支出(&N)…"
 
-#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "新增收入(&N)…"
 
-#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "新增转账(&N)…"
 
@@ -8043,7 +8044,7 @@ msgstr "登录"
 
 #: pref/PocketBasePref.cpp:113
 msgid "Sign out"
-msgstr "注销"
+msgstr "退出登陆"
 
 #: pref/PocketBasePref.cpp:120
 msgid "Not signed in"
@@ -8051,7 +8052,7 @@ msgstr "未登录"
 
 #: pref/PocketBasePref.cpp:120
 msgid "Saved session available"
-msgstr "已保存的会话可用"
+msgstr "已保存的会话处于可用状态"
 
 #: pref/PocketBasePref.cpp:125
 msgid "Synchronization"
@@ -8075,7 +8076,7 @@ msgstr "同步类别"
 
 #: pref/PocketBasePref.cpp:140
 msgid "Sync payees"
-msgstr "同步收款人"
+msgstr "同步收款方"
 
 #: pref/PocketBasePref.cpp:141
 msgid "Sync transactions"
@@ -8091,11 +8092,11 @@ msgstr "结果"
 
 #: pref/PocketBasePref.cpp:156
 msgid "No synchronization has been run in this session."
-msgstr "此会话中没有同步运行。"
+msgstr "本次会话中尚未执行过同步。"
 
 #: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
-msgstr "投资包括资产、股票、价格记录、关联交易和股份细节。"
+msgstr "投资包括资产、股票、价格历史、关联交易以及股份批次详情。"
 
 #: pref/PocketBasePref.cpp:168
 msgid "Use HTTPS for remote instances."
@@ -8103,15 +8104,15 @@ msgstr "远程实例请使用 HTTPS。"
 
 #: pref/PocketBasePref.cpp:171
 msgid "Missing records are not treated as deletions and may be imported again."
-msgstr "缺少的记录不被视为删除，可能会再次导入。"
+msgstr "缺失记录不被视为已删除，可能被重新导入。"
 
 #: pref/PocketBasePref.cpp:175
 msgid "Currency, account, category, payee, transaction and stock price history conflicts can be resolved here. Investment-linked conflicts and unsupported share commission groups are left unchanged; independent sync steps continue."
-msgstr "货币、账户、类别、收款人、交易和股票价格历史冲突可以在这里解决。 与投资相关的冲突和不支持的共享佣金组保持不变；独立同步步骤继续进行。"
+msgstr "货币、账户、类别、收款方、交易和股票价格历史冲突可以在这里解决。与投资关联的冲突以及不支持的股份佣金组将保持原样；独立的同步步骤会继续进行。"
 
 #: pref/PocketBasePref.cpp:266
 msgid "The saved session has expired. Enter your password and try again."
-msgstr "保存的会话已过期。请输入您的密码，然后重试。"
+msgstr "已保存的会话已过期。请输入您的密码并重试。"
 
 #: pref/PocketBasePref.cpp:267
 msgid "PocketBase rejected the email or password."
@@ -8119,7 +8120,7 @@ msgstr "PocketBase 拒绝了该邮箱或密码。"
 
 #: pref/PocketBasePref.cpp:287
 msgid "Signed in. Session saved in this MMEX database."
-msgstr "登录。会话保存到此 MMEX 数据库。"
+msgstr "已登录。会话已储存在此 MMEX 数据库中。"
 
 #: pref/PocketBasePref.cpp:302
 msgid "Signed out."
@@ -8131,15 +8132,15 @@ msgstr "最后一次尝试： "
 
 #: pref/PocketBasePref.cpp:320
 msgid "Last attempt: Never"
-msgstr "最后一次尝试：从不"
+msgstr "最后一次尝试：从未"
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: "
-msgstr "最后一次同步成功全部："
+msgstr "最后一次全部同步成功： "
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: Never"
-msgstr "最后一次成功同步：从不"
+msgstr "最后一次全部同步成功：从未"
 
 #: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
@@ -8148,7 +8149,7 @@ msgstr "解决同步冲突"
 #: pref/PocketBasePref.cpp:350
 #, c-format
 msgid "Record %s (%s) differs. The same ID may represent different records. Replacing it also affects related records. Back up both databases and stop other clients; the server cannot lock this record."
-msgstr "记录 %s (%s) 不同。相同的 ID 可能代表不同的记录。 替换它也会影响相关的记录。备份数据库并停止其他客户端；服务器无法锁定此记录。"
+msgstr "记录 %s (%s) 存在差异。同一 ID 可能代表不同的记录。替换它也会影响相关的记录。请备份两个数据库并停止其他客户端；服务器无法锁定此记录。"
 
 #: pref/PocketBasePref.cpp:354
 msgid "The chosen version also determines whether this transaction is deleted or restored."
@@ -8156,80 +8157,80 @@ msgstr "所选的版本也决定该交易是否被删除或还原。"
 
 #: pref/PocketBasePref.cpp:356
 msgid "The chosen version replaces the entire transaction and its split details. Extra split records on the other side will be deleted. Tagged splits cannot be removed."
-msgstr ""
+msgstr "所选版本将替换整笔交易及其拆分明细。另一侧的额外拆分记录将被删除。已标记的拆分无法被移除。"
 
 #: pref/PocketBasePref.cpp:361
 msgid "Local"
-msgstr ""
+msgstr "本地"
 
 #: pref/PocketBasePref.cpp:361
 msgid "Remote"
-msgstr ""
+msgstr "远程"
 
 #: pref/PocketBasePref.cpp:370
 msgid "Use local"
-msgstr ""
+msgstr "使用本地"
 
 #: pref/PocketBasePref.cpp:371
 msgid "Use remote"
-msgstr ""
+msgstr "使用远程"
 
 #: pref/PocketBasePref.cpp:400
 msgid "Overall result: Success"
-msgstr ""
+msgstr "总体结果：成功"
 
 #: pref/PocketBasePref.cpp:401
 msgid "Overall result: Partial success"
-msgstr ""
+msgstr "总体结果：部分成功"
 
 #: pref/PocketBasePref.cpp:402
 msgid "Overall result: Failed"
-msgstr ""
+msgstr "总体结果：已失败"
 
 #: pref/PocketBasePref.cpp:412
 msgid "completed"
-msgstr ""
+msgstr "已完成"
 
 #: pref/PocketBasePref.cpp:412
 msgid "failed"
-msgstr ""
+msgstr "已失败"
 
 #: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
 #: pref/PocketBasePref.cpp:466
 msgid "Conflicting records:"
-msgstr ""
+msgstr "冲突的记录："
 
 #: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
 msgid "Connecting"
-msgstr ""
+msgstr "正在连接"
 
 #: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
 msgid "PocketBase synchronization"
-msgstr ""
+msgstr "PocketBase 同步"
 
 #: pref/PocketBasePref.cpp:447
 msgid "Overall result: "
-msgstr ""
+msgstr "总体结果： "
 
 #: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
 msgid "Session expired. Sign in again before synchronizing."
-msgstr ""
+msgstr "会话已过期。请在同步前重新登录。"
 
 #: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
-msgstr ""
+msgstr "PocketBase 同步需要注意"
 
 #: pref/PocketBasePref.cpp:462 pref/PocketBasePref.cpp:510
 msgid "PocketBase synchronization failed"
-msgstr ""
+msgstr "PocketBase 同步已失败"
 
 #: pref/PocketBasePref.cpp:470 pref/PocketBasePref.cpp:513
 msgid "Some changes may already have been applied. Check both sides before retrying."
-msgstr ""
+msgstr "部分更改可能已经生效。重试前请先核对两侧数据。"
 
 #: pref/PocketBasePref.cpp:481
 msgid "Sign in before synchronizing."
-msgstr ""
+msgstr "同步前请先登录。"
 
 #: pref/TrxPref.cpp:69
 msgid "Last Used"
@@ -8247,125 +8248,137 @@ msgstr "最后一次用于收款人方"
 msgid "Use default for payee"
 msgstr "使用默认收款方"
 
-#: pref/TrxPref.cpp:116
+#: pref/TrxPref.cpp:115
+msgid "First field (Date)"
+msgstr "第一个字段（日期）"
+
+#: pref/TrxPref.cpp:124
+msgid "Field that gets the focus when a new transaction is entered"
+msgstr "输入新交易时获得焦点的字段"
+
+#: pref/TrxPref.cpp:129
 msgid "Default Date"
 msgstr "默认日期"
 
-#: pref/TrxPref.cpp:118
+#: pref/TrxPref.cpp:131
 msgid "Default Payee"
 msgstr "默认收款方"
 
-#: pref/TrxPref.cpp:120
+#: pref/TrxPref.cpp:133
 msgid "Default Deposit/Withdrawal Category"
 msgstr "默认收入/支出类别"
 
-#: pref/TrxPref.cpp:122
+#: pref/TrxPref.cpp:135
 msgid "Default Transfer Category"
 msgstr "默认转账类别"
 
-#: pref/TrxPref.cpp:124
+#: pref/TrxPref.cpp:137
 msgid "Default Status"
 msgstr "默认状态"
 
-#: pref/TrxPref.cpp:132
+#: pref/TrxPref.cpp:139
+msgid "Initial Focus"
+msgstr "初始焦点"
+
+#: pref/TrxPref.cpp:147
 msgid "Use Original Date when Pasting Transactions"
 msgstr "粘贴交易时使用原始日期"
 
-#: pref/TrxPref.cpp:134
+#: pref/TrxPref.cpp:149
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "选择复制/粘贴交易时是使用原始交易日期还是当前日期"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:152
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "复制交易时使用原始日期"
 
-#: pref/TrxPref.cpp:139
+#: pref/TrxPref.cpp:154
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "选择复制交易时是使用原始交易日期还是当前日期"
 
-#: pref/TrxPref.cpp:142
+#: pref/TrxPref.cpp:157
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "复制或粘贴交易时使用原始状态"
 
-#: pref/TrxPref.cpp:144
+#: pref/TrxPref.cpp:159
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "在复制或粘贴交易时，选择使用原始状态还是默认状态"
 
-#: pref/TrxPref.cpp:154
+#: pref/TrxPref.cpp:169
 msgid "Transaction Sound"
 msgstr "交易提示音"
 
-#: pref/TrxPref.cpp:159
+#: pref/TrxPref.cpp:174
 msgid "Select whether to use sounds when entering transactions"
 msgstr "选择在输入交易时是否使用声音"
 
-#: pref/TrxPref.cpp:167
+#: pref/TrxPref.cpp:182
 msgid "Transaction/Budget"
 msgstr "交易/预算"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:189
 msgid "View Budgets as Financial Years"
 msgstr "将预算视为财政年度"
 
-#: pref/TrxPref.cpp:182
+#: pref/TrxPref.cpp:197
 msgid "View Budgets with 'transfer' transactions"
 msgstr "查看带有 \"转账\" 交易记录的预算"
 
-#: pref/TrxPref.cpp:190
+#: pref/TrxPref.cpp:205
 msgid "View Budget Category Report with Summaries"
 msgstr "查看预算类别汇总报表"
 
-#: pref/TrxPref.cpp:199
+#: pref/TrxPref.cpp:214
 msgid "Override yearly budget with monthly budget"
 msgstr "用月度预算覆盖年度预算"
 
-#: pref/TrxPref.cpp:202
+#: pref/TrxPref.cpp:217
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "若存在月度预算，则以此覆盖年度预算；否则合并两者"
 
-#: pref/TrxPref.cpp:209
+#: pref/TrxPref.cpp:224
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "在报表中从年度预算中减去月度预算"
 
-#: pref/TrxPref.cpp:212
+#: pref/TrxPref.cpp:227
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "年度预算将从每月预算的金额中减少。\n"
 "年度总预算是以年度预算金额或各月预算总额之和（取两者中较大值）进行报告。"
 
-#: pref/TrxPref.cpp:219
+#: pref/TrxPref.cpp:234
 msgid "Budget Offset (days)"
 msgstr "预算偏移（天）"
 
-#: pref/TrxPref.cpp:224
+#: pref/TrxPref.cpp:239
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "调整预算计算中的月份首日（通常为 1 号）"
 
-#: pref/TrxPref.cpp:228
+#: pref/TrxPref.cpp:243
 msgid "First Day of Month"
 msgstr "每月首日"
 
-#: pref/TrxPref.cpp:233
+#: pref/TrxPref.cpp:248
 msgid "Adjusts the first day of month for reporting"
 msgstr "调整报表月份的起始日期"
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:252
 msgid "First Weekday"
 msgstr "第一个工作日"
 
-#: pref/TrxPref.cpp:242
+#: pref/TrxPref.cpp:257
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "调整周起始日以用于筛选和报表‌"
 
-#: pref/TrxPref.cpp:253
+#: pref/TrxPref.cpp:268
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "在交易记录/报表中使用 '时间'"
 
-#: pref/TrxPref.cpp:257
+#: pref/TrxPref.cpp:272
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "排序日期与序列号（SN）相同"
 
-#: pref/TrxPref.cpp:262
+#: pref/TrxPref.cpp:277
 msgid "Transaction Colors"
 msgstr "交易标识色"
 
@@ -10267,161 +10280,163 @@ msgstr "提示：对于计算，输入像 (2+2)*(2+2) 这样的表达式\n"
 msgid "&Advanced"
 msgstr "高级(&A)"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:458
 msgid "To"
 msgstr "到"
 
-#: util/mmTrxDialogBase.cpp:537
+#: util/mmTrxDialogBase.cpp:562
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
-msgstr ""
+msgstr "是否应将所选类别\n\n"
+"'%s'\n\n"
+"用作收款方 '%s' 的标准类别？"
 
-#: util/mmTrxDialogBase.cpp:538
+#: util/mmTrxDialogBase.cpp:563
 msgid "Set standard category"
-msgstr ""
+msgstr "设置标准类别"
 
-#: util/mmTrxDialogBase.cpp:680
+#: util/mmTrxDialogBase.cpp:705
 msgid "Show type selection"
-msgstr ""
+msgstr "显示类型选择"
 
-#: util/mmTrxDialogBase.cpp:681
+#: util/mmTrxDialogBase.cpp:706
 msgid "Show extended type checkbox"
-msgstr ""
+msgstr "显示扩展类型复选框"
 
-#: util/mmTrxDialogBase.cpp:682
+#: util/mmTrxDialogBase.cpp:707
 msgid "Show own account"
-msgstr ""
+msgstr "显示本人账户"
 
-#: util/mmTrxDialogBase.cpp:683
+#: util/mmTrxDialogBase.cpp:708
 msgid "Show tag selection"
-msgstr ""
+msgstr "显示标签选择"
 
-#: util/mmTrxDialogBase.cpp:684
+#: util/mmTrxDialogBase.cpp:709
 msgid "Show status selection"
-msgstr ""
+msgstr "显示状态选择"
 
-#: util/mmTrxDialogBase.cpp:685
+#: util/mmTrxDialogBase.cpp:710
 msgid "Show number selection"
-msgstr ""
+msgstr "显示编号选择"
 
-#: util/mmTrxDialogBase.cpp:686
+#: util/mmTrxDialogBase.cpp:711
 msgid "Show notes"
-msgstr ""
+msgstr "显示备注"
 
-#: util/mmTrxDialogBase.cpp:687
+#: util/mmTrxDialogBase.cpp:712
 msgid "Show frequently used notes"
-msgstr ""
+msgstr "显示常用备注"
 
-#: util/mmTrxDialogBase.cpp:688
+#: util/mmTrxDialogBase.cpp:713
 msgid "Show color selection"
-msgstr ""
+msgstr "显示颜色选择"
 
-#: util/mmTrxDialogBase.cpp:689
+#: util/mmTrxDialogBase.cpp:714
 msgid "Show attachment selection"
-msgstr ""
+msgstr "显示附件选择"
 
-#: util/mmTrxDialogBase.cpp:691
+#: util/mmTrxDialogBase.cpp:716
 msgid "&Show amount last"
-msgstr ""
+msgstr "最后显示金额(&S)"
 
-#: util/mmTrxDialogBase.cpp:692
+#: util/mmTrxDialogBase.cpp:717
 msgid "Always extend custom fields"
-msgstr ""
+msgstr "始终扩展自定义字段"
 
-#: util/mmTrxDialogBase.cpp:694
+#: util/mmTrxDialogBase.cpp:719
 msgid "Set to default"
-msgstr ""
+msgstr "设置为默认值"
 
-#: util/mmTrxDialogBase.cpp:1214
+#: util/mmTrxDialogBase.cpp:1239
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr "锁定交易到日期：%s"
 
-#: util/mmTrxDialogBase.cpp:1237
+#: util/mmTrxDialogBase.cpp:1262
 msgid "The transaction will exceed the account limit."
 msgstr "该交易将超过账户限额。"
 
-#: util/mmTrxDialogBase.cpp:1254
+#: util/mmTrxDialogBase.cpp:1279
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr "这两个账户币种不同，但未定义高级交易规则。是否确认？"
 
-#: util/mmTrxDialogBase.cpp:1255
+#: util/mmTrxDialogBase.cpp:1280
 msgid "Currencies are different"
 msgstr "货币是不同的"
 
-#: util/mmTrxDialogBase.cpp:1278
+#: util/mmTrxDialogBase.cpp:1303
 msgid "Set date to today (Ctrl+t)"
-msgstr ""
+msgstr "将日期设置为今天(Ctrl+t)"
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the type of transactions to be created."
 msgstr "指定要创建的交易类型。"
 
-#: util/mmTrxDialogBase.cpp:1282
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "允许在 FROM 和 TO 账户中设置不同的金额。"
 
-#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
+#: util/mmTrxDialogBase.cpp:1308 util/mmTrxDialogBase.cpp:1335
 msgid "Specify the transfer amount in the To Account"
 msgstr "在 \"To Account\" 中指定转账金额"
 
-#: util/mmTrxDialogBase.cpp:1285
+#: util/mmTrxDialogBase.cpp:1310
 msgid "Exchange to and from accounts"
 msgstr "往来账户"
 
-#: util/mmTrxDialogBase.cpp:1287
+#: util/mmTrxDialogBase.cpp:1312
 msgid "Specify any associated check number or transaction number"
 msgstr "请提供关联的支票号码或交易号"
 
-#: util/mmTrxDialogBase.cpp:1288
+#: util/mmTrxDialogBase.cpp:1313
 msgid "Populate Transaction #"
 msgstr "填充交易 #"
 
-#: util/mmTrxDialogBase.cpp:1293
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Assign one or more tags to this transaction."
-msgstr ""
+msgstr "为该交易分配一个或多个标签。"
 
-#: util/mmTrxDialogBase.cpp:1294
+#: util/mmTrxDialogBase.cpp:1319
 msgid "Select a category for this transaction."
-msgstr ""
+msgstr "为本次交易选择一个类别。"
 
-#: util/mmTrxDialogBase.cpp:1306
+#: util/mmTrxDialogBase.cpp:1331
 msgid "Specify the transfer amount in the From Account."
 msgstr "在来源账户中指定转账金额。"
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1332
 msgid "Specify account the money is taken from"
 msgstr "指定资金来源账户"
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1333
 msgid "Specify account the money is moved to"
 msgstr "指定资金转移到的账户"
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1339
 msgid "Specify account for the transaction"
 msgstr "指定交易账户"
 
-#: util/mmTrxDialogBase.cpp:1316
+#: util/mmTrxDialogBase.cpp:1341
 msgid "Specify to whom the transaction is going to"
 msgstr "指定交易对象"
 
-#: util/mmTrxDialogBase.cpp:1318
+#: util/mmTrxDialogBase.cpp:1343
 msgid "Specify where the transaction is coming from"
 msgstr "‌请指定交易来源"
 
-#: util/mmTrxDialogBase.cpp:1330
+#: util/mmTrxDialogBase.cpp:1355
 msgid "Use split Categories"
 msgstr "使用拆分类别"
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1360
 msgid "Hint"
-msgstr ""
+msgstr "提示"
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1360
 msgid "Restart dialog to use the new setting"
-msgstr ""
+msgstr "重新启动对话框以使用新设置"
 
 #: wizard/wizard_newaccount.cpp:33
 msgid "Add Account Wizard"

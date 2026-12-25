@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-17 22:58+0800\n"
-"PO-Revision-Date: 2026-12-18 03:22\n"
+"POT-Creation-Date: 2026-12-20 14:32+0000\n"
+"PO-Revision-Date: 2026-12-25 03:58\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -44,7 +44,7 @@ msgstr "현금 원장"
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
+#: util/mmTrxDialogBase.cpp:1239 util/mmTrxDialogBase.cpp:1263
 msgid "Do you want to continue?"
 msgstr "계속하시겠습니까?"
 
@@ -386,7 +386,7 @@ msgstr "예산 범주 요약에 범주 요약 포함"
 msgid "Ignore F&uture Transactions"
 msgstr "미래 거래 내역 무시(&U)"
 
-#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
+#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:262
 msgid "Ignore Future Transactions"
 msgstr "미래 거래 무시"
 
@@ -1634,7 +1634,7 @@ msgid "Other"
 msgstr "기타"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:163
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "없음"
@@ -1826,7 +1826,7 @@ msgstr "%s일마다"
 msgid "Every %s Months"
 msgstr "%s개월마다"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:143
 msgid "Transaction"
 msgstr "거래"
 
@@ -1847,8 +1847,8 @@ msgstr "자산"
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
-#: util/mmTrxDialogBase.cpp:442
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:462
+#: util/mmTrxDialogBase.cpp:467
 msgid "Account"
 msgstr "계정"
 
@@ -1865,9 +1865,10 @@ msgstr "일정"
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
-#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
-#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
+#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
+#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
+#: util/mmTrxDialogBase.cpp:468
 msgid "Payee"
 msgstr "거래처"
 
@@ -2194,7 +2195,7 @@ msgstr "계정 잔액이 하한입니다. 사용하지 않으려면 0으로 설�
 msgid "Credit"
 msgstr "신용"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
 msgid "Credit Limit:"
 msgstr "신용 한도:"
 
@@ -2268,8 +2269,8 @@ msgstr "개설 날짜는 미래가 아니어야 합니다"
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
-#: util/mmTrxDialogBase.cpp:1180
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1157
+#: util/mmTrxDialogBase.cpp:1205
 msgid "Invalid Date"
 msgstr "잘못된 날짜"
 
@@ -2778,9 +2779,9 @@ msgstr "환율 온라인 업데이트"
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:949
+#: util/mmTrxDialogBase.cpp:974
 msgid "Amount"
 msgstr "금액"
 
@@ -2883,8 +2884,8 @@ msgstr "이름:"
 msgid "Range:"
 msgstr "범위:"
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
-#: util/mmTrxDialogBase.cpp:438
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:457
+#: util/mmTrxDialogBase.cpp:463
 msgid "From"
 msgstr "From"
 
@@ -2898,7 +2899,7 @@ msgstr "범위 코드:"
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
 #: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
-#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
+#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "저장(&S) "
 
@@ -2930,7 +2931,7 @@ msgstr "진단"
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
 #: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
+#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "닫기(&C) "
 
@@ -2986,7 +2987,7 @@ msgstr "자동 완성"
 msgid "Enables autocomplete on custom field"
 msgstr "사용자 지정 필드에서 자동 완성 사용"
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:310 util/_util.cpp:172
 msgid "Default"
 msgstr "기본값"
 
@@ -3265,7 +3266,7 @@ msgstr "계정 조정"
 msgid "Statement ending balance:"
 msgstr "장부 최종 잔액:"
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1309
 msgid "Open Calculator"
 msgstr "계산기 열기"
 
@@ -3340,12 +3341,12 @@ msgstr "무효 거래 포함(&V)"
 msgid "Include &duplicate transactions"
 msgstr "중복 거래 포함(&D)"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "사용자 지정 필드 창 표시/숨기기"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
 msgid "Configure this dialog"
 msgstr "이 대화 상자 구성하기"
 
@@ -3455,8 +3456,8 @@ msgstr "연체금처럼 보입니다"
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
-#: util/mmTrxDialogBase.cpp:1265
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1221
+#: util/mmTrxDialogBase.cpp:1290
 msgid "Invalid value"
 msgstr "잘못된 값"
 
@@ -3478,7 +3479,7 @@ msgstr "분할 세부 정보 편집"
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1197
+#: util/mmTrxDialogBase.cpp:1222
 msgid "Category"
 msgstr "범주"
 
@@ -3494,7 +3495,7 @@ msgstr "이 분할 거래를 설명하는 내용 입력"
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1291
 msgid "Tags"
 msgstr "태그"
 
@@ -3526,7 +3527,7 @@ msgid "Please enter a valid monetary amount"
 msgstr "유효한 금액을 입력하십시오"
 
 #: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
-#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1108
 msgid "Split Transaction"
 msgstr "분할 거래"
 
@@ -3702,7 +3703,7 @@ msgstr "개설처"
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
+#: util/mmTrxDialogBase.cpp:1156 util/mmTrxDialogBase.cpp:1204
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "계정의 시작 날짜가 거래 날짜보다 이후입니다"
 
@@ -3863,27 +3864,27 @@ msgid "Do you really want to restore the default values?\n\n"
 msgstr "정말 기본값으로 복원하시겠습니까?\n\n"
 "모든 맞춤 설정이 손실됩니다!"
 
-#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "거래 새로 만들기"
 
-#: dialog/TrxDialog.cpp:193
+#: dialog/TrxDialog.cpp:197
 msgid "Duplicate Transaction"
 msgstr "거래 복제"
 
-#: dialog/TrxDialog.cpp:194
+#: dialog/TrxDialog.cpp:198
 msgid "Enter Transaction"
 msgstr "거래 입력"
 
-#: dialog/TrxDialog.cpp:195
+#: dialog/TrxDialog.cpp:199
 msgid "Edit Transaction"
 msgstr "거래 편집"
 
-#: dialog/TrxDialog.cpp:196
+#: dialog/TrxDialog.cpp:200
 msgid "View Transaction"
 msgstr "거래 보기"
 
-#: dialog/TrxDialog.cpp:243
+#: dialog/TrxDialog.cpp:247
 msgid "Save and &New"
 msgstr "저장 후 새 거래(&N)"
 
@@ -3955,7 +3956,7 @@ msgstr "날짜 범위"
 msgid "Include all subcategories"
 msgstr "모든 하위 범주 포함"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1311
 msgid "Specify the status for the transaction"
 msgstr "거래 상태를 지정합니다"
 
@@ -4109,7 +4110,7 @@ msgid "Amount Max."
 msgstr "최대 금액"
 
 #: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
+#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
 msgid "Attachment"
 msgstr "첨부 파일"
 
@@ -4144,7 +4145,7 @@ msgstr "계정 선택"
 msgid "Customize Transaction Report"
 msgstr "사용자정의 거래 보고서"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1302
 msgid "Specify the date of the transaction"
 msgstr "거래 날짜를 지정합니다"
 
@@ -4168,7 +4169,7 @@ msgstr "이체(&T)"
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "이 계정에서 또는 이 계정으로 자금이 이체됩니다. 지출/수입으로 설정하려면 이 항목을 선택 취소합니다."
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1338
 msgid "Specify the amount for this transaction"
 msgstr "거래 금액을 지정합니다"
 
@@ -4196,15 +4197,15 @@ msgstr "이 거래의 범주 지정"
 msgid "Specify a transaction code or associated check details"
 msgstr "추적 코드 또는 관련 검사 세부 정보 지정"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1316
 msgid "Manage transaction attachments"
 msgstr "거래 첨부 파일 관리"
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1314
 msgid "Select one of the frequently used notes"
 msgstr "자주 사용하는 내용 중 하나를 선택"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1317
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "거래에 추가할 내용을 지정합니다."
 
@@ -4277,18 +4278,18 @@ msgstr "이체 대상"
 msgid "Append"
 msgstr "덧붙이기"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1315
 msgid "User Colors"
 msgstr "사용자 색상"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1179
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr "거래처 이름은 이전에 사용되지 않았습니다. 이름이 맞습니까?\n"
 "%s"
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1180
 msgid "Confirm payee name"
 msgstr "거래처 이름 확인"
 
@@ -4814,9 +4815,9 @@ msgstr "소수점 문자:"
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
-#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
-#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1015
+#: util/mmTrxDialogBase.cpp:1018 util/mmTrxDialogBase.cpp:1023
+#: util/mmTrxDialogBase.cpp:1060 util/mmTrxDialogBase.cpp:1064
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -5813,7 +5814,7 @@ msgstr "정말 기본 범위를 복원하시겠습니까?\n\n"
 msgid "Default date ranges"
 msgstr "기본 날짜 범위"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr "더 많은 날짜 범위…"
@@ -6570,7 +6571,7 @@ msgid "Stock Error"
 msgstr "주식 오류"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:418
+#: util/mmTrxDialogBase.cpp:443
 msgid "Transaction Details"
 msgstr "거래 세부 정보"
 
@@ -6947,8 +6948,8 @@ msgid "Locked transaction to date: %s\n\n"
 msgstr "현재까지 잠긴 거래: %s\n\n"
 "조정된 거래입니다."
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
-#: util/mmTrxDialogBase.cpp:1239
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1241
+#: util/mmTrxDialogBase.cpp:1264
 msgid "MMEX Transaction Check"
 msgstr "MMEX 거래 점검"
 
@@ -7253,75 +7254,75 @@ msgstr "가장 가까운 거래 데이터에서 찾을 문자열을 입력"
 msgid "Click to copy to clipboard"
 msgstr "클립보드에 복사하려면 클릭"
 
-#: panel/JournalPanel.cpp:1029
+#: panel/JournalPanel.cpp:1019
 msgid "Account Bal: "
 msgstr "계정 잔액: "
 
-#: panel/JournalPanel.cpp:1033
+#: panel/JournalPanel.cpp:1023
 msgid "Reconciled Bal: "
 msgstr "조정된 잔액: "
 
-#: panel/JournalPanel.cpp:1038
+#: panel/JournalPanel.cpp:1028
 msgid "Diff: "
 msgstr "차이: "
 
-#: panel/JournalPanel.cpp:1045
+#: panel/JournalPanel.cpp:1035
 msgid "Filtered Flow: "
 msgstr "필터링된 흐름: "
 
-#: panel/JournalPanel.cpp:1066
+#: panel/JournalPanel.cpp:1056
 msgid "Market Value: "
 msgstr "시장 가격: "
 
-#: panel/JournalPanel.cpp:1073
+#: panel/JournalPanel.cpp:1063
 msgid "Invested: "
 msgstr "투자: "
 
-#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
+#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "날짜 범위"
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "클릭하여 예약된 거래를 표시합니다. 이 기능은 미래로 확장되는 필터 선택 사항(예: 이번 달)과 가장 잘 작동합니다."
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "현재 필터가 과거로 종료되므로 예약된 거래를 사용할 수 없음"
 
-#: panel/JournalPanel.cpp:1160
+#: panel/JournalPanel.cpp:1150
 msgid "Click to hide scheduled transactions."
 msgstr "예약된 거래를 숨기려면 클릭하세요."
 
-#: panel/JournalPanel.cpp:1291
+#: panel/JournalPanel.cpp:1281
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "선택한 거래: %zu"
 
-#: panel/JournalPanel.cpp:1294
+#: panel/JournalPanel.cpp:1284
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "선택한 거래 총액: %s"
 
-#: panel/JournalPanel.cpp:1299
+#: panel/JournalPanel.cpp:1289
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "선택한 거래 사이의 일 수: %d"
 
-#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "날짜 범위 편집…"
 
-#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "출금 생성(&N)…"
 
-#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "입금 생성(&N)…"
 
-#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "이체 생성(&N)…"
 
@@ -7986,43 +7987,43 @@ msgstr "필터 값을 계정별 또는 보고서별로 저장하고 전역으로
 
 #: pref/PocketBasePref.cpp:24
 msgid "Failed"
-msgstr ""
+msgstr "실패함"
 
 #: pref/PocketBasePref.cpp:25
 msgid "Partial success"
-msgstr ""
+msgstr "부분 성공"
 
 #: pref/PocketBasePref.cpp:26
 msgid "Success"
-msgstr ""
+msgstr "성공"
 
 #: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: pref/PocketBasePref.cpp:55
 msgid "already listed under an earlier step."
-msgstr ""
+msgstr "이전 단계에 이미 나열되어 있습니다."
 
 #: pref/PocketBasePref.cpp:61
 msgid "Local:"
-msgstr ""
+msgstr "로컬:"
 
 #: pref/PocketBasePref.cpp:63
 msgid "Remote:"
-msgstr ""
+msgstr "원격:"
 
 #: pref/PocketBasePref.cpp:64
 msgid "Resolution:"
-msgstr ""
+msgstr "해결 방법:"
 
 #: pref/PocketBasePref.cpp:66
 msgid "Reason:"
-msgstr ""
+msgstr "원인:"
 
 #: pref/PocketBasePref.cpp:93
 msgid "Connection"
-msgstr ""
+msgstr "연결"
 
 #: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
@@ -8038,7 +8039,7 @@ msgstr "비밀번호"
 
 #: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
 msgid "Check connection"
-msgstr ""
+msgstr "연결 확인"
 
 #: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
@@ -8058,11 +8059,11 @@ msgstr "저장된 세션 있음"
 
 #: pref/PocketBasePref.cpp:125
 msgid "Synchronization"
-msgstr ""
+msgstr "동기화"
 
 #: pref/PocketBasePref.cpp:134
 msgid "Sync all"
-msgstr ""
+msgstr "모두 동기화"
 
 #: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
@@ -8090,11 +8091,11 @@ msgstr "투자 동기화"
 
 #: pref/PocketBasePref.cpp:153
 msgid "Results"
-msgstr ""
+msgstr "결과"
 
 #: pref/PocketBasePref.cpp:156
 msgid "No synchronization has been run in this session."
-msgstr ""
+msgstr "이 세션에서는 동기화가 실행되지 않았습니다."
 
 #: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
@@ -8114,35 +8115,35 @@ msgstr "통화, 계정, 범주, 거래처, 거래 내역 및 주식 시세 이�
 
 #: pref/PocketBasePref.cpp:266
 msgid "The saved session has expired. Enter your password and try again."
-msgstr ""
+msgstr "저장된 세션이 만료되었습니다. 비밀번호를 입력하고 다시 시도하세요."
 
 #: pref/PocketBasePref.cpp:267
 msgid "PocketBase rejected the email or password."
-msgstr ""
+msgstr "PocketBase에서 이메일 또는 비밀번호를 거부했습니다."
 
 #: pref/PocketBasePref.cpp:287
 msgid "Signed in. Session saved in this MMEX database."
-msgstr ""
+msgstr "로그인되었습니다. 세션이 이 MMEX 데이터베이스에 저장되었습니다."
 
 #: pref/PocketBasePref.cpp:302
 msgid "Signed out."
-msgstr ""
+msgstr "로그아웃되었습니다."
 
 #: pref/PocketBasePref.cpp:320
 msgid "Last attempt: "
-msgstr ""
+msgstr "마지막 시도: "
 
 #: pref/PocketBasePref.cpp:320
 msgid "Last attempt: Never"
-msgstr ""
+msgstr "마지막 시도: 없음"
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: "
-msgstr ""
+msgstr "마지막 전체 동기화 성공: "
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: Never"
-msgstr ""
+msgstr "마지막 전체 동기화 성공: 없음"
 
 #: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
@@ -8179,28 +8180,28 @@ msgstr "원격 사용"
 
 #: pref/PocketBasePref.cpp:400
 msgid "Overall result: Success"
-msgstr ""
+msgstr "전체 결과: 성공"
 
 #: pref/PocketBasePref.cpp:401
 msgid "Overall result: Partial success"
-msgstr ""
+msgstr "전체 결과: 부분 성공"
 
 #: pref/PocketBasePref.cpp:402
 msgid "Overall result: Failed"
-msgstr ""
+msgstr "전체 결과: 실패"
 
 #: pref/PocketBasePref.cpp:412
 msgid "completed"
-msgstr ""
+msgstr "완료됨"
 
 #: pref/PocketBasePref.cpp:412
 msgid "failed"
-msgstr ""
+msgstr "실패함"
 
 #: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
 #: pref/PocketBasePref.cpp:466
 msgid "Conflicting records:"
-msgstr ""
+msgstr "충돌한 레코드:"
 
 #: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
 msgid "Connecting"
@@ -8212,11 +8213,11 @@ msgstr "PocketBase 동기화"
 
 #: pref/PocketBasePref.cpp:447
 msgid "Overall result: "
-msgstr ""
+msgstr "전체 결과: "
 
 #: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
 msgid "Session expired. Sign in again before synchronizing."
-msgstr ""
+msgstr "세션이 만료되었습니다. 동기화하기 전에 다시 로그인하세요."
 
 #: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
@@ -8232,7 +8233,7 @@ msgstr "일부 변경 사항이 이미 적용되었을 수 있습니다. 다시 
 
 #: pref/PocketBasePref.cpp:481
 msgid "Sign in before synchronizing."
-msgstr ""
+msgstr "동기화하기 전에 로그인하세요."
 
 #: pref/TrxPref.cpp:69
 msgid "Last Used"
@@ -8250,125 +8251,137 @@ msgstr "거래처에 마지막으로 사용됨"
 msgid "Use default for payee"
 msgstr "거래처에 기본값 사용"
 
-#: pref/TrxPref.cpp:116
+#: pref/TrxPref.cpp:115
+msgid "First field (Date)"
+msgstr "첫 번째 필드 (날짜)"
+
+#: pref/TrxPref.cpp:124
+msgid "Field that gets the focus when a new transaction is entered"
+msgstr "새 거래 입력 시 포커스를 받는 필드"
+
+#: pref/TrxPref.cpp:129
 msgid "Default Date"
 msgstr "기본 날짜"
 
-#: pref/TrxPref.cpp:118
+#: pref/TrxPref.cpp:131
 msgid "Default Payee"
 msgstr "기본 거래처"
 
-#: pref/TrxPref.cpp:120
+#: pref/TrxPref.cpp:133
 msgid "Default Deposit/Withdrawal Category"
 msgstr "기본 입금/출금 범주"
 
-#: pref/TrxPref.cpp:122
+#: pref/TrxPref.cpp:135
 msgid "Default Transfer Category"
 msgstr "기본 이체 범주"
 
-#: pref/TrxPref.cpp:124
+#: pref/TrxPref.cpp:137
 msgid "Default Status"
 msgstr "기본 상태"
 
-#: pref/TrxPref.cpp:132
+#: pref/TrxPref.cpp:139
+msgid "Initial Focus"
+msgstr "초기 포커스"
+
+#: pref/TrxPref.cpp:147
 msgid "Use Original Date when Pasting Transactions"
 msgstr "거래를 붙여넣을 때 원래 날짜 사용"
 
-#: pref/TrxPref.cpp:134
+#: pref/TrxPref.cpp:149
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "거래 복사/붙여넣기 시 원본 거래 날짜 또는 현재 날짜를 사용할지 선택"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:152
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "거래 복제 시 원래 날짜 사용"
 
-#: pref/TrxPref.cpp:139
+#: pref/TrxPref.cpp:154
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "거래 복제 시 원래 거래 날짜 또는 현재 날짜를 사용할지 선택"
 
-#: pref/TrxPref.cpp:142
+#: pref/TrxPref.cpp:157
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "거래를 복제하거나 붙여넣을 때 원본 상태 사용"
 
-#: pref/TrxPref.cpp:144
+#: pref/TrxPref.cpp:159
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "거래를 복제하거나 복사하여 붙여넣을 때 원래 상태를 사용할지 기본 상태를 사용할지 선택합니다"
 
-#: pref/TrxPref.cpp:154
+#: pref/TrxPref.cpp:169
 msgid "Transaction Sound"
 msgstr "거래 효과음"
 
-#: pref/TrxPref.cpp:159
+#: pref/TrxPref.cpp:174
 msgid "Select whether to use sounds when entering transactions"
 msgstr "거래 입력 시 효과음 사용 여부 선택"
 
-#: pref/TrxPref.cpp:167
+#: pref/TrxPref.cpp:182
 msgid "Transaction/Budget"
 msgstr "거래/예산"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:189
 msgid "View Budgets as Financial Years"
 msgstr "예산을 회계 연도로 보기"
 
-#: pref/TrxPref.cpp:182
+#: pref/TrxPref.cpp:197
 msgid "View Budgets with 'transfer' transactions"
 msgstr "'이체' 거래내역이 있는 예산 보기"
 
-#: pref/TrxPref.cpp:190
+#: pref/TrxPref.cpp:205
 msgid "View Budget Category Report with Summaries"
 msgstr "요약이 있는 예산 범주 보고서 보기"
 
-#: pref/TrxPref.cpp:199
+#: pref/TrxPref.cpp:214
 msgid "Override yearly budget with monthly budget"
 msgstr "연간 예산을 월별 예산으로 재지정"
 
-#: pref/TrxPref.cpp:202
+#: pref/TrxPref.cpp:217
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "월별 예산이 존재하는 경우 이를 사용하여 연간 예산을 재정의하고, 그렇지 않은 경우 이를 결합합니다"
 
-#: pref/TrxPref.cpp:209
+#: pref/TrxPref.cpp:224
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "보고서 작성 시 연간 예산에서 월별 예산 차감"
 
-#: pref/TrxPref.cpp:212
+#: pref/TrxPref.cpp:227
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "연간 예산은 매월 예산에 따라 절감됩니다.\n"
 "해당 연도의 총 예상치는 연간 예산 또는 월별 예산의 합계 중 큰 쪽으로 보고됩니다."
 
-#: pref/TrxPref.cpp:219
+#: pref/TrxPref.cpp:234
 msgid "Budget Offset (days)"
 msgstr "예산 오프셋 (일)"
 
-#: pref/TrxPref.cpp:224
+#: pref/TrxPref.cpp:239
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "예산 계산을 위해 매월 첫째 날(일반적으로 1일)을 조정합니다"
 
-#: pref/TrxPref.cpp:228
+#: pref/TrxPref.cpp:243
 msgid "First Day of Month"
 msgstr "매월 첫째 날"
 
-#: pref/TrxPref.cpp:233
+#: pref/TrxPref.cpp:248
 msgid "Adjusts the first day of month for reporting"
 msgstr "보고를 위해 매월 첫째 날을 조정합니다"
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:252
 msgid "First Weekday"
 msgstr "첫 번째 요일"
 
-#: pref/TrxPref.cpp:242
+#: pref/TrxPref.cpp:257
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "필터링 및 보고를 위해 주의 첫 번째 요일을 조정합니다"
 
-#: pref/TrxPref.cpp:253
+#: pref/TrxPref.cpp:268
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "거래 기록/보고 시 '시간' 사용"
 
-#: pref/TrxPref.cpp:257
+#: pref/TrxPref.cpp:272
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "일련번호(SN)와 동일하게 날짜를 정렬"
 
-#: pref/TrxPref.cpp:262
+#: pref/TrxPref.cpp:277
 msgid "Transaction Colors"
 msgstr "거래 색상"
 
@@ -10271,11 +10284,11 @@ msgstr "팁: 계산을 위해 (2+2)*(2+2) 와 같은 식을 입력합니다\n"
 msgid "&Advanced"
 msgstr "고급(&A)"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:458
 msgid "To"
 msgstr "입금 계정"
 
-#: util/mmTrxDialogBase.cpp:537
+#: util/mmTrxDialogBase.cpp:562
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
@@ -10284,148 +10297,148 @@ msgstr "선택한 \n\n"
 "'%s'\n\n"
 "범주를 수취인 '%s'에 대한 기본 범주로 사용하시겠습니까?"
 
-#: util/mmTrxDialogBase.cpp:538
+#: util/mmTrxDialogBase.cpp:563
 msgid "Set standard category"
 msgstr "표준 범주 설정"
 
-#: util/mmTrxDialogBase.cpp:680
+#: util/mmTrxDialogBase.cpp:705
 msgid "Show type selection"
 msgstr "유형 선택 보이기"
 
-#: util/mmTrxDialogBase.cpp:681
+#: util/mmTrxDialogBase.cpp:706
 msgid "Show extended type checkbox"
 msgstr "확장 유형 체크박스 보이기"
 
-#: util/mmTrxDialogBase.cpp:682
+#: util/mmTrxDialogBase.cpp:707
 msgid "Show own account"
 msgstr "내 계정 보이기"
 
-#: util/mmTrxDialogBase.cpp:683
+#: util/mmTrxDialogBase.cpp:708
 msgid "Show tag selection"
 msgstr "태그 선택 보이기"
 
-#: util/mmTrxDialogBase.cpp:684
+#: util/mmTrxDialogBase.cpp:709
 msgid "Show status selection"
 msgstr "상태 선택 보이기"
 
-#: util/mmTrxDialogBase.cpp:685
+#: util/mmTrxDialogBase.cpp:710
 msgid "Show number selection"
 msgstr "번호 선택 보히기"
 
-#: util/mmTrxDialogBase.cpp:686
+#: util/mmTrxDialogBase.cpp:711
 msgid "Show notes"
 msgstr "노트 보이기"
 
-#: util/mmTrxDialogBase.cpp:687
+#: util/mmTrxDialogBase.cpp:712
 msgid "Show frequently used notes"
 msgstr "자주 사용하는 노트 보이기"
 
-#: util/mmTrxDialogBase.cpp:688
+#: util/mmTrxDialogBase.cpp:713
 msgid "Show color selection"
 msgstr "색상 선택 보이기"
 
-#: util/mmTrxDialogBase.cpp:689
+#: util/mmTrxDialogBase.cpp:714
 msgid "Show attachment selection"
 msgstr "첨부 파일 선택 보이기"
 
-#: util/mmTrxDialogBase.cpp:691
+#: util/mmTrxDialogBase.cpp:716
 msgid "&Show amount last"
 msgstr "마지막 금액 보이기(&S)"
 
-#: util/mmTrxDialogBase.cpp:692
+#: util/mmTrxDialogBase.cpp:717
 msgid "Always extend custom fields"
 msgstr "사용자 지정 필드 항상 확장"
 
-#: util/mmTrxDialogBase.cpp:694
+#: util/mmTrxDialogBase.cpp:719
 msgid "Set to default"
 msgstr "기본값으로 설정"
 
-#: util/mmTrxDialogBase.cpp:1214
+#: util/mmTrxDialogBase.cpp:1239
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr "해당 날짜까지 거래 잠금: %s"
 
-#: util/mmTrxDialogBase.cpp:1237
+#: util/mmTrxDialogBase.cpp:1262
 msgid "The transaction will exceed the account limit."
 msgstr "거래가 계정 한도를 초과합니다."
 
-#: util/mmTrxDialogBase.cpp:1254
+#: util/mmTrxDialogBase.cpp:1279
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr "두 계정의 통화는 다르지만 고급 거래가 정의되어 있지 않습니다. 이게 맞나요?"
 
-#: util/mmTrxDialogBase.cpp:1255
+#: util/mmTrxDialogBase.cpp:1280
 msgid "Currencies are different"
 msgstr "통화가 다릅니다"
 
-#: util/mmTrxDialogBase.cpp:1278
+#: util/mmTrxDialogBase.cpp:1303
 msgid "Set date to today (Ctrl+t)"
 msgstr "날짜를 오늘로 설정 (Ctrl+t)"
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the type of transactions to be created."
 msgstr "만들 거래 유형을 지정합니다."
 
-#: util/mmTrxDialogBase.cpp:1282
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "출금 계정과 입금 계정에서 서로 다른 금액을 설정할 수 있습니다."
 
-#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
+#: util/mmTrxDialogBase.cpp:1308 util/mmTrxDialogBase.cpp:1335
 msgid "Specify the transfer amount in the To Account"
 msgstr "입금 계정에 이체할 금액 기입"
 
-#: util/mmTrxDialogBase.cpp:1285
+#: util/mmTrxDialogBase.cpp:1310
 msgid "Exchange to and from accounts"
 msgstr "계정 간 환전"
 
-#: util/mmTrxDialogBase.cpp:1287
+#: util/mmTrxDialogBase.cpp:1312
 msgid "Specify any associated check number or transaction number"
 msgstr "관련된 수표 번호 또는 거래 번호를 지정하세요"
 
-#: util/mmTrxDialogBase.cpp:1288
+#: util/mmTrxDialogBase.cpp:1313
 msgid "Populate Transaction #"
 msgstr "거래 채우기 #"
 
-#: util/mmTrxDialogBase.cpp:1293
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Assign one or more tags to this transaction."
 msgstr "이 거래에 하나 이상의 태그를 지정합니다."
 
-#: util/mmTrxDialogBase.cpp:1294
+#: util/mmTrxDialogBase.cpp:1319
 msgid "Select a category for this transaction."
 msgstr "이 거래의 범주를 선택합니다."
 
-#: util/mmTrxDialogBase.cpp:1306
+#: util/mmTrxDialogBase.cpp:1331
 msgid "Specify the transfer amount in the From Account."
 msgstr "출금 계정에서 이체 금액을 지정합니다."
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1332
 msgid "Specify account the money is taken from"
 msgstr "돈을 인출한 계정을 지정합니다"
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1333
 msgid "Specify account the money is moved to"
 msgstr "돈을 입금할 계정을 지정합니다"
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1339
 msgid "Specify account for the transaction"
 msgstr "거래에 대한 계정을 지정합니다"
 
-#: util/mmTrxDialogBase.cpp:1316
+#: util/mmTrxDialogBase.cpp:1341
 msgid "Specify to whom the transaction is going to"
 msgstr "거래 대상을 지정합니다"
 
-#: util/mmTrxDialogBase.cpp:1318
+#: util/mmTrxDialogBase.cpp:1343
 msgid "Specify where the transaction is coming from"
 msgstr "거래의 수입원을 지정합니다"
 
-#: util/mmTrxDialogBase.cpp:1330
+#: util/mmTrxDialogBase.cpp:1355
 msgid "Use split Categories"
 msgstr "분할 범주 사용"
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1360
 msgid "Hint"
 msgstr "힌트"
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1360
 msgid "Restart dialog to use the new setting"
 msgstr "새 설정을 적용하려면 대화 상자 다시 시작"
 
