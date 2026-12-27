@@ -104,6 +104,7 @@ set(MMEX_VERSION_FULL ${MMEX_VERSION_WITH_UNSTABLE})
 project(MMEX VERSION ${MMEX_VERSION})
 option(MMEX_PORTABLE_INSTALL "Include an empty mmexini.db3 file in the Windows installation" OFF)
 option(MMEX_ENCRYPTION_OPTIONAL "Build even if encryption is not supported by wxsqlite library" OFF)
+option(MMEX_BUILD_TESTS "Build the automated tests (run them with ctest)" OFF)
 
 # Name of the resulted executable binary
 set(MMEX_EXE mmex)
@@ -483,6 +484,10 @@ add_subdirectory(3rd)
 add_subdirectory(po)
 add_subdirectory(po_wxstd)
 add_subdirectory(src)
+if(MMEX_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 
 function(create_zip output_file input_files working_dir)

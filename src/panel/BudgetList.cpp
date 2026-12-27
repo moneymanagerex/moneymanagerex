@@ -22,6 +22,8 @@
 
 #include "base/_constants.h"
 #include "util/mmImage.h"
+#include "util/mmUpdateToolTip.h"
+#include "model/PrefModel.h"
 #include "BudgetList.h"
 #include "BudgetPanel.h"
 
@@ -109,14 +111,9 @@ void BudgetList::onMouseMove(wxMouseEvent& event)
             tooltip = _("Alert: budget close to or over limit");
     }
 
-    // Update the tooltip only if it changes: in wxMSW, wxListCtrl re-applies its
-    // extended styles in DoSetToolTip(), which repaints the entire list.
-    if (tooltip != GetToolTipText()) {
-        if (tooltip.empty())
-            UnsetToolTip();
-        else
-            mmToolTip(this, tooltip);
-    }
+    if (!PrefModel::instance().getShowToolTips())
+        tooltip.clear();
+    mmUpdateToolTip(this, tooltip);
 
     event.Skip();
 }
