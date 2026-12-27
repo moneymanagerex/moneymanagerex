@@ -387,7 +387,7 @@ msgstr ""
 msgid "Ignore F&uture Transactions"
 msgstr ""
 
-#: app/mmFrame.cpp:1964 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:272
+#: app/mmFrame.cpp:1964 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:282
 msgid "Ignore Future Transactions"
 msgstr ""
 
@@ -1636,7 +1636,7 @@ msgid "Other"
 msgstr ""
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:173
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:183
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr ""
@@ -1828,7 +1828,7 @@ msgstr ""
 msgid "Every %s Months"
 msgstr ""
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:153
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:163
 msgid "Transaction"
 msgstr ""
 
@@ -2988,7 +2988,7 @@ msgstr ""
 msgid "Enables autocomplete on custom field"
 msgstr ""
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:320 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:330 util/_util.cpp:172
 msgid "Default"
 msgstr ""
 
@@ -8299,105 +8299,113 @@ msgstr ""
 msgid "When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it"
 msgstr ""
 
-#: pref/TrxPref.cpp:157
-msgid "Use Original Date when Pasting Transactions"
+#: pref/TrxPref.cpp:153
+msgid "Payee search: match text anywhere in the name"
 msgstr ""
 
-#: pref/TrxPref.cpp:159
-msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
-msgstr ""
-
-#: pref/TrxPref.cpp:162
-msgid "Use Original Date when Duplicating Transactions"
-msgstr ""
-
-#: pref/TrxPref.cpp:164
-msgid "Select whether to use the original transaction date or current date when duplicating transactions"
+#: pref/TrxPref.cpp:158
+msgid "When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it"
 msgstr ""
 
 #: pref/TrxPref.cpp:167
-msgid "Use Original State when Duplicating or Pasting Transactions"
+msgid "Use Original Date when Pasting Transactions"
 msgstr ""
 
 #: pref/TrxPref.cpp:169
-msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
+msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
+msgstr ""
+
+#: pref/TrxPref.cpp:172
+msgid "Use Original Date when Duplicating Transactions"
+msgstr ""
+
+#: pref/TrxPref.cpp:174
+msgid "Select whether to use the original transaction date or current date when duplicating transactions"
+msgstr ""
+
+#: pref/TrxPref.cpp:177
+msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr ""
 
 #: pref/TrxPref.cpp:179
+msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
+msgstr ""
+
+#: pref/TrxPref.cpp:189
 msgid "Transaction Sound"
 msgstr ""
 
-#: pref/TrxPref.cpp:184
+#: pref/TrxPref.cpp:194
 msgid "Select whether to use sounds when entering transactions"
 msgstr ""
 
-#: pref/TrxPref.cpp:192
+#: pref/TrxPref.cpp:202
 msgid "Transaction/Budget"
 msgstr ""
 
-#: pref/TrxPref.cpp:199
+#: pref/TrxPref.cpp:209
 msgid "View Budgets as Financial Years"
 msgstr ""
 
-#: pref/TrxPref.cpp:207
+#: pref/TrxPref.cpp:217
 msgid "View Budgets with 'transfer' transactions"
 msgstr ""
 
-#: pref/TrxPref.cpp:215
+#: pref/TrxPref.cpp:225
 msgid "View Budget Category Report with Summaries"
 msgstr ""
 
-#: pref/TrxPref.cpp:224
+#: pref/TrxPref.cpp:234
 msgid "Override yearly budget with monthly budget"
 msgstr ""
 
-#: pref/TrxPref.cpp:227
+#: pref/TrxPref.cpp:237
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr ""
 
-#: pref/TrxPref.cpp:234
+#: pref/TrxPref.cpp:244
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr ""
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:247
 msgid ""
 "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr ""
 
-#: pref/TrxPref.cpp:244
+#: pref/TrxPref.cpp:254
 msgid "Budget Offset (days)"
 msgstr ""
 
-#: pref/TrxPref.cpp:249
+#: pref/TrxPref.cpp:259
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr ""
 
-#: pref/TrxPref.cpp:253
+#: pref/TrxPref.cpp:263
 msgid "First Day of Month"
 msgstr ""
 
-#: pref/TrxPref.cpp:258
+#: pref/TrxPref.cpp:268
 msgid "Adjusts the first day of month for reporting"
 msgstr ""
 
-#: pref/TrxPref.cpp:262
+#: pref/TrxPref.cpp:272
 msgid "First Weekday"
 msgstr ""
 
-#: pref/TrxPref.cpp:267
+#: pref/TrxPref.cpp:277
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr ""
 
-#: pref/TrxPref.cpp:278
+#: pref/TrxPref.cpp:288
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr ""
 
-#: pref/TrxPref.cpp:282
+#: pref/TrxPref.cpp:292
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr ""
 
-#: pref/TrxPref.cpp:287
+#: pref/TrxPref.cpp:297
 msgid "Transaction Colors"
 msgstr ""
 
