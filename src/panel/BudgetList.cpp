@@ -95,8 +95,8 @@ void BudgetList::onMouseMove(wxMouseEvent& event)
 
     row = HitTest(event.GetPosition(), flags, &column);
 
+    wxString tooltip;
     if (LIST_ID_ICON == column && row >= 0) {
-        wxString tooltip;
         int icon = m_panel->getItemImage(row);
 
         if (-1 == icon)
@@ -107,11 +107,15 @@ void BudgetList::onMouseMove(wxMouseEvent& event)
             tooltip = _("Within budget limits");
         else if (BudgetPanel::ICON_FOLLOWUP == icon)
             tooltip = _("Alert: budget close to or over limit");
-
-        mmToolTip(this, tooltip);
     }
-    else {
-        UnsetToolTip();
+
+    // Update the tooltip only if it changes: in wxMSW, wxListCtrl re-applies its
+    // extended styles in DoSetToolTip(), which repaints the entire list.
+    if (tooltip != GetToolTipText()) {
+        if (tooltip.empty())
+            UnsetToolTip();
+        else
+            mmToolTip(this, tooltip);
     }
 
     event.Skip();
