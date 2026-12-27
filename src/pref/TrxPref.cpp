@@ -149,6 +149,16 @@ void TrxPref::Create()
     );
     transSettingsStaticBoxSizer->Add(m_category_search_contains, g_flagsV);
 
+    m_payee_search_contains = new wxCheckBox(transSettingsStaticBox, wxID_ANY,
+        _t("Payee search: match text anywhere in the name"),
+        wxDefaultPosition, wxDefaultSize, wxCHK_2STATE
+    );
+    m_payee_search_contains->SetValue(PrefModel::instance().getPayeeSearchContains());
+    mmToolTip(m_payee_search_contains,
+        _t("When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it")
+    );
+    transSettingsStaticBoxSizer->Add(m_payee_search_contains, g_flagsV);
+
     // transaction
     wxStaticBox* transactionCopyStaticBox = new wxStaticBox(home_panel, wxID_STATIC, _t("Transaction"));
     wxStaticBoxSizer* transactionCopyStaticBoxSizer = new wxStaticBoxSizer(transactionCopyStaticBox, wxVERTICAL);
@@ -359,6 +369,7 @@ bool TrxPref::SaveSettings()
     PrefModel::instance().saveUseTransDateTime(m_use_trans_date_time->GetValue());
     PrefModel::instance().saveTreatDateAsSN(m_treat_date_as_SN->GetValue());
     PrefModel::instance().saveCategorySearchContains(m_category_search_contains->GetValue());
+    PrefModel::instance().savePayeeSearchContains(m_payee_search_contains->GetValue());
 
     mmUserColor::s_color1 = m_UDFCB1->GetBackgroundColour();
     mmUserColor::s_color2 = m_UDFCB2->GetBackgroundColour();

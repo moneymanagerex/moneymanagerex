@@ -176,6 +176,7 @@ void PrefModel::load(bool include_infotable)
     loadUseTransDateTime();
     loadTreatDateAsSN();
     loadCategorySearchContains();
+    loadPayeeSearchContains();
     loadDoPanelResize();
     loadDoNotColorFuture();
     loadDoSpecialColorReconciled();
@@ -516,6 +517,21 @@ bool PrefModel::saveCategorySearchContains(const bool value)
     if (value != m_category_search_contains) {
         SettingModel::instance().saveBool("CATEGORY_SEARCH_CONTAINS", value);
         m_category_search_contains = value;
+        return true;
+    }
+    return false;
+}
+
+void PrefModel::loadPayeeSearchContains()
+{
+    m_payee_search_contains = SettingModel::instance().getBool("PAYEE_SEARCH_CONTAINS", false);
+}
+
+bool PrefModel::savePayeeSearchContains(const bool value)
+{
+    if (value != m_payee_search_contains) {
+        SettingModel::instance().saveBool("PAYEE_SEARCH_CONTAINS", value);
+        m_payee_search_contains = value;
         return true;
     }
     return false;

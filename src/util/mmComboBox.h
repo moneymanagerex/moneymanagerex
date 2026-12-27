@@ -33,6 +33,7 @@ class mmComboBox : public wxComboBox
 protected:
     bool m_is_initialized;
     bool m_search_contains = false;   // filter list by "contains" instead of "starts with"
+    bool m_contains_preselect = true; // "contains" list: preselect the first match (Enter takes it)
     std::map<wxString, int64> m_name_id_m;
 
 public:
@@ -72,7 +73,7 @@ private:
     void showContainsPopup(const wxArrayString& items);
     void hideContainsPopup();
     bool isContainsPopupShown() const;
-    void acceptContainsSelection();
+    bool acceptContainsSelection();
     void onContainsListMouse(wxMouseEvent& event);
 };
 

@@ -243,7 +243,7 @@ void mmComboBox::showContainsPopup(const wxArrayString& items)
     }
 
     m_contains_list->Set(items);
-    m_contains_list->SetSelection(0);
+    m_contains_list->SetSelection(m_contains_preselect ? 0 : wxNOT_FOUND);
 
     const int max_rows = 10;
     const int rows = std::min(static_cast<int>(items.GetCount()), max_rows);
@@ -268,17 +268,24 @@ bool mmComboBox::isContainsPopupShown() const
     return m_contains_popup && m_contains_popup->IsShown();
 }
 
-void mmComboBox::acceptContainsSelection()
+bool mmComboBox::acceptContainsSelection()
 {
     int sel = m_contains_list->GetSelection();
-    if (sel == wxNOT_FOUND)
+    if (sel == wxNOT_FOUND) {
+        if (!m_contains_preselect) {
+            // nothing chosen in the list: keep the typed text (e.g. a new payee)
+            hideContainsPopup();
+            return false;
+        }
         sel = 0;
+    }
     const wxString name = m_contains_list->GetString(sel);
     hideContainsPopup();
-    ChangeValue(name);
+    SetValue(name);     // SetValue (not ChangeValue): notify EVT_TEXT listeners, e.g. payee -> category
     SetInsertionPointEnd();
     wxCommandEvent evt(wxEVT_COMBOBOX, this->GetId());
     AddPendingEvent(evt);
+    return true;
 }
 
 void mmComboBox::onContainsListMouse(wxMouseEvent& event)
@@ -320,8 +327,8 @@ void mmComboBox::onCharHook(wxKeyEvent& event)
             case WXK_RETURN:
             case WXK_NUMPAD_ENTER:
                 if (!event.ShiftDown() && !event.AltDown()) {
-                    acceptContainsSelection();
-                    return;
+                    if (acceptContainsSelection())
+                        return;
                 }
                 break;
             case WXK_TAB:
@@ -523,6 +530,9 @@ mmComboBoxPayee::mmComboBoxPayee(
     m_payee_id(payee_id),
     m_only_active(only_active)
 {
+    m_search_contains = PrefModel::instance().getPayeeSearchContains();
+    // a new payee name can be typed: Enter takes a match only if chosen with the arrow keys
+    m_contains_preselect = false;
     Bind(wxEVT_KEY_DOWN, &mmComboBoxPayee::onPayKeyDown, this);
     init();
     wxArrayString name_a;
