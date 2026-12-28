@@ -79,7 +79,7 @@ private:
     void getOrCreateCategories();
     bool completeTransaction(
         std::unordered_map<int, wxString>& trx,
-        const wxString& accName
+        const wxString& accName, bool fromSplit = false
     );
     bool completeTransaction(
         /*in*/ const std::unordered_map<int, wxString>& i,
@@ -96,6 +96,8 @@ private:
 
     // QIF paragraphs represented like maps type = data
     std::vector<std::unordered_map<int, wxString>> vQIF_trxs_;
+    // Start index, number of parts and original total, checked after decimal selection.
+    std::vector<std::tuple<size_t, size_t, wxString>> m_transferSplits;
     std::unordered_map<wxString, std::unordered_map<int, wxString>> m_QIFaccounts;
     std::unordered_map<wxString, int64> m_QIFaccountsID;
     std::unordered_map<wxString, std::tuple<int64, wxString, wxString>> m_QIFpayeeNames;

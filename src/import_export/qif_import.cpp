@@ -19,6 +19,58 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include <vector>
 #include "qif_import.h"
 
+// MMEX splits have a category but no destination account. Route mixed QIF
+// splits through the normal transaction and transfer import paths instead.
+bool mmQIFImport::expandTransferSplits(const Fields& entry, std::vector<Fields>& parts)
+{
+    parts.clear();
+    const auto splits = entry.find(QIF_ID_CategorySplit);
+    if (splits == entry.end() || !splits->second.Contains("["))
+        return true;
+
+    const wxArrayString categories = wxSplit(splits->second, '\n', '\0');
+    bool hasTransfer = false;
+    for (const auto& category : categories) {
+        const wxString name = category.BeforeFirst('/');
+        if (name.StartsWith("[") && name.EndsWith("]")) {
+            if (name.length() <= 2) return false;
+            hasTransfer = true;
+        }
+    }
+    if (!hasTransfer) return true;
+
+    if (!entry.count(QIF_ID_Amount) || !entry.count(QIF_ID_AmountSplit))
+        return false;
+    const wxArrayString amounts = wxSplit(entry.at(QIF_ID_AmountSplit), '\n', '\0');
+    if (categories.size() != amounts.size()) return false;
+
+    Fields common = entry;
+    common.erase(QIF_ID_CategorySplit);
+    common.erase(QIF_ID_AmountSplit);
+    common.erase(QIF_ID_MemoSplit);
+    parts.reserve(categories.size());
+    for (size_t i = 0; i < categories.size(); ++i) {
+        if (categories[i].empty() || amounts[i].empty()) return false;
+        parts.push_back(common);
+        parts.back()[QIF_ID_Category] = categories[i];
+        parts.back()[QIF_ID_Amount] = amounts[i];
+    }
+
+    // The parser numbers E lines because a split memo is optional.
+    const auto memos = entry.find(QIF_ID_MemoSplit);
+    if (memos != entry.end()) {
+        for (const auto& line : wxSplit(memos->second, '\n', '\0')) {
+            unsigned long index;
+            if (!line.BeforeFirst(':').ToULong(&index) || index == 0 || index > parts.size())
+                return false;
+            wxString& memo = parts[index - 1][QIF_ID_Memo];
+            if (!memo.empty()) memo += "\n";
+            memo += line.AfterFirst(':');
+        }
+    }
+    return true;
+}
+
 bool mmQIFImport::isLineOK(const wxString& line)
 {
     return wxString("!DNPAT^MLSE$C/UI").Contains(line.Left(1));
