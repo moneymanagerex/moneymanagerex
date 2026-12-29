@@ -522,7 +522,7 @@ bool mmQIFImportDialog::mmReadQIFFile()
                 std::vector<mmQIFImport::Fields> parts;
                 if (!mmQIFImport::expandTransferSplits(trx, parts)) {
                     *log_field_ << wxString::Format(_t("Error: %s"), _t("Transaction Amount is incorrect"))
-                                << " (" << numLines << ")\n";
+                                << wxString::Format(" (%zu)\n", numLines);
                 }
                 else if (parts.empty()) {
                     if (completeTransaction(trx, m_accountNameStr))
