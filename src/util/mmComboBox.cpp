@@ -22,7 +22,9 @@
 #include "mmComboBox.h"
 
 #include <wx/popupwin.h>
-#include <wx/listbox.h>
+#include <wx/vlbox.h>
+#include <wx/dc.h>
+#include <wx/settings.h>
 
 #include "base/_constants.h"
 #include "_util.h"
@@ -34,6 +36,59 @@
 
 #include "manager/CategoryManager.h"
 #include "manager/PayeeManager.h"
+
+// List shown by the "contains" search. It is a generic (not native) control, so
+// that the mouse events reach mmComboBox on every platform, and it never takes
+// the focus: the keyboard focus stays in the text field of the combobox.
+class mmContainsList : public wxVListBox
+{
+public:
+    explicit mmContainsList(wxWindow* parent)
+        : wxVListBox(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE)
+    {
+        SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOX));
+    }
+
+    void Set(const wxArrayString& items)
+    {
+        m_items = items;
+        SetItemCount(m_items.GetCount());
+        Refresh();
+    }
+    const wxString& GetString(size_t n) const { return m_items[n]; }
+    int GetCount() const { return static_cast<int>(m_items.GetCount()); }
+    int HitTest(const wxPoint& pt) const { return VirtualHitTest(pt.y); }
+
+    bool AcceptsFocus() const override { return false; }
+    bool AcceptsFocusFromKeyboard() const override { return false; }
+
+protected:
+    // the list never has the focus: always draw the selection as focused
+    void OnDrawBackground(wxDC& dc, const wxRect& rect, size_t n) const override
+    {
+        if (IsSelected(n)) {
+            dc.SetBrush(wxBrush(wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHT)));
+            dc.SetPen(*wxTRANSPARENT_PEN);
+            dc.DrawRectangle(rect);
+        }
+    }
+    void OnDrawItem(wxDC& dc, const wxRect& rect, size_t n) const override
+    {
+        dc.SetFont(GetFont());
+        dc.SetTextForeground(IsSelected(n)
+            ? wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHTTEXT)
+            : wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
+        dc.DrawText(m_items[n], rect.x + FromDIP(3),
+            rect.y + (rect.height - dc.GetCharHeight()) / 2);
+    }
+    wxCoord OnMeasureItem(size_t) const override
+    {
+        return GetCharHeight() + FromDIP(4);
+    }
+
+private:
+    wxArrayString m_items;
+};
 
 mmComboBox::mmComboBox(
     wxWindow* parent_win,
@@ -121,7 +176,9 @@ void mmComboBox::onKillFocus(wxFocusEvent& event)
             if (!isContainsPopupShown())
                 return;
             wxWindow* focus = wxWindow::FindFocus();
-            if (focus && (focus == m_contains_list || focus == m_contains_popup))
+            const bool mouse_on_list = m_contains_popup->GetScreenRect().Contains(wxGetMousePosition());
+            if ((focus && (focus == m_contains_list || focus == m_contains_popup))
+                || (!focus && mouse_on_list))
                 SetFocus();
             else if (focus != this)
                 hideContainsPopup();
@@ -236,10 +293,11 @@ void mmComboBox::showContainsPopup(const wxArrayString& items)
 {
     if (!m_contains_popup) {
         m_contains_popup = new wxPopupWindow(this, wxBORDER_SIMPLE);
-        m_contains_list = new wxListBox(m_contains_popup, wxID_ANY,
-            wxDefaultPosition, wxDefaultSize, 0, nullptr, wxLB_SINGLE);
-        // handle the click ourselves so that the list never gets the focus
+        m_contains_list = new mmContainsList(m_contains_popup);
+        // handle the mouse ourselves, before the list does, so that the list
+        // never gets the focus
         m_contains_list->Bind(wxEVT_LEFT_DOWN, &mmComboBox::onContainsListMouse, this);
+        m_contains_list->Bind(wxEVT_LEFT_DCLICK, &mmComboBox::onContainsListMouse, this);
     }
 
     m_contains_list->Set(items);
@@ -247,7 +305,7 @@ void mmComboBox::showContainsPopup(const wxArrayString& items)
 
     const int max_rows = 10;
     const int rows = std::min(static_cast<int>(items.GetCount()), max_rows);
-    const int row_height = m_contains_list->GetCharHeight() + FromDIP(4);
+    const int row_height = m_contains_list->GetCharHeight() + FromDIP(4);  // as mmContainsList::OnMeasureItem
     const wxSize size(GetSize().GetWidth(), rows * row_height + FromDIP(4));
 
     m_contains_list->SetSize(size);
@@ -298,13 +356,14 @@ void mmComboBox::onContainsListMouse(wxMouseEvent& event)
     // no event.Skip(): the list must not take the focus
 }
 
+
 void mmComboBox::onCharHook(wxKeyEvent& event)
 {
     const int key = event.GetKeyCode();
 
     // keys handled by the "contains" popup; the focus stays in the text field
     if (isContainsPopupShown()) {
-        const int count = static_cast<int>(m_contains_list->GetCount());
+        const int count = m_contains_list->GetCount();
         const int sel = m_contains_list->GetSelection();
         switch (key) {
             case WXK_DOWN:

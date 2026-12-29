@@ -26,7 +26,7 @@
 #include "base/_types.h"
 
 class wxPopupWindow;
-class wxListBox;
+class mmContainsList;
 
 class mmComboBox : public wxComboBox
 {
@@ -68,7 +68,7 @@ private:
     // "contains" search: the matches are shown in a popup list that never takes
     // the keyboard focus, so the user can keep typing in the text field
     wxPopupWindow* m_contains_popup = nullptr;
-    wxListBox* m_contains_list = nullptr;
+    mmContainsList* m_contains_list = nullptr;
     void filterContains(const wxString& typedText);
     void showContainsPopup(const wxArrayString& items);
     void hideContainsPopup();
