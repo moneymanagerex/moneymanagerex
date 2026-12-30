@@ -38,21 +38,6 @@
 
 // -- static
 
-const std::vector<std::pair<PrefModel::COMPOUNDING_ID, wxString> > PrefModel::COMPOUNDING_NAME =
-{
-    { PrefModel::COMPOUNDING_ID_DAY,   _n("Day") },
-    { PrefModel::COMPOUNDING_ID_WEEK,  _n("Week") },
-    { PrefModel::COMPOUNDING_ID_MONTH, _n("Month") },
-    { PrefModel::COMPOUNDING_ID_YEAR,  _n("Year") },
-};
-const std::vector<std::pair<PrefModel::COMPOUNDING_ID, int> > PrefModel::COMPOUNDING_N =
-{
-    { PrefModel::COMPOUNDING_ID_DAY,   365 },
-    { PrefModel::COMPOUNDING_ID_WEEK,  52 },
-    { PrefModel::COMPOUNDING_ID_MONTH, 12 },
-    { PrefModel::COMPOUNDING_ID_YEAR,  1 },
-};
-
 const std::vector<std::pair<wxString, wxString> > PrefModel::CHECKING_RANGE_DEFAULT =
 {
     { "A",            _n("All") },
@@ -143,7 +128,6 @@ void PrefModel::load(bool include_infotable)
         loadBaseCurrencyID();
         loadUseCurrencyHistory();
         loadSharePrecision();
-        loadAssetCompounding();
         loadReportingFirstDay();
         loadReportingFirstWeekday();
         loadFinancialFirstDay();
@@ -284,21 +268,6 @@ void PrefModel::saveSharePrecision(const int value)
 {
     InfoModel::instance().saveInt("SHARE_PRECISION", value);
     m_share_precision = value;
-}
-
-void PrefModel::loadAssetCompounding()
-{
-    wxString assetCompounding = InfoModel::instance().getString("ASSET_COMPOUNDING", "Day");
-    m_asset_compounding = PrefModel::COMPOUNDING_ID_DAY;
-    for (const auto& a : PrefModel::COMPOUNDING_NAME) if (assetCompounding == a.second) {
-        m_asset_compounding = a.first;
-        break;
-    }
-}
-void PrefModel::saveAssetCompounding(const int value)
-{
-    InfoModel::instance().saveString("ASSET_COMPOUNDING", PrefModel::COMPOUNDING_NAME[value].second);
-    m_asset_compounding = value;
 }
 
 void PrefModel::loadReportingFirstDay()
