@@ -22,6 +22,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include <vector>
 
 class wxSpinCtrl;
+class wxStaticText;
 
 class NetworkPref : public PrefBase
 {
@@ -48,6 +49,9 @@ private:
     void OnProxyChanged(wxCommandEvent& event);
     void OnUpdateCheckChanged(wxCommandEvent& event);
     void OnEnableWebserverChanged(wxCommandEvent& event);
+    void OnPurgeUsage(wxCommandEvent& event);
+
+    void UpdateUsageInfo();
 
 private:
     wxSpinCtrl* m_network_timeout = nullptr;
@@ -59,6 +63,7 @@ private:
     wxCheckBox* m_check_update = nullptr;
     wxCheckBox* m_check_news = nullptr;
     wxChoice* m_update_source = nullptr;
+    wxStaticText* m_usage_info = nullptr;
 
     enum
     {
@@ -66,6 +71,7 @@ private:
         ID_DIALOG_OPTIONS_TEXTCTRL_WEBAPPURL,
         ID_DIALOG_OPTIONS_TEXTCTRL_WEBAPPGUID,
         ID_DIALOG_OPTIONS_ENABLE_WEBSERVER,
-        ID_DIALOG_OPTIONS_UPDATES_CHECK
+        ID_DIALOG_OPTIONS_UPDATES_CHECK,
+        ID_DIALOG_OPTIONS_BUTTON_PURGE_USAGE
     };
 };
