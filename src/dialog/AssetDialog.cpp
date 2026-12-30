@@ -210,7 +210,7 @@ void AssetDialog::createControls()
     w_rate_label = new wxStaticText(
         asset_details_panel,
         wxID_STATIC,
-        _t("% Rate")
+        _t("% Rate (yearly)")
     );
     itemFlexGridSizer6->Add(w_rate_label, g_flagsH);
     w_rate_text = new mmTextCtrl(
@@ -219,7 +219,7 @@ void AssetDialog::createControls()
     );
     w_rate_text->SetAltPrecision(3);
     mmToolTip(w_rate_text,
-        _t("Enter the rate at which the asset changes its value in percentage per year")
+        _t("Enter the yearly rate at which the asset changes its value in percentage")
     );
     itemFlexGridSizer6->Add(w_rate_text, g_flagsExpand);
     enableDisableRate(false);
