@@ -49,15 +49,6 @@ public:
         LIGHT,
         DARK
     };
-    enum COMPOUNDING_ID {
-        COMPOUNDING_ID_DAY = 0,
-        COMPOUNDING_ID_WEEK,
-        COMPOUNDING_ID_MONTH,
-        COMPOUNDING_ID_YEAR,
-        COMPOUNDING_ID_size
-    };
-    static const std::vector<std::pair<COMPOUNDING_ID, wxString>> COMPOUNDING_NAME;
-    static const std::vector<std::pair<COMPOUNDING_ID, int>> COMPOUNDING_N;
     static const std::vector<std::pair<wxString, wxString>> CHECKING_RANGE_DEFAULT;
     static const std::vector<std::pair<wxString, wxString>> REPORTING_RANGE_DEFAULT;
 
@@ -74,7 +65,6 @@ private:
     int64 m_base_currency_id = -1;                      // BASECURRENCYID
     bool m_use_currency_history = false;                // USECURRENCYHISTORY
     int m_share_precision = 4;                          // SHARE_PRECISION
-    int m_asset_compounding = 0;                        // ASSET_COMPOUNDING
     int m_reporting_first_day = 1;                      // REPORTING_FIRSTDAY
     wxDateTime::WeekDay m_reporting_first_weekday =     // REPORTING_FIRST_WEEKDAY
         wxDateTime::WeekDay::Sun;
@@ -177,11 +167,6 @@ public:
     void loadSharePrecision();
     void saveSharePrecision(const int value);
     int getSharePrecision() const noexcept;
-
-    // m_asset_compounding
-    void loadAssetCompounding();
-    void saveAssetCompounding(const int value);
-    int getAssetCompounding() const noexcept;
 
     // m_reporting_first_day: allows the 'first day' in the month to be adjusted
     void loadReportingFirstDay();
@@ -438,11 +423,6 @@ inline bool PrefModel::getUseCurrencyHistory() const noexcept
 inline int PrefModel::getSharePrecision() const noexcept
 {
     return m_share_precision;
-}
-
-inline int PrefModel::getAssetCompounding() const noexcept
-{
-    return m_asset_compounding;
 }
 
 inline int PrefModel::getReportingFirstDay() const noexcept

@@ -102,23 +102,6 @@ void OtherPref::Create()
     share_precision_sizer->Add(m_refresh_quotes_on_open, wxSizerFlags(g_flagsH).Border(wxLEFT, 20));
     stockStaticBoxSizer->Add(share_precision_sizer, g_flagsBorder1V);
 
-    // Asset Compounding
-    wxStaticBox* assetStaticBox = new wxStaticBox(misc_panel, wxID_STATIC, _t("Assets"));
-    wxStaticBoxSizer* assetStaticBoxSizer = new wxStaticBoxSizer(assetStaticBox, wxVERTICAL);
-    othersPanelSizer->Add(assetStaticBoxSizer, wxSizerFlags(g_flagsExpand).Proportion(0));
-
-    wxFlexGridSizer* asset_compounding_sizer = new wxFlexGridSizer(0, 3, 0, 0);
-    asset_compounding_sizer->Add(new wxStaticText(assetStaticBox, wxID_STATIC, _t("Asset Compounding Period")), g_flagsH);
-    m_asset_compounding = new wxChoice(assetStaticBox, ID_DIALOG_OPTIONS_ASSET_COMPOUNDING);
-    for (const auto& a : PrefModel::COMPOUNDING_NAME)
-        m_asset_compounding->Append(wxGetTranslation(a.second));
-    m_asset_compounding->SetSelection(PrefModel::instance().getAssetCompounding());
-    mmToolTip(m_asset_compounding,
-        _t("Select the compounding period for the appreciation/depreciation rate of assets")
-    );
-    asset_compounding_sizer->Add(m_asset_compounding, wxSizerFlags(g_flagsExpand).Proportion(0));
-    //othersPanelSizer->Add(asset_compounding_sizer, g_flagsBorder1V);
-    assetStaticBoxSizer->Add(asset_compounding_sizer, g_flagsV);
 
     //----------------------------------------------
     //a bit more space visual appearance
@@ -200,7 +183,6 @@ void OtherPref::Create()
     OtherPref::OnBackupChanged(evt);
 
     SetBoldFontToStaticBoxHeader(stockStaticBox);
-    SetBoldFontToStaticBoxHeader(assetStaticBox);
     SetBoldFontToStaticBoxHeader(databaseStaticBox);
     SetBoldFontToStaticBoxHeader(csvStaticBox);
     SetBoldFontToStaticBoxHeader(filterStaticBox);
@@ -237,7 +219,6 @@ bool OtherPref::SaveSettings()
 {
     SaveStocksUrl();
     PrefModel::instance().saveSharePrecision(m_share_precision->GetValue());
-    PrefModel::instance().saveAssetCompounding(m_asset_compounding->GetSelection());
 
     wxCheckBox* itemCheckBox = static_cast<wxCheckBox*>(FindWindow(ID_DIALOG_OPTIONS_CHK_BACKUP));
     SettingModel::instance().saveBool("BACKUPDB", itemCheckBox->GetValue());

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-20 14:32+0000\n"
-"PO-Revision-Date: 2026-12-25 03:58\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -44,7 +44,7 @@ msgstr "Készpénzes főkönyv"
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1239 util/mmTrxDialogBase.cpp:1263
+#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
 msgid "Do you want to continue?"
 msgstr "Folytatja?"
 
@@ -386,7 +386,7 @@ msgstr "A kategóriák összesítéseit foglalja bele Költségvetési kategóri
 msgid "Ignore F&uture Transactions"
 msgstr "Jövőbeni ügyletek &figyelmen kívül hagyása"
 
-#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:262
+#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
 msgid "Ignore Future Transactions"
 msgstr "Jövőbeni ügyletek figyelmen kívül hagyása"
 
@@ -1635,7 +1635,7 @@ msgid "Other"
 msgstr "Egyéb"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:163
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "Nincs"
@@ -1827,7 +1827,7 @@ msgstr "Minden %s. nap"
 msgid "Every %s Months"
 msgstr "Minden %s. hónap"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:143
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
 msgid "Transaction"
 msgstr "Ügylet"
 
@@ -1848,8 +1848,8 @@ msgstr "Eszköz"
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:462
-#: util/mmTrxDialogBase.cpp:467
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
+#: util/mmTrxDialogBase.cpp:442
 msgid "Account"
 msgstr "Számla"
 
@@ -1866,10 +1866,9 @@ msgstr ""
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
-#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
-#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
-#: util/mmTrxDialogBase.cpp:468
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
+#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
+#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
 msgid "Payee"
 msgstr "Kedvezményezett"
 
@@ -2196,7 +2195,7 @@ msgstr "Számlaegyenleg alsó határa. Nulla a kikapcsoláshoz"
 msgid "Credit"
 msgstr "Hitel"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
 msgid "Credit Limit:"
 msgstr "Hitelkeret:"
 
@@ -2270,8 +2269,8 @@ msgstr "Nem lehet lenni a jövőben a nyitódátumot."
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1157
-#: util/mmTrxDialogBase.cpp:1205
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
+#: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
 msgstr "Érvénytelen dátum"
 
@@ -2779,9 +2778,9 @@ msgstr "Pénznemárfolyamok online frissítése"
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:974
+#: util/mmTrxDialogBase.cpp:949
 msgid "Amount"
 msgstr "Összeg"
 
@@ -2884,8 +2883,8 @@ msgstr "Név:"
 msgid "Range:"
 msgstr "Tartomány:"
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:457
-#: util/mmTrxDialogBase.cpp:463
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
+#: util/mmTrxDialogBase.cpp:438
 msgid "From"
 msgstr "Honnan"
 
@@ -2899,7 +2898,7 @@ msgstr "Tartománykód:"
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
 #: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
-#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
+#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "&Mentés"
 
@@ -2931,7 +2930,7 @@ msgstr "Diagnosztika"
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
 #: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
+#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "&Bezárás"
 
@@ -2987,7 +2986,7 @@ msgstr "Automatikus kiegészítés"
 msgid "Enables autocomplete on custom field"
 msgstr "Felhasználói mezőkben az automatikus kiegészítés engedélyezése"
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:310 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
 msgid "Default"
 msgstr "Alapértelmezett"
 
@@ -3266,7 +3265,7 @@ msgstr "Számla egyeztetése"
 msgid "Statement ending balance:"
 msgstr "Kivonat záróegyenlege:"
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1309
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
 msgid "Open Calculator"
 msgstr "Számológép megnyitása"
 
@@ -3341,12 +3340,12 @@ msgstr "&Érvénytelenített ügyletek belefoglalása"
 msgid "Include &duplicate transactions"
 msgstr "&Megkettőzött ügyletek belefoglalása"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "Egyéni mezők megjelenítése/elrejtése"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
 msgid "Configure this dialog"
 msgstr ""
 
@@ -3456,8 +3455,8 @@ msgstr "Késedelmes fizetésnek tűnik"
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1221
-#: util/mmTrxDialogBase.cpp:1290
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1265
 msgid "Invalid value"
 msgstr "Érvénytelen érték"
 
@@ -3479,7 +3478,7 @@ msgstr "Felosztás részleteinek szerkesztése"
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1222
+#: util/mmTrxDialogBase.cpp:1197
 msgid "Category"
 msgstr "Kategória"
 
@@ -3495,7 +3494,7 @@ msgstr "Írjon be megjegyzéseket a felosztott ügylet leírásához"
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1291
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
 msgid "Tags"
 msgstr "Címkék"
 
@@ -3527,7 +3526,7 @@ msgid "Please enter a valid monetary amount"
 msgstr "Adjon meg egy érvényes pénzösszeget"
 
 #: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
-#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1108
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
 msgid "Split Transaction"
 msgstr "Ügylet felosztása"
 
@@ -3703,7 +3702,7 @@ msgstr "Számlavezető"
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1156 util/mmTrxDialogBase.cpp:1204
+#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "A számla nyitási dátuma későbbi, mint az ügylet dátuma"
 
@@ -3864,27 +3863,27 @@ msgid "Do you really want to restore the default values?\n\n"
 msgstr "Szeretné visszaállítani az alapértelmezett értékeket?\n\n"
 "Minden testreszabás elvész!"
 
-#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "Új ügylet"
 
-#: dialog/TrxDialog.cpp:197
+#: dialog/TrxDialog.cpp:193
 msgid "Duplicate Transaction"
 msgstr "Ügylet megkettőzése"
 
-#: dialog/TrxDialog.cpp:198
+#: dialog/TrxDialog.cpp:194
 msgid "Enter Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:199
+#: dialog/TrxDialog.cpp:195
 msgid "Edit Transaction"
 msgstr "Ügylet szerkesztése"
 
-#: dialog/TrxDialog.cpp:200
+#: dialog/TrxDialog.cpp:196
 msgid "View Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:247
+#: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
 msgstr "Mentés és &új"
 
@@ -3956,7 +3955,7 @@ msgstr "Időtartomány"
 msgid "Include all subcategories"
 msgstr "Összes alkategória belefoglalása"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1311
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
 msgid "Specify the status for the transaction"
 msgstr "Ügylet állapotának megadása"
 
@@ -4110,7 +4109,7 @@ msgid "Amount Max."
 msgstr "Legnagyobb összeg"
 
 #: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
+#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
 msgid "Attachment"
 msgstr "Melléklet"
 
@@ -4145,7 +4144,7 @@ msgstr "Számlák kijelölése"
 msgid "Customize Transaction Report"
 msgstr "Ügyletekjelentés testreszabása"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1302
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
 msgid "Specify the date of the transaction"
 msgstr "Ügylet dátumának megadása"
 
@@ -4169,7 +4168,7 @@ msgstr "Átutalás "
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "Alapok átvitele innen, vagy erre a számlára. Vedd ki a jelölést a Kiadás/bevétel beállításához."
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1338
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
 msgid "Specify the amount for this transaction"
 msgstr "Ügylethez tartozó összeg megadása"
 
@@ -4197,15 +4196,15 @@ msgstr "Kategóriá megadása az ügylethez"
 msgid "Specify a transaction code or associated check details"
 msgstr "Ügyletkód vagy a kapcsolódó csekk részleteinek megadása"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1316
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
 msgid "Manage transaction attachments"
 msgstr "Ügylet mellékleteinek kezelése"
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1314
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
 msgid "Select one of the frequently used notes"
 msgstr "Válassza ki a gyakran használt megjegyzések egyikét"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1317
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "Adja meg, milyen szöveges megjegyzést akar az ügylethez adni."
 
@@ -4278,18 +4277,18 @@ msgstr "Átutalás ide"
 msgid "Append"
 msgstr "Hozzáfűz"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1315
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
 msgid "User Colors"
 msgstr "Felhasználói színek"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1179
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr "A kedvezményezett nevét korábban nem használták. Helyes a kedvezményezett neve?\n"
 "%s"
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1180
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
 msgid "Confirm payee name"
 msgstr "Kedvezményezett nevének megerősítése"
 
@@ -4815,9 +4814,9 @@ msgstr "Tizedesjel:"
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1015
-#: util/mmTrxDialogBase.cpp:1018 util/mmTrxDialogBase.cpp:1023
-#: util/mmTrxDialogBase.cpp:1060 util/mmTrxDialogBase.cpp:1064
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
+#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
+#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
 msgid "Unknown"
 msgstr "Ismeretlen"
 
@@ -5817,7 +5816,7 @@ msgstr "Szeretné visszaállítani az alapértelmezett tartományokat?\n\n"
 msgid "Default date ranges"
 msgstr "Alapértelmezett dátumtartományok"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr "További dátumtartományok…"
@@ -6575,7 +6574,7 @@ msgid "Stock Error"
 msgstr "Részvényhiba"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:443
+#: util/mmTrxDialogBase.cpp:418
 msgid "Transaction Details"
 msgstr "Ügylet részletei"
 
@@ -6956,8 +6955,8 @@ msgid "Locked transaction to date: %s\n\n"
 msgstr "A mai napig zárolt ügyletek: %s\n\n"
 "Egyeztetett ügyletek."
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1241
-#: util/mmTrxDialogBase.cpp:1264
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
+#: util/mmTrxDialogBase.cpp:1239
 msgid "MMEX Transaction Check"
 msgstr "MMEX tranzakció ellenőrzés"
 
@@ -7268,75 +7267,75 @@ msgstr "Írjon be egy tetszőleges karakterláncot, hogy megtalálja a legközel
 msgid "Click to copy to clipboard"
 msgstr "Kattintson a másolás a vágólapra"
 
-#: panel/JournalPanel.cpp:1019
+#: panel/JournalPanel.cpp:1029
 msgid "Account Bal: "
 msgstr "Számlaegyenleg: "
 
-#: panel/JournalPanel.cpp:1023
+#: panel/JournalPanel.cpp:1033
 msgid "Reconciled Bal: "
 msgstr "Egyeztetett egyenleg: "
 
-#: panel/JournalPanel.cpp:1028
+#: panel/JournalPanel.cpp:1038
 msgid "Diff: "
 msgstr "Különb.: "
 
-#: panel/JournalPanel.cpp:1035
+#: panel/JournalPanel.cpp:1045
 msgid "Filtered Flow: "
 msgstr "Szűrt forgalom: "
 
-#: panel/JournalPanel.cpp:1056
+#: panel/JournalPanel.cpp:1066
 msgid "Market Value: "
 msgstr "Piaci érték: "
 
-#: panel/JournalPanel.cpp:1063
+#: panel/JournalPanel.cpp:1073
 msgid "Invested: "
 msgstr "Befektetett: "
 
-#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
+#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "Dátumtartomány"
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "Kattintson az ütemezett ügyletek megjelenítéséhez. Ez a jellemző a jövőbe nyúló szűrőkijelölésekkel működik a legjobban (pl. Jelenlegi hónap)."
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "Az ütemezett ügyletek nem érhetők el, mert a jelenlegi szűrő a múltban ér véget"
 
-#: panel/JournalPanel.cpp:1150
+#: panel/JournalPanel.cpp:1160
 msgid "Click to hide scheduled transactions."
 msgstr "Kattintson az ütemezett ügyletek elrejtéséhez."
 
-#: panel/JournalPanel.cpp:1281
+#: panel/JournalPanel.cpp:1291
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "Kijelölt ügyletek: %zu"
 
-#: panel/JournalPanel.cpp:1284
+#: panel/JournalPanel.cpp:1294
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "Kijelölt ügyletek összesen: %s"
 
-#: panel/JournalPanel.cpp:1289
+#: panel/JournalPanel.cpp:1299
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "Kijelölt ügyletek között eltelt napok: %d"
 
-#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "Dátumtartományok szerkesztése…"
 
-#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "&Új kivétel…"
 
-#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "&Új betét…"
 
-#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "&Új átutalás…"
 
@@ -8265,137 +8264,125 @@ msgstr "Az utoljára alkalmazott kedvezményezett"
 msgid "Use default for payee"
 msgstr "Alkalmazza az alap kedvezményezettet"
 
-#: pref/TrxPref.cpp:115
-msgid "First field (Date)"
-msgstr ""
-
-#: pref/TrxPref.cpp:124
-msgid "Field that gets the focus when a new transaction is entered"
-msgstr ""
-
-#: pref/TrxPref.cpp:129
+#: pref/TrxPref.cpp:116
 msgid "Default Date"
 msgstr "Alapértelmezett dátum"
 
-#: pref/TrxPref.cpp:131
+#: pref/TrxPref.cpp:118
 msgid "Default Payee"
 msgstr "Alapértelmezett kedvezményezett"
 
-#: pref/TrxPref.cpp:133
+#: pref/TrxPref.cpp:120
 msgid "Default Deposit/Withdrawal Category"
 msgstr "Alapértelmezett betét/kivétel kategória"
 
-#: pref/TrxPref.cpp:135
+#: pref/TrxPref.cpp:122
 msgid "Default Transfer Category"
 msgstr "Alapértelmezett átutalási kategória"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:124
 msgid "Default Status"
 msgstr "Alapértelmezett állapot"
 
-#: pref/TrxPref.cpp:139
-msgid "Initial Focus"
-msgstr ""
-
-#: pref/TrxPref.cpp:147
+#: pref/TrxPref.cpp:132
 msgid "Use Original Date when Pasting Transactions"
 msgstr "Ügyletek beillesztésekor az eredeti dátumot használja"
 
-#: pref/TrxPref.cpp:149
+#: pref/TrxPref.cpp:134
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "Jelölje be, hogy másoláskor a tranzakció eredeti dátumát, vagy a jelenlegi dátumot használja-e"
 
-#: pref/TrxPref.cpp:152
+#: pref/TrxPref.cpp:137
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "Ügyletek megkettőzésekor az eredeti dátumot használja"
 
-#: pref/TrxPref.cpp:154
+#: pref/TrxPref.cpp:139
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "Jelölje be, hogy az eredeti ügylet dátumát vagy a jelenlegi dátumot használja-e az ügyletek megkettőzésekor"
 
-#: pref/TrxPref.cpp:157
+#: pref/TrxPref.cpp:142
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "Eredeti állapot használata ügyletek másolásakor vagy beillesztésekor"
 
-#: pref/TrxPref.cpp:159
+#: pref/TrxPref.cpp:144
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "Jelölje meg, hogy az eredeti vagy az alapértelmezett állapotot szeretné-e használni ügyletek másolásakor vagy másolása és beillesztésekor"
 
-#: pref/TrxPref.cpp:169
+#: pref/TrxPref.cpp:154
 msgid "Transaction Sound"
 msgstr "Ügylethang"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:159
 msgid "Select whether to use sounds when entering transactions"
 msgstr "Jelölje be, hogy a tranzakciók bevitelénél legyen-e hangvisszajelzés"
 
-#: pref/TrxPref.cpp:182
+#: pref/TrxPref.cpp:167
 msgid "Transaction/Budget"
 msgstr "Ügylet/költségvetés"
 
-#: pref/TrxPref.cpp:189
+#: pref/TrxPref.cpp:174
 msgid "View Budgets as Financial Years"
 msgstr "Költségvetés megjelenítése pénzügyi év szerint"
 
-#: pref/TrxPref.cpp:197
+#: pref/TrxPref.cpp:182
 msgid "View Budgets with 'transfer' transactions"
 msgstr "Költségvetések megjelenítése „átutalási” ügyletekkel együtt"
 
-#: pref/TrxPref.cpp:205
+#: pref/TrxPref.cpp:190
 msgid "View Budget Category Report with Summaries"
 msgstr "Költségvetési kategóriák-jelentés megtekintése összesítésekkel"
 
-#: pref/TrxPref.cpp:214
+#: pref/TrxPref.cpp:199
 msgid "Override yearly budget with monthly budget"
 msgstr "Az éves költségkeret felülbírálása havi költségkerettel"
 
-#: pref/TrxPref.cpp:217
+#: pref/TrxPref.cpp:202
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "Ha létezik havi költségkeret, akkor használja ezt az éves költségvetés felülbírálásához; egyébként egyesítsd őket"
 
-#: pref/TrxPref.cpp:224
+#: pref/TrxPref.cpp:209
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "A jelentésekben a havi költségvetést le kell vonni az éves költségvetésből"
 
-#: pref/TrxPref.cpp:227
+#: pref/TrxPref.cpp:212
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "Az éves költségvetés a havi költségvetésben szereplő összeggel csökken.\n"
 "Az évre vonatkozó teljes becslés vagy az éves költségvetés VAGY a havi költségvetés összegeként jelenik meg, attól függően, hogy melyik a nagyobb."
 
-#: pref/TrxPref.cpp:234
+#: pref/TrxPref.cpp:219
 msgid "Budget Offset (days)"
 msgstr "Költségkeret ellentételezése (nap)"
 
-#: pref/TrxPref.cpp:239
+#: pref/TrxPref.cpp:224
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "Beállítja a hónap első napját (általában 1. napját) a költségvetési számításokhoz"
 
-#: pref/TrxPref.cpp:243
+#: pref/TrxPref.cpp:228
 msgid "First Day of Month"
 msgstr "Hónap első napja"
 
-#: pref/TrxPref.cpp:248
+#: pref/TrxPref.cpp:233
 msgid "Adjusts the first day of month for reporting"
 msgstr "Beállítja a hónap első napját a jelentésekhez"
 
-#: pref/TrxPref.cpp:252
+#: pref/TrxPref.cpp:237
 msgid "First Weekday"
 msgstr "Első hétköznap"
 
-#: pref/TrxPref.cpp:257
+#: pref/TrxPref.cpp:242
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "Beállítja a hét első napját a szűréshez és a jelentésekhez"
 
-#: pref/TrxPref.cpp:268
+#: pref/TrxPref.cpp:253
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "„Idő” használata az ügylet rögzítésében/jelentésében"
 
-#: pref/TrxPref.cpp:272
+#: pref/TrxPref.cpp:257
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "Dátum rendezése a sorszámmal megegyezően"
 
-#: pref/TrxPref.cpp:277
+#: pref/TrxPref.cpp:262
 msgid "Transaction Colors"
 msgstr "Ügylet színei"
 
@@ -10298,159 +10285,159 @@ msgstr "Tipp: számításhoz ilyen (2+2)*(2+2) formájú az egyenletet írj be\n
 msgid "&Advanced"
 msgstr "&Haladó"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:458
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
 msgid "To"
 msgstr "Hova"
 
-#: util/mmTrxDialogBase.cpp:562
+#: util/mmTrxDialogBase.cpp:537
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:563
+#: util/mmTrxDialogBase.cpp:538
 msgid "Set standard category"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:705
+#: util/mmTrxDialogBase.cpp:680
 msgid "Show type selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:706
+#: util/mmTrxDialogBase.cpp:681
 msgid "Show extended type checkbox"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:707
+#: util/mmTrxDialogBase.cpp:682
 msgid "Show own account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:708
+#: util/mmTrxDialogBase.cpp:683
 msgid "Show tag selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:709
+#: util/mmTrxDialogBase.cpp:684
 msgid "Show status selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:710
+#: util/mmTrxDialogBase.cpp:685
 msgid "Show number selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:711
+#: util/mmTrxDialogBase.cpp:686
 msgid "Show notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:712
+#: util/mmTrxDialogBase.cpp:687
 msgid "Show frequently used notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:713
+#: util/mmTrxDialogBase.cpp:688
 msgid "Show color selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:714
+#: util/mmTrxDialogBase.cpp:689
 msgid "Show attachment selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:716
+#: util/mmTrxDialogBase.cpp:691
 msgid "&Show amount last"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:717
+#: util/mmTrxDialogBase.cpp:692
 msgid "Always extend custom fields"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:719
+#: util/mmTrxDialogBase.cpp:694
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1239
+#: util/mmTrxDialogBase.cpp:1214
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr "Ügylet zárolása a dátumig: %s"
 
-#: util/mmTrxDialogBase.cpp:1262
+#: util/mmTrxDialogBase.cpp:1237
 msgid "The transaction will exceed the account limit."
 msgstr "Ügylet túllépi a számlakorlátot."
 
-#: util/mmTrxDialogBase.cpp:1279
+#: util/mmTrxDialogBase.cpp:1254
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr "A két számla pénzneme eltérő, de nincs speciális tranzakció meghatározva. Ez helyes?"
 
-#: util/mmTrxDialogBase.cpp:1280
+#: util/mmTrxDialogBase.cpp:1255
 msgid "Currencies are different"
 msgstr "Pénznemek különbözőek"
 
-#: util/mmTrxDialogBase.cpp:1303
+#: util/mmTrxDialogBase.cpp:1278
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1306
+#: util/mmTrxDialogBase.cpp:1281
 msgid "Specify the type of transactions to be created."
 msgstr "Létrehozandó ügyletek típusának megadása."
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1282
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "Engedélyezi a származtató és a cél számlákon eltérő összeg szerepeltetését."
 
-#: util/mmTrxDialogBase.cpp:1308 util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
 msgid "Specify the transfer amount in the To Account"
 msgstr "Átutalás összegének megadása a célszámlára"
 
-#: util/mmTrxDialogBase.cpp:1310
+#: util/mmTrxDialogBase.cpp:1285
 msgid "Exchange to and from accounts"
 msgstr "Honnan és hova számlák cseréje"
 
-#: util/mmTrxDialogBase.cpp:1312
+#: util/mmTrxDialogBase.cpp:1287
 msgid "Specify any associated check number or transaction number"
 msgstr "Vonatkozó csekk vagy ügylet számának megadása"
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1288
 msgid "Populate Transaction #"
 msgstr "Ügyletszám közzététele"
 
-#: util/mmTrxDialogBase.cpp:1318
+#: util/mmTrxDialogBase.cpp:1293
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1319
+#: util/mmTrxDialogBase.cpp:1294
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1331
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the transfer amount in the From Account."
 msgstr "Átutalás összegének megadása az eredeztető számlán."
 
-#: util/mmTrxDialogBase.cpp:1332
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Specify account the money is taken from"
 msgstr "Átutalást indító számlának megadása"
 
-#: util/mmTrxDialogBase.cpp:1333
+#: util/mmTrxDialogBase.cpp:1308
 msgid "Specify account the money is moved to"
 msgstr "Átutalást fogadó számlának megadása"
 
-#: util/mmTrxDialogBase.cpp:1339
+#: util/mmTrxDialogBase.cpp:1314
 msgid "Specify account for the transaction"
 msgstr "Ügylet tartozó számla megadása"
 
-#: util/mmTrxDialogBase.cpp:1341
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Specify to whom the transaction is going to"
 msgstr "Ügylet címzettjének megadása"
 
-#: util/mmTrxDialogBase.cpp:1343
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify where the transaction is coming from"
 msgstr "Adja meg hogy az ügylet honnan ered"
 
-#: util/mmTrxDialogBase.cpp:1355
+#: util/mmTrxDialogBase.cpp:1330
 msgid "Use split Categories"
 msgstr "Kategóriafelosztás használata"
 
-#: util/mmTrxDialogBase.cpp:1360
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1360
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Restart dialog to use the new setting"
 msgstr ""
 

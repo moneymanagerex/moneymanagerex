@@ -40,7 +40,6 @@ private:
         IDC_COMBO_TYPE = wxID_HIGHEST + 1100,
         IDC_VALUE,
         IDC_CURR_VAL,
-        IDC_COMPOUNDING,
         IDC_RATE,
         IDC_NOTES,
     };
@@ -51,7 +50,6 @@ private:
     AssetData* m_asset_n = nullptr;
     const TrxLinkData* m_tl_n = nullptr;
     TrxData* m_trx_n = nullptr;
-    PrefModel::COMPOUNDING_ID m_compounding = PrefModel::COMPOUNDING_ID_DAY;
     bool m_show_trx_panel = false;
     bool m_asset_rich_text = true;
     wxString m_dialog_heading = _t("New Asset");
@@ -63,8 +61,6 @@ private:
     mmTextCtrl*     w_value_text         = nullptr;
     mmTextCtrl*     m_current_value_text = nullptr;
     wxChoice*       w_change_choice      = nullptr;
-    wxStaticText*   w_compounding_label  = nullptr;
-    wxChoice*       w_compounding_choice = nullptr;
     wxStaticText*   w_rate_label         = nullptr;
     mmTextCtrl*     w_rate_text          = nullptr;
     wxBitmapButton* w_att_btn            = nullptr;
@@ -111,12 +107,10 @@ private:
     void hideTransactionPanel();
     void enableDisableRate(bool en);
     void createAssetAccount();
-    double convertRate(
-        int changeType,
-        double xRate,
-        int xCompounding,
-        int yCompounding = PrefModel::COMPOUNDING_ID_DAY
-    );
+    // The compounding period is yearly-only. The rate is stored in the
+    // database as a daily-compounded rate and converted at the UI boundary.
+    static double annualRateFromStored(mmChoiceId changeType, double storedRate);
+    static double storedRateFromAnnual(mmChoiceId changeType, double annualRate);
 
 // -- event handlers
 
@@ -125,7 +119,6 @@ private:
     void onCancel(                 wxCommandEvent&    event);
     void onAttachments(            wxCommandEvent&    event);
     void onChangeAppreciationType( wxCommandEvent&    event);
-    void onChangeCompounding(      wxCommandEvent&    event);
     void onChangeFocus(            wxChildFocusEvent& event);
     void onQuit(                   wxCloseEvent&      event);
 };

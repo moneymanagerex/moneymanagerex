@@ -52,7 +52,6 @@ private:
     wxSpinCtrl* m_deleted_trans_retain_days = nullptr;
     wxSpinCtrl* m_share_precision = nullptr;
     wxCheckBox* m_refresh_quotes_on_open = nullptr;
-    wxChoice* m_asset_compounding = nullptr;
     wxCheckBox* m_store_account_specific_filter = nullptr;
 
     enum
@@ -62,6 +61,5 @@ private:
         ID_DIALOG_OPTIONS_CHK_BACKUP_UPDATE,
         ID_DIALOG_OPTIONS_CHK_FILTER,
         ID_DIALOG_OPTIONS_TEXTCTRL_STOCKURL,
-        ID_DIALOG_OPTIONS_ASSET_COMPOUNDING,
     };
 };
