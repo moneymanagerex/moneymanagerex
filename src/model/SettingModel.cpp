@@ -331,6 +331,47 @@ void SettingModel::shrinkUsageTable()
     m_db->Vacuum();
 }
 
+// Returns the number of records in the usage history table USAGE_V1.
+int64 SettingModel::usageCount()
+{
+    int64 count = 0;
+    try {
+        wxSQLite3Statement stmt = m_db->PrepareStatement("SELECT COUNT(*) FROM USAGE_V1");
+        wxSQLite3ResultSet q = stmt.ExecuteQuery();
+        if (q.NextRow())
+            count = q.GetInt64(0).GetValue();
+        q.Finalize();
+    }
+    catch (const wxSQLite3Exception& e) {
+        wxLogError("SettingModel::usageCount: Exception %s",
+            e.GetMessage().utf8_str()
+        );
+    }
+    return count;
+}
+
+// Deletes all records from the usage history table USAGE_V1 and
+// compacts the settings database (VACUUM) to reclaim the free pages.
+// Returns the number of deleted records, or -1 on error.
+int64 SettingModel::purgeUsageData()
+{
+    const wxString save_point = "MMEX_Purge_Usage";
+    m_db->Savepoint(save_point);
+    try {
+        const int64 deleted = m_db->ExecuteUpdate("DELETE FROM USAGE_V1");
+        m_db->ReleaseSavepoint(save_point);
+        m_db->Vacuum();
+        return deleted;
+    }
+    catch (const wxSQLite3Exception& e) {
+        wxLogError("SettingModel::purgeUsageData: Exception %s",
+            e.GetMessage().utf8_str()
+        );
+        m_db->Rollback(save_point);
+        return -1;
+    }
+}
+
 row_t SettingModel::to_html_row()
 {
     row_t row;

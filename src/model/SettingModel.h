@@ -99,5 +99,7 @@ public:
     auto getLastDbPath() -> const wxString;
 
     void shrinkUsageTable();
+    auto usageCount() -> int64;
+    int64 purgeUsageData();
     auto to_html_row() -> row_t;
 };
