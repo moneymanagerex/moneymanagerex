@@ -57,7 +57,16 @@ jobs:
           fetch-depth: 10
 
       - name: Install gettext tools
-        run: choco install gettext -y --no-progress
+        run: |
+          choco install gettext -y --no-progress
+          # choco does not put msgfmt on PATH automatically (django/django#37396)
+          MSGFMT=$(find /c/ProgramData/chocolatey/lib /c/ProgramData/chocolatey/bin -name msgfmt.exe -type f 2>/dev/null | head -n1)
+          if [ -z "$MSGFMT" ]; then
+            echo "msgfmt.exe not found after choco install" >&2
+            exit 1
+          fi
+          echo "$(dirname "$MSGFMT")" >> "$GITHUB_PATH"
+          "$MSGFMT" --version | head -n1
 
       - name: Platform settings
         id: init
