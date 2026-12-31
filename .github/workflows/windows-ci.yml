@@ -19,14 +19,30 @@ env:
   curlVer: "8.5.0"
 
 jobs:
+  preflight:
+    # job-level `if` cannot access the matrix context, so pick the matrix
+    # here instead: PRs only build x64, master/tags/schedules build both
+    runs-on: ubuntu-latest
+    outputs:
+      platforms: ${{ steps.set.outputs.platforms }}
+    steps:
+      - id: set
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            echo 'platforms=["x64"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'platforms=["x64","Win32"]' >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: preflight
     strategy:
       fail-fast: false
       matrix:
-        platform: [x64, Win32]
+        platform: ${{ fromJSON(needs.preflight.outputs.platforms) }}
     runs-on: windows-2022
-    # Win32 is only built on master/tags: PRs only need the x64 sanity check
-    if: github.event_name != 'pull_request' || matrix.platform == 'x64'
     defaults:
       run:
         shell: bash
