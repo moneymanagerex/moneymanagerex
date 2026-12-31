@@ -273,8 +273,10 @@ jobs:
           TAG=nightly
           SHA=${{ github.sha }}
 
-          # checksums for the Windows assets (separate file: Linux CI owns SHA256SUMS)
-          (cd dist && sha256sum mmex-windows-* > SHA256SUMS-windows.txt)
+          # checksums for the Windows assets (separate file: Linux CI owns SHA256SUMS).
+          # artifact files are named mmex-<version>-<platform>[.exe|-portable.zip],
+          # so checksum everything downloaded except the sums file itself
+          (cd dist && find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -exec sha256sum {} + > SHA256SUMS-windows.txt)
 
           if ! gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
             gh release create "$TAG" -R "$REPO" --target "$SHA" --prerelease \
@@ -290,7 +292,7 @@ jobs:
           gh api "repos/$REPO/releases/tags/$TAG" \
             --jq '.assets[] | "\(.id) \(.name)"' | while read -r asset_id asset_name; do
             case "$asset_name" in
-              mmex-windows-*.exe|mmex-windows-*.zip|SHA256SUMS-windows.txt)
+              *.exe|*.zip|SHA256SUMS-windows.txt)
                 gh api -X DELETE "repos/$REPO/releases/assets/$asset_id"
                 ;;
             esac
