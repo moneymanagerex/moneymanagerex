@@ -48,6 +48,7 @@ public:
     void mmSetId(int64 id);
     auto mmGetPattern() const -> const wxString;
     void mmDoReInitialize();
+    void mmInitAutocomplete(bool force = false);
 
 protected:
     void onSetFocus(    wxFocusEvent&   event);
