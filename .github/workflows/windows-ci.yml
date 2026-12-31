@@ -22,6 +22,8 @@ jobs:
       matrix:
         platform: [x64, Win32]
     runs-on: windows-2022
+    # Win32 is only built on master/tags: PRs only need the x64 sanity check
+    if: github.event_name != 'pull_request' || matrix.platform == 'x64'
     defaults:
       run:
         shell: bash
@@ -52,7 +54,10 @@ jobs:
           path: |
             D:/mmexdeps/wxWidgets/lib
             D:/mmexdeps/wxWidgets/include
-          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v1
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v2
+          restore-keys: |
+            wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-
+            wxWidgets-${{ env.wxVer }}-
 
       - name: Build wxWidgets
         if: steps.restore-cache-wx.outputs.cache-hit != 'true'
@@ -67,7 +72,12 @@ jobs:
           cd wxWidgets
           cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
             -DwxBUILD_SHARED=OFF \
+            -DwxBUILD_SAMPLES=OFF \
+            -DwxBUILD_DEMOS=OFF \
+            -DwxBUILD_TESTS=OFF \
             -DwxUSE_WEBVIEW_EDGE=ON \
+            -DwxUSE_WEBVIEW_WEBKIT=OFF \
+            -DwxUSE_WEBVIEW_CHROMIUM=OFF \
             -DwxBUILD_VENDOR=mmex
           cmake --build . --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
 
@@ -78,7 +88,7 @@ jobs:
           path: |
             D:/mmexdeps/wxWidgets/lib
             D:/mmexdeps/wxWidgets/include
-          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v1
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v2
 
       - name: Restore libcurl cache
         id: restore-cache-curl
