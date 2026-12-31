@@ -241,11 +241,19 @@ jobs:
             dist/*.zip
 
   nightly:
-    # mirrors the CircleCI publish-linux job: keeps the Windows packages in
-    # the shared "nightly" prerelease next to the Linux flatpak build
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # mirrors the CircleCI publish-linux job: publishes alongside every push
+    # to master (plus the daily schedule and manual dispatch), next to the
+    # Linux flatpak build in the shared "nightly" prerelease
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/master')
     needs: build
     runs-on: ubuntu-latest
+    # serialize publishes across the Windows/macOS workflows (cf. CircleCI serial-group)
+    concurrency:
+      group: nightly-publish
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
