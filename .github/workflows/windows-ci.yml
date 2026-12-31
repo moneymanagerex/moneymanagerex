@@ -83,11 +83,19 @@ jobs:
         run: |
           mkdir -p /d/mmexdeps
           cd /d/mmexdeps
+          rm -rf wx-stage wxWidgets
+          mkdir wx-stage
+          cd wx-stage
           curl -fsSL -O https://github.com/wxWidgets/wxWidgets/releases/download/v${wxVer}/wxWidgets-${wxVer}.7z
           7z x -y wxWidgets-${wxVer}.7z > /dev/null
           rm wxWidgets-${wxVer}.7z
+          # the official 7z extracts flat (no top-level dir); handle both cases
+          if [ ! -f CMakeLists.txt ] && [ -d wxWidgets-${wxVer} ]; then
+            cd wxWidgets-${wxVer}
+          fi
           # fixed name so the cache and WXWIN env var always match
-          rm -rf wxWidgets && mv wxWidgets-${wxVer} wxWidgets
+          cd /d/mmexdeps
+          mv wx-stage wxWidgets
           cd wxWidgets
           cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
             -DwxBUILD_SHARED=OFF \
