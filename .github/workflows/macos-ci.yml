@@ -21,7 +21,7 @@ jobs:
   build:
     runs-on: macos-15  # arm64; x86_64 slice is cross-compiled for a universal binary (macos-14 image retired 2026-11-02)
     env:
-      DEPS: ${{ github.workspace }}/..
+      DEPS: /Users/runner/mmexdeps  # fixed path: actions/cache rejects patterns containing ".."
     defaults:
       run:
         shell: bash
@@ -43,7 +43,7 @@ jobs:
         id: restore-cache-wx
         uses: actions/cache/restore@v4
         with:
-          path: ${{ github.workspace }}/../wx-install
+          path: /Users/runner/mmexdeps/wx-install
           key: wxWidgets-${{ env.wxVer }}-macos-universal-v3
 
       - name: Build wxWidgets
@@ -73,7 +73,7 @@ jobs:
         if: steps.restore-cache-wx.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ github.workspace }}/../wx-install
+          path: /Users/runner/mmexdeps/wx-install
           key: wxWidgets-${{ env.wxVer }}-macos-universal-v3
 
       - name: Generate database headers
