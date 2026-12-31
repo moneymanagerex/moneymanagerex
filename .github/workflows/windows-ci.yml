@@ -10,6 +10,9 @@ on:
     branches:
       - "master"
     types: [opened, reopened, synchronize]
+  schedule:
+    - cron: "30 3 * * *"  # nightly Windows build, daily at 03:30 UTC
+  workflow_dispatch:
 
 env:
   wxVer: 3.3.4
@@ -163,7 +166,7 @@ jobs:
           done
 
       - name: Upload artifacts
-        if: github.event_name == 'push' && github.repository == 'moneymanagerex/moneymanagerex'
+        if: github.event_name != 'pull_request' && github.repository == 'moneymanagerex/moneymanagerex'
         uses: actions/upload-artifact@v4
         with:
           name: mmex-windows-${{ matrix.platform }}
@@ -191,3 +194,54 @@ jobs:
           files: |
             dist/*.exe
             dist/*.zip
+
+  nightly:
+    # mirrors the CircleCI publish-linux job: keeps the Windows packages in
+    # the shared "nightly" prerelease next to the Linux flatpak build
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mmex-windows-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish to nightly release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO=moneymanagerex/moneymanagerex
+          TAG=nightly
+          SHA=${{ github.sha }}
+
+          # checksums for the Windows assets (separate file: Linux CI owns SHA256SUMS)
+          (cd dist && sha256sum mmex-windows-* > SHA256SUMS-windows.txt)
+
+          if ! gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --target "$SHA" --prerelease \
+              --title "Latest MMEX development build" \
+              --notes "Automated Windows development build. Commit: $SHA. Replaced by the next successful nightly build."
+          else
+            # move the tag to the latest commit, like .circleci/publish_github_release.py
+            gh api -X PATCH "repos/$REPO/git/refs/tags/$TAG" \
+              -f sha="$SHA" -F force=true
+          fi
+
+          # remove previous Windows assets so only the latest build remains
+          gh api "repos/$REPO/releases/tags/$TAG" \
+            --jq '.assets[] | "\(.id) \(.name)"' | while read -r asset_id asset_name; do
+            case "$asset_name" in
+              mmex-windows-*.exe|mmex-windows-*.zip|SHA256SUMS-windows.txt)
+                gh api -X DELETE "repos/$REPO/releases/assets/$asset_id"
+                ;;
+            esac
+          done
+
+          gh release upload "$TAG" -R "$REPO" dist/* --clobber
+          echo "Published Windows nightly to $REPO/releases/tag/$TAG"
