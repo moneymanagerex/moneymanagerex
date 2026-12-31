@@ -159,6 +159,8 @@ void PrefModel::load(bool include_infotable)
     loadShowReconciledInHomePage();
     loadUseTransDateTime();
     loadTreatDateAsSN();
+    loadCategorySearchContains();
+    loadPayeeSearchContains();
     loadDoPanelResize();
     loadDoNotColorFuture();
     loadDoSpecialColorReconciled();
@@ -469,6 +471,36 @@ bool PrefModel::saveUseTransDateTime(const bool value)
     if (value != m_use_trans_datetime) {
         SettingModel::instance().saveBool("TRANSACTION_USE_DATE_TIME", value);
         m_use_trans_datetime = value;
+        return true;
+    }
+    return false;
+}
+
+void PrefModel::loadCategorySearchContains()
+{
+    m_category_search_contains = SettingModel::instance().getBool("CATEGORY_SEARCH_CONTAINS", false);
+}
+
+bool PrefModel::saveCategorySearchContains(const bool value)
+{
+    if (value != m_category_search_contains) {
+        SettingModel::instance().saveBool("CATEGORY_SEARCH_CONTAINS", value);
+        m_category_search_contains = value;
+        return true;
+    }
+    return false;
+}
+
+void PrefModel::loadPayeeSearchContains()
+{
+    m_payee_search_contains = SettingModel::instance().getBool("PAYEE_SEARCH_CONTAINS", false);
+}
+
+bool PrefModel::savePayeeSearchContains(const bool value)
+{
+    if (value != m_payee_search_contains) {
+        SettingModel::instance().saveBool("PAYEE_SEARCH_CONTAINS", value);
+        m_payee_search_contains = value;
         return true;
     }
     return false;
