@@ -1240,7 +1240,7 @@ msgstr ""
 #: app/mmFrame.cpp:4430 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
-#: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
+#: dialog/SplitDialog.cpp:414 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
 #: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
 #: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
@@ -2772,7 +2772,7 @@ msgid "Online Update Currency Rate"
 msgstr ""
 
 #: dialog/CurrencyChoiceDialog.cpp:669 dialog/ReconcileDialog.cpp:181
-#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:220
+#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:223
 #: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
 #: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
 #: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
@@ -3446,7 +3446,7 @@ msgstr ""
 msgid "Looks like a late payment"
 msgstr ""
 
-#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:553
+#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:599
 #: dialog/TrxFilterDialog.cpp:997 dialog/TrxFilterDialog.cpp:1010
 #: dialog/TrxFilterDialog.cpp:1021 dialog/TrxFilterDialog.cpp:1053
 #: dialog/TrxFilterDialog.cpp:1071 dialog/TrxFilterDialog.cpp:1077
@@ -3466,7 +3466,7 @@ msgstr ""
 msgid "Edit Split Detail"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:218
+#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:221
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
 #: dialog/TrxFilterDialog.cpp:1926 dialog/TrxLinkDialog.cpp:203
@@ -3488,7 +3488,7 @@ msgstr ""
 msgid "Enter notes to describe this split transaction"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:222 dialog/SplitDialog.cpp:553
+#: dialog/SplitDialog.cpp:225 dialog/SplitDialog.cpp:599
 #: dialog/TrxFilterDialog.cpp:649 dialog/TrxFilterDialog.cpp:1090
 #: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1705
 #: dialog/TrxFilterDialog.cpp:1717 dialog/TrxFilterDialog.cpp:1809
@@ -3500,33 +3500,44 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:245
+#: dialog/SplitDialog.cpp:248
 msgid "&Add Split"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:249
+#: dialog/SplitDialog.cpp:252
 msgid "&Remove Split"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:256 panel/DashboardWidget.cpp:159
+#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:159
 #: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
 #: report/InExReport.cpp:292 report/PayeeReport.cpp:222
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:411
+#: dialog/SplitDialog.cpp:414
 msgid "Invalid Total Amount"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:575 util/mmTextCtrl.cpp:223
+#: dialog/SplitDialog.cpp:450
+msgid "Are you sure you want to close the window? All data will not be saved."
+msgstr ""
+
+#: dialog/SplitDialog.cpp:451 dialog/SplitDialog.h:84
+#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
+#: util/mmTrxDialogBase.cpp:1083
+msgid "Split Transaction"
+msgstr ""
+
+#: dialog/SplitDialog.cpp:648 util/mmTextCtrl.cpp:223
 msgid "Invalid Value"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:575
+#: dialog/SplitDialog.cpp:648
 msgid "Please enter a valid monetary amount"
 msgstr ""
 
+#: dialog/SplitDialog.cpp:463
 #: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
 #: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1109
 msgid "Split Transaction"
