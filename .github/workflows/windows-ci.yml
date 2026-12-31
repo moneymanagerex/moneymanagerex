@@ -1,0 +1,183 @@
+name: Windows CI Build
+
+on:
+  push:
+    branches:
+      - "master"
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - "master"
+    types: [opened, reopened, synchronize]
+
+env:
+  wxVer: 3.3.4
+  curlVer: "8.5.0"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [x64, Win32]
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 10
+
+      - name: Install gettext tools
+        run: choco install gettext -y --no-progress
+
+      - name: Platform settings
+        id: init
+        run: |
+          if [ "${{ matrix.platform }}" = "x64" ]; then
+            echo "cmake_arch=x64" >> $GITHUB_OUTPUT
+          else
+            echo "cmake_arch=Win32" >> $GITHUB_OUTPUT
+          fi
+          echo "depsdir=D:/mmexdeps/${{ matrix.platform }}" >> $GITHUB_OUTPUT
+
+      - name: Restore wxWidgets cache
+        id: restore-cache-wx
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            D:/mmexdeps/wxWidgets/lib
+            D:/mmexdeps/wxWidgets/include
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v1
+
+      - name: Build wxWidgets
+        if: steps.restore-cache-wx.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /d/mmexdeps
+          cd /d/mmexdeps
+          curl -fsSL -O https://github.com/wxWidgets/wxWidgets/releases/download/v${wxVer}/wxWidgets-${wxVer}.7z
+          7z x -y wxWidgets-${wxVer}.7z > /dev/null
+          rm wxWidgets-${wxVer}.7z
+          # fixed name so the cache and WXWIN env var always match
+          rm -rf wxWidgets && mv wxWidgets-${wxVer} wxWidgets
+          cd wxWidgets
+          cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DwxBUILD_SHARED=OFF \
+            -DwxUSE_WEBVIEW_EDGE=ON \
+            -DwxBUILD_VENDOR=mmex
+          cmake --build . --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Save wxWidgets cache
+        if: steps.restore-cache-wx.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            D:/mmexdeps/wxWidgets/lib
+            D:/mmexdeps/wxWidgets/include
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v1
+
+      - name: Restore libcurl cache
+        id: restore-cache-curl
+        uses: actions/cache/restore@v4
+        with:
+          path: D:/mmexdeps/curl
+          key: curl-${{ env.curlVer }}-${{ matrix.platform }}-v1
+
+      - name: Build libcurl
+        if: steps.restore-cache-curl.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /d/mmexdeps
+          cd /d/mmexdeps
+          git clone -q --depth=1 -b curl-${curlVer//./_} --single-branch https://github.com/curl/curl.git curl-src
+          cd curl-src
+          cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DBUILD_CURL_EXE=OFF \
+            -DHTTP_ONLY=ON \
+            -DENABLE_MANUAL=OFF \
+            -DCURL_USE_SCHANNEL=ON \
+            -DBUILD_TESTING=OFF \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DCMAKE_INSTALL_PREFIX=D:/mmexdeps/curl ..
+          cmake --build . --target install --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Save libcurl cache
+        if: steps.restore-cache-curl.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: D:/mmexdeps/curl
+          key: curl-${{ env.curlVer }}-${{ matrix.platform }}-v1
+
+      - name: Point CMake at wxWidgets
+        run: echo "WXWIN=D:\\mmexdeps\\wxWidgets" >> $GITHUB_ENV
+
+      - name: Generate database headers
+        working-directory: src/table
+        run: |
+          python ../../util/sqlite2cpp.py ../../database/tables.sql
+          python ../../util/sqliteupgrade2cpp.py ../../database/incremental_upgrade
+          rm -f tables*.sql patch*.sql
+
+      - name: Configure MoneyManagerEx
+        run: |
+          mkdir -p build && cd build
+          cmake .. -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DCMAKE_PREFIX_PATH=D:/mmexdeps/curl \
+            -DwxWidgets_USE_REL_AND_DBG=0
+
+      - name: Build MoneyManagerEx
+        id: mmex-build
+        run: |
+          cd build
+          cmake --build . --target package --config Release \
+            -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p pkg
+          cd build
+          shopt -s nullglob
+          for f in *.exe; do
+            cp "$f" "../pkg/$(basename "$f" .exe)-${{ matrix.platform }}.exe"
+          done
+          for f in *.zip; do
+            name="$(basename "$f" .zip)"
+            # add an empty mmexini.db3 so the portable build starts with a clean profile
+            touch mmexini.db3
+            7z a -tzip "$f" mmexini.db3 > /dev/null
+            rm mmexini.db3
+            cp "$f" "../pkg/${name}-${{ matrix.platform }}-portable.zip"
+          done
+
+      - name: Upload artifacts
+        if: github.event_name == 'push' && github.repository == 'moneymanagerex/moneymanagerex'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mmex-windows-${{ matrix.platform }}
+          path: pkg/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mmex-windows-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create draft pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: true
+          files: |
+            dist/*.exe
+            dist/*.zip

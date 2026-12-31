@@ -24,9 +24,10 @@ preserved to selected directory on your hard disk, external drive, pen-drive
 etc. and start executable `mmex.exe`. This package not use any files outside
 its directory.
 
-> To try the latest *nightly* developer build you can go to [AppVeyor], click
-> on `Win32` or `x64` platform then click on `ARTIFACTS` tab on the right
-> (above blue log window). Please remember this version can not work at all
+> To try the latest *nightly* developer build you can go to the
+> [Windows CI workflow page], pick a recent successful run of the `master`
+> branch, open the `build` job and download the artifacts from the
+> `Artifacts` section. Please remember this version can not work at all
 > or have serious bugs!
 
 Required *Visual C++ Runtime* and *Universal CRT* DLLs are included in MMEX
@@ -151,7 +152,7 @@ Open the downloaded `.dmg` file and drag the MMEX application into the
 [GitHubLatest]:
   https://github.com/moneymanagerex/moneymanagerex/releases/latest
   "GitHub latest stable downloads"
-[AppVeyor]: https://ci.appveyor.com/project/moneymanagerex/moneymanagerex
+[Windows CI workflow page]: https://github.com/moneymanagerex/moneymanagerex/actions/workflows/windows-ci.yml
 [packagecloud.io]: https://packagecloud.io/moneymanagerex/moneymanagerex
 [add MMEX repository]: https://packagecloud.io/moneymanagerex/moneymanagerex/install#bash
 [manually add MMEX repo]: https://packagecloud.io/moneymanagerex/moneymanagerex/install#manual

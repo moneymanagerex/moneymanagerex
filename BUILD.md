@@ -140,10 +140,9 @@ tools to manage projects in VS IDE.
 Use this method if you don't want to use Visual Studio GUI at all. It's very
 similar to Unix compile methods and can be useful for batch builds, CI etc.
 
-Look at [.appveyor.yml] file for more complicated command line builds
-scenarios examples (debug builds, using different toolset version, Windows
-XP/2003 compatible builds, compile wxWidgets from sources, shared DLL
-or static linking).
+Look at [.github/workflows/windows-ci.yml] file for more complicated command
+line builds scenarios examples (Windows XP/2003 compatible builds, compile
+wxWidgets from sources, shared DLL or static linking).
 
 1. Execute step 1 from [Visual Studio project] above
 
@@ -430,8 +429,8 @@ If the build was ok the last message should be something like:
     https://blogs.msdn.microsoft.com/vcblog/2016/10/05/cmake-support-in-visual-studio/
 [Homebrew]:
     https://brew.sh
-[.appveyor.yml]:
-    .appveyor.yml
+[.github/workflows/windows-ci.yml]:
+    .github/workflows/windows-ci.yml
 [IDE Team Services]:
     https://www.visualstudio.com/en-us/docs/git/tutorial/clone#clone-a-repo
 [Download sources of curl]:
