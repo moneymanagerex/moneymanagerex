@@ -43,6 +43,9 @@ jobs:
       matrix:
         platform: ${{ fromJSON(needs.preflight.outputs.platforms) }}
     runs-on: windows-2022
+    env:
+      # stop Git Bash from rewriting MSBuild switches (/m, /verbosity:...) into paths
+      MSYS_NO_PATHCONV: "1"
     defaults:
       run:
         shell: bash
