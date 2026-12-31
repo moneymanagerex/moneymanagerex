@@ -227,7 +227,7 @@ Current stable version that has been tested with MMEX is v3.3.4
         cd build-cocoa
         export MAKEFLAGS=-j4
         ../configure --enable-std_containers --disable-shared --with-cxx=17 \
-        --with-macosx-version-min=11.0 \
+        --with-macosx-version-min=12.0 \
         --without-libtiff \
         --enable-universal_binary=arm64,x86_64
         make
@@ -252,7 +252,7 @@ Current stable version that has been tested with MMEX is v3.3.4
     -DwxWidgets_CONFIG_EXECUTABLE={PATH-TO-wxWidgets}/wxWidgets-3.3.4/build-cocoa/wx-config \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 ..
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 ..
     cmake --build . --target package
 
 Replace `{PATH-TO-wxWidgets}` with the path to the directory in which you extracted the wxWidgets source in step 2.
