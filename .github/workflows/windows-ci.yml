@@ -234,6 +234,7 @@ jobs:
       - name: Create draft pre-release
         uses: softprops/action-gh-release@v2
         with:
+          github-token: ${{ secrets.GH_PUBLISH_TOKEN || secrets.GITHUB_TOKEN }}
           draft: true
           prerelease: true
           files: |
@@ -266,7 +267,9 @@ jobs:
 
       - name: Publish to nightly release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GH_PUBLISH_TOKEN: fine-grained PAT with Contents:read/write (like
+          # CircleCI's CIRCLECI_GITHUB_TOKEN); falls back to GITHUB_TOKEN
+          GH_TOKEN: ${{ secrets.GH_PUBLISH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REPO=moneymanagerex/moneymanagerex
