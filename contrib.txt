@@ -205,6 +205,9 @@ kolmo7
 ---------------------------------------
 ## Sponsors
 
+### 2027
+..awaiting sponsors..
+
 ### 2026
 Renato
 Michael Ellis
@@ -268,6 +271,10 @@ Jean-Michel Louiset
 Adam Gallagher
 Glenn Fowler
 Thomas Parvedy
+Rolando Aurisicchio
+John David Bowman
+Jörg Jan Kock
+Pedro Ronaldo Bruning
 
 ### 2025
 Renato
