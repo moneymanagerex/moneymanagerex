@@ -93,7 +93,7 @@ jobs:
           path: |
             D:/mmexdeps/wxWidgets/lib
             D:/mmexdeps/wxWidgets/include
-          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v2
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v3
           restore-keys: |
             wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-
             wxWidgets-${{ env.wxVer }}-
