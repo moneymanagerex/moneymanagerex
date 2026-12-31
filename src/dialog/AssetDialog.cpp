@@ -42,7 +42,6 @@ wxBEGIN_EVENT_TABLE( AssetDialog, wxDialog )
     EVT_BUTTON(wxID_CANCEL,     AssetDialog::onCancel)
     EVT_BUTTON(wxID_FILE,       AssetDialog::onAttachments)
     EVT_CHOICE(IDC_COMBO_TYPE,  AssetDialog::onChangeAppreciationType)
-    EVT_CHOICE(IDC_COMPOUNDING, AssetDialog::onChangeCompounding)
     EVT_CHILD_FOCUS(            AssetDialog::onChangeFocus)
     EVT_CLOSE(                  AssetDialog::onQuit)
 wxEND_EVENT_TABLE()
@@ -208,28 +207,10 @@ void AssetDialog::createControls()
     w_change_choice->SetSelection(AssetChange::e_none);
     itemFlexGridSizer6->Add(w_change_choice, g_flagsExpand);
 
-    w_compounding_label = new wxStaticText(
-        asset_details_panel,
-        wxID_STATIC,
-        _t("Compounding Period")
-    );
-    itemFlexGridSizer6->Add(w_compounding_label, g_flagsH);
-    w_compounding_choice = new wxChoice(asset_details_panel, IDC_COMPOUNDING);
-    for(const auto& a : PrefModel::COMPOUNDING_NAME)
-        w_compounding_choice->Append(wxGetTranslation(a.second));
-    mmToolTip(w_compounding_choice,
-        _t("Select the compounding period for the appreciation/depreciation rate")
-    );
-    m_compounding = static_cast<PrefModel::COMPOUNDING_ID>(
-        PrefModel::instance().getAssetCompounding()
-    );
-    w_compounding_choice->SetSelection(m_compounding);
-    itemFlexGridSizer6->Add(w_compounding_choice, g_flagsExpand);
-
     w_rate_label = new wxStaticText(
         asset_details_panel,
         wxID_STATIC,
-        _t("% Rate")
+        _t("% Rate (yearly)")
     );
     itemFlexGridSizer6->Add(w_rate_label, g_flagsH);
     w_rate_text = new mmTextCtrl(
@@ -238,7 +219,7 @@ void AssetDialog::createControls()
     );
     w_rate_text->SetAltPrecision(3);
     mmToolTip(w_rate_text,
-        _t("Enter the rate at which the asset changes its value in percentage per year")
+        _t("Enter the yearly rate at which the asset changes its value in percentage")
     );
     itemFlexGridSizer6->Add(w_rate_text, g_flagsExpand);
     enableDisableRate(false);
@@ -337,18 +318,11 @@ void AssetDialog::dataToControls()
     mmChoiceId valueChangeType = m_asset_n->m_change.id();
     w_change_choice->SetSelection(valueChangeType);
 
-    // m_asset_n->m_change_rate is the rate with daily compounding
+    // m_asset_n->m_change_rate is the stored daily-compounded rate;
+    // display it as a yearly rate.
     double valueChangeRate = m_asset_n->m_change_rate;
-    if (valueChangeType != AssetChange::e_none &&
-        m_compounding != PrefModel::COMPOUNDING_ID_DAY
-    ) {
-        valueChangeRate = convertRate(
-            valueChangeType,
-            valueChangeRate,
-            PrefModel::COMPOUNDING_ID_DAY,
-            m_compounding
-        );
-    }
+    if (valueChangeType != AssetChange::e_none)
+        valueChangeRate = annualRateFromStored(valueChangeType, valueChangeRate);
     w_rate_text->SetValue(valueChangeRate, 3);
     enableDisableRate(valueChangeType != AssetChange::e_none);
 
@@ -374,7 +348,6 @@ void AssetDialog::dataToControls()
 
     if (m_trx_n && m_trx_n->is_deleted()) {
         w_change_choice->Enable(false);
-        w_compounding_choice->Enable(false);
         w_rate_text->Enable(false);
         w_notes_text->Enable(false);
         w_att_btn->Enable(false);
@@ -405,8 +378,6 @@ void AssetDialog::enableDisableRate(bool en)
     // if (!en) w_rate_text->SetValue("0");
     w_rate_text->SetEditable(en);
     w_rate_text->Enable(en);
-    w_compounding_label->Enable(en);
-    w_compounding_choice->Enable(en);
 }
 
 void AssetDialog::createAssetAccount()
@@ -428,16 +399,23 @@ void AssetDialog::createAssetAccount()
     dlg.ShowModal();
 }
 
-double AssetDialog::convertRate(
-    mmChoiceId changeType, double xRate, int xCompounding, int yCompounding
-) {
+double AssetDialog::annualRateFromStored(mmChoiceId changeType, double storedRate)
+{
+    // solve (1 + sign*annualRate/100)^1 = (1 + sign*storedRate/36500)^365
     int sign = (changeType == AssetChange::e_depreciates) ? -1 : 1;
-    int xN = PrefModel::COMPOUNDING_N[xCompounding].second;
-    int yN = PrefModel::COMPOUNDING_N[yCompounding].second;
-    // solve (1.0 + sign*xRate/(xN*100.0))^xN = (1.0 + sign*yRate/(yN*100.0))^yN
-    double xMult = 1.0 + sign * xRate / (xN * 100.0);
-    double yMult = (xMult > 0.0) ? pow(xMult, double(xN)/double(yN)) : 0.0;
-    double yRate = sign * (yMult - 1.0) * (yN * 100.0);
+    double xMult = 1.0 + sign * storedRate / 36500.0;
+    double yMult = (xMult > 0.0) ? pow(xMult, 365.0) : 0.0;
+    double yRate = sign * (yMult - 1.0) * 100.0;
+    return (yRate > 0.0) ? yRate : 0.0;
+}
+
+double AssetDialog::storedRateFromAnnual(mmChoiceId changeType, double annualRate)
+{
+    // solve (1 + sign*storedRate/36500)^365 = (1 + sign*annualRate/100)^1
+    int sign = (changeType == AssetChange::e_depreciates) ? -1 : 1;
+    double xMult = 1.0 + sign * annualRate / 100.0;
+    double yMult = (xMult > 0.0) ? pow(xMult, 1.0 / 365.0) : 0.0;
+    double yRate = sign * (yMult - 1.0) * 36500.0;
     return (yRate > 0.0) ? yRate : 0.0;
 }
 
@@ -467,9 +445,7 @@ void AssetDialog::onOk(wxCommandEvent& /*event*/)
     if (asset_change_id != AssetChange::e_none) {
         if (!w_rate_text->checkValue(asset_change_rate))
             return;
-        if (m_compounding != PrefModel::COMPOUNDING_ID_DAY) {
-            asset_change_rate = convertRate(asset_change_id, asset_change_rate, m_compounding);
-        }
+        asset_change_rate = storedRateFromAnnual(asset_change_id, asset_change_rate);
     }
 
     AssetData new_asset_d = AssetData();
@@ -561,24 +537,6 @@ void AssetDialog::onChangeAppreciationType(wxCommandEvent& /*event*/)
     mmChoiceId selection = w_change_choice->GetSelection();
     // Disable for "None", Enable for "Appreciates" or "Depreciates"
     enableDisableRate(selection != AssetChange::e_none);
-}
-
-void AssetDialog::onChangeCompounding(wxCommandEvent& /*event*/)
-{
-    int selection = w_compounding_choice->GetSelection();
-    if (selection == m_compounding)
-        return;
-
-    mmChoiceId change_id = w_change_choice->GetSelection();
-    double change_rate = 0;
-    if (change_id != AssetChange::e_none &&
-        w_rate_text->checkValue(change_rate)
-    ) {
-        change_rate = convertRate(change_id, change_rate, m_compounding, selection);
-        w_rate_text->SetValue(change_rate, 3);
-    }
-
-    m_compounding = static_cast<PrefModel::COMPOUNDING_ID>(selection);
 }
 
 void AssetDialog::onChangeFocus(wxChildFocusEvent& event)

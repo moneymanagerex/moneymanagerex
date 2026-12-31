@@ -25,10 +25,15 @@
 #include "base/_defs.h"
 #include "base/_types.h"
 
+class wxPopupWindow;
+class mmContainsList;
+
 class mmComboBox : public wxComboBox
 {
 protected:
     bool m_is_initialized;
+    bool m_search_contains = false;   // filter list by "contains" instead of "starts with"
+    bool m_contains_preselect = true; // "contains" list: preselect the first match (Enter takes it)
     std::map<wxString, int64> m_name_id_m;
 
 public:
@@ -48,6 +53,7 @@ public:
     void mmSetId(int64 id);
     auto mmGetPattern() const -> const wxString;
     void mmDoReInitialize();
+    void mmInitAutocomplete(bool force = false);
 
 protected:
     void onSetFocus(    wxFocusEvent&   event);
@@ -59,6 +65,17 @@ protected:
 
 private:
     void initAutocomplete();
+
+    // "contains" search: the matches are shown in a popup list that never takes
+    // the keyboard focus, so the user can keep typing in the text field
+    wxPopupWindow* m_contains_popup = nullptr;
+    mmContainsList* m_contains_list = nullptr;
+    void filterContains(const wxString& typedText);
+    void showContainsPopup(const wxArrayString& items);
+    void hideContainsPopup();
+    bool isContainsPopupShown() const;
+    bool acceptContainsSelection();
+    void onContainsListMouse(wxMouseEvent& event);
 };
 
 //----------------------------------------------------------------

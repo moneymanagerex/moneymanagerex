@@ -110,6 +110,19 @@ void TrxPref::Create()
     }
     default_status->SetSelection(PrefModel::instance().getTrxStatus().id());
 
+    // keep the order of PrefModel::TRX_INITIAL_FOCUS
+    wxArrayString focus_values;
+    focus_values.Add(_t("First field (Date)"));
+    focus_values.Add(_t("Amount"));
+    focus_values.Add(_t("Payee"));
+    wxChoice* initialFocusChoice = new wxChoice(transSettingsStaticBox,
+        ID_DIALOG_OPTIONS_TRANSACTION_INITIAL_FOCUS,
+        wxDefaultPosition, wxDefaultSize,
+        focus_values
+    );
+    initialFocusChoice->SetSelection(PrefModel::instance().getTransInitialFocus());
+    mmToolTip(initialFocusChoice, _t("Field that gets the focus when a new transaction is entered"));
+
     wxFlexGridSizer* newTransflexGridSizer = new wxFlexGridSizer(0, 2, 0, 0);
     newTransflexGridSizer->AddGrowableCol(1, 0);
     transSettingsStaticBoxSizer->Add(newTransflexGridSizer);
@@ -123,6 +136,28 @@ void TrxPref::Create()
     newTransflexGridSizer->Add(defaultCategoryTransferChoice, g_flagsExpand);
     newTransflexGridSizer->Add(new wxStaticText(transSettingsStaticBox, wxID_STATIC, _t("Default Status")), g_flagsH);
     newTransflexGridSizer->Add(default_status, g_flagsExpand);
+    newTransflexGridSizer->Add(new wxStaticText(transSettingsStaticBox, wxID_STATIC, _t("Initial Focus")), g_flagsH);
+    newTransflexGridSizer->Add(initialFocusChoice, g_flagsExpand);
+
+    m_category_search_contains = new wxCheckBox(transSettingsStaticBox, wxID_ANY,
+        _t("Category search: match text anywhere in the name"),
+        wxDefaultPosition, wxDefaultSize, wxCHK_2STATE
+    );
+    m_category_search_contains->SetValue(PrefModel::instance().getCategorySearchContains());
+    mmToolTip(m_category_search_contains,
+        _t("When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it")
+    );
+    transSettingsStaticBoxSizer->Add(m_category_search_contains, g_flagsV);
+
+    m_payee_search_contains = new wxCheckBox(transSettingsStaticBox, wxID_ANY,
+        _t("Payee search: match text anywhere in the name"),
+        wxDefaultPosition, wxDefaultSize, wxCHK_2STATE
+    );
+    m_payee_search_contains->SetValue(PrefModel::instance().getPayeeSearchContains());
+    mmToolTip(m_payee_search_contains,
+        _t("When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it")
+    );
+    transSettingsStaticBoxSizer->Add(m_payee_search_contains, g_flagsV);
 
     // transaction
     wxStaticBox* transactionCopyStaticBox = new wxStaticBox(home_panel, wxID_STATIC, _t("Transaction"));
@@ -333,6 +368,8 @@ bool TrxPref::SaveSettings()
     PrefModel::instance().saveIgnoreFutureTransactions(m_ignore_future_transactions->GetValue());
     PrefModel::instance().saveUseTransDateTime(m_use_trans_date_time->GetValue());
     PrefModel::instance().saveTreatDateAsSN(m_treat_date_as_SN->GetValue());
+    PrefModel::instance().saveCategorySearchContains(m_category_search_contains->GetValue());
+    PrefModel::instance().savePayeeSearchContains(m_payee_search_contains->GetValue());
 
     mmUserColor::s_color1 = m_UDFCB1->GetBackgroundColour();
     mmUserColor::s_color2 = m_UDFCB2->GetBackgroundColour();
@@ -374,6 +411,11 @@ bool TrxPref::SaveSettings()
         FindWindow(ID_DIALOG_OPTIONS_DEFAULT_TRANSACTION_DATE)
     );
     PrefModel::instance().saveTransDateDefault(itemChoice->GetSelection());
+
+    itemChoice = static_cast<wxChoice*>(
+        FindWindow(ID_DIALOG_OPTIONS_TRANSACTION_INITIAL_FOCUS)
+    );
+    PrefModel::instance().saveTransInitialFocus(itemChoice->GetSelection());
 
     return true;
 }

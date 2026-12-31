@@ -22,18 +22,36 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include <wx/hyperlink.h>
 #include <wx/spinctrl.h>
 #include <wx/sstream.h>
+#include <wx/msgdlg.h>
 
 #include "base/_constants.h"
+#include "util/mmPath.h"
 #include "util/_util.h"
 
 #include "model/PrefModel.h"
+#include "model/SettingModel.h"
 
 #include "NetworkPref.h"
+
+namespace {
+
+// Formats a file size in bytes as a human readable string.
+wxString format_file_size(const long long bytes)
+{
+    if (bytes < 1024)
+        return wxString::Format(_("%lld B"), bytes);
+    if (bytes < 1024 * 1024)
+        return wxString::Format(_("%.1f KiB"), bytes / 1024.0);
+    return wxString::Format(_("%.1f MiB"), bytes / (1024.0 * 1024.0));
+}
+
+} // namespace
 
 /*******************************************************/
 wxBEGIN_EVENT_TABLE(NetworkPref, wxPanel)
     EVT_TEXT(ID_DIALOG_OPTIONS_TEXTCTRL_PROXY, NetworkPref::OnProxyChanged)
     EVT_CHECKBOX(ID_DIALOG_OPTIONS_UPDATES_CHECK, NetworkPref::OnUpdateCheckChanged)
+    EVT_BUTTON(ID_DIALOG_OPTIONS_BUTTON_PURGE_USAGE, NetworkPref::OnPurgeUsage)
 wxEND_EVENT_TABLE()
 /*******************************************************/
 
@@ -130,6 +148,20 @@ void NetworkPref::Create()
 
     usageStaticBoxSizer->Add(m_send_data, g_flagsV);
 
+    // Usage history management
+    m_usage_info = new wxStaticText(usageStaticBox, wxID_STATIC, wxEmptyString);
+    mmToolTip(m_usage_info, _t("Number of stored usage history entries and\n"
+        "current size of the settings database (mmexini.db3)."));
+    usageStaticBoxSizer->Add(m_usage_info, g_flagsV);
+
+    wxButton* purge_usage_button = new wxButton(usageStaticBox, ID_DIALOG_OPTIONS_BUTTON_PURGE_USAGE
+        , _t("Delete usage history"));
+    mmToolTip(purge_usage_button, _t("Deletes all stored usage history entries and\n"
+        "compacts the settings database to reclaim disk space."));
+    usageStaticBoxSizer->Add(purge_usage_button, g_flagsH);
+
+    UpdateUsageInfo();
+
      //  News updates
     wxStaticBox* newsStaticBox = new wxStaticBox(usageStaticBox, wxID_STATIC, _t("News"));
     wxStaticBoxSizer* newsStaticBoxSizer = new wxStaticBoxSizer(newsStaticBox, wxVERTICAL);
@@ -207,6 +239,67 @@ void NetworkPref::OnProxyChanged(wxCommandEvent& WXUNUSED(event))
 void NetworkPref::OnUpdateCheckChanged(wxCommandEvent& WXUNUSED(event))
 {
     m_update_source->Enable(m_check_update->GetValue());
+}
+
+void NetworkPref::UpdateUsageInfo()
+{
+    if (!m_usage_info)
+        return;
+
+    const int64 count = SettingModel::instance().usageCount();
+    const long long size = static_cast<long long>(
+        wxFileName(mmPath::getPathUser(mmPath::SETTINGS)).GetSize().GetValue()
+    );
+    m_usage_info->SetLabel(wxString::Format(
+        wxPLURAL("%lld usage history entry stored; settings database size: %s",
+                 "%lld usage history entries stored; settings database size: %s",
+                 static_cast<int>(count.GetValue())),
+        count.GetValue(), format_file_size(size)
+    ));
+}
+
+void NetworkPref::OnPurgeUsage(wxCommandEvent& WXUNUSED(event))
+{
+    const int64 count = SettingModel::instance().usageCount();
+    const long long size_before = static_cast<long long>(
+        wxFileName(mmPath::getPathUser(mmPath::SETTINGS)).GetSize().GetValue()
+    );
+
+    const int answer = wxMessageBox(wxString::Format(
+        wxPLURAL("This will delete %lld usage history entry from the settings database",
+                 "This will delete %lld usage history entries from the settings database",
+                 static_cast<int>(count.GetValue())),
+        count.GetValue()
+    ) + wxString("\n\n") + _t("Current size: ") + format_file_size(size_before)
+        + _t("\nThe database will be compacted afterwards.\n\nDo you want to continue?"),
+        _t("Delete usage history"),
+        wxICON_QUESTION | wxYES_NO, this
+    );
+
+    if (answer != wxYES)
+        return;
+
+    const int64 deleted = SettingModel::instance().purgeUsageData();
+    if (deleted < 0) {
+        wxMessageBox(_t("Failed to delete the usage history. See the error log for details."),
+            _t("Delete usage history"), wxICON_ERROR, this
+        );
+        return;
+    }
+
+    const long long size_after = static_cast<long long>(
+        wxFileName(mmPath::getPathUser(mmPath::SETTINGS)).GetSize().GetValue()
+    );
+    wxMessageBox(wxString::Format(
+        wxPLURAL("Deleted %lld usage history entry.", "Deleted %lld usage history entries.",
+                 static_cast<int>(deleted.GetValue())),
+        deleted.GetValue()
+    ) + wxString("\n") + _t("Size before: ") + format_file_size(size_before)
+        + _t(", size after: ") + format_file_size(size_after),
+        _t("Delete usage history"), wxICON_INFORMATION, this
+    );
+
+    UpdateUsageInfo();
 }
 
 bool NetworkPref::SaveSettings()

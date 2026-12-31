@@ -140,10 +140,9 @@ tools to manage projects in VS IDE.
 Use this method if you don't want to use Visual Studio GUI at all. It's very
 similar to Unix compile methods and can be useful for batch builds, CI etc.
 
-Look at [.appveyor.yml] file for more complicated command line builds
-scenarios examples (debug builds, using different toolset version, Windows
-XP/2003 compatible builds, compile wxWidgets from sources, shared DLL
-or static linking).
+Look at [.github/workflows/windows-ci.yml] file for more complicated command
+line builds scenarios examples (Windows XP/2003 compatible builds, compile
+wxWidgets from sources, shared DLL or static linking).
 
 1. Execute step 1 from [Visual Studio project] above
 
@@ -228,14 +227,14 @@ Current stable version that has been tested with MMEX is v3.3.4
         cd build-cocoa
         export MAKEFLAGS=-j4
         ../configure --enable-std_containers --disable-shared --with-cxx=17 \
-        --with-macosx-version-min=11.0 \
+        --with-macosx-version-min=12.0 \
         --without-libtiff \
-        --enable-universal-binary=arm64,x86_64
+        --enable-universal_binary=arm64,x86_64
         make
 
     If you want to enable debug then include `--enable-debug`
 
-    If you want to just build for the current architecture and don't require a universal build then you can omit `--enable-universal-binary=arm64,x86_64`
+    If you want to just build for the current architecture and don't require a universal build then you can omit `--enable-universal_binary=arm64,x86_64`
 
     You could tune `-j4` option to a different number to use all processor cores during build phase.
 
@@ -253,7 +252,7 @@ Current stable version that has been tested with MMEX is v3.3.4
     -DwxWidgets_CONFIG_EXECUTABLE={PATH-TO-wxWidgets}/wxWidgets-3.3.4/build-cocoa/wx-config \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET=10.10 ..
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 ..
     cmake --build . --target package
 
 Replace `{PATH-TO-wxWidgets}` with the path to the directory in which you extracted the wxWidgets source in step 2.
@@ -430,8 +429,8 @@ If the build was ok the last message should be something like:
     https://blogs.msdn.microsoft.com/vcblog/2016/10/05/cmake-support-in-visual-studio/
 [Homebrew]:
     https://brew.sh
-[.appveyor.yml]:
-    .appveyor.yml
+[.github/workflows/windows-ci.yml]:
+    .github/workflows/windows-ci.yml
 [IDE Team Services]:
     https://www.visualstudio.com/en-us/docs/git/tutorial/clone#clone-a-repo
 [Download sources of curl]:

@@ -30,8 +30,8 @@
 
 struct Split
 {
-    int64        m_category_id;
-    double       m_amount;
+    int64        m_category_id = -1;
+    double       m_amount = 0.0;
     wxString     m_notes;
     wxArrayInt64 m_tag_id_a;
 };

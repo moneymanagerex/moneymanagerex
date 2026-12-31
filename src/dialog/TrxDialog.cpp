@@ -157,6 +157,10 @@ TrxDialog::TrxDialog(
     Centre();
 
     SetEvtHandlerEnabled(true);
+
+    // New transaction: set the initial focus (after the dialog is shown)
+    if (is_new())
+        CallAfter([this]() { w_dialogBase->SetInitialFocus(); });
 }
 
 TrxDialog::~TrxDialog()
@@ -340,6 +344,7 @@ void TrxDialog::reInit(bool duplicate)
             w_dialogBase->ReInitNew();
 
             dataToControls();
+            CallAfter([this]() { w_dialogBase->SetInitialFocus(); });
         }
     }
 }

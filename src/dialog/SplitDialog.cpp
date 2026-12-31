@@ -303,8 +303,13 @@ void SplitDialog::FillControls()
             ClearRow(row);
         }
     }
-    if (!m_is_view_only)
+    if (!m_is_view_only) {
+        // Make sure autocomplete is active on the rows already filled
+        // (the focus event can arrive before the dialog is shown)
+        for (int row = 0; row < static_cast<int>(m_splits.size()); row++)
+            m_splits_widgets.at(row).category->mmInitAutocomplete(true);
         activateNewRow();
+    }
     UpdateSplitTotal();
 
     DoWindowsFreezeThaw(this);
@@ -344,7 +349,9 @@ void SplitDialog::createNewRow(const bool enabled)
     int row = m_splits_widgets.size();
     int64 catID = (row < static_cast<int>(m_splits.size())) ? m_splits.at(row).m_category_id : -1;
 
-    mmComboBoxCategory* ncbc = new mmComboBoxCategory(slider_, mmID_MAX + row, wxDefaultSize, catID, true, catID != -1);
+    // Fill the list for every active row (also the first one when no category is set yet),
+    // otherwise the autocomplete of that row stays empty.
+    mmComboBoxCategory* ncbc = new mmComboBoxCategory(slider_, mmID_MAX + row, wxDefaultSize, catID, true, enabled || catID != -1);
     ncbc->Bind(wxEVT_CHAR_HOOK, &SplitDialog::OnCharHookCategory, this);
     ncbc->SetMinSize(wxSize(250,-1));
 
@@ -485,6 +492,12 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
     if (m_splits.size() < 2)    // Should keep one split
         return;
 
+    // m_row_num can point past the last split (e.g. focus was on a row that has
+    // already been removed): erasing there is undefined behaviour and crashes.
+    const int split_count = static_cast<int>(m_splits.size());
+    if (m_row_num < 0 || m_row_num >= split_count)
+        m_row_num = split_count - 1;
+
     m_splits.erase(m_splits.begin() + m_row_num);
     // Move rows after deleted row:
     int lastid = static_cast<int>(m_splits.size());
@@ -503,6 +516,11 @@ void SplitDialog::OnRemoveRow(wxCommandEvent&)
     }
     ClearRow(lastid);
     UpdateSplitTotal();
+
+    // keep the current row valid and give the focus back to it
+    if (m_row_num >= static_cast<int>(m_splits.size()))
+        m_row_num = static_cast<int>(m_splits.size()) - 1;
+    m_splits_widgets.at(m_row_num).category->SetFocus();
 }
 
 void SplitDialog::OnFocusChange(wxChildFocusEvent& event)
@@ -559,6 +577,10 @@ void SplitDialog::OnCharHookCategory(wxKeyEvent& event)
         wxWindow* nextCtrl = event.ShiftDown() ? w->GetPrevSibling() : w->GetNextSibling();
         if (nextCtrl) {
             nextCtrl->SetFocus();
+            // SetFocus() does not select the text like the native Tab navigation:
+            // select it so that the value (e.g. 0.00) can be overwritten directly
+            if (wxTextCtrl* text = dynamic_cast<wxTextCtrl*>(nextCtrl))
+                text->SelectAll();
             return;
         }
     }

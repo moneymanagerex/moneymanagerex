@@ -39,20 +39,16 @@ public:
         UNUSED,
         DEFAULT
     };
+    enum TRX_INITIAL_FOCUS {
+        FOCUS_FIRST = 0,    // first field of the dialog (date)
+        FOCUS_AMOUNT,
+        FOCUS_PAYEE
+    };
     enum THEME_MODE {
         AUTO = 0,
         LIGHT,
         DARK
     };
-    enum COMPOUNDING_ID {
-        COMPOUNDING_ID_DAY = 0,
-        COMPOUNDING_ID_WEEK,
-        COMPOUNDING_ID_MONTH,
-        COMPOUNDING_ID_YEAR,
-        COMPOUNDING_ID_size
-    };
-    static const std::vector<std::pair<COMPOUNDING_ID, wxString>> COMPOUNDING_NAME;
-    static const std::vector<std::pair<COMPOUNDING_ID, int>> COMPOUNDING_N;
     static const std::vector<std::pair<wxString, wxString>> CHECKING_RANGE_DEFAULT;
     static const std::vector<std::pair<wxString, wxString>> REPORTING_RANGE_DEFAULT;
 
@@ -69,7 +65,6 @@ private:
     int64 m_base_currency_id = -1;                      // BASECURRENCYID
     bool m_use_currency_history = false;                // USECURRENCYHISTORY
     int m_share_precision = 4;                          // SHARE_PRECISION
-    int m_asset_compounding = 0;                        // ASSET_COMPOUNDING
     int m_reporting_first_day = 1;                      // REPORTING_FIRSTDAY
     wxDateTime::WeekDay m_reporting_first_weekday =     // REPORTING_FIRST_WEEKDAY
         wxDateTime::WeekDay::Sun;
@@ -97,6 +92,8 @@ private:
     bool m_show_moneytips = true;                       // IGNORE_SHOW_MONEYTIPS
     bool m_use_trans_datetime = false;                  // TRANSACTION_USE_DATE_TIME
     bool m_treat_date_as_SN = true;                     // TRANSACTION_TREAT_DATE_AS_SN
+    bool m_category_search_contains = false;            // CATEGORY_SEARCH_CONTAINS
+    bool m_payee_search_contains = false;               // PAYEE_SEARCH_CONTAINS
     bool m_show_navigator_cashLedger = true;            // NAVIGATOR_SHOW_CASHLEDGER
 
     int m_trans_payee_none = PrefModel::NONE;              // TRANSACTION_PAYEE_NONE
@@ -104,6 +101,7 @@ private:
     int m_trans_category_transfer_none = PrefModel::NONE;  // TRANSACTION_CATEGORY_TRANSFER_NONE
     TrxStatus m_trx_status = TrxStatus();               // TRANSACTION_STATUS_RECONCILED
     int m_trans_date_default = 0;                       // TRANSACTION_DATE_DEFAULT
+    int m_trans_initial_focus = FOCUS_FIRST;            // TRANSACTION_INITIAL_FOCUS
     bool m_send_usage_stats = true;                     // SENDUSAGESTATS
     bool m_check_news = true;                           // CHECKNEWS
     int m_theme_mode = PrefModel::AUTO;                 // THEMEMODE
@@ -171,11 +169,6 @@ public:
     void loadSharePrecision();
     void saveSharePrecision(const int value);
     int getSharePrecision() const noexcept;
-
-    // m_asset_compounding
-    void loadAssetCompounding();
-    void saveAssetCompounding(const int value);
-    int getAssetCompounding() const noexcept;
 
     // m_reporting_first_day: allows the 'first day' in the month to be adjusted
     void loadReportingFirstDay();
@@ -249,6 +242,16 @@ public:
     bool saveTreatDateAsSN(const bool value);
     bool getTreatDateAsSN() const noexcept;
 
+    // m_category_search_contains
+    void loadCategorySearchContains();
+    bool saveCategorySearchContains(const bool value);
+    bool getCategorySearchContains() const noexcept;
+
+    // m_payee_search_contains
+    void loadPayeeSearchContains();
+    bool savePayeeSearchContains(const bool value);
+    bool getPayeeSearchContains() const noexcept;
+
 
     // m_budget_deduct_monthly: Deduct monthly budget from yearly budget
     void loadBudgetDeductMonthly();
@@ -279,6 +282,11 @@ public:
     void loadTransDateDefault();
     void saveTransDateDefault(const int value);
     int getTransDateDefault() const noexcept;
+
+    // m_trans_initial_focus
+    void loadTransInitialFocus();
+    void saveTransInitialFocus(const int value);
+    int getTransInitialFocus() const noexcept;
 
     // m_send_usage_stats
     void loadSendUsageStats();
@@ -429,11 +437,6 @@ inline int PrefModel::getSharePrecision() const noexcept
     return m_share_precision;
 }
 
-inline int PrefModel::getAssetCompounding() const noexcept
-{
-    return m_asset_compounding;
-}
-
 inline int PrefModel::getReportingFirstDay() const noexcept
 {
     return m_reporting_first_day;
@@ -503,6 +506,11 @@ inline int PrefModel::getTransDateDefault() const noexcept
     return m_trans_date_default;
 }
 
+inline int PrefModel::getTransInitialFocus() const noexcept
+{
+    return m_trans_initial_focus;
+}
+
 inline bool PrefModel::getCheckNews() const noexcept
 {
     return m_check_news;
@@ -541,6 +549,16 @@ inline bool PrefModel::getUseTransDateTime() const noexcept
 inline bool PrefModel::getTreatDateAsSN() const noexcept
 {
     return m_treat_date_as_SN;
+}
+
+inline bool PrefModel::getCategorySearchContains() const noexcept
+{
+    return m_category_search_contains;
+}
+
+inline bool PrefModel::getPayeeSearchContains() const noexcept
+{
+    return m_payee_search_contains;
 }
 
 inline bool PrefModel::getBudgetOverride() const noexcept

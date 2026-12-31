@@ -17,6 +17,10 @@ cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
 # ./resources/mmex.rc
 # ---------------------------------------------------------------------------
 
+message(STATUS "\n--------------------------------------------------------\n")
+message(STATUS "MMEX configuration begin")
+message(STATUS "==========================\n")
+
 SET(MMEX_VERSION_ALPHA -1)
 SET(MMEX_VERSION_BETA -1)
 SET(MMEX_VERSION_RC -1)
@@ -69,6 +73,11 @@ endif()
 
 if(DEFINED ENV{VCPKG_DEFAULT_TRIPLET} AND NOT DEFINED VCPKG_TARGET_TRIPLET)
     set(VCPKG_TARGET_TRIPLET "$ENV{VCPKG_DEFAULT_TRIPLET}" CACHE STRING "")
+endif()
+
+# set policies
+if(POLICY CMP0177)
+    cmake_policy(SET CMP0177 NEW)
 endif()
 
 # Adjusting semantic versioning for alpha/beta/rc version
