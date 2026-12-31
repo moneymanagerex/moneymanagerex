@@ -1,0 +1,305 @@
+name: Windows CI Build
+
+on:
+  push:
+    branches:
+      - "master"
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - "master"
+    types: [opened, reopened, synchronize]
+  schedule:
+    - cron: "30 3 * * *"  # nightly Windows build, daily at 03:30 UTC
+  workflow_dispatch:
+
+env:
+  wxVer: 3.3.4
+  curlVer: "8.5.0"
+
+jobs:
+  preflight:
+    # job-level `if` cannot access the matrix context, so pick the matrix
+    # here instead: PRs only build x64, master/tags/schedules build both
+    runs-on: ubuntu-latest
+    outputs:
+      platforms: ${{ steps.set.outputs.platforms }}
+    steps:
+      - id: set
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            echo 'platforms=["x64"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'platforms=["x64","Win32"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(needs.preflight.outputs.platforms) }}
+    runs-on: windows-2022
+    env:
+      # stop Git Bash from rewriting MSBuild switches (/m, /verbosity:...) into paths
+      MSYS_NO_PATHCONV: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 10
+
+      - name: Install gettext tools
+        run: |
+          choco install gettext -y --no-progress
+          # choco updates the machine PATH but not the current process;
+          # GITHUB_PATH must get a Windows-style path, not MSYS /c/... paths
+          dirs=("/c/Program Files/gettext-iconv/bin" "/c/Program Files/gettext-iconv" /c/ProgramData/chocolatey/bin)
+          MSGFMT=""
+          for d in "${dirs[@]}"; do
+            if [ -f "$d/msgfmt.exe" ]; then MSGFMT="$d/msgfmt.exe"; break; fi
+          done
+          if [ -z "$MSGFMT" ]; then
+            MSGFMT=$(find "/c/Program Files" /c/ProgramData/chocolatey -name msgfmt.exe -type f 2>/dev/null | head -n1)
+          fi
+          if [ -z "$MSGFMT" ]; then
+            echo "msgfmt.exe not found after choco install" >&2
+            exit 1
+          fi
+          echo "$(cygpath -w "$(dirname "$MSGFMT")")" >> "$GITHUB_PATH"
+          "$MSGFMT" --version | head -n1
+
+      - name: Platform settings
+        id: init
+        run: |
+          if [ "${{ matrix.platform }}" = "x64" ]; then
+            echo "cmake_arch=x64" >> $GITHUB_OUTPUT
+          else
+            echo "cmake_arch=Win32" >> $GITHUB_OUTPUT
+          fi
+          echo "depsdir=D:/mmexdeps/${{ matrix.platform }}" >> $GITHUB_OUTPUT
+
+      - name: Restore wxWidgets cache
+        id: restore-cache-wx
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            D:/mmexdeps/wxWidgets/lib
+            D:/mmexdeps/wxWidgets/include
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v3
+          restore-keys: |
+            wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-
+            wxWidgets-${{ env.wxVer }}-
+
+      - name: Build wxWidgets
+        if: steps.restore-cache-wx.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /d/mmexdeps
+          cd /d/mmexdeps
+          rm -rf wx-stage wxWidgets
+          mkdir wx-stage
+          cd wx-stage
+          curl -fsSL -O https://github.com/wxWidgets/wxWidgets/releases/download/v${wxVer}/wxWidgets-${wxVer}.7z
+          7z x -y wxWidgets-${wxVer}.7z > /dev/null
+          rm wxWidgets-${wxVer}.7z
+          # the official 7z extracts flat (no top-level dir); handle both cases
+          if [ ! -f CMakeLists.txt ] && [ -d wxWidgets-${wxVer} ]; then
+            cd wxWidgets-${wxVer}
+          fi
+          # fixed name so the cache and WXWIN env var always match
+          cd /d/mmexdeps
+          mv wx-stage wxWidgets
+          cd wxWidgets
+          cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DwxBUILD_SHARED=OFF \
+            -DwxBUILD_SAMPLES=OFF \
+            -DwxBUILD_DEMOS=OFF \
+            -DwxBUILD_TESTS=OFF \
+            -DwxUSE_WEBVIEW_EDGE=ON \
+            -DwxUSE_WEBVIEW_WEBKIT=OFF \
+            -DwxUSE_WEBVIEW_CHROMIUM=OFF \
+            -DwxUSE_LIBWEBP=OFF \
+            -DwxBUILD_VENDOR=mmex
+          cmake --build . --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Save wxWidgets cache
+        if: steps.restore-cache-wx.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            D:/mmexdeps/wxWidgets/lib
+            D:/mmexdeps/wxWidgets/include
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v3
+
+      - name: Restore libcurl cache
+        id: restore-cache-curl
+        uses: actions/cache/restore@v4
+        with:
+          path: D:/mmexdeps/curl
+          key: curl-${{ env.curlVer }}-${{ matrix.platform }}-v1
+
+      - name: Build libcurl
+        if: steps.restore-cache-curl.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /d/mmexdeps
+          cd /d/mmexdeps
+          git clone -q --depth=1 -b curl-${curlVer//./_} --single-branch https://github.com/curl/curl.git curl-src
+          cd curl-src
+          cmake . -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DBUILD_CURL_EXE=OFF \
+            -DHTTP_ONLY=ON \
+            -DENABLE_MANUAL=OFF \
+            -DCURL_USE_SCHANNEL=ON \
+            -DBUILD_TESTING=OFF \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DCMAKE_INSTALL_PREFIX=D:/mmexdeps/curl ..
+          cmake --build . --target install --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Save libcurl cache
+        if: steps.restore-cache-curl.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: D:/mmexdeps/curl
+          key: curl-${{ env.curlVer }}-${{ matrix.platform }}-v1
+
+      - name: Point CMake at wxWidgets
+        run: echo "WXWIN=D:\\mmexdeps\\wxWidgets" >> $GITHUB_ENV
+
+      - name: Generate database headers
+        working-directory: src/table
+        run: |
+          python ../../util/sqlite2cpp.py ../../database/tables.sql
+          python ../../util/sqliteupgrade2cpp.py ../../database/incremental_upgrade
+          rm -f tables*.sql patch*.sql
+
+      - name: Configure MoneyManagerEx
+        run: |
+          mkdir -p build && cd build
+          cmake .. -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
+            -DCMAKE_PREFIX_PATH=D:/mmexdeps/curl \
+            -DwxWidgets_USE_REL_AND_DBG=0
+
+      - name: Build MoneyManagerEx
+        id: mmex-build
+        run: |
+          cd build
+          cmake --build . --target package --config Release \
+            -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p pkg
+          cd build
+          shopt -s nullglob
+          for f in *.exe; do
+            cp "$f" "../pkg/$(basename "$f" .exe)-${{ matrix.platform }}.exe"
+          done
+          for f in *.zip; do
+            name="$(basename "$f" .zip)"
+            # add an empty mmexini.db3 so the portable build starts with a clean profile
+            touch mmexini.db3
+            7z a -tzip "$f" mmexini.db3 > /dev/null
+            rm mmexini.db3
+            cp "$f" "../pkg/${name}-${{ matrix.platform }}-portable.zip"
+          done
+
+      - name: Upload artifacts
+        if: github.event_name != 'pull_request' && github.repository == 'moneymanagerex/moneymanagerex'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mmex-windows-${{ matrix.platform }}
+          path: pkg/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mmex-windows-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create draft pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          github-token: ${{ secrets.GH_PUBLISH_TOKEN || secrets.GITHUB_TOKEN }}
+          draft: true
+          prerelease: true
+          files: |
+            dist/*.exe
+            dist/*.zip
+
+  nightly:
+    # mirrors the CircleCI publish-linux job: publishes alongside every push
+    # to master (plus the daily schedule and manual dispatch), next to the
+    # Linux flatpak build in the shared "nightly" prerelease
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/master')
+    needs: build
+    runs-on: ubuntu-latest
+    # serialize publishes across the Windows/macOS workflows (cf. CircleCI serial-group)
+    concurrency:
+      group: nightly-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mmex-windows-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish to nightly release
+        env:
+          # GH_PUBLISH_TOKEN: fine-grained PAT with Contents:read/write (like
+          # CircleCI's CIRCLECI_GITHUB_TOKEN); falls back to GITHUB_TOKEN
+          GH_TOKEN: ${{ secrets.GH_PUBLISH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO=moneymanagerex/moneymanagerex
+          TAG=nightly
+          SHA=${{ github.sha }}
+
+          # checksums for the Windows assets (separate file: Linux CI owns SHA256SUMS).
+          # artifact files are named mmex-<version>-<platform>[.exe|-portable.zip],
+          # so checksum everything downloaded except the sums file itself
+          (cd dist && find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -exec sha256sum {} + > SHA256SUMS-windows.txt)
+
+          if ! gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --target "$SHA" --prerelease \
+              --title "Latest MMEX development build" \
+              --notes "Automated Windows development build. Commit: $SHA. Replaced by the next successful nightly build."
+          else
+            # move the tag to the latest commit, like .circleci/publish_github_release.py
+            gh api -X PATCH "repos/$REPO/git/refs/tags/$TAG" \
+              -f sha="$SHA" -F force=true
+          fi
+
+          # remove previous Windows assets so only the latest build remains
+          gh api "repos/$REPO/releases/tags/$TAG" \
+            --jq '.assets[] | "\(.id) \(.name)"' | while read -r asset_id asset_name; do
+            case "$asset_name" in
+              *.exe|*.zip|SHA256SUMS-windows.txt)
+                gh api -X DELETE "repos/$REPO/releases/assets/$asset_id"
+                ;;
+            esac
+          done
+
+          gh release upload "$TAG" -R "$REPO" dist/* --clobber
+          echo "Published Windows nightly to $REPO/releases/tag/$TAG"

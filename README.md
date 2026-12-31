@@ -1,8 +1,8 @@
 # [<img src="https://raw.githubusercontent.com/moneymanagerex/moneymanagerex/master/resources/mmexlogo.png" height="32"/>][website] Money Manager Ex (MMEX)
 
-[![stable]][GitHubLatest] [![unstable]][GitHubDL] [![a]][AppVeyor]
+[![stable]][GitHubLatest] [![unstable]][GitHubDL] [![a]][WindowsCI] [![m]][macOSCI]
 [![ci]][CircleCI] [![s]][SourceForgeDL] [![gha]][GitHubDL] [![ghl]][GitHubLatest]
-[![w]][website] [![i]][GitHubIssues] [![cd]][CodeDocs]
+[![w]][website] [![i]][GitHubIssues]
 [![c]][contributors] [![l]](LICENSE) [![o]][OpenHub]
 
 [Money Manager Ex (MMEX)](https://moneymanagerex.org/) is a free/libre, open-source, cross-platform, easy-to-use personal
@@ -66,7 +66,7 @@ simplicity and user-friendliness – an application that can be used every day.
 
 ### Desktop
 * [Download stable release](https://github.com/moneymanagerex/moneymanagerex/releases/) for GNU/Linux, macOS, or Windows
-* Download developmental release for [GNU/Linux](https://github.com/moneymanagerex/moneymanagerex/issues/6246#issuecomment-1771746959), [macOS](https://link.ipx.co.uk/mmex-mac-betas), or [Windows](https://ci.appveyor.com/project/whalley/moneymanagerex)
+* Download developmental builds (GNU/Linux Flatpak, macOS DMG, Windows installer/portable zip) from the [nightly release](https://github.com/moneymanagerex/moneymanagerex/releases/tag/nightly)
 
 ### iPad/iPhone
 * [Download on the App Store](https://apps.apple.com/app/money-manager-ex/id6683300571)
@@ -167,19 +167,18 @@ MMEX is mainly written in C++17 and uses the following open-source packages:
 * Database files (both regular and encrypted) can be opened directly
   with [wxsqliteplus]
 * Download dozens of useful reports from the [general reports] repository
-* Download the [latest Linux Flatpak development build](https://github.com/moneymanagerex/moneymanagerex/releases/tag/nightly)
 * Star this repository if you feel it is helpful [![st]][stargazers]
 
 [website]: https://moneymanagerex.org "MMEX website"
-[AppVeyor]: https://ci.appveyor.com/project/whalley/moneymanagerex "AppVeyor CI"
+[WindowsCI]: https://github.com/moneymanagerex/moneymanagerex/actions/workflows/windows-ci.yml "Windows CI"
+[macOSCI]: https://github.com/moneymanagerex/moneymanagerex/actions/workflows/macos-ci.yml "macOS CI"
 [CircleCI]: https://app.circleci.com/pipelines/github/moneymanagerex/moneymanagerex?branch=master "Circle CI"
 [OpenHub]: https://www.openhub.net/p/moneymanagerex "Open Hub report"
 [GitHubIssues]: https://github.com/moneymanagerex/moneymanagerex/issues "open issues on GitHub"
 [SourceForgeDL]: https://sourceforge.net/projects/moneymanagerex/files/latest "SourceForge downloads"
-[GitHubDL]: https://ci.appveyor.com/project/whalley/moneymanagerex/history "appveyor"
+[GitHubDL]: https://github.com/moneymanagerex/moneymanagerex/releases "GitHub releases"
 [contributors]: https://github.com/moneymanagerex/moneymanagerex/graphs/contributors "contributors to Git repo"
 [GitHubLatest]: https://github.com/moneymanagerex/moneymanagerex/releases/latest "GitHub latest stable downloads"
-[CodeDocs]: https://codedocs.xyz/moneymanagerex/moneymanagerex/ "doxygen generated source code documentation"
 [Slack]: http://slack.moneymanagerex.org/
 [Forum]: https://forum.moneymanagerex.org
 [Wiki]: https://sourceforge.net/p/moneymanagerex/wiki/mmex
@@ -201,12 +200,12 @@ MMEX is mainly written in C++17 and uses the following open-source packages:
 [wxsqliteplus]: https://github.com/guanlisheng/wxsqliteplus
 [general reports]: https://github.com/moneymanagerex/general-reports
 [stargazers]: https://github.com/moneymanagerex/moneymanagerex/stargazers
-[a]: https://img.shields.io/appveyor/ci/whalley/moneymanagerex/master.svg?label=windows&logoWidth=0.01
-[ci]: https://img.shields.io/circleci/build/github/moneymanagerex/moneymanagerex/master?label=linux/mac
+[a]: https://img.shields.io/github/actions/workflow/status/moneymanagerex/moneymanagerex/windows-ci.yml?label=windows&logoWidth=0.01
+[m]: https://img.shields.io/github/actions/workflow/status/moneymanagerex/moneymanagerex/macos-ci.yml?label=macos&logoWidth=0.01
+[ci]: https://img.shields.io/circleci/build/github/moneymanagerex/moneymanagerex/master?label=linux&logoWidth=0.01
 [o]: http://www.openhub.net/p/moneymanagerex/widgets/project_thin_badge.gif
 [i]: https://img.shields.io/github/issues-raw/moneymanagerex/moneymanagerex.svg?label=gh%20issues
 [c]: https://img.shields.io/github/contributors/moneymanagerex/moneymanagerex.svg
-[cd]: https://codedocs.xyz/moneymanagerex/moneymanagerex.svg
 [l]: https://img.shields.io/badge/license-GPL2-blue.svg
 [s]: https://img.shields.io/sourceforge/dt/moneymanagerex.svg?label=%20sf&logoWidth=8&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAC0AAAA4CAMAAABe34GAAAAACVBMVEUAAAAAAAD%2F%2F%2F%2BD3c%2FSAAAAAnRSTlMATX7%2B8BUAAABeSURBVHgB7coxCoBAAAOw0%2F8%2FWtA1tLs0c85Et21vb%2F9pe1jsyP7OrSOzI5eOfL1K%2FlLuyO7O7s7oLbs7uzu7O7s7uzv37uzu7O7sjly6szty6s7uzoZcurMhJ87nAdpRCKWC0tGVAAAAAElFTkSuQmCC
 [gha]: https://img.shields.io/github/downloads/moneymanagerex/moneymanagerex/total.svg?label=%20gh&logoWidth=8&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAC0AAAA4CAMAAABe34GAAAAACVBMVEUAAAAAAAD%2F%2F%2F%2BD3c%2FSAAAAAnRSTlMATX7%2B8BUAAABeSURBVHgB7coxCoBAAAOw0%2F8%2FWtA1tLs0c85Et21vb%2F9pe1jsyP7OrSOzI5eOfL1K%2FlLuyO7O7s7oLbs7uzu7O7s7uzv37uzu7O7sjly6szty6s7uzoZcurMhJ87nAdpRCKWC0tGVAAAAAElFTkSuQmCC
