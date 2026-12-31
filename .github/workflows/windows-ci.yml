@@ -125,6 +125,7 @@ jobs:
             -DwxUSE_WEBVIEW_EDGE=ON \
             -DwxUSE_WEBVIEW_WEBKIT=OFF \
             -DwxUSE_WEBVIEW_CHROMIUM=OFF \
+            -DwxUSE_LIBWEBP=OFF \
             -DwxBUILD_VENDOR=mmex
           cmake --build . --config Release -- /maxcpucount /verbosity:minimal /nologo /p:PreferredToolArchitecture=x64
 
@@ -135,7 +136,7 @@ jobs:
           path: |
             D:/mmexdeps/wxWidgets/lib
             D:/mmexdeps/wxWidgets/include
-          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v2
+          key: wxWidgets-${{ env.wxVer }}-${{ matrix.platform }}-edge-v3
 
       - name: Restore libcurl cache
         id: restore-cache-curl
