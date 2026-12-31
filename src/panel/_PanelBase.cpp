@@ -44,7 +44,7 @@ void PanelBase::printPage()
     // Revert to IE for this, as wxWebViewEdge seems to cause issues printing with the
     // simple HTML - see https://github.com/moneymanagerex/moneymanagerex/issues/7706
     #ifdef __WXMSW__
-        wxWebView*  htmlWindow = wxWebView::New(this, wxID_ANY, wxWebViewDefaultURLStr, 
+        wxWebView*  htmlWindow = wxWebView::New(this, wxID_ANY, wxWebViewDefaultURLStr,
                             wxDefaultPosition, wxDefaultSize, wxWebViewBackendIE);
     #else
         wxWebView*  htmlWindow = wxWebView::New(this, wxID_ANY);
@@ -57,12 +57,10 @@ void PanelBase::printPage()
 
 void PanelBase::windowsFreezeThaw()
 {
-    #ifdef __WXGTK__
-    return;
+    #ifndef __WXGTK__
+        if (this->IsFrozen())
+            this->Thaw();
+        else
+            this->Freeze();
     #endif
-
-    if (this->IsFrozen())
-        this->Thaw();
-    else
-        this->Freeze();
 }

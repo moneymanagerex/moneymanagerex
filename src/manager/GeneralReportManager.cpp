@@ -1167,7 +1167,6 @@ void GeneralReportManager::OnMenuSelected(wxCommandEvent& event)
                 case ID_ICON:
                     this->setTreeIcon();
                     return;
-                    break;
             }
         }
         else if (id == ID_GROUP)

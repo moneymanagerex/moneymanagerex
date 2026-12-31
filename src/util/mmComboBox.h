@@ -147,7 +147,6 @@ class mmComboBoxPayee : public mmComboBox
 private:
     int64 m_payee_id;
     bool m_only_active;
-    bool m_showPayeeManager;
 
 public:
     mmComboBoxPayee(

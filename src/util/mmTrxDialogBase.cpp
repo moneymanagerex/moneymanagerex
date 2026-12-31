@@ -618,7 +618,7 @@ bool mmTrxDialogBase::ControlStateToData(bool isEdit)
     return true;
 }
 
-int  mmTrxDialogBase::GetMinSize()
+int  mmTrxDialogBase::GetMinimumSize()
 {
     int minWidth = std::max(
         w_payee_text->GetSizeFromText(w_payee_text->GetValue()).GetWidth() -
