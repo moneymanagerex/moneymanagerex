@@ -49,7 +49,7 @@ jobs:
       - name: Build wxWidgets
         if: steps.restore-cache-wx.outputs.cache-hit != 'true'
         run: |
-          cd "$DEPS"
+          mkdir -p "$DEPS" && cd "$DEPS"
           rm -rf wx-stage wx-install
           mkdir wx-stage && cd wx-stage
           curl -fsSL -O https://github.com/wxWidgets/wxWidgets/releases/download/v${wxVer}/wxWidgets-${wxVer}.tar.bz2
