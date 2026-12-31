@@ -122,10 +122,18 @@ jobs:
           files: dist/*.dmg
 
   nightly:
-    # mirrors the CircleCI publish job; Linux flatpak keeps coming from CircleCI
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # mirrors the CircleCI publish job; Linux flatpak keeps coming from CircleCI.
+    # Publishes on every push to master, plus the daily schedule and manual dispatch.
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/master')
     needs: build
     runs-on: ubuntu-latest
+    # serialize publishes across the Windows/macOS workflows (cf. CircleCI serial-group)
+    concurrency:
+      group: nightly-publish
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
