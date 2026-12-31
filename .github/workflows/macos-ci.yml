@@ -44,7 +44,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ github.workspace }}/../wx-install
-          key: wxWidgets-${{ env.wxVer }}-macos-universal-v1
+          key: wxWidgets-${{ env.wxVer }}-macos-universal-v2
 
       - name: Build wxWidgets
         if: steps.restore-cache-wx.outputs.cache-hit != 'true'
@@ -61,6 +61,7 @@ jobs:
             --prefix="$DEPS/wx-install" \
             --enable-std_containers --disable-shared --with-cxx=17 \
             --enable-webview \
+            --disable-sys-libs \
             --with-macosx-version-min=11.0 \
             --without-libtiff \
             --enable-universal_binary=arm64,x86_64 \
@@ -73,7 +74,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ github.workspace }}/../wx-install
-          key: wxWidgets-${{ env.wxVer }}-macos-universal-v1
+          key: wxWidgets-${{ env.wxVer }}-macos-universal-v2
 
       - name: Generate database headers
         working-directory: src/table
