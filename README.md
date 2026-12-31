@@ -2,7 +2,7 @@
 
 [![stable]][GitHubLatest] [![unstable]][GitHubDL] [![a]][WindowsCI] [![m]][macOSCI]
 [![ci]][CircleCI] [![s]][SourceForgeDL] [![gha]][GitHubDL] [![ghl]][GitHubLatest]
-[![w]][website] [![i]][GitHubIssues] [![cd]][CodeDocs]
+[![w]][website] [![i]][GitHubIssues]
 [![c]][contributors] [![l]](LICENSE) [![o]][OpenHub]
 
 [Money Manager Ex (MMEX)](https://moneymanagerex.org/) is a free/libre, open-source, cross-platform, easy-to-use personal
@@ -167,7 +167,6 @@ MMEX is mainly written in C++17 and uses the following open-source packages:
 * Database files (both regular and encrypted) can be opened directly
   with [wxsqliteplus]
 * Download dozens of useful reports from the [general reports] repository
-* Download the [latest Linux Flatpak development build](https://github.com/moneymanagerex/moneymanagerex/releases/tag/nightly)
 * Star this repository if you feel it is helpful [![st]][stargazers]
 
 [website]: https://moneymanagerex.org "MMEX website"
@@ -180,7 +179,6 @@ MMEX is mainly written in C++17 and uses the following open-source packages:
 [GitHubDL]: https://github.com/moneymanagerex/moneymanagerex/releases "GitHub releases"
 [contributors]: https://github.com/moneymanagerex/moneymanagerex/graphs/contributors "contributors to Git repo"
 [GitHubLatest]: https://github.com/moneymanagerex/moneymanagerex/releases/latest "GitHub latest stable downloads"
-[CodeDocs]: https://codedocs.xyz/moneymanagerex/moneymanagerex/ "doxygen generated source code documentation"
 [Slack]: http://slack.moneymanagerex.org/
 [Forum]: https://forum.moneymanagerex.org
 [Wiki]: https://sourceforge.net/p/moneymanagerex/wiki/mmex
@@ -208,7 +206,6 @@ MMEX is mainly written in C++17 and uses the following open-source packages:
 [o]: http://www.openhub.net/p/moneymanagerex/widgets/project_thin_badge.gif
 [i]: https://img.shields.io/github/issues-raw/moneymanagerex/moneymanagerex.svg?label=gh%20issues
 [c]: https://img.shields.io/github/contributors/moneymanagerex/moneymanagerex.svg
-[cd]: https://codedocs.xyz/moneymanagerex/moneymanagerex.svg
 [l]: https://img.shields.io/badge/license-GPL2-blue.svg
 [s]: https://img.shields.io/sourceforge/dt/moneymanagerex.svg?label=%20sf&logoWidth=8&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAC0AAAA4CAMAAABe34GAAAAACVBMVEUAAAAAAAD%2F%2F%2F%2BD3c%2FSAAAAAnRSTlMATX7%2B8BUAAABeSURBVHgB7coxCoBAAAOw0%2F8%2FWtA1tLs0c85Et21vb%2F9pe1jsyP7OrSOzI5eOfL1K%2FlLuyO7O7s7oLbs7uzu7O7s7uzv37uzu7O7sjly6szty6s7uzoZcurMhJ87nAdpRCKWC0tGVAAAAAElFTkSuQmCC
 [gha]: https://img.shields.io/github/downloads/moneymanagerex/moneymanagerex/total.svg?label=%20gh&logoWidth=8&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAC0AAAA4CAMAAABe34GAAAAACVBMVEUAAAAAAAD%2F%2F%2F%2BD3c%2FSAAAAAnRSTlMATX7%2B8BUAAABeSURBVHgB7coxCoBAAAOw0%2F8%2FWtA1tLs0c85Et21vb%2F9pe1jsyP7OrSOzI5eOfL1K%2FlLuyO7O7s7oLbs7uzu7O7s7uzv37uzu7O7sjly6szty6s7uzoZcurMhJ87nAdpRCKWC0tGVAAAAAElFTkSuQmCC
