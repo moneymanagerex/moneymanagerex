@@ -1489,6 +1489,7 @@ wxString mmOFXImportDialog::getPayeeName(
             return candidatePayeeName;
         }
 
+        /* Unrechable code removed
         if (matchMethod == "Fuzzy" && !useFuzzyMatchingCheckBox_->IsChecked()) {
             wxLogDebug("Fuzzy matching disabled, rejecting fuzzy match: '%s', Confidence=%.1f%%",
                 candidatePayeeName, matchConfidence
@@ -1522,6 +1523,7 @@ wxString mmOFXImportDialog::getPayeeName(
             candidatePayeeName, matchConfidence, matchMethod
         );
         return candidatePayeeName;
+        */
     }
 
     wxLogDebug("getPayeeName: No match found, defaulting to memo: '%s'", memo);
