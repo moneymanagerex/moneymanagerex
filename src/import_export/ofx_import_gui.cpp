@@ -703,12 +703,11 @@ mmPayeeSelectionDialog::mmPayeeSelectionDialog(
         // Load regex patterns for the suggested payee
         wxInt64ClientData* suggestedPayeeIdData = nullptr;
         if (!suggestedPayeeName_.IsEmpty()) {
-            for (int64 payee_id : PayeeModel::instance().find_id_a(
+            int64 payee_id = PayeeModel::instance().find_id_first(
                 PayeeCol::WHERE_PAYEENAME(OP_EQ, suggestedPayeeName_)
-            )) {
+            );
+            if (payee_id > -1)
                 suggestedPayeeIdData = new wxInt64ClientData(payee_id.GetValue());
-                break;
-            }
         }
         LoadRegexPatterns(suggestedPayeeIdData);
         delete suggestedPayeeIdData;

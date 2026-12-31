@@ -328,14 +328,14 @@ void TrxLinkDialog::SetLastPayeeAndCategory(const int64 account_id)
     if (PrefModel::instance().getTransPayeeNone() != PrefModel::LASTUSED)
         return;
 
-    for (const TrxData& trx_d : TrxModel::instance().find_data_a(
+    auto trx_n = TrxModel::instance().find_data_first(
         TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
         TrxCol::WHERE_ACCOUNTID(OP_EQ, account_id),
-        TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
-        TableClause::LIMIT(1)
-    )) {
+        TableClause::ORDERBY(TrxCol::NAME_TRANSID, true)
+    );
+    if (trx_n) {
         const PayeeData* last_payee_n = PayeeModel::instance().get_idN_data_n(
-            trx_d.m_payee_id_n
+            trx_n->m_payee_id_n
         );
         if (last_payee_n) {
             w_payee_btn->SetLabelText(last_payee_n->m_name);
@@ -349,7 +349,6 @@ void TrxLinkDialog::SetLastPayeeAndCategory(const int64 account_id)
                 ));
             }
         }
-        break;
     }
 }
 

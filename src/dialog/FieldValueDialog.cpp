@@ -659,13 +659,16 @@ int FieldValueDialog::GetWidgetType(wxWindowID win_id) const
     int field_index = (win_id - m_base_id) / FIELDMULTIPLIER;
     int64 field_id = m_field_a[field_index].m_id;
     // TODO: FieldModel::instance().get_id_data_n()
-    for (const FieldData& field_d : FieldModel::instance().find_data_a(
+    int result = -1;
+    auto field_d = FieldModel::instance().find_data_first(
         FieldCol::WHERE_FIELDID(OP_EQ, field_id)
-    )) {
-        return field_d.m_type_n.id_n();
+    );
+    if (field_d) {
+        result = field_d->m_type_n.id_n();
     }
-    wxFAIL_MSG("unknown custom field type");
-    return -1;
+    else
+        wxFAIL_MSG("unknown custom field type");
+    return result;
 }
 
 int FieldValueDialog::GetPrecision(wxWindowID controlID) const

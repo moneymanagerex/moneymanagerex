@@ -67,13 +67,7 @@ const wxString BudgetPeriodModel::get_id_name_n(int64 bp_id)
 
 int64 BudgetPeriodModel::get_name_id_n(const wxString& bp_name)
 {
-    // TODO: lookup bp_name in cache
-    for (int64 bp_id : find_id_a(
-        Col::WHERE_BUDGETYEARNAME(OP_EQ, bp_name)
-    )) {
-        return bp_id;
-    }
-    return -1;
+    return find_id_first(Col::WHERE_BUDGETYEARNAME(OP_EQ, bp_name));
 }
 
 int64 BudgetPeriodModel::ensure_name(const wxString& bp_name)

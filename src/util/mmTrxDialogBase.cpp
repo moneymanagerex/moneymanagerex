@@ -999,15 +999,14 @@ void mmTrxDialogBase::setPayee()
             PrefModel::instance().getTransPayeeNone() == PrefModel::LASTUSED &&
             account_id != -1
         ) {
-            for (const TrxData& trx_d : TrxModel::instance().find_data_a(
+           auto trx_d = TrxModel::instance().find_data_first(
                 TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
                 TrxCol::WHERE_ACCOUNTID(OP_EQ, account_id),
-                TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
-                TableClause::LIMIT(1)
-            )) {
-                payee_n = PayeeModel::instance().get_idN_data_n(trx_d.m_payee_id_n);
+                TableClause::ORDERBY(TrxCol::NAME_TRANSID, true)
+            );
+            if (trx_d) {
+                payee_n = PayeeModel::instance().get_idN_data_n(trx_d->m_payee_id_n);
                 w_payee_text->ChangeValue(payee_n->m_name);
-                break;
             }
         }
         else if (is_new() &&
@@ -1113,18 +1112,14 @@ void mmTrxDialogBase::setCategoryLabel()
     else if (is_new() && m_baseData_p->is_transfer() &&
         PrefModel::instance().getTransCategoryTransferNone() == PrefModel::LASTUSED
     ) {
-        for (const TrxData& trx_d : TrxModel::instance().find_data_a(
+        auto trx_n = TrxModel::instance().find_data_first(
             TrxModel::WHERE_DATE(OP_LE, mmDate::today()),
             TrxModel::WHERE_TYPE(OP_EQ, TrxType(TrxType::e_transfer)),
-            TableClause::ORDERBY(TrxCol::NAME_TRANSID, true),
-            TableClause::LIMIT(1)
-        )) {
-            int64 cat_id = trx_d.m_category_id_n;
-            const wxString cat_fullname = CategoryModel::instance().get_id_fullname(
-                cat_id
-            );
-            w_cat_text->ChangeValue(cat_fullname);
-            break;
+            TableClause::ORDERBY(TrxCol::NAME_TRANSID, true)
+        );
+        if (trx_n) {
+            int64 cat_id = trx_n->m_category_id_n;
+            w_cat_text->ChangeValue(CategoryModel::instance().get_id_fullname(cat_id));
         }
     }
     else {

@@ -119,17 +119,11 @@ const wxString StockModel::get_id_symbol(int64 stock_id)
 // Return the last price date of a given stock
 mmDate StockModel::find_last_hist_date(const Data& stock_d)
 {
-    mmDate date = stock_d.m_purchase_date;
-    for (const StockHistoryData& sh_d : StockHistoryModel::instance().find_data_a(
+    auto sh_n = StockHistoryModel::instance().find_data_first(
         StockCol::WHERE_SYMBOL(OP_EQ, stock_d.m_symbol),
-        TableClause::ORDERBY(StockHistoryCol::NAME_DATE, true),
-        TableClause::LIMIT(1)
-    )) {
-        date = sh_d.m_date;
-        break;
-    }
-
-    return date;
+        TableClause::ORDERBY(StockHistoryCol::NAME_DATE, true)
+    );
+    return sh_n ? sh_n->m_date : stock_d.m_purchase_date;
 }
 
 // Return the total stock balance at a given date
@@ -364,14 +358,12 @@ void StockModel::update_symbol_current_price(const wxString& symbol, double pric
 {
     double current_price = price;
     if (current_price == -1) {
-        for (const StockHistoryData& sh_d : StockHistoryModel::instance().find_data_a(
+        auto sh_n = StockHistoryModel::instance().find_data_first(
             StockHistoryCol::WHERE_SYMBOL(OP_EQ, symbol),
-            TableClause::ORDERBY(StockHistoryCol::NAME_DATE, true),
-            TableClause::LIMIT(1)
-        )) {
-            current_price = sh_d.m_price;
-            break;
-        }
+            TableClause::ORDERBY(StockHistoryCol::NAME_DATE, true)
+        );
+        if (sh_n)
+            current_price = sh_n->m_price;
     }
     if (current_price == -1)
         return;
