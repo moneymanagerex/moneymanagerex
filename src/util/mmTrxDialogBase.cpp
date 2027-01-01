@@ -1006,7 +1006,8 @@ void mmTrxDialogBase::setPayee()
                 TableClause::LIMIT(1)
             )) {
                 payee_n = PayeeModel::instance().get_idN_data_n(trx_d.m_payee_id_n);
-                w_payee_text->ChangeValue(payee_n->m_name);
+                if (payee_n)
+                    w_payee_text->ChangeValue(payee_n->m_name);
                 break;
             }
         }
@@ -1043,6 +1044,10 @@ void mmTrxDialogBase::setCategoryForPayee(const PayeeData* payee_n)
         return;
 
     if (!is_new()) {
+        // The payee may have been deleted; keep the category of the transaction.
+        if (!payee_n)
+            return;
+
         const CategoryData* cat_n = CategoryModel::instance().get_idN_data_n(
              m_baseData_p->m_category_id_n
         );
