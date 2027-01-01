@@ -872,6 +872,10 @@ elseif(APPLE)
 elseif(WIN32)
     # With using http://nsis.sourceforge.net/Main_Page
     set(CPACK_GENERATOR NSIS ZIP)
+    if(CMAKE_CXX_COMPILER_ARCHITECTURE_ID STREQUAL "ARM64")
+        # the default is win64, the same as for x64
+        set(CPACK_SYSTEM_NAME winarm64)
+    endif()
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "Money Manager EX")
     set(CPACK_PACKAGE_ICON "${PROJECT_SOURCE_DIR}/resources\\\\mmex.ico")
     set(CPACK_NSIS_MUI_ICON "${CPACK_PACKAGE_ICON}")
