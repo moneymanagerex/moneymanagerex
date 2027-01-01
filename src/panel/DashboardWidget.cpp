@@ -231,12 +231,10 @@ void htmlWidgetTop7Categories::getTopCategoryStats(
         TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // P2: unified classification resolver; unresolved (marker)
-        // classifications fall back to the legacy predicate.
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         bool withdrawal = (trx_d.is_withdrawal());
@@ -437,12 +435,10 @@ const wxString htmlWidgetIncomeVsExpenses::getHTMLText()
         TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // P2: unified classification resolver; unresolved (marker)
-        // classifications fall back to the legacy predicate.
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         double convRate = CurrencyHistoryModel::instance().get_id_date_rate(
@@ -545,12 +541,10 @@ const wxString htmlWidgetStatistics::getHTMLText()
 
         total_transactions++;
 
-        // P2: unified classification resolver; unresolved (marker)
-        // classifications fall back to the legacy predicate.
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         if (trx_d.m_status.id() == TrxStatus::e_followup)

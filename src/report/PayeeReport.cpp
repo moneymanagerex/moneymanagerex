@@ -72,12 +72,10 @@ void PayeeReport::loadData()
         TrxModel::WHERE_DATE(OP_LE, m_date_range2.rangeEndN().value()),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // P2: unified classification resolver; unresolved (marker)
-        // classifications fall back to the legacy predicate.
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         int64 payee_id = trx_d.m_payee_id_n;

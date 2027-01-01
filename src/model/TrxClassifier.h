@@ -83,10 +83,18 @@ bool isDefinitive(Class c);
 /// (income/expense, category, payee, dashboard).
 bool isOrdinaryClass(Class c);
 
-/// Legacy skip predicate, used as the fallback for unresolved (marker)
-/// classifications so anomalous rows keep exactly today's behavior:
-/// real transfer, or the legacy "Transfer" checkbox marker (self/32702).
+/// Legacy skip predicate, retained for diagnostics/tests only (no longer
+/// used by P&L consumers): real transfer, or the legacy "Transfer" checkbox
+/// marker (self/32702).
 bool legacyTransferSkip(const TrxData& trx);
+
+/// Single P&L exclusion predicate (P3a / decision D6, PocketMMEX-aligned):
+/// true for void/deleted, internal transfer, every activity class, and the
+/// AmbiguousMultipleLinks / DanglingLink / UnsupportedTransferLink markers
+/// (a usable link exists, so the row is not ordinary P&L). False for the
+/// ordinary classes plus UnsupportedLinkType / UnknownTranscode: no usable
+/// link row, so PocketMMEX-equivalent semantics keep them ordinary.
+bool isPnlExcluded(Class c);
 
 /// One TRANSLINK_V1 row, POD, no ownership.
 struct LinkInfo {
