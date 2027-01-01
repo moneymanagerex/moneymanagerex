@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MMEX\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-31 12:50+0000\n"
+"POT-Creation-Date: 2027-01-01 07:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1354,7 +1354,7 @@ msgstr ""
 #: import_export/qif_import_gui.cpp:426 manager/CurrencyManager.cpp:265
 #: manager/PayeeManager.cpp:160 manager/PrefManager.cpp:169
 #: manager/TagManager.cpp:170 util/mmMultiChoice.cpp:48
-#: wizard/wizard_update.cpp:218
+#: wizard/wizard_update.cpp:220
 msgid "&OK "
 msgstr ""
 
@@ -3554,7 +3554,7 @@ msgstr ""
 msgid "Read MMEX user manual"
 msgstr ""
 
-#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:212
+#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:214
 msgid "&Show this dialog box at startup"
 msgstr ""
 
@@ -10051,7 +10051,7 @@ msgstr ""
 msgid "Unable to parse price in asset history"
 msgstr ""
 
-#: util/_util.cpp:1586 wizard/wizard_update.cpp:183
+#: util/_util.cpp:1586 wizard/wizard_update.cpp:185
 #, c-format
 msgid "Version: %s"
 msgstr ""
@@ -10655,14 +10655,14 @@ msgstr ""
 msgid "MMEX is up to date."
 msgstr ""
 
-#: wizard/wizard_update.cpp:329 wizard/wizard_update.cpp:343
+#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:345
 msgid "Unable to check for updates!"
 msgstr ""
 
-#: wizard/wizard_update.cpp:330 wizard/wizard_update.cpp:344
+#: wizard/wizard_update.cpp:332 wizard/wizard_update.cpp:346
 msgid "Error: "
 msgstr ""
 
-#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:346
+#: wizard/wizard_update.cpp:333 wizard/wizard_update.cpp:348
 msgid "MMEX Update Check"
 msgstr ""
