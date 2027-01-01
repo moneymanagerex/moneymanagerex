@@ -303,6 +303,8 @@ add_executable(${MMEX_EXE} WIN32 MACOSX_BUNDLE
     model/TagLinkModel.h
     model/TagModel.cpp
     model/TagModel.h
+    model/TrxClassifier.cpp
+    model/TrxClassifier.h
     model/TrxFilter.cpp
     model/TrxFilter.h
     model/TrxLinkModel.cpp
