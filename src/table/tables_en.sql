@@ -399,6 +399,7 @@ INSERT INTO CURRENCYFORMATS_V1 VALUES(165,'Bolívar soberano','VED','','.',',','
 INSERT INTO CURRENCYFORMATS_V1 VALUES(166,'Venezuelan bolívar','VES','','.',',','','',100,1,'VES','Fiat');
 INSERT INTO CURRENCYFORMATS_V1 VALUES(167,'Zambian kwacha','ZK','','.',',','','',100,1,'ZMW','Fiat');
 INSERT INTO CURRENCYFORMATS_V1 VALUES(168,'Zimbabwean dollar (2009)','ZWL','','.',',','','',100,1,'ZWL','Fiat');
+INSERT INTO CURRENCYFORMATS_V1 VALUES(169,'Nano','Ӿ','','.',',','','',1000000,1,'XNO','Crypto');
 
 -- Describe INFOTABLE_V1
 CREATE TABLE INFOTABLE_V1(
