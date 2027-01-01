@@ -107,6 +107,23 @@ bool legacyTransferSkip(const TrxData& trx)
     return trx.is_transfer() || is_foreign_as_transfer(trx);
 }
 
+bool isPnlExcluded(Class c)
+{
+    switch (c) {
+    case Class::OrdinaryIncome:
+    case Class::OrdinaryExpense:
+    case Class::UnsupportedLinkType:
+    case Class::UnknownTranscode:
+        return false;
+    default:
+        // Void/deleted, internal transfer, every activity class, and the
+        // ambiguity / dangling / unsupported-transfer markers: a usable link
+        // exists (or the row is void/transfer), so it stays out of ordinary
+        // P&L. Aligned with PocketMMEX buildInvestmentTransIds (D6).
+        return true;
+    }
+}
+
 // -- Index
 
 Index::Index()
@@ -160,53 +177,42 @@ Class Index::classify(const TrxData& trx) const
     if (link.type != RefTypeN(RefTypeN::e_stock)
         && link.type != RefTypeN(RefTypeN::e_asset)) {
         // LINKTYPE domain is {Stock, Asset} per schema comment
-        // (tables.sql:521) but not enforced by CHECK; do NOT guess.
+        // (tables.sql:521) but not enforced by CHECK; PocketMMEX treats such
+        // rows as ordinary, so isPnlExcluded() keeps them included.
         return Class::UnsupportedLinkType;
     }
 
     const int64 to = trx.m_to_account_id_n;
-    const bool self_or_checked = (to == trx.m_account_id
-        || to == TrxLinkModel::AS_TRANSFER);
 
     if (link.type == RefTypeN(RefTypeN::e_stock)) {
         if (!m_stocks.count(link.record_id)) {
-            return Class::DanglingLink; // entity missing; do NOT guess
+            return Class::DanglingLink; // entity missing; excluded from P&L
         }
         if (trx.is_transfer()) {
-            return Class::UnsupportedTransferLink; // Q9: UI-unreachable
+            return Class::UnsupportedTransferLink; // Q9: UI-unreachable; excluded
         }
-        if (to == -1) {
-            // Explicit historical opt-out: keep current semantics.
-            return ordinary_class(trx);
-        }
-        if (self_or_checked) {
-            return Class::StockPositionActivity;
-        }
-        // Linked but TO = another account: counted as ordinary today
-        // (is_foreign true, foreignAsTransfer false); UI-unreachable.
-        return ordinary_class(trx);
+        // D6/P3a: any stock link means position activity, regardless of
+        // TOACCOUNTID. The legacy -1 "opt-out" and other-account cases are
+        // retired (PocketMMEX buildInvestmentTransIds excludes linked rows
+        // unconditionally; P3 removes the checkbox that produced -1).
+        return Class::StockPositionActivity;
     }
 
     // Asset link.
     if (!m_assets.count(link.record_id)) {
-        return Class::DanglingLink; // entity missing; do NOT guess
+        return Class::DanglingLink; // entity missing; excluded from P&L
     }
     if (trx.is_transfer()) {
         if (to == trx.m_account_id) {
             return Class::AssetValuation; // revalue; AssetModel.cpp:215-219
         }
-        return Class::UnsupportedTransferLink; // Q9 family
+        return Class::UnsupportedTransferLink; // Q9 family; excluded
     }
-    if (to == -1) {
-        return ordinary_class(trx); // historical opt-out
-    }
-    if (self_or_checked) {
-        if (trx.is_deposit()) return Class::AssetDisposal;
-        if (trx.is_withdrawal()) return Class::AssetAcquisition;
-        return Class::UnknownTranscode;
-    }
-    // Linked but TO = another account: ordinary today; UI-unreachable.
-    return ordinary_class(trx);
+    // D6/P3a: direction from transcode regardless of TOACCOUNTID (legacy -1
+    // opt-out and other-account cases retired, PocketMMEX-aligned).
+    if (trx.is_deposit()) return Class::AssetDisposal;
+    if (trx.is_withdrawal()) return Class::AssetAcquisition;
+    return Class::UnknownTranscode; // unreachable: transcode domain exhausted
 }
 
 } // namespace TrxClassifier

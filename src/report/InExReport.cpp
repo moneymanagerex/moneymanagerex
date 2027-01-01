@@ -52,12 +52,10 @@ wxString InExReport::getHTMLText()
         TrxModel::WHERE_DATE(OP_LE, mmDate(m_date_range->end_date())),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // P2: include only ordinary P&L classes; unresolved (marker)
-        // classifications fall back to the legacy predicate.
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         const AccountData *account = AccountModel::instance().get_idN_data_n(trx_d.m_account_id);
@@ -163,11 +161,9 @@ wxString mmReportIncomeExpensesMonthly::getHTMLText()
         TrxModel::WHERE_IS_VOID(false),
         TrxModel::WHERE_IS_DELETED(false)
     )) {
-        // P2: unified classification resolver (second loop, see above).
+        // P3a (D6): unified P&L predicate (second loop, see above).
         const auto cls = classifier.classify(trx_d);
-        if (TrxClassifier::isDefinitive(cls)
-                ? !TrxClassifier::isOrdinaryClass(cls)
-                : TrxClassifier::legacyTransferSkip(trx_d))
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         const AccountData* account_n = AccountModel::instance().get_idN_data_n(

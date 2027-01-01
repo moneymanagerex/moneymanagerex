@@ -346,12 +346,10 @@ void CategoryModel::getCategoryStats(
 
         if (trxId_tpA_m[trx_d.m_id].empty()) {
             if (!trx_d.is_transfer()) {
-                // P2: unified classification resolver; unresolved (marker)
-                // classifications fall back to the legacy predicate.
+                // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers
+                // are excluded only where a usable link implies activity.
                 const auto cls = classifier.classify(trx_d);
-                if (TrxClassifier::isDefinitive(cls)
-                        ? !TrxClassifier::isOrdinaryClass(cls)
-                        : TrxClassifier::legacyTransferSkip(trx_d))
+                if (TrxClassifier::isPnlExcluded(cls))
                     continue;
                 amount_mMonth_mCatId[cat_id_n][month] += trx_d.account_flow(trx_d.m_account_id) * convRate;
             }
@@ -366,11 +364,9 @@ void CategoryModel::getCategoryStats(
         else {
             // Q8 fix (P2): split parents now follow the same classification
             // as ordinary rows; this branch previously had no transfer check.
-            // Unresolved (marker) rows stay included, matching today's split
-            // behavior.
+            // D6: markers follow the same P&L predicate as other consumers.
             const auto cls = classifier.classify(trx_d);
-            if (TrxClassifier::isDefinitive(cls)
-                    && !TrxClassifier::isOrdinaryClass(cls))
+            if (TrxClassifier::isPnlExcluded(cls))
                 continue;
             for (const auto& tp_d : trxId_tpA_m[trx_d.m_id]) {
                 amount_mMonth_mCatId[tp_d.m_category_id][month] +=
