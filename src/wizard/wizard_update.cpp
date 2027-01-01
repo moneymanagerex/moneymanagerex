@@ -167,7 +167,9 @@ void mmUpdateWizard::CreateControls(const Document& json_releases, wxArrayInt ne
 
 #if defined(__WXMSW__)
         const auto win_ver =
-#if defined(_WIN64) || defined(__x86_64__)
+#if defined(_M_ARM64)
+            "-winarm64";
+#elif defined(_WIN64) || defined(__x86_64__)
             "-win64";
 #else
             "-win32";
