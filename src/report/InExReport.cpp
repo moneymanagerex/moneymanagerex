@@ -27,6 +27,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "model/TrxModel.h"
 #include "model/CurrencyHistoryModel.h"
 #include "model/CategoryModel.h"
+#include "model/TrxClassifier.h"
 
 #include "InExReport.h"
 
@@ -44,13 +45,19 @@ wxString InExReport::getHTMLText()
 {
     // Grab the data
     std::pair<double, double> income_expenses_pair;
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
     for (const auto& trx_d : TrxModel::instance().find_data_a(
         TrxModel::WHERE_DATE(OP_GE, mmDate(m_date_range->start_date())),
         TrxModel::WHERE_DATE(OP_LE, mmDate(m_date_range->end_date())),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // Do not include asset or stock transfers
-        if (TrxModel::is_foreignAsTransfer(trx_d))
+        // P2: include only ordinary P&L classes; unresolved (marker)
+        // classifications fall back to the legacy predicate.
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isDefinitive(cls)
+                ? !TrxClassifier::isOrdinaryClass(cls)
+                : TrxClassifier::legacyTransferSkip(trx_d))
             continue;
 
         const AccountData *account = AccountModel::instance().get_idN_data_n(trx_d.m_account_id);
@@ -146,6 +153,8 @@ wxString mmReportIncomeExpensesMonthly::getHTMLText()
 {
     // Grab the data
     const wxDateTime start_date = m_date_range->start_date();
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
     std::map<int, std::pair<double, double>> incomeExpensesStats;
     // TODO: init all the map values with 0.0
     for (const auto& trx_d : TrxModel::instance().find_data_a(
@@ -154,8 +163,11 @@ wxString mmReportIncomeExpensesMonthly::getHTMLText()
         TrxModel::WHERE_IS_VOID(false),
         TrxModel::WHERE_IS_DELETED(false)
     )) {
-        // Do not include asset or stock transfers
-        if (TrxModel::is_foreignAsTransfer(trx_d))
+        // P2: unified classification resolver (second loop, see above).
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isDefinitive(cls)
+                ? !TrxClassifier::isOrdinaryClass(cls)
+                : TrxClassifier::legacyTransferSkip(trx_d))
             continue;
 
         const AccountData* account_n = AccountModel::instance().get_idN_data_n(
