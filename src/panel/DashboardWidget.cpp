@@ -37,6 +37,7 @@ Copyright (C) 2025, 2026 Klaus Wich
 #include "model/SettingModel.h"
 #include "model/StockHistoryModel.h"
 #include "model/StockModel.h"
+#include "model/TrxClassifier.h"
 
 #include "SchedPanel.h"
 
@@ -221,6 +222,8 @@ void htmlWidgetTop7Categories::getTopCategoryStats(
     // Temporary map
     std::map<int64 /*cat_id*/, double> stat;
 
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
     const auto trxId_tpA_m = TrxSplitModel::instance().find_all_mTrxId();
     for (const auto& trx_d : TrxModel::instance().find_data_a(
         TrxModel::WHERE_DATE(OP_GE, mmDate(date_range->start_date())),
@@ -228,8 +231,12 @@ void htmlWidgetTop7Categories::getTopCategoryStats(
         TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // Do not include asset or stock transfers in income expense calculations.
-        if (TrxModel::is_foreignAsTransfer(trx_d))
+        // P2: unified classification resolver; unresolved (marker)
+        // classifications fall back to the legacy predicate.
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isDefinitive(cls)
+                ? !TrxClassifier::isOrdinaryClass(cls)
+                : TrxClassifier::legacyTransferSkip(trx_d))
             continue;
 
         bool withdrawal = (trx_d.is_withdrawal());
@@ -420,6 +427,9 @@ const wxString htmlWidgetIncomeVsExpenses::getHTMLText()
     double tIncome = 0.0, tExpenses = 0.0;
     std::map<int64, std::pair<double, double> > incomeExpensesStats;
 
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
+
     // Calculations
     for (const auto& trx_d : TrxModel::instance().find_data_a(
         TrxModel::WHERE_DATE(OP_GE, mmDate(date_range.get()->start_date())),
@@ -427,8 +437,12 @@ const wxString htmlWidgetIncomeVsExpenses::getHTMLText()
         TrxModel::WHERE_TYPE(OP_NE, TrxType(TrxType::e_transfer)),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // Do not include asset or stock transfers in income expense calculations.
-        if (TrxModel::is_foreignAsTransfer(trx_d))
+        // P2: unified classification resolver; unresolved (marker)
+        // classifications fall back to the legacy predicate.
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isDefinitive(cls)
+                ? !TrxClassifier::isOrdinaryClass(cls)
+                : TrxClassifier::legacyTransferSkip(trx_d))
             continue;
 
         double convRate = CurrencyHistoryModel::instance().get_id_date_rate(
@@ -518,6 +532,9 @@ const wxString htmlWidgetStatistics::getHTMLText()
             TableClause::ORDERBY(TrxCol::s_primary_name)
         );
     }
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
+
     int countFollowUp = 0;
     int total_transactions = 0;
 
@@ -528,8 +545,12 @@ const wxString htmlWidgetStatistics::getHTMLText()
 
         total_transactions++;
 
-        // Do not include asset or stock transfers in income expense calculations.
-        if (TrxModel::is_foreignAsTransfer(trx_d))
+        // P2: unified classification resolver; unresolved (marker)
+        // classifications fall back to the legacy predicate.
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isDefinitive(cls)
+                ? !TrxClassifier::isOrdinaryClass(cls)
+                : TrxClassifier::legacyTransferSkip(trx_d))
             continue;
 
         if (trx_d.m_status.id() == TrxStatus::e_followup)
