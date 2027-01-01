@@ -27,6 +27,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "model/CurrencyModel.h"
 #include "model/PayeeModel.h"
 #include "model/PrefModel.h"
+#include "model/TrxClassifier.h"
 
 #include "PayeeReport.h"
 #include "htmlbuilder.h"
@@ -63,18 +64,18 @@ void PayeeReport::loadData()
 {
     m_id_data.clear();
 
+    // P2: unified classification resolver (per-run, read-only).
+    const TrxClassifier::Index classifier;
     const auto trxId_tpA_m = TrxSplitModel::instance().find_all_mTrxId();
     for (const auto& trx_d : TrxModel::instance().find_data_a(
         TrxModel::WHERE_DATE(OP_GE, m_date_range2.rangeStartN().value()),
         TrxModel::WHERE_DATE(OP_LE, m_date_range2.rangeEndN().value()),
         TrxModel::WHERE_IS_VALID(true)
     )) {
-        // Do not include asset or stock transfers
-        if (TrxModel::is_foreignAsTransfer(trx_d))
-            continue;
-
-        // Transfer transactions do not have a payee
-        if (trx_d.is_transfer())
+        // P3a (D6): single P&L predicate, PocketMMEX-aligned; markers are
+        // excluded only where a usable link implies activity.
+        const auto cls = classifier.classify(trx_d);
+        if (TrxClassifier::isPnlExcluded(cls))
             continue;
 
         int64 payee_id = trx_d.m_payee_id_n;
