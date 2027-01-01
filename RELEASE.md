@@ -30,6 +30,8 @@ Once the latest automation builds have been completed on the master branch, i.e.
 * mmex-RELEASENUM-win32.exe
 * mmex-RELEASENUM-win64-portable.zip
 * mmex-RELEASENUM-win64.exe
+* mmex-RELEASENUM-winarm64-portable.zip
+* mmex-RELEASENUM-winarm64.exe
 * mmex_RELEASENUM-Ubuntu.22.04.jammy_amd64.deb
 * mmex_RELEASENUM-Ubuntu.24.04.noble_amd64.deb
 
