@@ -99,12 +99,8 @@ const PayeeData* PayeeModel::get_name_data_n(const wxString& name)
     if (payee_n)
         return payee_n;
 
-    for (int64 payee_id : find_id_a(
-        PayeeCol::WHERE_PAYEENAME(OP_EQ, name)
-    )) {
-        payee_n = get_idN_data_n(payee_id);
-        break;
-    }
+    int64 payee_id = find_id_first(PayeeCol::WHERE_PAYEENAME(OP_EQ, name));
+    payee_n = get_idN_data_n(payee_id);
 
     return payee_n;
 }

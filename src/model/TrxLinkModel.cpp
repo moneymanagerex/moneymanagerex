@@ -77,13 +77,8 @@ bool TrxLinkModel::purge_trxId_all(const int64 trx_id)
 //     select * from TRANSLINK_V1 where CHECKINGACCOUNTID = checking_id;
 const TrxLinkData* TrxLinkModel::get_trx_data_n(int64 trx_id)
 {
-    for (int64 tl_id : find_id_a(
-        TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, trx_id)
-    )) {
-        return get_idN_data_n(tl_id);
-    }
-
-    return nullptr;
+    int64 tl_id = find_id_first(TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, trx_id));
+    return tl_id > -1 ? get_idN_data_n(tl_id) : nullptr;
 }
 
 // Return a list of translink records for the associated foreign table type.

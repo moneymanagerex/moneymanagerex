@@ -752,17 +752,19 @@ double cleanseNumberStringToDouble(const wxString& str, const bool decimal)
 }
 
 
+#ifdef __WXGTK__
+void DoWindowsFreezeThaw(wxWindow* WXUNUSED(w))
+{
+}
+#else
 void DoWindowsFreezeThaw(wxWindow* w)
 {
-#ifdef __WXGTK__
-    return;
-#endif
-
     if (w->IsFrozen())
         w->Thaw();
     else
         w->Freeze();
 }
+#endif
 
 //--------------------------------------------------------------------
 

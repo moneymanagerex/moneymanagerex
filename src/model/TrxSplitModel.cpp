@@ -81,12 +81,10 @@ bool TrxSplitModel::purge_trxId_all(const int64 trx_id)
 // (when ignore_deleted is true), to check if a trx_id is not deleted.
 std::size_t TrxSplitModel::find_id_count(int64 tp_id, bool ignore_deleted)
 {
-    for (const TrxSplitData& tp_d : find_data_a(
+    auto tp_d = find_data_first(
         TrxSplitCol::WHERE_SPLITTRANSID(OP_EQ, tp_id)
-    )) {
-        return TrxModel::instance().find_id_count(tp_d.m_trx_id, ignore_deleted);
-    }
-    return 0;
+    );
+    return tp_d ? TrxModel::instance().find_id_count(tp_d->m_trx_id, ignore_deleted) : 0;
 }
 
 const TagLinkModel::DataA TrxSplitModel::find_id_gl_a(int64 tp_id)
@@ -189,7 +187,7 @@ int TrxSplitModel::update_trx(int64 trx_id, DataA& src_tp_a)
 
     if (save_timestamp)
         TrxModel::instance().save_timestamp(trx_id);
-    
+
     return src_tp_a.size();
 }
 

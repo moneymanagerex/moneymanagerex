@@ -68,12 +68,9 @@ void InfoModel::saveRaw(const wxString& key, const wxString& newValue)
     const Data* info_n = search_cache_n(InfoCol::INFONAME(key));
     if (!info_n) {
         // not found in cache; search in db
-        for (int64 info_id : find_id_a(
-            InfoCol::WHERE_INFONAME(OP_EQ, key)
-        )) {
+        int64 info_id = find_id_first(InfoCol::WHERE_INFONAME(OP_EQ, key));
+        if (info_id > -1)
             info_n = get_idN_data_n(info_id);
-            break;
-        }
     }
 
     Data info_d = info_n ? *info_n : Data();
@@ -91,10 +88,11 @@ wxString InfoModel::getRaw(const wxString& key, const wxString& defaultValue)
         return info_n->m_value;
 
     // search in db
-    for (const Data& info_d : find_data_a(
+    auto dinfo_n = find_data_first(
         InfoCol::WHERE_INFONAME(OP_EQ, key)
-    )) {
-        return info_d.m_value;
+    );
+    if (dinfo_n) {
+        return dinfo_n->m_value;
     }
 
     // not found
