@@ -1123,13 +1123,12 @@ void JournalList::deleteTransactionsByStatus(std::optional<TrxStatus> status_n)
             );
             trx_n->m_deleted_utc_n = mmDateTime::now().fromLocalToUtc();
             TrxModel::instance().unsafe_save_trx_n(trx_n);
-            for (const TrxLinkData& tl_d : TrxLinkModel::instance().find_data_a(
+            auto tl_n = TrxLinkModel::instance().find_data_first(
                 TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, trx_n->m_id),
                 TableClause::ORDERBY(TrxLinkCol::NAME_TRANSLINKID)
-            )) {
-                assetStockAccts.emplace(tl_d.m_ref_type, tl_d.m_ref_id);
-                break;
-            }
+            );
+            if (tl_n)
+                assetStockAccts.emplace(tl_n->m_ref_type, tl_n->m_ref_id);
         }
     }
 
@@ -1873,12 +1872,11 @@ void JournalList::onRestoreTrx(wxCommandEvent& WXUNUSED(event))
                 TrxData* trx_n = TrxModel::instance().unsafe_get_idN_data_n(journal_key.rid());
                 trx_n->m_deleted_utc_n = mmDateTimeN();
                 TrxModel::instance().unsafe_save_trx_n(trx_n);
-                for (const TrxLinkData& tl_d : TrxLinkModel::instance().find_data_a(
+                auto tl_n = TrxLinkModel::instance().find_data_first(
                     TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, trx_n->m_id)
-                )) {
-                    assetStockAccts.emplace(tl_d.m_ref_type, tl_d.m_ref_id);
-                    break;
-                }
+                );
+                if (tl_n)
+                    assetStockAccts.emplace(tl_n->m_ref_type, tl_n->m_ref_id);
             }
         }
         m_select_key_a.clear();
@@ -1915,12 +1913,11 @@ void JournalList::onRestoreViewedTrx(wxCommandEvent&)
             TrxData* trx_n = TrxModel::instance().unsafe_get_idN_data_n(journal_dx.m_id);
             trx_n->m_deleted_utc_n = mmDateTimeN();
             TrxModel::instance().unsafe_save_trx_n(trx_n);
-            for (const TrxLinkData& tl_d : TrxLinkModel::instance().find_data_a(
+            auto tl_n = TrxLinkModel::instance().find_data_first(
                 TrxLinkCol::WHERE_CHECKINGACCOUNTID(OP_EQ, trx_n->m_id)
-            )) {
-                assetStockAccts.emplace(tl_d.m_ref_type, tl_d.m_ref_id);
-                break;
-            }
+            );
+            if (tl_n)
+                assetStockAccts.emplace(tl_n->m_ref_type, tl_n->m_ref_id);
         }
         if (!assetStockAccts.empty()) {
             for (const auto& i : assetStockAccts) {

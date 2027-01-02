@@ -29,7 +29,7 @@ else()
     endif()
 
     if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-        add_compile_options( -Wno-deprecated-copy)
+        add_compile_options( -Wno-deprecated-copy -Wunreachable-code-aggressive)
     endif()
 endif()
 

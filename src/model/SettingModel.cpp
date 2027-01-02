@@ -89,14 +89,11 @@ const wxString SettingModel::getRaw(const wxString& key, const wxString& default
         return setting_n->m_value;
 
     // search in db
-    for (const Data& setting_d : find_data_a(
+    auto dsetting_n = find_data_first(
         SettingCol::WHERE_SETTINGNAME(OP_EQ, key)
-    )) {
-        return setting_d.m_value;
-    }
+    );
 
-    // not found
-    return defaultValue;
+    return dsetting_n ? dsetting_n->m_value : defaultValue;
 }
 
 // String

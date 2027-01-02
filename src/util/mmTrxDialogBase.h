@@ -82,7 +82,7 @@ public:
     void SetControlState(bool accountChanged = false);
     void DisableAll();
     bool ControlStateToData(bool isEdit = true);
-    int  GetMinSize();
+    int  GetMinimumSize();
 
     void SaveSplitData(int64 trx_id = -1, bool isSched = false);
     void SaveTagData(RefTypeN reftype, int64 id);
@@ -181,8 +181,6 @@ private:
         int id;
     };
     std::vector<WindowInfo> m_focus_seq_a;
-
-    int                     m_selectedCtrlId = -1;
     wxChar                  m_hotkeyToday = ';';
 
 

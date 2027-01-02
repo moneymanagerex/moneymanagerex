@@ -274,42 +274,17 @@ wxString mmReportChartStocks::getHTMLText()
 
     wxTimeSpan dist;
     wxArrayString symbols;
-    /*for (const auto& stock_d : StockModel::instance().find_data_a(
-        TableClause::ORDERBY(StockCol::NAME_SYMBOL)
-    )) {
-        const AccountData* account_n = AccountModel::instance().get_idN_data_n(
-            stock_d.m_account_id_n
-        );
-        if (!account_n->is_open())
-            continue;
-        if (symbols.Index(stock_d.m_symbol) != wxNOT_FOUND)
-            continue;
-
-        symbols.Add(stock_d.m_symbol);
-    }
-    */
-    StockModel::Data stock_d;
-    bool found = false;
-    for (StockModel::Data search_stock_d : StockModel::instance().find_data_a(
+    auto stock_n = StockModel::instance().find_data_first(
         StockCol::WHERE_STOCKNAME(OP_EQ, m_stock_name)
-    )) {
-        stock_d = search_stock_d;
-        found = true;
-        break;
-    }
-    /*for (const auto& stock_d : StockModel::instance().all(StockModel::COL_SYMBOL)) {
-        AccountModel::Data* account = AccountModel::instance().get_id(stock_d.HELDAT);
-        if (AccountModel::status_id(account) != AccountModel::STATUS_ID_OPEN) continue;
-        if (symbols.Index(stock_d.SYMBOL) != wxNOT_FOUND) continue;
-    */
-    if (found) {
+    );
+    if (stock_n) {
         const AccountModel::Data* account_n = AccountModel::instance().get_idN_data_n(
-            stock_d.m_account_id_n
+            stock_n->m_account_id_n
         );
-        symbols.Add(stock_d.m_symbol);
+        symbols.Add(stock_n->m_symbol);
         int dataCount = 0, freq = 1;
         auto sh_a = StockHistoryModel::instance().find_data_a(
-            StockHistoryCol::WHERE_SYMBOL(OP_EQ, stock_d.m_symbol),
+            StockHistoryCol::WHERE_SYMBOL(OP_EQ, stock_n->m_symbol),
             StockHistoryModel::WHERE_DATE(OP_GE, m_date_range->start_date()),
             StockHistoryModel::WHERE_DATE(OP_LE, m_date_range->end_date()),
             TableClause::ORDERBY(StockHistoryCol::NAME_DATE)
@@ -335,7 +310,7 @@ wxString mmReportChartStocks::getHTMLText()
 
         if (!gd.series.empty()) {
             hb.addHeader(1, wxString::Format("%s / %s - (%s)",
-                stock_d.m_symbol, stock_d.m_name, account_n->m_name
+                stock_n->m_symbol, stock_n->m_name, account_n->m_name
             ));
             gd.type = GraphData::LINE_DATETIME;
             hb.addChart(gd);

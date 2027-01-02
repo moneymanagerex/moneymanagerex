@@ -86,8 +86,12 @@ public:
     auto find_data_a(const Args&... clause_args) -> DataA;
     auto find_data_a() -> DataA;
     template<typename... Args>
+    auto find_data_first(const Args&... clause_args) -> std::unique_ptr<Data>;
+    template<typename... Args>
     auto find_id_a(const Args&... clause_args) -> std::vector<int64>;
     auto find_id_a() -> std::vector<int64>;
+    template<typename... Args>
+    auto find_id_first(const Args&... clause_args) -> int64;
     template<typename... Args>
     auto find_count(const Args&... clause_args) -> std::size_t;
     auto find_count() -> std::size_t;
@@ -198,6 +202,43 @@ auto TableFactory<T, D>::find_data_a() -> DataA
 }
 
 // Return the results of the following query:
+//   SELECT * FROM ${TABLE} ${clause_args} LIMIT 1
+// clause_args may contain _WHERE, _PAREN, _ORDER clauses, as in find_data_a().
+template<typename T, typename D>
+template<typename... Args>
+auto TableFactory<T, D>::find_data_first(const Args&... clause_args) -> std::unique_ptr<Data>
+{
+    static_assert(
+        (std::is_base_of<TableClause, Args>::value && ...),
+        "Args must derive from TableClause"
+    );
+
+    std::unique_ptr<Data> result = nullptr;
+    try {
+        wxString query;
+        std::vector<int> index_a;
+        this->select_query(query, index_a, clause_args...);
+        wxSQLite3Statement stmt = this->m_db->PrepareStatement(query +  " LIMIT 1");
+        this->bind_stmt(stmt, index_a, 0, clause_args...);
+        wxSQLite3ResultSet q = stmt.ExecuteQuery();
+        //wxLogDebug("TableFactory::find_data_first: exsql: [%s]", q.GetExpandedSQL());
+
+        if (q.NextRow()) {
+            result = std::make_unique<Data>(q);
+        }
+
+        q.Finalize();
+    }
+    catch(const wxSQLite3Exception &e) {
+        wxLogError("TableFactory::find_data_first: Table %s: Exception %s",
+            this->m_table_name, e.GetMessage().utf8_str()
+        );
+    }
+
+    return result;
+}
+
+// Return the results of the following query:
 //   SELECT ${PRIMARY} FROM ${TABLE} ${clause_args}
 // clause_args may contain _WHERE, _PAREN, _ORDER, _LIMIT clauses, as in find_data_a().
 template<typename T, typename D>
@@ -241,6 +282,44 @@ template<typename T, typename D>
 auto TableFactory<T, D>::find_id_a() -> std::vector<int64>
 {
     return find_id_a(TableClause::EMPTY());
+}
+
+// Return the results of the following query:
+//   SELECT ${PRIMARY} FROM ${TABLE} ${clause_args} LIMIT 1
+// clause_args may contain _WHERE, _PAREN, _ORDER clauses, as in find_data_a().
+template<typename T, typename D>
+template<typename... Args>
+auto TableFactory<T, D>::find_id_first(const Args&... clause_args) -> int64
+{
+    static_assert(
+        (std::is_base_of<TableClause, Args>::value && ...),
+        "Args must derive from TableClause"
+    );
+
+    int64 result = -1;
+    try {
+        wxString query;
+        std::vector<int> index_a;
+        TableClauseD clause_id = TableClause::RESULT(Col::s_primary_name);
+        this->select_query(query, index_a, clause_id, clause_args...);
+        wxSQLite3Statement stmt = this->m_db->PrepareStatement(query + " LIMIT 1");
+        this->bind_stmt(stmt, index_a, 0, clause_id, clause_args...);
+        wxSQLite3ResultSet q = stmt.ExecuteQuery();
+        //wxLogDebug("TableFactory::find_id_first: exsql: [%s]", q.GetExpandedSQL());
+
+        if (q.NextRow()) {
+            result = q.GetInt64(0);
+        }
+
+        q.Finalize();
+    }
+    catch(const wxSQLite3Exception &e) {
+        wxLogError("TableFactory::find_id_a: Table %s: Exception %s",
+            this->m_table_name, e.GetMessage().utf8_str()
+        );
+    }
+
+    return result;
 }
 
 // Return the results of the following query:

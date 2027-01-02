@@ -144,7 +144,7 @@ TrxDialog::TrxDialog(
         ? w_fv_dialog->GetMinWidth()
         : 0;
     wxSize size = wxSize(
-        GetMinWidth() + w_dialogBase->GetMinSize() + custom_fields_width,
+        GetMinWidth() + w_dialogBase->GetMinimumSize() + custom_fields_width,
         GetSize().GetHeight()
     );
     if (size.GetWidth() > GetSize().GetWidth())

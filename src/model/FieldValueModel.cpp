@@ -93,14 +93,11 @@ const FieldValueData* FieldValueModel::get_key_data_n(
     int64 field_id,
     RefTypeN ref_type, int64 ref_id
 ) {
-    for (int64 fv_id : find_id_a(
+    int64 fv_id = find_id_first(
         FieldValueCol::WHERE_FIELDID(OP_EQ, field_id),
         FieldValueModel::WHERE_REFTYPEID(ref_type, ref_id)
-    )) {
-        return get_idN_data_n(fv_id);
-    }
-
-    return nullptr;
+    );
+    return fv_id != -1 ? get_idN_data_n(fv_id) : nullptr;
 }
 
 std::map<int64, FieldValueModel::DataA> FieldValueModel::find_refType_mRefId(
@@ -115,4 +112,3 @@ std::map<int64, FieldValueModel::DataA> FieldValueModel::find_refType_mRefId(
     }
     return refId_dataA_m;
 }
-

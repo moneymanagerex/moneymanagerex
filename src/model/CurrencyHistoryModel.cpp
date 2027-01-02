@@ -89,13 +89,12 @@ const CurrencyHistoryData* CurrencyHistoryModel::get_key_data_n(
     if (uh_n)
         return uh_n;
 
-    for (int64 uh_id : find_id_a(
+    int64 uh_id = find_id_first(
         CurrencyHistoryCol::WHERE_CURRENCYID(OP_EQ, currency_id),
         CurrencyHistoryModel::WHERE_DATE(OP_EQ, date)
-    )) {
+    );
+    if (uh_id > -1)
         uh_n = get_idN_data_n(uh_id);
-        break;
-    }
 
     return uh_n;
 }
@@ -112,11 +111,12 @@ double CurrencyHistoryModel::get_id_date_rate(int64 currency_id_n, const mmDate&
         return currency_n->m_base_conv_rate;
 
     // Search for specified date
-    for (const Data& uh_d : CurrencyHistoryModel::instance().find_data_a(
+    auto uh_n = CurrencyHistoryModel::instance().find_data_first(
         CurrencyHistoryCol::WHERE_CURRENCYID(OP_EQ, currency_id_n),
         CurrencyHistoryModel::WHERE_DATE(OP_EQ, date)
-    )) {
-        return uh_d.m_base_conv_rate;
+    );
+    if (uh_n) {
+        return uh_n->m_base_conv_rate;
     }
 
     if (find_count(
@@ -126,48 +126,49 @@ double CurrencyHistoryModel::get_id_date_rate(int64 currency_id_n, const mmDate&
     }
 
     // Rate not found for specified date, look at previous and next
-    CurrencyHistoryModel::DataA prev_uh_a = find_data_a(
+    auto prev_uh = find_data_first(
         CurrencyHistoryCol::WHERE_CURRENCYID(OP_EQ, currency_id_n),
         CurrencyHistoryModel::WHERE_DATE(OP_LE, date),
-        TableClause::ORDERBY(CurrencyHistoryCol::NAME_CURRDATE, true),
-        TableClause::LIMIT(1)
+        TableClause::ORDERBY(CurrencyHistoryCol::NAME_CURRDATE, true)
     );
-    CurrencyHistoryModel::DataA next_uh_a = find_data_a(
+    auto next_uh = find_data_first(
         CurrencyHistoryCol::WHERE_CURRENCYID(OP_EQ, currency_id_n),
         CurrencyHistoryModel::WHERE_DATE(OP_GE, date),
-        TableClause::ORDERBY(CurrencyHistoryCol::NAME_CURRDATE, false),
-        TableClause::LIMIT(1)
+        TableClause::ORDERBY(CurrencyHistoryCol::NAME_CURRDATE, false)
     );
 
-    if (!prev_uh_a.empty() && !next_uh_a.empty()) {
+    double result;
+    if (prev_uh && next_uh) {
         mmDate date_copy = date;
-        int prev_days = date_copy.daysSince(prev_uh_a[0].m_date);
-        int next_days = date_copy.daysUntil(next_uh_a[0].m_date);
-        return prev_days <= next_days
-            ? prev_uh_a[0].m_base_conv_rate
-            : next_uh_a[0].m_base_conv_rate;
+        int prev_days = date_copy.daysSince(prev_uh->m_date);
+        int next_days = date_copy.daysUntil(next_uh->m_date);
+        result = prev_days <= next_days
+            ? prev_uh->m_base_conv_rate
+            : next_uh->m_base_conv_rate;
     }
-    else if (!prev_uh_a.empty()) {
-        return prev_uh_a[0].m_base_conv_rate;
+    else if (prev_uh) {
+        result = prev_uh->m_base_conv_rate;
     }
-    else if (!next_uh_a.empty()) {
-        return next_uh_a[0].m_base_conv_rate;
+    else if (next_uh) {
+        result = next_uh->m_base_conv_rate;
     }
+    else
+        result = currency_n->m_base_conv_rate;
 
-    return currency_n->m_base_conv_rate;
+    return result;
 }
 
 // Return the last rate for specified currency
 double CurrencyHistoryModel::get_id_last_rate(int64 currency_id)
 {
     if (PrefModel::instance().getUseCurrencyHistory()) {
-        for (const Data& uh_d : find_data_a(
+        auto uh_n = find_data_first(
             CurrencyHistoryCol::WHERE_CURRENCYID(OP_EQ, currency_id),
             TableClause::ORDERBY(Col::NAME_CURRDATE, true),
-            TableClause::ORDERBY(Col::s_primary_name, true),
-            TableClause::LIMIT(1)
-        )) {
-            return uh_d.m_base_conv_rate;
+            TableClause::ORDERBY(Col::s_primary_name, true)
+        );
+        if (uh_n) {
+            return uh_n->m_base_conv_rate;
         }
     }
 
