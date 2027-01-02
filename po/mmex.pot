@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MMEX\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-31 12:50+0000\n"
+"POT-Creation-Date: 2027-01-02 10:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgstr ""
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1240 util/mmTrxDialogBase.cpp:1264
+#: util/mmTrxDialogBase.cpp:1245 util/mmTrxDialogBase.cpp:1269
 msgid "Do you want to continue?"
 msgstr ""
 
@@ -557,7 +557,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:2137 app/mmFrame.cpp:3968
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
-#: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
+#: panel/DashboardWidget.cpp:595 panel/DashboardWidget.cpp:626
 #: report/BalanceReport.cpp:193 util/mmNavigatorList.cpp:66
 msgid "Assets"
 msgstr ""
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:4069 app/mmFrame.cpp:4077 app/mmFrame.cpp:4102
 #: app/mmFrame.cpp:4110 import_export/qif_export.cpp:153
-#: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
+#: panel/DashboardWidget.cpp:591 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr ""
 
@@ -1246,7 +1246,7 @@ msgstr ""
 #: import_export/ofx_import_gui.cpp:1202 import_export/ofx_import_gui.cpp:1213
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
-#: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
+#: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:144
 #: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr ""
@@ -1282,7 +1282,7 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: app/mmFrame.cpp:4568 app/mmFrame.cpp:4670 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4568 app/mmFrame.cpp:4670 panel/DashboardWidget.cpp:210
 msgid "Summary"
 msgstr ""
 
@@ -1306,7 +1306,7 @@ msgstr ""
 msgid "My Usage"
 msgstr ""
 
-#: app/mmFrame.cpp:4609 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4609 report/PayeeReport.cpp:173
 msgid "Payees"
 msgstr ""
 
@@ -1354,7 +1354,7 @@ msgstr ""
 #: import_export/qif_import_gui.cpp:426 manager/CurrencyManager.cpp:265
 #: manager/PayeeManager.cpp:160 manager/PrefManager.cpp:169
 #: manager/TagManager.cpp:170 util/mmMultiChoice.cpp:48
-#: wizard/wizard_update.cpp:218
+#: wizard/wizard_update.cpp:220
 msgid "&OK "
 msgstr ""
 
@@ -1702,8 +1702,8 @@ msgstr ""
 
 #: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:147
 #: dialog/CurrencyChoiceDialog.cpp:273 dialog/CurrencyChoiceDialog.cpp:290
-#: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:232
-#: dialog/StockDialog.cpp:727 dialog/TrxFilterDialog.cpp:1009
+#: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:239
+#: dialog/StockDialog.cpp:734 dialog/TrxFilterDialog.cpp:1009
 #: dialog/TrxFilterDialog.cpp:1020 dialog/TrxLinkDialog.cpp:114
 #: dialog/TrxUpdateDialog.cpp:139 import_export/ofx_import_gui.cpp:1936
 #: import_export/qif_export.cpp:674 import_export/qif_import_gui.cpp:108
@@ -1712,7 +1712,7 @@ msgstr ""
 #: panel/AssetList.cpp:62 panel/AssetPanel.cpp:558 panel/JournalList.cpp:100
 #: panel/StockPanel.cpp:324 report/BalanceReport.cpp:361
 #: report/FlowReport.cpp:284 report/FlowReport.cpp:413
-#: report/InExReport.cpp:256 report/TrxReport.cpp:226
+#: report/InExReport.cpp:264 report/TrxReport.cpp:226
 #: util/mmTrxDialogBase.cpp:93 wizard/wizard_update.cpp:141
 msgid "Date"
 msgstr ""
@@ -1758,7 +1758,7 @@ msgid "Unreconciled"
 msgstr ""
 
 #: data/_DataEnum.cpp:96 dialog/TrxFilterDialog.cpp:56
-#: panel/DashboardWidget.cpp:576 panel/DashboardWidget.cpp:755
+#: panel/DashboardWidget.cpp:591 panel/DashboardWidget.cpp:770
 msgid "Reconciled"
 msgstr ""
 
@@ -1831,7 +1831,7 @@ msgstr ""
 msgid "Transaction"
 msgstr ""
 
-#: data/_DataEnum.cpp:130 panel/DashboardWidget.cpp:584
+#: data/_DataEnum.cpp:130 panel/DashboardWidget.cpp:599
 msgid "Stock"
 msgstr ""
 
@@ -1867,7 +1867,7 @@ msgstr ""
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
 #: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
-#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
+#: report/FlowReport.cpp:415 report/PayeeReport.cpp:190
 #: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
 #: util/mmTrxDialogBase.cpp:469
 msgid "Payee"
@@ -2097,7 +2097,7 @@ msgstr ""
 
 #: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:228
 #: dialog/BudgetEntryDialog.cpp:169 dialog/SplitDialog.cpp:101
-#: dialog/SplitDialog.cpp:367 dialog/StockDialog.cpp:199
+#: dialog/SplitDialog.cpp:367 dialog/StockDialog.cpp:206
 #: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2008
 #: dialog/TrxLinkDialog.cpp:228 dialog/TrxShareDialog.cpp:248
 #: dialog/TrxUpdateDialog.cpp:269 import_export/qif_export.cpp:683
@@ -2268,9 +2268,9 @@ msgstr ""
 
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
-#: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1158
-#: util/mmTrxDialogBase.cpp:1206
+#: dialog/StockDialog.cpp:540 dialog/TrxLinkDialog.cpp:527
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1163
+#: util/mmTrxDialogBase.cpp:1211
 msgid "Invalid Date"
 msgstr ""
 
@@ -2334,7 +2334,7 @@ msgid "Select type of asset"
 msgstr ""
 
 #: dialog/AssetDialog.cpp:172 panel/AssetList.cpp:64
-#: panel/DashboardWidget.cpp:612
+#: panel/DashboardWidget.cpp:627
 msgid "Initial Value"
 msgstr ""
 
@@ -2342,8 +2342,8 @@ msgstr ""
 msgid "Enter the current value of the asset"
 msgstr ""
 
-#: dialog/AssetDialog.cpp:183 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
-#: panel/DashboardWidget.cpp:613 report/StocksReport.cpp:131
+#: dialog/AssetDialog.cpp:183 dialog/StockDialog.cpp:196 panel/AssetList.cpp:65
+#: panel/DashboardWidget.cpp:628 report/StocksReport.cpp:131
 msgid "Current Value"
 msgstr ""
 
@@ -2476,7 +2476,7 @@ msgid "Confirm Attachment Deletion"
 msgstr ""
 
 #: dialog/AttachmentDialog.cpp:419 dialog/CurrencyChoiceDialog.cpp:572
-#: dialog/StockDialog.cpp:279 import_export/univcsvdialog.cpp:376
+#: dialog/StockDialog.cpp:286 import_export/univcsvdialog.cpp:376
 #: manager/FieldManager.cpp:279 manager/PayeeManager.cpp:959
 #: manager/TagManager.cpp:151
 msgid "&Add "
@@ -2524,10 +2524,10 @@ msgstr ""
 msgid "Expense"
 msgstr ""
 
-#: dialog/BudgetEntryDialog.cpp:136 panel/DashboardWidget.cpp:464
+#: dialog/BudgetEntryDialog.cpp:136 panel/DashboardWidget.cpp:474
 #: report/CategoryReport.cpp:199 report/CategoryReport.cpp:223
-#: report/CategoryReport.cpp:461 report/InExReport.cpp:88
-#: report/InExReport.cpp:224 report/InExReport.cpp:257
+#: report/CategoryReport.cpp:461 report/InExReport.cpp:93
+#: report/InExReport.cpp:232 report/InExReport.cpp:265
 #: table/CategoryTable.cpp:206
 msgid "Income"
 msgstr ""
@@ -2577,7 +2577,7 @@ msgid "Add a new budget month"
 msgstr ""
 
 #: dialog/BudgetYearDialog.cpp:107 dialog/CurrencyChoiceDialog.cpp:324
-#: dialog/StockDialog.cpp:277 manager/CategoryManager.cpp:349
+#: dialog/StockDialog.cpp:284 manager/CategoryManager.cpp:349
 #: manager/TagManager.cpp:160 panel/AssetPanel.cpp:188
 #: panel/JournalPanel.cpp:367 panel/SchedPanel.cpp:178 panel/StockPanel.cpp:209
 msgid "&Delete "
@@ -2673,8 +2673,8 @@ msgstr ""
 msgid "Historical Currency Options"
 msgstr ""
 
-#: dialog/CurrencyChoiceDialog.cpp:278 dialog/StockDialog.cpp:239
-#: dialog/StockDialog.cpp:262 dialog/StockDialog.cpp:727
+#: dialog/CurrencyChoiceDialog.cpp:278 dialog/StockDialog.cpp:246
+#: dialog/StockDialog.cpp:269 dialog/StockDialog.cpp:734
 #: panel/StockPanel.cpp:328
 msgid "Price"
 msgstr ""
@@ -2686,8 +2686,8 @@ msgstr ""
 #: import_export/qif_export.cpp:676 import_export/qif_import_gui.cpp:111
 #: import_export/qif_import_gui.cpp:306 import_export/univcsvdialog.cpp:109
 #: import_export/webappdialog.cpp:146 manager/FieldManager.cpp:54
-#: model/TrxFilter.cpp:209 panel/AssetList.cpp:63 panel/DashboardWidget.cpp:460
-#: report/InExReport.cpp:111 report/TrxReport.cpp:242
+#: model/TrxFilter.cpp:209 panel/AssetList.cpp:63 panel/DashboardWidget.cpp:470
+#: report/InExReport.cpp:116 report/TrxReport.cpp:242
 #: util/mmTrxDialogBase.cpp:111
 msgid "Type"
 msgstr ""
@@ -2769,10 +2769,10 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
 #: import_export/qif_export.cpp:680 import_export/univcsvdialog.cpp:112
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
-#: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
-#: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
+#: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:387
+#: panel/DashboardWidget.cpp:472 panel/JournalList.cpp:1571
 #: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
-#: report/InExReport.cpp:112 report/TrxReport.cpp:244
+#: report/InExReport.cpp:117 report/TrxReport.cpp:244
 #: util/mmTrxDialogBase.cpp:975
 msgid "Amount"
 msgstr ""
@@ -3237,13 +3237,13 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:524
+#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:531
 #: import_export/univcsvdialog.cpp:125 panel/StockList.cpp:76
 #: report/StocksReport.cpp:123
 msgid "Symbol"
 msgstr ""
 
-#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:292
+#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:299
 #: manager/GeneralReportManager.cpp:471
 msgid "&Save "
 msgstr ""
@@ -3256,7 +3256,7 @@ msgstr ""
 msgid "Statement ending balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1310
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1315
 msgid "Open Calculator"
 msgstr ""
 
@@ -3302,8 +3302,8 @@ msgstr ""
 msgid "Cleared balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:300 panel/DashboardWidget.cpp:472
-#: report/InExReport.cpp:120
+#: dialog/ReconcileDialog.cpp:300 panel/DashboardWidget.cpp:482
+#: report/InExReport.cpp:125
 msgid "Difference:"
 msgstr ""
 
@@ -3446,8 +3446,8 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1222
-#: util/mmTrxDialogBase.cpp:1291
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1227
+#: util/mmTrxDialogBase.cpp:1296
 msgid "Invalid value"
 msgstr ""
 
@@ -3464,12 +3464,12 @@ msgstr ""
 #: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
 #: import_export/univcsvdialog.cpp:650 import_export/webappdialog.cpp:148
 #: manager/PayeeManager.cpp:202 model/TrxFilter.cpp:208 panel/BudgetList.cpp:36
-#: panel/DashboardWidget.cpp:209 panel/JournalList.cpp:106
+#: panel/DashboardWidget.cpp:210 panel/JournalList.cpp:106
 #: panel/SchedList.cpp:80 report/CategoryReport.cpp:247
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1223
+#: util/mmTrxDialogBase.cpp:1228
 msgid "Category"
 msgstr ""
 
@@ -3485,7 +3485,7 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1292
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1297
 msgid "Tags"
 msgstr ""
 
@@ -3497,9 +3497,9 @@ msgstr ""
 msgid "&Remove Split"
 msgstr ""
 
-#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:159
-#: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
-#: report/InExReport.cpp:292 report/PayeeReport.cpp:222
+#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:160
+#: panel/DashboardWidget.cpp:691 panel/DashboardWidget.cpp:821
+#: report/InExReport.cpp:300 report/PayeeReport.cpp:223
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr ""
@@ -3514,7 +3514,7 @@ msgstr ""
 
 #: dialog/SplitDialog.cpp:463 dialog/SplitDialog.h:84
 #: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
-#: util/mmTrxDialogBase.cpp:1109
+#: util/mmTrxDialogBase.cpp:1114
 msgid "Split Transaction"
 msgstr ""
 
@@ -3554,7 +3554,7 @@ msgstr ""
 msgid "Read MMEX user manual"
 msgstr ""
 
-#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:212
+#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:214
 msgid "&Show this dialog box at startup"
 msgstr ""
 
@@ -3571,233 +3571,233 @@ msgstr ""
 msgid "User Interface Language"
 msgstr ""
 
-#: dialog/StockDialog.cpp:120 dialog/TrxShareDialog.cpp:164
+#: dialog/StockDialog.cpp:123 dialog/TrxShareDialog.cpp:164
 msgid "Stock Investment Details"
 msgstr ""
 
-#: dialog/StockDialog.cpp:131 dialog/TrxShareDialog.cpp:174
+#: dialog/StockDialog.cpp:134 dialog/TrxShareDialog.cpp:174
 #: import_export/univcsvdialog.cpp:124 panel/StockList.cpp:75
 msgid "Company Name"
 msgstr ""
 
-#: dialog/StockDialog.cpp:134 dialog/TrxShareDialog.cpp:178
+#: dialog/StockDialog.cpp:137 dialog/TrxShareDialog.cpp:178
 msgid "Enter the stock company name"
 msgstr ""
 
-#: dialog/StockDialog.cpp:137 dialog/TrxShareDialog.cpp:181
+#: dialog/StockDialog.cpp:140 dialog/TrxShareDialog.cpp:181
 msgid "Stock Symbol"
 msgstr ""
 
-#: dialog/StockDialog.cpp:144 dialog/TrxShareDialog.cpp:188
+#: dialog/StockDialog.cpp:147 dialog/TrxShareDialog.cpp:188
 msgid "Enter the stock symbol. (Optional) Include exchange. eg: IBM.BE"
 msgstr ""
 
-#: dialog/StockDialog.cpp:147 panel/StockList.cpp:74
+#: dialog/StockDialog.cpp:150 panel/StockList.cpp:74
 msgid "*Date"
 msgstr ""
 
-#: dialog/StockDialog.cpp:152
+#: dialog/StockDialog.cpp:155
 msgid ""
 "Specify the initial date of the stock investment\n"
 "Used when creating the initial Share transaction."
 msgstr ""
 
-#: dialog/StockDialog.cpp:156
+#: dialog/StockDialog.cpp:159
 msgid "*Share Number"
 msgstr ""
 
-#: dialog/StockDialog.cpp:163
+#: dialog/StockDialog.cpp:166
 msgid ""
 "Enter number of shares.\n"
 "Used when creating the initial Share transaction."
 msgstr ""
 
-#: dialog/StockDialog.cpp:167
+#: dialog/StockDialog.cpp:170
 msgid "*Share Price"
 msgstr ""
 
-#: dialog/StockDialog.cpp:174
+#: dialog/StockDialog.cpp:177
 msgid ""
 "Enter the initial price per share.\n"
 "Used when creating the initial Share transaction."
 msgstr ""
 
-#: dialog/StockDialog.cpp:177 dialog/TrxShareDialog.cpp:228
+#: dialog/StockDialog.cpp:180 dialog/TrxShareDialog.cpp:228
 msgid "Deductible Comm."
 msgstr ""
 
-#: dialog/StockDialog.cpp:182
+#: dialog/StockDialog.cpp:185
 msgid ""
 "Enter any commission paid.\n"
 "Used when creating the initial Share transaction."
 msgstr ""
 
-#: dialog/StockDialog.cpp:185 panel/StockList.cpp:82
+#: dialog/StockDialog.cpp:188 panel/StockList.cpp:82
 msgid "Curr. Share Price"
 msgstr ""
 
-#: dialog/StockDialog.cpp:189
+#: dialog/StockDialog.cpp:192
 msgid "Enter current stock/share price."
 msgstr ""
 
-#: dialog/StockDialog.cpp:203 dialog/TrxShareDialog.cpp:255
+#: dialog/StockDialog.cpp:210 dialog/TrxShareDialog.cpp:255
 msgid "Manage stock attachments"
 msgstr ""
 
-#: dialog/StockDialog.cpp:205 dialog/TrxShareDialog.cpp:263
+#: dialog/StockDialog.cpp:212 dialog/TrxShareDialog.cpp:263
 msgid "Display the web page for the specified Stock symbol"
 msgstr ""
 
-#: dialog/StockDialog.cpp:212 dialog/TrxShareDialog.cpp:278
+#: dialog/StockDialog.cpp:219 dialog/TrxShareDialog.cpp:278
 msgid "Enter notes associated with this investment"
 msgstr ""
 
-#: dialog/StockDialog.cpp:220
+#: dialog/StockDialog.cpp:227
 msgid "Stock History Options"
 msgstr ""
 
-#: dialog/StockDialog.cpp:227
+#: dialog/StockDialog.cpp:234
 msgid "Stock Price History"
 msgstr ""
 
-#: dialog/StockDialog.cpp:251 panel/StockList.cpp:84
+#: dialog/StockDialog.cpp:258 panel/StockList.cpp:84
 msgid "Price Date"
 msgstr ""
 
-#: dialog/StockDialog.cpp:259
+#: dialog/StockDialog.cpp:266
 msgid "Specify the stock/share price date."
 msgstr ""
 
-#: dialog/StockDialog.cpp:274
+#: dialog/StockDialog.cpp:281
 msgid "Download Stock Price history"
 msgstr ""
 
-#: dialog/StockDialog.cpp:276
+#: dialog/StockDialog.cpp:283
 msgid "Import Stock Price history (CSV Format)"
 msgstr ""
 
-#: dialog/StockDialog.cpp:278
+#: dialog/StockDialog.cpp:285
 msgid "Delete selected Stock Price"
 msgstr ""
 
-#: dialog/StockDialog.cpp:280
+#: dialog/StockDialog.cpp:287
 msgid "Add Stock Price to history"
 msgstr ""
 
-#: dialog/StockDialog.cpp:338 panel/StockPanel.cpp:205
+#: dialog/StockDialog.cpp:345 panel/StockPanel.cpp:205
 msgid "Edit Stock Investment"
 msgstr ""
 
-#: dialog/StockDialog.cpp:339 panel/StockPanel.cpp:191
+#: dialog/StockDialog.cpp:346 panel/StockPanel.cpp:191
 msgid "New Stock Investment"
 msgstr ""
 
-#: dialog/StockDialog.cpp:517
+#: dialog/StockDialog.cpp:524
 msgid "Held At"
 msgstr ""
 
-#: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
+#: dialog/StockDialog.cpp:539 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1157 util/mmTrxDialogBase.cpp:1205
+#: util/mmTrxDialogBase.cpp:1162 util/mmTrxDialogBase.cpp:1210
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr ""
 
-#: dialog/StockDialog.cpp:636 import_export/univcsvdialog.cpp:695
+#: dialog/StockDialog.cpp:643 import_export/univcsvdialog.cpp:695
 #: import_export/univcsvdialog.cpp:2592
 msgid "Choose CSV data file to import"
 msgstr ""
 
-#: dialog/StockDialog.cpp:649
+#: dialog/StockDialog.cpp:656
 msgid "Stock History CSV Import"
 msgstr ""
 
-#: dialog/StockDialog.cpp:650 dialog/StockDialog.cpp:670
+#: dialog/StockDialog.cpp:657 dialog/StockDialog.cpp:677
 msgid "Quotes imported from CSV: "
 msgstr ""
 
-#: dialog/StockDialog.cpp:723 import_export/univcsvdialog.cpp:1606
+#: dialog/StockDialog.cpp:730 import_export/univcsvdialog.cpp:1606
 #, c-format
 msgid "Total lines: %ld"
 msgstr ""
 
-#: dialog/StockDialog.cpp:725
+#: dialog/StockDialog.cpp:732
 #, c-format
 msgid "Total imported: %ld"
 msgstr ""
 
-#: dialog/StockDialog.cpp:731 import_export/univcsvdialog.cpp:1620
+#: dialog/StockDialog.cpp:738 import_export/univcsvdialog.cpp:1620
 msgid "Please confirm saving"
 msgstr ""
 
-#: dialog/StockDialog.cpp:734
+#: dialog/StockDialog.cpp:741
 msgid "Importing CSV"
 msgstr ""
 
-#: dialog/StockDialog.cpp:763 dialog/StockDialog.cpp:795
+#: dialog/StockDialog.cpp:770 dialog/StockDialog.cpp:802
 msgid "5 Days"
 msgstr ""
 
-#: dialog/StockDialog.cpp:764 dialog/StockDialog.cpp:797
+#: dialog/StockDialog.cpp:771 dialog/StockDialog.cpp:804
 msgid "1 Month"
 msgstr ""
 
-#: dialog/StockDialog.cpp:765 dialog/StockDialog.cpp:798
+#: dialog/StockDialog.cpp:772 dialog/StockDialog.cpp:805
 msgid "3 Months"
 msgstr ""
 
-#: dialog/StockDialog.cpp:766
+#: dialog/StockDialog.cpp:773
 msgid "6 Months"
 msgstr ""
 
-#: dialog/StockDialog.cpp:767
+#: dialog/StockDialog.cpp:774
 msgid "1 Year"
 msgstr ""
 
-#: dialog/StockDialog.cpp:768
+#: dialog/StockDialog.cpp:775
 msgid "2 Years"
 msgstr ""
 
-#: dialog/StockDialog.cpp:769
+#: dialog/StockDialog.cpp:776
 msgid "5 Years"
 msgstr ""
 
-#: dialog/StockDialog.cpp:770
+#: dialog/StockDialog.cpp:777
 msgid "10 Years"
 msgstr ""
 
-#: dialog/StockDialog.cpp:771 util/mmDateRange.cpp:174
+#: dialog/StockDialog.cpp:778 util/mmDateRange.cpp:174
 msgid "Current Year to Date"
 msgstr ""
 
-#: dialog/StockDialog.cpp:772
+#: dialog/StockDialog.cpp:779
 msgid "Max"
 msgstr ""
 
-#: dialog/StockDialog.cpp:779
+#: dialog/StockDialog.cpp:786
 msgid "Specify type frequency of stock history"
 msgstr ""
 
-#: dialog/StockDialog.cpp:780 dialog/StockDialog.cpp:806
+#: dialog/StockDialog.cpp:787 dialog/StockDialog.cpp:813
 msgid "Stock History Update"
 msgstr ""
 
-#: dialog/StockDialog.cpp:794
+#: dialog/StockDialog.cpp:801
 msgid "1 Day"
 msgstr ""
 
-#: dialog/StockDialog.cpp:796
+#: dialog/StockDialog.cpp:803
 msgid "1 Week"
 msgstr ""
 
-#: dialog/StockDialog.cpp:805
+#: dialog/StockDialog.cpp:812
 msgid "Specify interval of stock history"
 msgstr ""
 
-#: dialog/StockDialog.cpp:823 dialog/StockDialog.cpp:827
+#: dialog/StockDialog.cpp:830 dialog/StockDialog.cpp:834
 msgid "Stock history not found."
 msgstr ""
 
-#: dialog/StockDialog.cpp:824 dialog/StockDialog.cpp:931
+#: dialog/StockDialog.cpp:831 dialog/StockDialog.cpp:938
 msgid "Stock History Error"
 msgstr ""
 
@@ -3951,7 +3951,7 @@ msgstr ""
 msgid "Include all subcategories"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1312
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1317
 msgid "Specify the status for the transaction"
 msgstr ""
 
@@ -4139,7 +4139,7 @@ msgstr ""
 msgid "Customize Transaction Report"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1303
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1308
 msgid "Specify the date of the transaction"
 msgstr ""
 
@@ -4163,7 +4163,7 @@ msgstr ""
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1339
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1344
 msgid "Specify the amount for this transaction"
 msgstr ""
 
@@ -4191,15 +4191,15 @@ msgstr ""
 msgid "Specify a transaction code or associated check details"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1317
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1322
 msgid "Manage transaction attachments"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1315
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1320
 msgid "Select one of the frequently used notes"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1318
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1323
 msgid "Specify any text notes you want to add to this transaction."
 msgstr ""
 
@@ -4272,18 +4272,18 @@ msgstr ""
 msgid "Append"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1316
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1321
 msgid "User Colors"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1180
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1185
 #, c-format
 msgid ""
 "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1181
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1186
 msgid "Confirm payee name"
 msgstr ""
 
@@ -4805,9 +4805,9 @@ msgstr ""
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1016
-#: util/mmTrxDialogBase.cpp:1019 util/mmTrxDialogBase.cpp:1024
-#: util/mmTrxDialogBase.cpp:1061 util/mmTrxDialogBase.cpp:1065
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1017
+#: util/mmTrxDialogBase.cpp:1020 util/mmTrxDialogBase.cpp:1025
+#: util/mmTrxDialogBase.cpp:1066 util/mmTrxDialogBase.cpp:1070
 msgid "Unknown"
 msgstr ""
 
@@ -4973,8 +4973,8 @@ msgstr ""
 msgid "Don't Care"
 msgstr ""
 
-#: import_export/univcsvdialog.cpp:122 panel/DashboardWidget.cpp:587
-#: panel/DashboardWidget.cpp:757 panel/JournalList.cpp:110
+#: import_export/univcsvdialog.cpp:122 panel/DashboardWidget.cpp:602
+#: panel/DashboardWidget.cpp:772 panel/JournalList.cpp:110
 #: report/BalanceReport.cpp:207 report/FlowReport.cpp:418
 msgid "Balance"
 msgstr ""
@@ -6528,7 +6528,7 @@ msgid ""
 "will modify database! Aborted!"
 msgstr ""
 
-#: model/ReportModel.cpp:401 panel/DashboardWidget.cpp:911
+#: model/ReportModel.cpp:401 panel/DashboardWidget.cpp:926
 #: report/GeneralGroupReport.cpp:107 report/bugreport.h:112
 msgid "Caught exception"
 msgstr ""
@@ -6786,102 +6786,102 @@ msgstr ""
 msgid "Upcoming Transactions"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:70 panel/DashboardWidget.cpp:95
+#: panel/DashboardWidget.cpp:71 panel/DashboardWidget.cpp:96
 #: pref/OtherPref.cpp:67
 msgid "Stocks"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:95
+#: panel/DashboardWidget.cpp:96
 msgid "Gain/Loss"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:96
+#: panel/DashboardWidget.cpp:97
 msgid "Market Value"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:97 panel/DashboardWidget.cpp:614
+#: panel/DashboardWidget.cpp:98 panel/DashboardWidget.cpp:629
 msgid "Cash Balance"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:98 panel/DashboardWidget.cpp:615
+#: panel/DashboardWidget.cpp:99 panel/DashboardWidget.cpp:630
 #: panel/StockPanel.cpp:330 report/CategoryReport.cpp:249
 #: report/CategoryReport.cpp:535 report/FlowReport.cpp:285
 #: report/budgetingperf.cpp:134
 msgid "Total"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:180
+#: panel/DashboardWidget.cpp:181
 #, c-format
 msgid "Top Withdrawals: %s"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:325 panel/SchedPanel.cpp:360
+#: panel/DashboardWidget.cpp:330 panel/SchedPanel.cpp:360
 #, c-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/DashboardWidget.cpp:327 panel/SchedPanel.cpp:356
+#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:356
 #, c-format
 msgid "%d day delay"
 msgid_plural "%d days delay"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:351
+#: panel/DashboardWidget.cpp:337 panel/SchedPanel.cpp:351
 #, c-format
 msgid "%d day overdue"
 msgid_plural "%d days overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/DashboardWidget.cpp:382
+#: panel/DashboardWidget.cpp:387
 msgid "Account/Payee"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:382 panel/SchedList.cpp:87
+#: panel/DashboardWidget.cpp:387 panel/SchedList.cpp:87
 msgid "Remaining"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:456
+#: panel/DashboardWidget.cpp:466
 #, c-format
 msgid "Income vs. Expenses: %s"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:468 report/CategoryReport.cpp:185
+#: panel/DashboardWidget.cpp:478 report/CategoryReport.cpp:185
 #: report/CategoryReport.cpp:218 report/CategoryReport.cpp:460
-#: report/CategoryReport.cpp:534 report/InExReport.cpp:91
-#: report/InExReport.cpp:225 report/InExReport.cpp:258
-#: report/PayeeReport.cpp:191
+#: report/CategoryReport.cpp:534 report/InExReport.cpp:96
+#: report/InExReport.cpp:233 report/InExReport.cpp:266
+#: report/PayeeReport.cpp:192
 msgid "Expenses"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:476
+#: panel/DashboardWidget.cpp:486
 msgid "Income/Expenses"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:500
+#: panel/DashboardWidget.cpp:510
 msgid "Transaction Statistics"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:553
+#: panel/DashboardWidget.cpp:568
 msgid "Follow Up On Transactions: "
 msgstr ""
 
-#: panel/DashboardWidget.cpp:557
+#: panel/DashboardWidget.cpp:572
 msgid "Total Transactions: "
 msgstr ""
 
-#: panel/DashboardWidget.cpp:573
+#: panel/DashboardWidget.cpp:588
 msgid "Total Net Worth"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:667
+#: panel/DashboardWidget.cpp:682
 msgid "Other Assets"
 msgstr ""
 
-#: panel/DashboardWidget.cpp:900
+#: panel/DashboardWidget.cpp:915
 msgid "Currency Exchange Rates"
 msgstr ""
 
@@ -6944,8 +6944,8 @@ msgid ""
 "Reconciled transactions."
 msgstr ""
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1242
-#: util/mmTrxDialogBase.cpp:1265
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1247
+#: util/mmTrxDialogBase.cpp:1270
 msgid "MMEX Transaction Check"
 msgstr ""
 
@@ -8651,7 +8651,7 @@ msgid "Category Income/Expenses"
 msgstr ""
 
 #: report/CategoryReport.cpp:459 report/FlowReport.cpp:286
-#: report/InExReport.cpp:223 report/InExReport.cpp:259
+#: report/InExReport.cpp:231 report/InExReport.cpp:267
 msgid "Difference"
 msgstr ""
 
@@ -8659,7 +8659,7 @@ msgstr ""
 msgid "Overall"
 msgstr ""
 
-#: report/CategoryReport.cpp:533 report/PayeeReport.cpp:190
+#: report/CategoryReport.cpp:533 report/PayeeReport.cpp:191
 msgid "Incomes"
 msgstr ""
 
@@ -8694,31 +8694,31 @@ msgstr ""
 msgid "General Group Report"
 msgstr ""
 
-#: report/InExReport.cpp:34
+#: report/InExReport.cpp:35
 msgid "Income vs. Expenses Summary"
 msgstr ""
 
-#: report/InExReport.cpp:118
+#: report/InExReport.cpp:123
 msgid "Income:"
 msgstr ""
 
-#: report/InExReport.cpp:119
+#: report/InExReport.cpp:124
 msgid "Expenses:"
 msgstr ""
 
-#: report/InExReport.cpp:136
+#: report/InExReport.cpp:141
 msgid "Income vs. Expenses Monthly"
 msgstr ""
 
-#: report/InExReport.cpp:222 report/InExReport.cpp:260
+#: report/InExReport.cpp:230 report/InExReport.cpp:268
 msgid "Cumulative"
 msgstr ""
 
-#: report/PayeeReport.cpp:43
+#: report/PayeeReport.cpp:44
 msgid "Payee Report"
 msgstr ""
 
-#: report/PayeeReport.cpp:192
+#: report/PayeeReport.cpp:193
 msgid "Net flow"
 msgstr ""
 
@@ -10051,7 +10051,7 @@ msgstr ""
 msgid "Unable to parse price in asset history"
 msgstr ""
 
-#: util/_util.cpp:1586 wizard/wizard_update.cpp:183
+#: util/_util.cpp:1586 wizard/wizard_update.cpp:185
 #, c-format
 msgid "Version: %s"
 msgstr ""
@@ -10442,92 +10442,92 @@ msgstr ""
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1240
+#: util/mmTrxDialogBase.cpp:1245
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1263
+#: util/mmTrxDialogBase.cpp:1268
 msgid "The transaction will exceed the account limit."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1280
+#: util/mmTrxDialogBase.cpp:1285
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1286
 msgid "Currencies are different"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1304
+#: util/mmTrxDialogBase.cpp:1309
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1312
 msgid "Specify the type of transactions to be created."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1313
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1309 util/mmTrxDialogBase.cpp:1336
+#: util/mmTrxDialogBase.cpp:1314 util/mmTrxDialogBase.cpp:1341
 msgid "Specify the transfer amount in the To Account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1311
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Exchange to and from accounts"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify any associated check number or transaction number"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1319
 msgid "Populate Transaction #"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1319
+#: util/mmTrxDialogBase.cpp:1324
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1320
+#: util/mmTrxDialogBase.cpp:1325
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1332
+#: util/mmTrxDialogBase.cpp:1337
 msgid "Specify the transfer amount in the From Account."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1333
+#: util/mmTrxDialogBase.cpp:1338
 msgid "Specify account the money is taken from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1334
+#: util/mmTrxDialogBase.cpp:1339
 msgid "Specify account the money is moved to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1340
+#: util/mmTrxDialogBase.cpp:1345
 msgid "Specify account for the transaction"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1342
+#: util/mmTrxDialogBase.cpp:1347
 msgid "Specify to whom the transaction is going to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1344
+#: util/mmTrxDialogBase.cpp:1349
 msgid "Specify where the transaction is coming from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1356
+#: util/mmTrxDialogBase.cpp:1361
 msgid "Use split Categories"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1366
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1366
 msgid "Restart dialog to use the new setting"
 msgstr ""
 
@@ -10655,14 +10655,14 @@ msgstr ""
 msgid "MMEX is up to date."
 msgstr ""
 
-#: wizard/wizard_update.cpp:329 wizard/wizard_update.cpp:343
+#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:345
 msgid "Unable to check for updates!"
 msgstr ""
 
-#: wizard/wizard_update.cpp:330 wizard/wizard_update.cpp:344
+#: wizard/wizard_update.cpp:332 wizard/wizard_update.cpp:346
 msgid "Error: "
 msgstr ""
 
-#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:346
+#: wizard/wizard_update.cpp:333 wizard/wizard_update.cpp:348
 msgid "MMEX Update Check"
 msgstr ""
