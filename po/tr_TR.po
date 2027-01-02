@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-31 12:50+0000\n"
-"PO-Revision-Date: 2027-01-01 04:46\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -39,461 +39,461 @@ msgstr "Otomatik Tekrarlayan İşlemler"
 msgid "Cash Ledger"
 msgstr "Nakit Defteri"
 
-#: app/mmFrame.cpp:1545 app/mmFrame.cpp:2836 app/mmFrame.cpp:2903
-#: app/mmFrame.cpp:2921 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
+#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2833 app/mmFrame.cpp:2900
+#: app/mmFrame.cpp:2918 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1240 util/mmTrxDialogBase.cpp:1264
+#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
 msgid "Do you want to continue?"
 msgstr "Devam etmek istiyor musunuz?"
 
-#: app/mmFrame.cpp:1545
+#: app/mmFrame.cpp:1544
 msgid "The selected item will be deleted."
 msgstr "Seçilen öğe silinecek."
 
-#: app/mmFrame.cpp:1546 dialog/TrxFilterDialog.cpp:1384
+#: app/mmFrame.cpp:1545 dialog/TrxFilterDialog.cpp:1384
 msgid "Settings item deletion"
 msgstr "Ayarlar öğesini silme"
 
-#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Please Enter"
 msgstr "Lütfen Girin"
 
-#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Setting Name"
 msgstr "Ayar Adı"
 
-#: app/mmFrame.cpp:1580
+#: app/mmFrame.cpp:1579
 msgid "A setting with this name already exists"
 msgstr "Bu isme sahip bir ayar zaten var"
 
-#: app/mmFrame.cpp:1582
+#: app/mmFrame.cpp:1581
 msgid "Please specify a new name for the setting"
 msgstr "Lütfen ayar için yeni bir ad belirtin"
 
-#: app/mmFrame.cpp:1583
+#: app/mmFrame.cpp:1582
 msgid "Name in use"
 msgstr "Ad kullanımda"
 
-#: app/mmFrame.cpp:1604 app/mmFrame.cpp:1624 app/mmFrame.cpp:2151
-#: app/mmFrame.cpp:3328 util/mmNavigatorList.cpp:69
+#: app/mmFrame.cpp:1603 app/mmFrame.cpp:1623 app/mmFrame.cpp:2150
+#: app/mmFrame.cpp:3325 util/mmNavigatorList.cpp:69
 msgid "Transaction Report"
 msgstr "İşlem Raporu"
 
-#: app/mmFrame.cpp:1644
+#: app/mmFrame.cpp:1643
 msgid "Do you want to delete the account?"
 msgstr "Hesabı silmek istiyor musunuz?"
 
-#: app/mmFrame.cpp:1648
+#: app/mmFrame.cpp:1647
 msgid "This will also delete any associated Shares."
 msgstr "Bu işlem, ilişkili Hisseleri de silecektir."
 
-#: app/mmFrame.cpp:1652 app/mmFrame.cpp:4124
+#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4121
 msgid "Confirm Account Deletion"
 msgstr "Hesap Silme Onayı"
 
-#: app/mmFrame.cpp:1666 app/mmFrame.cpp:1876
+#: app/mmFrame.cpp:1665 app/mmFrame.cpp:1875
 msgid "&Import from"
 msgstr "&Şuradan içe aktar"
 
-#: app/mmFrame.cpp:1667
+#: app/mmFrame.cpp:1666
 msgid "&CSV Files…"
 msgstr "&CSV Dosyaları…"
 
-#: app/mmFrame.cpp:1668
+#: app/mmFrame.cpp:1667
 msgid "&XML Files…"
 msgstr "&XML Dosyaları…"
 
-#: app/mmFrame.cpp:1668 app/mmFrame.cpp:1878
+#: app/mmFrame.cpp:1667 app/mmFrame.cpp:1877
 msgid "Import from XML file (Excel format)"
 msgstr "XML'den al (Excel formatı)"
 
-#: app/mmFrame.cpp:1670
+#: app/mmFrame.cpp:1669
 msgid "&QIF Files…"
 msgstr "&QIF Dosyaları…"
 
-#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1887
+#: app/mmFrame.cpp:1672 app/mmFrame.cpp:1886
 msgid "&Export as"
 msgstr "&Farklı dışa aktar"
 
-#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
+#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1876 app/mmFrame.cpp:1887
 msgid "&CSV File…"
 msgstr "&CSV Dosyaları…"
 
-#: app/mmFrame.cpp:1675 app/mmFrame.cpp:1878 app/mmFrame.cpp:1889
+#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
 msgid "&XML File…"
 msgstr "&XML Dosyaları…"
 
-#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
+#: app/mmFrame.cpp:1676 app/mmFrame.cpp:1890
 msgid "&MMEX CSV File…"
 msgstr "&MMEX CSV Dosya…"
 
-#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1892
+#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
 msgid "&JSON File…"
 msgstr "&JSON Dosyaları…"
 
-#: app/mmFrame.cpp:1679 app/mmFrame.cpp:1880 app/mmFrame.cpp:1893
+#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1879 app/mmFrame.cpp:1892
 msgid "&QIF File…"
 msgstr "&QIF Dosyaları…"
 
-#: app/mmFrame.cpp:1705
+#: app/mmFrame.cpp:1704
 msgid "&Customize Report…"
 msgstr "&Raporu Özelleştir…"
 
-#: app/mmFrame.cpp:1706
+#: app/mmFrame.cpp:1705
 msgid "&Rename Report…"
 msgstr "&Raporu Yeniden Adlandır…"
 
-#: app/mmFrame.cpp:1707
+#: app/mmFrame.cpp:1706
 msgid "&Delete Report…"
 msgstr "&Raporu Sil…"
 
-#: app/mmFrame.cpp:1723 app/mmFrame.cpp:1742
+#: app/mmFrame.cpp:1722 app/mmFrame.cpp:1741
 msgid "&Reconcile Account"
 msgstr "&Hesabı Uzlaştır"
 
-#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
+#: app/mmFrame.cpp:1724 app/mmFrame.cpp:1743
 msgid "&Launch Account Website"
 msgstr "Hesap Internet Sayfasına Bağ&lan"
 
-#: app/mmFrame.cpp:1726 app/mmFrame.cpp:1745
+#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
 msgid "&Attachment Manager…"
 msgstr "&Eklenti Yöneticisi…"
 
-#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1749 app/mmFrame.cpp:1772
-#: app/mmFrame.cpp:2057
+#: app/mmFrame.cpp:1727 app/mmFrame.cpp:1748 app/mmFrame.cpp:1771
+#: app/mmFrame.cpp:2056
 msgid "&Edit Account…"
 msgstr "&Hesap Düzenle…"
 
-#: app/mmFrame.cpp:1729 app/mmFrame.cpp:1752 app/mmFrame.cpp:1778
-#: app/mmFrame.cpp:2071
+#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1751 app/mmFrame.cpp:1777
+#: app/mmFrame.cpp:2070
 msgid "&Delete Account…"
 msgstr "&Hesap Sil…"
 
-#: app/mmFrame.cpp:1750 app/mmFrame.cpp:2064
+#: app/mmFrame.cpp:1749 app/mmFrame.cpp:2063
 msgid "&Change Account Type…"
 msgstr "Hesap &Tipini Değiştir…"
 
-#: app/mmFrame.cpp:1768 app/mmFrame.cpp:2050
+#: app/mmFrame.cpp:1767 app/mmFrame.cpp:2049
 msgid "&New Account…"
 msgstr "&Yeni Hesap…"
 
-#: app/mmFrame.cpp:1774
+#: app/mmFrame.cpp:1773
 msgid "Account &List"
 msgstr "Hesap &Listesi"
 
-#: app/mmFrame.cpp:1788
+#: app/mmFrame.cpp:1787
 msgid "&All"
 msgstr "&Tümü"
 
-#: app/mmFrame.cpp:1792
+#: app/mmFrame.cpp:1791
 msgid "&Favorites"
 msgstr "&Sık Kullanılanlar"
 
-#: app/mmFrame.cpp:1796
+#: app/mmFrame.cpp:1795
 msgid "&Open"
 msgstr "&Açık"
 
-#: app/mmFrame.cpp:1800
+#: app/mmFrame.cpp:1799
 msgid "&Closed"
 msgstr "&Kapalı"
 
-#: app/mmFrame.cpp:1802
+#: app/mmFrame.cpp:1801
 msgid "Accounts &Visible"
 msgstr "&Hesaplar Görünür"
 
-#: app/mmFrame.cpp:1805
+#: app/mmFrame.cpp:1804
 msgid "Co&llapse All"
 msgstr "&Hepsini Daralt"
 
-#: app/mmFrame.cpp:1815
+#: app/mmFrame.cpp:1814
 msgid "&Expand All"
 msgstr "&Hepsini Genişlet"
 
-#: app/mmFrame.cpp:1816
+#: app/mmFrame.cpp:1815
 msgid "&Collapse All"
 msgstr "&Hepsini Daralt"
 
-#: app/mmFrame.cpp:1818
+#: app/mmFrame.cpp:1817
 msgid "&Navigator configuration…"
 msgstr "&Gezgin Yapılandırması…"
 
-#: app/mmFrame.cpp:1819 app/mmFrame.cpp:2143
+#: app/mmFrame.cpp:1818 app/mmFrame.cpp:2142
 msgid "T&heme Manager…"
 msgstr "T&ema Yönetimi…"
 
-#: app/mmFrame.cpp:1861
+#: app/mmFrame.cpp:1860
 msgid "&New Database…"
 msgstr "&Yeni Veritabanı…"
 
-#: app/mmFrame.cpp:1861 wizard/wizard_newdb.cpp:143
+#: app/mmFrame.cpp:1860 wizard/wizard_newdb.cpp:143
 msgid "New Database"
 msgstr "Yeni Veritabanı"
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1861
 msgid "&Open Database…"
 msgstr "&Veritabanı Aç…"
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1861
 msgid "Open Database"
 msgstr "Veritabanı Aç"
 
-#: app/mmFrame.cpp:1863
+#: app/mmFrame.cpp:1862
 msgid "Save Database &As…"
 msgstr "Veritabanını Farklı &Kaydet…"
 
-#: app/mmFrame.cpp:1863
+#: app/mmFrame.cpp:1862
 msgid "Save Database As"
 msgstr "Veritabanını Farklı Kaydet"
 
-#: app/mmFrame.cpp:1870
+#: app/mmFrame.cpp:1869
 msgid "&Recent Files"
 msgstr "&Son Dosyalar"
 
-#: app/mmFrame.cpp:1871
+#: app/mmFrame.cpp:1870
 msgid "&Clear Recent Files"
 msgstr "So&n Dosyaları Temizle"
 
-#: app/mmFrame.cpp:1877 import_export/univcsvdialog.cpp:139
+#: app/mmFrame.cpp:1876 import_export/univcsvdialog.cpp:139
 msgid "Import from CSV file"
 msgstr "CSV dosyasından içe aktar"
 
-#: app/mmFrame.cpp:1880 import_export/qif_import_gui.cpp:1283
+#: app/mmFrame.cpp:1879 import_export/qif_import_gui.cpp:1283
 #: import_export/qif_import_gui.h:52
 msgid "Import from QIF file"
 msgstr "QIF dosyasından içe aktar"
 
-#: app/mmFrame.cpp:1882
+#: app/mmFrame.cpp:1881
 msgid "&OFX File…"
 msgstr "&OFX Dosyası…"
 
-#: app/mmFrame.cpp:1882
+#: app/mmFrame.cpp:1881
 msgid "Import from OFX file"
 msgstr "OFX dosyasından içe aktar"
 
-#: app/mmFrame.cpp:1884
+#: app/mmFrame.cpp:1883
 msgid "&WebApp…"
 msgstr "&WebUygulaması…"
 
-#: app/mmFrame.cpp:1884
+#: app/mmFrame.cpp:1883
 msgid "Import from the WebApp"
 msgstr "WebUygulamasından içe aktar"
 
-#: app/mmFrame.cpp:1888 import_export/qif_export.cpp:55
+#: app/mmFrame.cpp:1887 import_export/qif_export.cpp:55
 #: import_export/univcsvdialog.cpp:142
 msgid "Export as CSV file"
 msgstr "CSV dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1889 import_export/univcsvdialog.cpp:148
+#: app/mmFrame.cpp:1888 import_export/univcsvdialog.cpp:148
 msgid "Export as XML file"
 msgstr "XML dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1891
+#: app/mmFrame.cpp:1890
 msgid "Export as fixed CSV file"
 msgstr "Sabit CSV dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:54
+#: app/mmFrame.cpp:1891 import_export/qif_export.cpp:54
 msgid "Export as JSON file"
 msgstr "JSON dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1893 import_export/qif_export.cpp:53
+#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:53
 #: import_export/qif_export.cpp:734
 msgid "Export as QIF file"
 msgstr "QIF dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1895
+#: app/mmFrame.cpp:1894
 msgid "&HTML File…"
 msgstr "&HTML Dosyası…"
 
-#: app/mmFrame.cpp:1895
+#: app/mmFrame.cpp:1894
 msgid "Export as HTML file"
 msgstr "HTML dosyası olarak dışa aktar"
 
-#: app/mmFrame.cpp:1900
+#: app/mmFrame.cpp:1899
 msgid "&Print…"
 msgstr "&Yazdır…"
 
-#: app/mmFrame.cpp:1900
+#: app/mmFrame.cpp:1899
 msgid "Print current view"
 msgstr "Geçerli görünümü yazdır."
 
-#: app/mmFrame.cpp:1906
+#: app/mmFrame.cpp:1905
 msgid "E&xit"
 msgstr "&Çıkış"
 
-#: app/mmFrame.cpp:1906
+#: app/mmFrame.cpp:1905
 msgid "Quit this program"
 msgstr "Programdan çık"
 
-#: app/mmFrame.cpp:1914
+#: app/mmFrame.cpp:1913
 msgid "&Toolbar"
 msgstr "&Araç Çubuğu"
 
-#: app/mmFrame.cpp:1915
+#: app/mmFrame.cpp:1914
 msgid "Show/Hide the toolbar"
 msgstr "Araç Çubuğunu Göster / Gizle"
 
-#: app/mmFrame.cpp:1921
+#: app/mmFrame.cpp:1920
 msgid "&Navigator"
 msgstr "&Gezgin"
 
-#: app/mmFrame.cpp:1922
+#: app/mmFrame.cpp:1921
 msgid "Show/Hide Navigator"
 msgstr "Gezgini Göster/Gizle"
 
-#: app/mmFrame.cpp:1928
+#: app/mmFrame.cpp:1927
 msgid "&Display Share Accounts"
 msgstr "Pay Hesaplarını &Göster"
 
-#: app/mmFrame.cpp:1929
+#: app/mmFrame.cpp:1928
 msgid "Show/Hide Share Accounts in Navigator"
 msgstr "Gezginde Hisse Hesaplarını Göster/Gizle"
 
-#: app/mmFrame.cpp:1935
+#: app/mmFrame.cpp:1934
 msgid "&Display Deleted Transactions"
 msgstr "&Silinen İşlemleri Görüntüle"
 
-#: app/mmFrame.cpp:1936
+#: app/mmFrame.cpp:1935
 msgid "Show/Hide Deleted Transactions in Navigator"
 msgstr "Gezginde Silinmiş İşlemleri Göster/Gizle"
 
-#: app/mmFrame.cpp:1942
+#: app/mmFrame.cpp:1941
 msgid "Budgets: As Financial &Years"
 msgstr "Bütçeler: Mali ve &Yıllar Olarak"
 
-#: app/mmFrame.cpp:1943
+#: app/mmFrame.cpp:1942
 msgid "Display Budgets in Financial Year Format"
 msgstr "Bütçeleri Finansal Yıl Biçiminde Göster"
 
-#: app/mmFrame.cpp:1949
+#: app/mmFrame.cpp:1948
 msgid "Budgets: &Include Transfers in Totals"
 msgstr "Bütçeler: Toplamlarda aktarmaları &içer"
 
-#: app/mmFrame.cpp:1950
+#: app/mmFrame.cpp:1949
 msgid "Include the transfer transactions in the Budget Totals"
 msgstr "Bütçe toplamlarında aktarma işlemlerini içer"
 
-#: app/mmFrame.cpp:1956
+#: app/mmFrame.cpp:1955
 msgid "Budget Category Report: with &Summaries"
 msgstr "Bütçe Kategori Raporu: Ö&zetli"
 
-#: app/mmFrame.cpp:1957
+#: app/mmFrame.cpp:1956
 msgid "Include the category summaries in the Budget Category Summary"
 msgstr "Bütçe Kategori Özetinde kategori özetlerini içer."
 
-#: app/mmFrame.cpp:1963
+#: app/mmFrame.cpp:1962
 msgid "Ignore F&uture Transactions"
 msgstr "Gelec&ek İşlemlerini atla"
 
-#: app/mmFrame.cpp:1964 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:282
+#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
 msgid "Ignore Future Transactions"
 msgstr "Gelecek İşlemleri Yoksay"
 
-#: app/mmFrame.cpp:1970
+#: app/mmFrame.cpp:1969
 msgid "Show T&ooltips"
 msgstr "&Araç ipuçlarını göster"
 
-#: app/mmFrame.cpp:1971 pref/ViewPref.cpp:138
+#: app/mmFrame.cpp:1970 pref/ViewPref.cpp:138
 msgid "Show Tooltips"
 msgstr "Araç ipuçlarını göster"
 
-#: app/mmFrame.cpp:1977
+#: app/mmFrame.cpp:1976
 msgid "Show &Money Tips"
 msgstr "Para &ipuçlarını Göster"
 
-#: app/mmFrame.cpp:1978 pref/ViewPref.cpp:142
+#: app/mmFrame.cpp:1977 pref/ViewPref.cpp:142
 msgid "Show Money Tips"
 msgstr "Para ipuçlarını Göster"
 
-#: app/mmFrame.cpp:2002
+#: app/mmFrame.cpp:2001
 msgid "&Full Screen"
 msgstr "&Tam ekran"
 
-#: app/mmFrame.cpp:2003
+#: app/mmFrame.cpp:2002
 msgid "Toggle full screen"
 msgstr "Tam ekrana geç"
 
-#: app/mmFrame.cpp:2012
+#: app/mmFrame.cpp:2011
 msgid "&Reset View"
 msgstr "&Görünümü Sıfırla"
 
-#: app/mmFrame.cpp:2013
+#: app/mmFrame.cpp:2012
 msgid "Reset view and dock tools"
 msgstr "Görünümü sıfırla ve araçları yerleştir"
 
-#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:133
+#: app/mmFrame.cpp:2020 dialog/StartupDialog.cpp:133
 msgid "User Interface &Language"
 msgstr "Kullanıcı Arayüz &Dili"
 
-#: app/mmFrame.cpp:2022 dialog/StartupDialog.cpp:134
+#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:134
 #: dialog/StartupDialog.cpp:244 pref/GeneralPref.cpp:119
 msgid "Change user interface language"
 msgstr "Kullanıcı arabirimi dilini değiştir"
 
-#: app/mmFrame.cpp:2043
+#: app/mmFrame.cpp:2042
 msgid "Dash&board"
 msgstr "Gösterge Paneli"
 
-#: app/mmFrame.cpp:2044
+#: app/mmFrame.cpp:2043
 msgid "Open Dashboard"
 msgstr "Gösterge Panelini Aç"
 
-#: app/mmFrame.cpp:2051 dialog/AccountDialog.h:66
+#: app/mmFrame.cpp:2050 dialog/AccountDialog.h:66
 #: wizard/wizard_newaccount.cpp:86 wizard/wizard_newaccount.cpp:93
 #: wizard/wizard_newaccount.cpp:174
 msgid "New Account"
 msgstr "Yeni Hesap"
 
-#: app/mmFrame.cpp:2058 dialog/AccountDialog.cpp:102
+#: app/mmFrame.cpp:2057 dialog/AccountDialog.cpp:102
 msgid "Edit Account"
 msgstr "Hesap Düzenle"
 
-#: app/mmFrame.cpp:2065
+#: app/mmFrame.cpp:2064
 msgid "Change the account type of an account"
 msgstr "Bir hesabın hesap türünü değiştir"
 
-#: app/mmFrame.cpp:2072
+#: app/mmFrame.cpp:2071
 msgid "Delete Account from database"
 msgstr "Hesabı veritabanından sil"
 
-#: app/mmFrame.cpp:2086
+#: app/mmFrame.cpp:2085
 msgid "Do&wnload Rates"
 msgstr "Döviz kurlarını indir"
 
-#: app/mmFrame.cpp:2086
+#: app/mmFrame.cpp:2085
 msgid "Download Currency and Stock Rates"
 msgstr "Para Birimi ve Hisse Senedi Oranlarını indir"
 
-#: app/mmFrame.cpp:2092
+#: app/mmFrame.cpp:2091
 msgid "&Payee Manager…"
 msgstr "&Alacaklı Yöneticisi…"
 
-#: app/mmFrame.cpp:2092 manager/PayeeManager.cpp:521
+#: app/mmFrame.cpp:2091 manager/PayeeManager.cpp:521
 msgid "Payee Manager"
 msgstr "Alacaklı Yöneticisi"
 
-#: app/mmFrame.cpp:2096
+#: app/mmFrame.cpp:2095
 msgid "&Category Manager…"
 msgstr "&Kategori Yöneticisi…"
 
-#: app/mmFrame.cpp:2096 manager/CategoryManager.h:71
+#: app/mmFrame.cpp:2095 manager/CategoryManager.h:71
 msgid "Category Manager"
 msgstr "Kategori Yöneticisi"
 
-#: app/mmFrame.cpp:2100
+#: app/mmFrame.cpp:2099
 msgid "&Tag Manager…"
 msgstr "&Etiket Yöneticisi…"
 
-#: app/mmFrame.cpp:2100 manager/TagManager.h:70
+#: app/mmFrame.cpp:2099 manager/TagManager.h:70
 msgid "Tag Manager"
 msgstr "&Etiket Yöneticisi"
 
-#: app/mmFrame.cpp:2104
+#: app/mmFrame.cpp:2103
 msgid "Curre&ncy Manager…"
 msgstr "&Kur Yöneticisi…"
 
-#: app/mmFrame.cpp:2104 dialog/CurrencyChoiceDialog.cpp:391
+#: app/mmFrame.cpp:2103 dialog/CurrencyChoiceDialog.cpp:391
 #: dialog/CurrencyChoiceDialog.cpp:470 dialog/CurrencyChoiceDialog.cpp:723
 #: dialog/CurrencyChoiceDialog.cpp:856 dialog/CurrencyChoiceDialog.cpp:875
 #: dialog/CurrencyChoiceDialog.h:102 manager/CurrencyManager.h:71
@@ -501,412 +501,413 @@ msgstr "&Kur Yöneticisi…"
 msgid "Currency Manager"
 msgstr "Para Birimi Yöneticisi"
 
-#: app/mmFrame.cpp:2108
+#: app/mmFrame.cpp:2107
 msgid "&Categories…"
 msgstr "&Kategoriler…"
 
-#: app/mmFrame.cpp:2109
+#: app/mmFrame.cpp:2108
 msgid "Merge categories"
 msgstr "Kategorileri birleştir"
 
-#: app/mmFrame.cpp:2111
+#: app/mmFrame.cpp:2110
 msgid "&Payees…"
 msgstr "&Alacaklılar…"
 
-#: app/mmFrame.cpp:2112
+#: app/mmFrame.cpp:2111
 msgid "Merge payees"
 msgstr "Alacaklıları birleştir"
 
-#: app/mmFrame.cpp:2114
+#: app/mmFrame.cpp:2113
 msgid "&Tags…"
 msgstr "&Etiketler…"
 
-#: app/mmFrame.cpp:2115
+#: app/mmFrame.cpp:2114
 msgid "Merge tags"
 msgstr "Etiketleri birleştir"
 
-#: app/mmFrame.cpp:2117 dialog/MergeCategoryDialog.cpp:136
+#: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:136
 #: dialog/MergePayeeDialog.cpp:135 dialog/MergeTagDialog.cpp:152
 msgid "&Merge"
 msgstr "&Birleştir"
 
-#: app/mmFrame.cpp:2118
+#: app/mmFrame.cpp:2117
 msgid "Merge categories, payees, and tags"
 msgstr "Kategorileri, Alacaklıları ve Etiketleri birleştir"
 
-#: app/mmFrame.cpp:2129
+#: app/mmFrame.cpp:2128
 msgid "&Budget Planner…"
 msgstr "&Bütçe Planlayıcısı…"
 
-#: app/mmFrame.cpp:2129 app/mmFrame.cpp:3350 util/mmNavigatorList.cpp:68
+#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3347 util/mmNavigatorList.cpp:68
 msgid "Budget Planner"
 msgstr "Bütçe Planlayıcısı"
 
-#: app/mmFrame.cpp:2133
+#: app/mmFrame.cpp:2132
 msgid "&Scheduled Transactions"
 msgstr "&Zamanlanmış İşlemler"
 
-#: app/mmFrame.cpp:2133
+#: app/mmFrame.cpp:2132
 msgid "Bills and Deposits"
 msgstr "Faturalar ve Mevduatlar"
 
-#: app/mmFrame.cpp:2137
+#: app/mmFrame.cpp:2136
 msgid "&Assets"
 msgstr "&Varlıklar"
 
-#: app/mmFrame.cpp:2137 app/mmFrame.cpp:3968
+#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3965
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
 #: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
-#: report/BalanceReport.cpp:193 util/mmNavigatorList.cpp:66
+#: pref/OtherPref.cpp:106 report/BalanceReport.cpp:193
+#: util/mmNavigatorList.cpp:66
 msgid "Assets"
 msgstr "Varlıklar"
 
-#: app/mmFrame.cpp:2143 manager/ThemeManager.cpp:148
+#: app/mmFrame.cpp:2142 manager/ThemeManager.cpp:148
 msgid "Theme Manager"
 msgstr "Tema Yönetimi"
 
-#: app/mmFrame.cpp:2146
+#: app/mmFrame.cpp:2145
 msgid "Date Range Manager"
 msgstr "Tarih Aralığı Yöneticisi"
 
-#: app/mmFrame.cpp:2146
+#: app/mmFrame.cpp:2145
 msgid "Date Range Manager…"
 msgstr "Tarih Aralığı Yöneticisi…"
 
-#: app/mmFrame.cpp:2151
+#: app/mmFrame.cpp:2150
 msgid "Tra&nsaction Report…"
 msgstr "&İşlem Raporu…"
 
-#: app/mmFrame.cpp:2157
+#: app/mmFrame.cpp:2156
 msgid "&General Report Manager…"
 msgstr "&Genel Rapor Yöneticisi…"
 
-#: app/mmFrame.cpp:2157 manager/GeneralReportManager.cpp:754
+#: app/mmFrame.cpp:2156 manager/GeneralReportManager.cpp:754
 #: manager/GeneralReportManager.cpp:906 manager/GeneralReportManager.cpp:984
 #: manager/GeneralReportManager.cpp:1051 manager/GeneralReportManager.cpp:1211
 #: manager/GeneralReportManager.h:78 util/mmNavigatorList.cpp:71
 msgid "General Report Manager"
 msgstr "Genel Rapor Yöneticisi"
 
-#: app/mmFrame.cpp:2161
+#: app/mmFrame.cpp:2160
 msgid "C&ustom Field Manager…"
 msgstr "&Özel Alan Yöneticisi…"
 
-#: app/mmFrame.cpp:2161 manager/FieldManager.cpp:67
+#: app/mmFrame.cpp:2160 manager/FieldManager.cpp:67
 msgid "Custom Field Manager"
 msgstr "Özel Alan Yöneticisi"
 
-#: app/mmFrame.cpp:2167
+#: app/mmFrame.cpp:2166
 msgid "Refresh &WebApp…"
 msgstr "&WebApp Yenile…"
 
-#: app/mmFrame.cpp:2167 app/mmFrame.cpp:3456 app/mmFrame.cpp:3464
+#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
 msgid "Refresh WebApp"
 msgstr "WebApp Yenile"
 
-#: app/mmFrame.cpp:2172
+#: app/mmFrame.cpp:2171
 msgid "&Settings…"
 msgstr "&Ayarlar…"
 
-#: app/mmFrame.cpp:2172 app/mmFrame.cpp:3401 dialog/ReconcileDialog.cpp:167
+#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
 #: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
 #: manager/PrefManager.h:48
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: app/mmFrame.cpp:2179
+#: app/mmFrame.cpp:2178
 msgid "&Decrypt Encrypted Database…"
 msgstr "&Şifrelenmiş Veritabanını Çöz…"
 
-#: app/mmFrame.cpp:2180
+#: app/mmFrame.cpp:2179
 msgid "Convert encrypted database to unencrypted database"
 msgstr "Şifrelenmiş veritabanını şifrelenmemiş veritabanına dönüştür"
 
-#: app/mmFrame.cpp:2182
+#: app/mmFrame.cpp:2181
 msgid "Change Encrypted &Password…"
 msgstr "Şifreli &Şifreyi Değiştir…"
 
-#: app/mmFrame.cpp:2183
+#: app/mmFrame.cpp:2182
 msgid "Change the password of an encrypted database"
 msgstr "Şifrelenmiş bir veritabanının şifresini değiştir"
 
-#: app/mmFrame.cpp:2185
+#: app/mmFrame.cpp:2184
 msgid "&Optimize Database…"
 msgstr "Veritabanını &Optimize Et…"
 
-#: app/mmFrame.cpp:2186
+#: app/mmFrame.cpp:2185
 msgid "Optimize database for space and performance"
 msgstr "Veritabanını alan ve performans için optimize et"
 
-#: app/mmFrame.cpp:2188
+#: app/mmFrame.cpp:2187
 msgid "Database Check and De&bug…"
 msgstr "Veritabanı Kontrolü ve Hata &Ayıkla…"
 
-#: app/mmFrame.cpp:2189
+#: app/mmFrame.cpp:2188
 msgid "Generate database report or fix errors"
 msgstr "Veritabanı raporu oluştur veya hataları düzelt"
 
-#: app/mmFrame.cpp:2191
+#: app/mmFrame.cpp:2190
 msgid "Reset Web API Cookies…"
 msgstr "Web API Çerezlerini Sıfırla…"
 
-#: app/mmFrame.cpp:2192
+#: app/mmFrame.cpp:2191
 msgid "Used to reset stored cookies for web API access"
 msgstr "Web API erişimi için saklanan çerezleri sıfırlamakta kullanılır"
 
-#: app/mmFrame.cpp:2198
+#: app/mmFrame.cpp:2197
 msgid "&Database"
 msgstr "&Veritabanı"
 
-#: app/mmFrame.cpp:2199
+#: app/mmFrame.cpp:2198
 msgid "Database management"
 msgstr "Veritabanı yönetimi"
 
-#: app/mmFrame.cpp:2206 app/mmFrame.cpp:2301
+#: app/mmFrame.cpp:2205 app/mmFrame.cpp:2300
 msgid "&Help"
 msgstr "&Yardım"
 
-#: app/mmFrame.cpp:2206
+#: app/mmFrame.cpp:2205
 msgid "Show Help"
 msgstr "Yardımı Göster"
 
-#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:141
+#: app/mmFrame.cpp:2210 dialog/StartupDialog.cpp:141
 msgid "&Website"
 msgstr "&İnternet Sitesi"
 
-#: app/mmFrame.cpp:2212 dialog/StartupDialog.cpp:143
+#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:143
 msgid "Visit MMEX website for the latest news and updates"
 msgstr "En son haberler ve güncellemeler için MMEX internet sitesini ziyaret edin"
 
-#: app/mmFrame.cpp:2214
+#: app/mmFrame.cpp:2213
 msgid "Face&book"
 msgstr "Face&book"
 
-#: app/mmFrame.cpp:2214
+#: app/mmFrame.cpp:2213
 msgid "Visit MMEX Facebook page"
 msgstr "MMEX Facebook sayfasını ziyaret et"
 
-#: app/mmFrame.cpp:2216
+#: app/mmFrame.cpp:2215
 msgid "&Crowdin"
 msgstr "&Crowdin"
 
-#: app/mmFrame.cpp:2216
+#: app/mmFrame.cpp:2215
 msgid "Help translate MMEX on Crowdin"
 msgstr "Help translate MMEX on Crowdin"
 
-#: app/mmFrame.cpp:2218
+#: app/mmFrame.cpp:2217
 msgid "&X"
 msgstr "&X"
 
-#: app/mmFrame.cpp:2218
+#: app/mmFrame.cpp:2217
 msgid "Follow MMEX on X"
 msgstr "X’te MMEX’i takip et"
 
-#: app/mmFrame.cpp:2220
+#: app/mmFrame.cpp:2219
 msgid "&YouTube"
 msgstr "&YouTube"
 
-#: app/mmFrame.cpp:2220
+#: app/mmFrame.cpp:2219
 msgid "Watch MMEX videos on YouTube"
 msgstr "YouTube’da MMEX videolarını izle"
 
-#: app/mmFrame.cpp:2222
+#: app/mmFrame.cpp:2221
 msgid "&Slack"
 msgstr "&Slack"
 
-#: app/mmFrame.cpp:2222
+#: app/mmFrame.cpp:2221
 msgid "Communicate with the MMEX team online"
 msgstr "MMEX ekibiyle çevrimiçi iletişim kur"
 
-#: app/mmFrame.cpp:2224
+#: app/mmFrame.cpp:2223
 msgid "&GitHub"
 msgstr "&GitHub"
 
-#: app/mmFrame.cpp:2224
+#: app/mmFrame.cpp:2223
 msgid "Access open source code repository and track reported bug statuses"
 msgstr "Açık kaynak kod deposuna erişin veya bildirilen hata durumlarını izleyin"
 
-#: app/mmFrame.cpp:2226
+#: app/mmFrame.cpp:2225
 msgid "Read and update MMEX wiki"
 msgstr "MMEX wikisini oku ve güncelle"
 
-#: app/mmFrame.cpp:2226
+#: app/mmFrame.cpp:2225
 msgid "Wi&ki"
 msgstr "&Viki"
 
-#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:147
+#: app/mmFrame.cpp:2227 dialog/StartupDialog.cpp:147
 msgid "&Forum"
 msgstr "&Destek Forumu"
 
-#: app/mmFrame.cpp:2229 dialog/StartupDialog.cpp:149
+#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:149
 msgid "Visit MMEX forum to read and post comments and for support"
 msgstr "MMEX forumunu ziyaret et"
 
-#: app/mmFrame.cpp:2231
+#: app/mmFrame.cpp:2230
 msgid "MMEX for &iOS"
 msgstr "&iOS için MMEX"
 
-#: app/mmFrame.cpp:2232
+#: app/mmFrame.cpp:2231
 msgid "Install MMEX on iPads and iPhones"
 msgstr "iPad ve iPhone’lara MMEX’i yükle"
 
-#: app/mmFrame.cpp:2234
+#: app/mmFrame.cpp:2233
 msgid "MMEX for &Android"
 msgstr "&Android için MMEX"
 
-#: app/mmFrame.cpp:2235
+#: app/mmFrame.cpp:2234
 msgid "Install MMEX for Android based smartphones and tablets"
 msgstr "Android tabanlı akıllı telefon ve tabletler için MMEX’i yükle"
 
-#: app/mmFrame.cpp:2237
+#: app/mmFrame.cpp:2236
 msgid "&Newsletter"
 msgstr "&Haberler"
 
-#: app/mmFrame.cpp:2238
+#: app/mmFrame.cpp:2237
 msgid "Visit the MMEX blog to view announcements"
 msgstr "Duyuruları görmek için MMEX blogunu ziyaret et"
 
-#: app/mmFrame.cpp:2240
+#: app/mmFrame.cpp:2239
 msgid "&RSS Feed"
 msgstr "&RSS Besleme"
 
-#: app/mmFrame.cpp:2240
+#: app/mmFrame.cpp:2239
 msgid "Connect RSS web feed to news aggregator"
 msgstr "Haberleri toplamak için RSS web beslemelerine bağlanın."
 
-#: app/mmFrame.cpp:2242
+#: app/mmFrame.cpp:2241
 msgid "Make a &Donation"
 msgstr "&Bağış Yap"
 
-#: app/mmFrame.cpp:2243
+#: app/mmFrame.cpp:2242
 msgid "Donate to the MMEX team to support infrastructure and development"
 msgstr "Altyapı ve geliştirmeyi desteklemek için MMEX ekibine bağış yap"
 
-#: app/mmFrame.cpp:2245
+#: app/mmFrame.cpp:2244
 msgid "&Buy us a Coffee"
 msgstr "&Bize bir kahve al"
 
-#: app/mmFrame.cpp:2246
+#: app/mmFrame.cpp:2245
 msgid "Buy a key developer a coffee"
 msgstr "Önemli bir geliştiriciye kahve ısmarla"
 
-#: app/mmFrame.cpp:2249
+#: app/mmFrame.cpp:2248
 msgid "&Community"
 msgstr "&Topluluk"
 
-#: app/mmFrame.cpp:2250
+#: app/mmFrame.cpp:2249
 msgid "Stay in touch with MMEX community"
 msgstr "MMEX topluluğuyla bağlantıda kalın"
 
-#: app/mmFrame.cpp:2275
+#: app/mmFrame.cpp:2274
 msgid "Report a &Bug"
 msgstr "Bir &Hata bildir"
 
-#: app/mmFrame.cpp:2276
+#: app/mmFrame.cpp:2275
 msgid "Report an error in application to the developers"
 msgstr "Geliştiricilere uygulamadaki bir hatayı raporlayın."
 
-#: app/mmFrame.cpp:2280
+#: app/mmFrame.cpp:2279
 msgid "View &Diagnostics"
 msgstr "&Teşhis'i Görüntüle"
 
-#: app/mmFrame.cpp:2281
+#: app/mmFrame.cpp:2280
 msgid "Help provide information to the developers"
 msgstr "Geliştiricilere bilgi sağlamaya yardımcı olun"
 
-#: app/mmFrame.cpp:2285
+#: app/mmFrame.cpp:2284
 msgid "&Show App Start Dialog"
 msgstr "&Uygulama Başlatma İletişim Kutusunu Göster"
 
-#: app/mmFrame.cpp:2285
+#: app/mmFrame.cpp:2284
 msgid "App Start Dialog"
 msgstr "Uygulama Başlatma İletişim Kutusu"
 
-#: app/mmFrame.cpp:2289
+#: app/mmFrame.cpp:2288
 msgid "Check For Updates"
 msgstr "Güncellemeleri Denetle"
 
-#: app/mmFrame.cpp:2289
+#: app/mmFrame.cpp:2288
 msgid "Check for &Updates"
 msgstr "&Güncelleme Denetimi"
 
-#: app/mmFrame.cpp:2293
+#: app/mmFrame.cpp:2292
 msgid "&About"
 msgstr "&Hakkında"
 
-#: app/mmFrame.cpp:2293
+#: app/mmFrame.cpp:2292
 msgid "About dialog"
 msgstr "Hakkında iletişim kutusu"
 
-#: app/mmFrame.cpp:2297
+#: app/mmFrame.cpp:2296
 msgid "&File"
 msgstr "&Dosya"
 
-#: app/mmFrame.cpp:2298
+#: app/mmFrame.cpp:2297
 msgid "&Accounts"
 msgstr "&Hesaplar"
 
-#: app/mmFrame.cpp:2299
+#: app/mmFrame.cpp:2298
 msgid "&Tools"
 msgstr "&Araçlar"
 
-#: app/mmFrame.cpp:2300
+#: app/mmFrame.cpp:2299
 msgid "&View"
 msgstr "&Görünüm"
 
-#: app/mmFrame.cpp:2348 app/mmFrame.cpp:2351 app/mmFrame.cpp:3528
-#: pref/NetworkPref.cpp:166
+#: app/mmFrame.cpp:2345 app/mmFrame.cpp:2348 app/mmFrame.cpp:3525
+#: pref/NetworkPref.cpp:134
 msgid "News"
 msgstr "Haberler"
 
-#: app/mmFrame.cpp:2445
+#: app/mmFrame.cpp:2442
 #, c-format
 msgid "Please enter password for Database\n\n"
 "%s"
 msgstr "Lütfen Veritabanı için parola gir\n"
 "%s"
 
-#: app/mmFrame.cpp:2449 app/mmFrame.cpp:2752 app/mmFrame.cpp:2980
+#: app/mmFrame.cpp:2446 app/mmFrame.cpp:2749 app/mmFrame.cpp:2977
 msgid "MMEX: Encrypted Database"
 msgstr "MMEX: Şifrelenmiş Veritabanı"
 
-#: app/mmFrame.cpp:2455 db/dbwrapper.cpp:126
+#: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
 msgstr "MMEX Veritabanı Açılıyor - Hata"
 
-#: app/mmFrame.cpp:2489
+#: app/mmFrame.cpp:2486
 msgid "Have MMEX support provided a debug/patch file?"
 msgstr "MMEX desteği bir hata ayıklama/yama dosyası sağladı mı?"
 
-#: app/mmFrame.cpp:2489
+#: app/mmFrame.cpp:2486
 msgid "MMEX upgrade"
 msgstr "MMEX yükseltme"
 
-#: app/mmFrame.cpp:2513 app/mmFrame.cpp:2592
+#: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
 msgid "No File opened"
 msgstr "Dosya açılmadı"
 
-#: app/mmFrame.cpp:2515
+#: app/mmFrame.cpp:2512
 msgid "Sorry. The Database version is too old or Database password is incorrect"
 msgstr "Üzgünüm. Veritabanı sürümü çok eski veya Veritabanı şifresi yanlış"
 
-#: app/mmFrame.cpp:2580
+#: app/mmFrame.cpp:2577
 msgid "&Next →"
 msgstr "&Sonraki →"
 
-#: app/mmFrame.cpp:2596
+#: app/mmFrame.cpp:2593
 msgid "Unable to find previously opened database."
 msgstr "Önceden açılmış veritabanı bulunamadı."
 
-#: app/mmFrame.cpp:2598
+#: app/mmFrame.cpp:2595
 msgid "Password not entered for encrypted database."
 msgstr "Şifrelenmiş veritabanı için parola girilmedi."
 
-#: app/mmFrame.cpp:2621
+#: app/mmFrame.cpp:2618
 msgid "portable mode"
 msgstr "taşınabilir mod"
 
-#: app/mmFrame.cpp:2655
+#: app/mmFrame.cpp:2652
 msgid "Attempting to open a database that has been marked as opened by another instance of MMEX.\n"
 "To avoid data loss or conflict, it's strongly recommended that you close all other applications that may be using the database.\n\n"
 "If nothing else is running, it's possible that the database was left open as a result of a crash during previous usage of MMEX."
@@ -914,92 +915,92 @@ msgstr "MMEX'in başka bir örneği tarafından açıldığı gibi işaretlenmi�
 "Veri kaybından veya çatışmalardan kaçınmak için, veri tabanını kullanabilecek diğer tüm uygulamaları kapatmanız şiddetle tavsiye edilir.\n\n"
 "Başka hiçbir şey çalışmıyorsa, MMEX'in önceki kullanımı sırasında bir hata sonucu veri tabanının açık kalması mümkündür."
 
-#: app/mmFrame.cpp:2659
+#: app/mmFrame.cpp:2656
 msgid "Do you want to open the database?"
 msgstr "Veritabanını açmak istiyor musun?"
 
-#: app/mmFrame.cpp:2660
+#: app/mmFrame.cpp:2657
 msgid "MMEX Instance Check"
 msgstr "MMEŞ Kopya Kontrolü"
 
-#: app/mmFrame.cpp:2683
+#: app/mmFrame.cpp:2680
 msgid "Choose database file to create"
 msgstr "Oluşturulacak veritabanı dosyasını seçin"
 
-#: app/mmFrame.cpp:2686 app/mmFrame.cpp:2713 app/mmFrame.cpp:2762
-#: app/mmFrame.cpp:2947
+#: app/mmFrame.cpp:2683 app/mmFrame.cpp:2710 app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2944
 msgid "MMEX Database"
 msgstr "MMEX Veritabanı"
 
-#: app/mmFrame.cpp:2710
+#: app/mmFrame.cpp:2707
 msgid "Choose database file to open"
 msgstr "Açılacak veritabanı dosyasını seçin"
 
-#: app/mmFrame.cpp:2713 app/mmFrame.cpp:2742 app/mmFrame.cpp:2947
+#: app/mmFrame.cpp:2710 app/mmFrame.cpp:2739 app/mmFrame.cpp:2944
 msgid "Encrypted MMEX Database"
 msgstr "Şifrelenmiş MMEX Veritabanı"
 
-#: app/mmFrame.cpp:2714
+#: app/mmFrame.cpp:2711
 msgid "MMEX Database Backup"
 msgstr "MMEX Veritabanı Yedekleme"
 
-#: app/mmFrame.cpp:2715
+#: app/mmFrame.cpp:2712
 msgid "Encrypted MMEX Database Backup"
 msgstr "Şifrelenmiş MMEX Veritabanı Yedeği"
 
-#: app/mmFrame.cpp:2740
+#: app/mmFrame.cpp:2737
 msgid "Choose Encrypted database file to open"
 msgstr "Açmak için Şifreli veritabanı dosyasını seçin"
 
-#: app/mmFrame.cpp:2751
+#: app/mmFrame.cpp:2748
 msgid "Enter password for database"
 msgstr "Veritabanı dosyası için parola girin"
 
-#: app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2756
 msgid "Choose database file to Save As"
 msgstr "Farklı Kaydetmek için veritabanı dosyasını seçin"
 
-#: app/mmFrame.cpp:2785
+#: app/mmFrame.cpp:2782
 msgid "Converted database!"
 msgstr "Dönüştürülmüş veritabanı!"
 
-#: app/mmFrame.cpp:2785
+#: app/mmFrame.cpp:2782
 msgid "MMEX message"
 msgstr "MMEX mesajı"
 
-#: app/mmFrame.cpp:2791
+#: app/mmFrame.cpp:2788
 msgid "MMEX: Encryption Password Change"
 msgstr "MMEX: Şifreleme Şifresi Değişikliği"
 
-#: app/mmFrame.cpp:2793
+#: app/mmFrame.cpp:2790
 msgid "New password for database:"
 msgstr "Veritabanı için yeni parola:"
 
-#: app/mmFrame.cpp:2802
+#: app/mmFrame.cpp:2799
 msgid "New password must not be empty."
 msgstr "Yeni şifre boş olmamalıdır."
 
-#: app/mmFrame.cpp:2810
+#: app/mmFrame.cpp:2807
 msgid "Please confirm new password"
 msgstr "Lütfen yeni şifreyi onaylayın"
 
-#: app/mmFrame.cpp:2821
+#: app/mmFrame.cpp:2818
 msgid "Password change completed"
 msgstr "Şifre değiştirme tamamlandı"
 
-#: app/mmFrame.cpp:2824
+#: app/mmFrame.cpp:2821
 msgid "Confirm password failed."
 msgstr "Şifre onayı başarısız."
 
-#: app/mmFrame.cpp:2836
+#: app/mmFrame.cpp:2833
 msgid "Backup database before optimization."
 msgstr "Optimizasyondan önce yedek veri tabanı."
 
-#: app/mmFrame.cpp:2837 app/mmFrame.cpp:2850
+#: app/mmFrame.cpp:2834 app/mmFrame.cpp:2847
 msgid "DB Optimization"
 msgstr "VeriTabanı İyileştirme"
 
-#: app/mmFrame.cpp:2845
+#: app/mmFrame.cpp:2842
 #, c-format
 msgid "Database Optimization Completed!\n\n"
 "Size before: %1$s\n"
@@ -1008,78 +1009,78 @@ msgstr "Veritabanı İyileştirme Tamamlandı!\n\n"
 "Önceki Boyut: %1$s\n"
 "Sonraki Boyut: %2$s\n"
 
-#: app/mmFrame.cpp:2874 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
+#: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
 msgstr "Sorgu hatası, lütfen MMEX destekle bağlantı kurun!"
 
-#: app/mmFrame.cpp:2875 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
+#: app/mmFrame.cpp:2872 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:278 db/dbupgrade.cpp:289
 msgid "MMEX debug error"
 msgstr "MMEX hata ayıklama hatası"
 
-#: app/mmFrame.cpp:2883
+#: app/mmFrame.cpp:2880
 msgid "Database Check"
 msgstr "Veritabanı Kontrolü"
 
-#: app/mmFrame.cpp:2883
+#: app/mmFrame.cpp:2880
 msgid "Result of database integrity check:"
 msgstr "Veritabanı bütünlüğü kontrolünün sonucu:"
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2899
 msgid "Please use this function only if requested by MMEX support and an .mmdbg debug file has been supplied."
 msgstr "Bu işlevi yalnızca MMEX desteği tarafından talep edildiğinde ve bir .mmdbg hata ayıklama dosyası sağlandığında kullanın."
 
-#: app/mmFrame.cpp:2905
+#: app/mmFrame.cpp:2902
 msgid "Database Debug"
 msgstr "Veritabanı Hata Ayıklama"
 
-#: app/mmFrame.cpp:2909
+#: app/mmFrame.cpp:2906
 msgid "&No"
 msgstr "&Hayır"
 
-#: app/mmFrame.cpp:2909
+#: app/mmFrame.cpp:2906
 msgid "&Yes"
 msgstr "&Evet"
 
-#: app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2918
 msgid "Reset cookies used for Web API access."
 msgstr "Web API erişimi için kullanılan çerezleri sıfırla."
 
-#: app/mmFrame.cpp:2922 app/mmFrame.cpp:2928
+#: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
 msgid "Cookie Reset"
 msgstr "Çerezleri Sıfırla"
 
-#: app/mmFrame.cpp:2928
+#: app/mmFrame.cpp:2925
 msgid "Cookies have been reset"
 msgstr "Çerezler sıfırlandı"
 
-#: app/mmFrame.cpp:2944 app/mmFrame.cpp:2967
+#: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
 msgid "Save database file as"
 msgstr "Veritabanını Farklı Kaydet"
 
-#: app/mmFrame.cpp:2966
+#: app/mmFrame.cpp:2963
 msgid "Unable to copy file to itself"
 msgstr "Dosya kendi üzerine kopyalanamıyor"
 
-#: app/mmFrame.cpp:2980
+#: app/mmFrame.cpp:2977
 msgid "Enter password for new database"
 msgstr "Yeni veritabanı için şifre girin"
 
-#: app/mmFrame.cpp:3077 app/mmFrame.cpp:3105
+#: app/mmFrame.cpp:3074 app/mmFrame.cpp:3102
 msgid "No account available to import"
 msgstr "İçe aktarılacak hesap yok"
 
-#: app/mmFrame.cpp:3078 app/mmFrame.cpp:3106 import_export/parsers.cpp:48
+#: app/mmFrame.cpp:3075 app/mmFrame.cpp:3103 import_export/parsers.cpp:48
 #: import_export/parsers.cpp:102 import_export/univcsvdialog.cpp:1474
 msgid "Universal CSV Import"
 msgstr "Evrensel CSV Alımı"
 
-#: app/mmFrame.cpp:3136 app/mmFrame.cpp:3482 panel/HelpPanel.cpp:83
+#: app/mmFrame.cpp:3133 app/mmFrame.cpp:3479 panel/HelpPanel.cpp:83
 #: util/mmNavigatorList.cpp:73
 msgid "Help"
 msgstr "Yardım"
 
-#: app/mmFrame.cpp:3161
+#: app/mmFrame.cpp:3158
 msgid "Asset Accounts hold Asset transactions\n\n"
 "Asset transactions are created within the Assets View\n"
 "after the selection of the Asset within that view.\n\n"
@@ -1088,11 +1089,11 @@ msgstr "Varlık Hesapları varlık işlemlerini tutar\n"
 "Varlık işlemleri varlık seçiminden sonra Varlık Görünümü içinde oluşturulur.\n"
 "Varlık Hesapları düzenli hesaplara normal işlemleri de tutabilir."
 
-#: app/mmFrame.cpp:3165
+#: app/mmFrame.cpp:3162
 msgid "Asset Account Creation"
 msgstr "Varlık Hesabı Oluşturma"
 
-#: app/mmFrame.cpp:3170
+#: app/mmFrame.cpp:3167
 msgid "Share Accounts hold Share transactions\n\n"
 "Share transactions are created within the Stock Portfolio View\n"
 "after the selection of the Company Stock within the associated view.\n\n"
@@ -1106,138 +1107,138 @@ msgstr "Hisse Hesapları Hisse işlemlerini tutar\n\n"
 "Veya Menü Görünümü → 'Paylaşım Hesaplarını Görüntüle'yi kullanarak\n"
 "Hisse Hesapları ayrıca normal hesaplarda normal işlemleri de gerçekleştirebilir."
 
-#: app/mmFrame.cpp:3176
+#: app/mmFrame.cpp:3173
 msgid "Share Account Creation"
 msgstr "Pay (Borsa) Hesabı Oluşturma"
 
-#: app/mmFrame.cpp:3257
+#: app/mmFrame.cpp:3254
 msgid "Transactions per payee"
 msgstr "Alacaklı başına işlemler"
 
-#: app/mmFrame.cpp:3399
+#: app/mmFrame.cpp:3396
 msgid "Settings have been updated."
 msgstr "Ayarlar güncellendi."
 
-#: app/mmFrame.cpp:3400
+#: app/mmFrame.cpp:3397
 msgid "Some settings take effect only after an application restart."
 msgstr "Bazı ayarlar yalnızca uygulama yeniden başlatıldıktan sonra etkili olur."
 
-#: app/mmFrame.cpp:3456
+#: app/mmFrame.cpp:3453
 msgid "Accounts, Payees, and Categories Updated"
 msgstr "Hesaplar, Alacaklar ve Kategoriler Güncellendi"
 
-#: app/mmFrame.cpp:3463
+#: app/mmFrame.cpp:3460
 msgid "Issue encountered updating WebApp, check Web server and WebApp settings"
 msgstr "WebApp güncellenirken sorunla karşılaşıldı, Web sunucusu ve WebApp ayarlarını kontrol edin"
 
-#: app/mmFrame.cpp:3535 app/mmFrame.cpp:4767 app/mmFrame.cpp:4791
+#: app/mmFrame.cpp:3532 app/mmFrame.cpp:4764 app/mmFrame.cpp:4788
 #: manager/GeneralReportManager.cpp:350 report/UsageReport.cpp:147
 #: report/UsageReport.cpp:164 util/mmNavigatorList.cpp:70
 msgid "Reports"
 msgstr "Raporlar"
 
-#: app/mmFrame.cpp:3611
+#: app/mmFrame.cpp:3608
 msgid "Choose HTML file to export"
 msgstr "Dışa aktarmak için HTML dosyası seç"
 
-#: app/mmFrame.cpp:3754 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
+#: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
 msgstr "Zamanlanmış İşlemler"
 
-#: app/mmFrame.cpp:3993 app/mmFrame.cpp:4000
+#: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
 msgid "Downloading stock prices from Yahoo"
 msgstr "Yahoo'dan hisse senedi fiyatları indiriliyor"
 
-#: app/mmFrame.cpp:3994 import_export/qif_export.cpp:498
+#: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
 msgid "Please wait…"
 msgstr "Lütfen bekleyin…"
 
-#: app/mmFrame.cpp:4047 panel/StockPanel.cpp:666
+#: app/mmFrame.cpp:4044 panel/StockPanel.cpp:666
 #, c-format
 msgid "%1$s on %2$s"
 msgstr "%2$s'da %1$s"
 
-#: app/mmFrame.cpp:4068
+#: app/mmFrame.cpp:4065
 msgid "No account available to edit!"
 msgstr "Düzenlenecek kullanılabilir hesap yok!"
 
-#: app/mmFrame.cpp:4069 app/mmFrame.cpp:4077 app/mmFrame.cpp:4102
-#: app/mmFrame.cpp:4110 import_export/qif_export.cpp:153
+#: app/mmFrame.cpp:4066 app/mmFrame.cpp:4074 app/mmFrame.cpp:4099
+#: app/mmFrame.cpp:4107 import_export/qif_export.cpp:153
 #: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr "Hesaplar"
 
-#: app/mmFrame.cpp:4076
+#: app/mmFrame.cpp:4073
 msgid "Choose Account to Edit"
 msgstr "Düzenlenecek Hesabı Seçin"
 
-#: app/mmFrame.cpp:4101
+#: app/mmFrame.cpp:4098
 msgid "No account available to delete!"
 msgstr "Silinecek kullanılabilir hesap yok"
 
-#: app/mmFrame.cpp:4109
+#: app/mmFrame.cpp:4106
 msgid "Choose Account to Delete"
 msgstr "Silinecek Hesabı Seçin"
 
-#: app/mmFrame.cpp:4118
+#: app/mmFrame.cpp:4115
 #, c-format
 msgid "Do you you want to delete\n"
 "%1$s account: %2$s?"
 msgstr "%1$s hesabını silmek istiyor musun: %2$s?"
 
-#: app/mmFrame.cpp:4139
+#: app/mmFrame.cpp:4136
 msgid "Select account"
 msgstr "Hesap seçin"
 
-#: app/mmFrame.cpp:4140 app/mmFrame.cpp:4163
+#: app/mmFrame.cpp:4137 app/mmFrame.cpp:4160
 msgid "Change Account Type"
 msgstr "Hesap &Tipini Değiştir"
 
-#: app/mmFrame.cpp:4162
+#: app/mmFrame.cpp:4159
 #, c-format
 msgid "Select new account type for %s"
 msgstr "%s için yeni hesap türünü seçin"
 
-#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:744
+#: app/mmFrame.cpp:4326 manager/CategoryManager.cpp:744
 msgid "Merge categories completed"
 msgstr "Kategorileri birleştirme tamamlandı"
 
-#: app/mmFrame.cpp:4330 app/mmFrame.cpp:4344 app/mmFrame.cpp:4359
+#: app/mmFrame.cpp:4327 app/mmFrame.cpp:4341 app/mmFrame.cpp:4356
 #: manager/CategoryManager.cpp:745 manager/PayeeManager.cpp:869
 #, c-format
 msgid "Records have been updated in the database: %i"
 msgstr "Veritabanındaki güncellenen kayıtlar: %i"
 
-#: app/mmFrame.cpp:4332 manager/CategoryManager.cpp:747
+#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:747
 msgid "Merge categories result"
 msgstr "Kategorileri birleştirme sonuçları"
 
-#: app/mmFrame.cpp:4343 manager/PayeeManager.cpp:868
+#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:868
 msgid "Merge payees completed"
 msgstr "Alacaklıları birleştirme işlemi tamamlandı"
 
-#: app/mmFrame.cpp:4347 manager/PayeeManager.cpp:872
+#: app/mmFrame.cpp:4344 manager/PayeeManager.cpp:872
 msgid "Merge payees result"
 msgstr "Alacakları birleştirme sonucu"
 
-#: app/mmFrame.cpp:4358
+#: app/mmFrame.cpp:4355
 msgid "Merge tags completed"
 msgstr "Etiketleri birleştirme tamamlandı"
 
-#: app/mmFrame.cpp:4362
+#: app/mmFrame.cpp:4359
 msgid "Merge tags result"
 msgstr "Etiketleri birleştirme sonucu"
 
-#: app/mmFrame.cpp:4429
+#: app/mmFrame.cpp:4426
 #, c-format
 msgid "File %s not found."
 msgstr "%s dosyası bulunamadı."
 
-#: app/mmFrame.cpp:4430 dialog/CurrencyChoiceDialog.cpp:515
+#: app/mmFrame.cpp:4427 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
-#: dialog/SplitDialog.cpp:421 import_export/ofx_import_gui.cpp:298
+#: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
 #: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
 #: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
@@ -1249,90 +1250,90 @@ msgstr "%s dosyası bulunamadı."
 msgid "Error"
 msgstr "Hata"
 
-#: app/mmFrame.cpp:4476 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
+#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
 msgid "The language for this application has been changed. The change will take effect the next time the application is started."
 msgstr "Bu uygulama için dil değişti. Değişiklik uygulama yeniden başlatıldığında etkili olacak."
 
-#: app/mmFrame.cpp:4478 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
+#: app/mmFrame.cpp:4475 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
 msgid "Language change"
 msgstr "Dil değiştirme"
 
-#: app/mmFrame.cpp:4545
+#: app/mmFrame.cpp:4542
 msgid "Cash Flow"
 msgstr "Nakit Akışı"
 
-#: app/mmFrame.cpp:4548 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
+#: app/mmFrame.cpp:4545 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
 msgid "Daily"
 msgstr "Günlük"
 
-#: app/mmFrame.cpp:4551 app/mmFrame.cpp:4565 app/mmFrame.cpp:4593
-#: app/mmFrame.cpp:4620 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
+#: app/mmFrame.cpp:4548 app/mmFrame.cpp:4562 app/mmFrame.cpp:4590
+#: app/mmFrame.cpp:4617 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
 msgid "Monthly"
 msgstr "Aylık"
 
-#: app/mmFrame.cpp:4554 import_export/parsers.cpp:230
+#: app/mmFrame.cpp:4551 import_export/parsers.cpp:230
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:126
 msgid "Transactions"
 msgstr "İşlemler"
 
-#: app/mmFrame.cpp:4562 import_export/qif_export.cpp:147
+#: app/mmFrame.cpp:4559 import_export/qif_export.cpp:147
 #: manager/CategoryManager.cpp:208
 msgid "Categories"
 msgstr "Kategoriler"
 
-#: app/mmFrame.cpp:4568 app/mmFrame.cpp:4670 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4565 app/mmFrame.cpp:4667 panel/DashboardWidget.cpp:209
 msgid "Summary"
 msgstr "Özet"
 
-#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:331
+#: app/mmFrame.cpp:4568 report/CategoryReport.cpp:331
 msgid "Where the Money Goes"
 msgstr "Para Nereye Gidiyor"
 
-#: app/mmFrame.cpp:4574 report/CategoryReport.cpp:337
+#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:337
 msgid "Where the Money Comes From"
 msgstr "Para Nereden Geliyor"
 
-#: app/mmFrame.cpp:4582
+#: app/mmFrame.cpp:4579
 msgid "Forecast Report"
 msgstr "Tahmin Raporu"
 
-#: app/mmFrame.cpp:4590 pref/DashboardPref.cpp:83
+#: app/mmFrame.cpp:4587 pref/DashboardPref.cpp:83
 msgid "Income vs. Expenses"
 msgstr "Gelir ve Gider"
 
-#: app/mmFrame.cpp:4601
+#: app/mmFrame.cpp:4598
 msgid "My Usage"
 msgstr "Kullanımım"
 
-#: app/mmFrame.cpp:4609 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4606 report/PayeeReport.cpp:172
 msgid "Payees"
 msgstr "Alacaklılar"
 
-#: app/mmFrame.cpp:4617
+#: app/mmFrame.cpp:4614
 msgid "Summary of Accounts"
 msgstr "Hesap Özeti"
 
-#: app/mmFrame.cpp:4628 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
+#: app/mmFrame.cpp:4625 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
 msgid "Yearly"
 msgstr "Yıllık"
 
-#: app/mmFrame.cpp:4641
+#: app/mmFrame.cpp:4638
 msgid "Budgets"
 msgstr "Bütçeler"
 
-#: app/mmFrame.cpp:4644
+#: app/mmFrame.cpp:4641
 msgid "Budget Performance"
 msgstr "Bütçe Performansı"
 
-#: app/mmFrame.cpp:4647
+#: app/mmFrame.cpp:4644
 msgid "Budget Category Summary"
 msgstr "Bütçe Kategorisi Özeti"
 
-#: app/mmFrame.cpp:4660
+#: app/mmFrame.cpp:4657
 msgid "Stocks Report"
 msgstr "Borsa Raporu"
 
-#: app/mmFrame.cpp:4767 panel/ReportPanel.cpp:390
+#: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
 msgid "Hide"
 msgstr "Gizle"
 
@@ -1343,7 +1344,7 @@ msgid "OK"
 msgstr "Tamam"
 
 #: base/_constants.cpp:91 dialog/AboutDialog.cpp:252
-#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:289
+#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:308
 #: dialog/AttachmentDialog.cpp:174 dialog/BudgetEntryDialog.cpp:181
 #: dialog/BudgetYearDialog.cpp:120 dialog/BudgetYearEntryDialog.cpp:152
 #: dialog/FieldDialog.cpp:202 dialog/StartupDialog.cpp:172
@@ -1360,7 +1361,7 @@ msgstr "&TMM "
 msgid "Cancel"
 msgstr "Vazgeç"
 
-#: base/_constants.cpp:97 dialog/AssetDialog.cpp:290
+#: base/_constants.cpp:97 dialog/AssetDialog.cpp:309
 #: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:320
 #: dialog/TrxShareDialog.cpp:313
 msgid "&Cancel "
@@ -1633,7 +1634,7 @@ msgid "Other"
 msgstr "Diğer"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:183
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "Hiçbiri"
@@ -1698,7 +1699,7 @@ msgstr "Ondalık"
 msgid "Boolean"
 msgstr "Mantıksal"
 
-#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:147
+#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:148
 #: dialog/CurrencyChoiceDialog.cpp:273 dialog/CurrencyChoiceDialog.cpp:290
 #: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:232
 #: dialog/StockDialog.cpp:727 dialog/TrxFilterDialog.cpp:1009
@@ -1730,21 +1731,21 @@ msgid "Multi Choice"
 msgstr "Çoklu Seçim"
 
 #: data/_DataEnum.cpp:89 dialog/TrxFilterDialog.cpp:673
-#: dialog/TrxFilterDialog.cpp:1677 dialog/TrxFilterDialog.cpp:1777
+#: dialog/TrxFilterDialog.cpp:1678 dialog/TrxFilterDialog.cpp:1778
 #: import_export/univcsvdialog.cpp:120 panel/JournalList.cpp:108
 #: panel/SchedList.cpp:82 report/ForecastReport.cpp:83
 msgid "Withdrawal"
 msgstr "Ödeme"
 
 #: data/_DataEnum.cpp:90 dialog/TrxFilterDialog.cpp:674
-#: dialog/TrxFilterDialog.cpp:1679 dialog/TrxFilterDialog.cpp:1779
+#: dialog/TrxFilterDialog.cpp:1680 dialog/TrxFilterDialog.cpp:1780
 #: import_export/univcsvdialog.cpp:121 panel/JournalList.cpp:109
 #: panel/SchedList.cpp:83 report/ForecastReport.cpp:81
 msgid "Deposit"
 msgstr "Gelir"
 
 #: data/_DataEnum.cpp:91 dialog/TrxFilterDialog.cpp:932
-#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 #: import_export/qif_import_gui.cpp:537 import_export/qif_import_gui.cpp:662
 #: table/CategoryTable.cpp:212
 msgid "Transfer"
@@ -1825,7 +1826,7 @@ msgstr "Her %s Günde"
 msgid "Every %s Months"
 msgstr "Her %s Ay"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:163
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
 msgid "Transaction"
 msgstr "İşlem"
 
@@ -1839,15 +1840,15 @@ msgstr "Varlık"
 
 #: data/_DataEnum.cpp:132 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:587 dialog/TrxFilterDialog.cpp:996
-#: dialog/TrxFilterDialog.cpp:1877 dialog/TrxLinkDialog.cpp:118
+#: dialog/TrxFilterDialog.cpp:1878 dialog/TrxLinkDialog.cpp:118
 #: import_export/qif_export.cpp:677 import_export/qif_import_gui.cpp:107
 #: import_export/qif_import_gui.cpp:180 import_export/qif_import_gui.cpp:300
 #: import_export/univcsvdialog.cpp:110 import_export/webapp.cpp:598
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:463
-#: util/mmTrxDialogBase.cpp:468
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
+#: util/mmTrxDialogBase.cpp:442
 msgid "Account"
 msgstr "Hesap"
 
@@ -1857,17 +1858,16 @@ msgstr "Zamanlama "
 
 #: data/_DataEnum.cpp:134 dialog/ReconcileDialog.cpp:180
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:624
-#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1920
+#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1921
 #: dialog/TrxLinkDialog.cpp:196 dialog/TrxUpdateDialog.cpp:212
 #: import_export/qif_export.cpp:678 import_export/qif_import_gui.cpp:110
 #: import_export/qif_import_gui.cpp:313 import_export/univcsvdialog.cpp:111
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
-#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
-#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
-#: util/mmTrxDialogBase.cpp:469
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
+#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
+#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
 msgid "Payee"
 msgstr "Alacaklı"
 
@@ -2023,11 +2023,11 @@ msgstr "Lisans"
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:145
+#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:127
 msgid "Send anonymous statistics usage data"
 msgstr "Genel kullanım istatistikleri verisini gönder."
 
-#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:147
+#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:129
 msgid "Enable to help us sending anonymous data about MMEX usage."
 msgstr "MMEX kullanımı hakkında genel veriler göndererek bize yardımcı olun."
 
@@ -2093,10 +2093,10 @@ msgstr "Sık Kullanılan Hesap"
 msgid "Select whether this is an account that is used often. This is used to filter accounts display view."
 msgstr "Eğer sık kullandığınız bir hesap ise seçiniz. Bu seçim görüntülemede hesapları süzme için kullanılır."
 
-#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:228
+#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:247
 #: dialog/BudgetEntryDialog.cpp:169 dialog/SplitDialog.cpp:101
-#: dialog/SplitDialog.cpp:367 dialog/StockDialog.cpp:199
-#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2008
+#: dialog/SplitDialog.cpp:357 dialog/StockDialog.cpp:199
+#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2009
 #: dialog/TrxLinkDialog.cpp:228 dialog/TrxShareDialog.cpp:248
 #: dialog/TrxUpdateDialog.cpp:269 import_export/qif_export.cpp:683
 #: import_export/qif_import_gui.cpp:115 import_export/univcsvdialog.cpp:118
@@ -2193,7 +2193,7 @@ msgstr "Hesap bakiyesi limitin altında. Devre dışı bırakmak için sıfırla
 msgid "Credit"
 msgstr "Kredi"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
 msgid "Credit Limit:"
 msgstr "Kredi Limiti:"
 
@@ -2267,8 +2267,8 @@ msgstr "Açılış tarihi ileri bir tarih olamaz."
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1158
-#: util/mmTrxDialogBase.cpp:1206
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
+#: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
 msgstr "Geçersiz Tarih"
 
@@ -2284,28 +2284,28 @@ msgstr "Bu hesap için hisse senedi alımları bu tarihten önce zaten mevcuttur
 msgid "Scheduled transactions for this account are scheduled before this date."
 msgstr "Bu hesap için zamanlanmış işlemler bu tarihten önce planlanır."
 
-#: dialog/AssetDialog.cpp:60 dialog/AssetDialog.cpp:83 panel/AssetPanel.cpp:172
+#: dialog/AssetDialog.cpp:61 dialog/AssetDialog.cpp:84 panel/AssetPanel.cpp:172
 msgid "Add Asset Transaction"
 msgstr "Varlık İşlemi Ekle"
 
-#: dialog/AssetDialog.cpp:61 panel/AssetPanel.cpp:184
+#: dialog/AssetDialog.cpp:62 panel/AssetPanel.cpp:184
 msgid "Edit Asset"
 msgstr "Varlık Düzenle"
 
-#: dialog/AssetDialog.cpp:62 dialog/AssetDialog.cpp:507 dialog/AssetDialog.h:55
+#: dialog/AssetDialog.cpp:63 dialog/AssetDialog.cpp:531 dialog/AssetDialog.h:57
 #: panel/AssetPanel.cpp:166
 msgid "New Asset"
 msgstr "Yeni Varlık"
 
-#: dialog/AssetDialog.cpp:82
+#: dialog/AssetDialog.cpp:83
 msgid "Edit Asset Transaction"
 msgstr "Varlık İşlemi Düzenle"
 
-#: dialog/AssetDialog.cpp:128
+#: dialog/AssetDialog.cpp:129
 msgid "Asset Details"
 msgstr "Varlık Detayları"
 
-#: dialog/AssetDialog.cpp:138 dialog/CurrencyChoiceDialog.cpp:79
+#: dialog/AssetDialog.cpp:139 dialog/CurrencyChoiceDialog.cpp:79
 #: dialog/FieldDialog.cpp:141 dialog/NavigatorDialog.cpp:56
 #: dialog/NavigatorEditDialog.cpp:88 import_export/qif_import_gui.cpp:305
 #: import_export/qif_import_gui.cpp:318 import_export/qif_import_gui.cpp:328
@@ -2315,81 +2315,89 @@ msgstr "Varlık Detayları"
 msgid "Name"
 msgstr "Ad"
 
-#: dialog/AssetDialog.cpp:143
+#: dialog/AssetDialog.cpp:144
 msgid "Enter the name of the asset"
 msgstr "Varlık adını giriniz"
 
-#: dialog/AssetDialog.cpp:152
+#: dialog/AssetDialog.cpp:153
 msgid "Specify the date of purchase of asset"
 msgstr "Varlık alış tarihini belirtiniz"
 
-#: dialog/AssetDialog.cpp:155
+#: dialog/AssetDialog.cpp:156
 msgid "Asset Type"
 msgstr "Varlık Tipi"
 
-#: dialog/AssetDialog.cpp:168
+#: dialog/AssetDialog.cpp:169
 msgid "Select type of asset"
 msgstr "Varlık türünü seçin"
 
-#: dialog/AssetDialog.cpp:172 panel/AssetList.cpp:64
+#: dialog/AssetDialog.cpp:173 panel/AssetList.cpp:64
 #: panel/DashboardWidget.cpp:612
 msgid "Initial Value"
 msgstr "Başlangıç Değeri"
 
-#: dialog/AssetDialog.cpp:180
+#: dialog/AssetDialog.cpp:181
 msgid "Enter the current value of the asset"
 msgstr "Varlığın güncel değerini giriniz"
 
-#: dialog/AssetDialog.cpp:183 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
+#: dialog/AssetDialog.cpp:184 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
 #: panel/DashboardWidget.cpp:613 report/StocksReport.cpp:131
 msgid "Current Value"
 msgstr "Bugünkü Değer"
 
-#: dialog/AssetDialog.cpp:192
+#: dialog/AssetDialog.cpp:193
 msgid "The current value of the asset"
 msgstr "Varlığın mevcut değeri"
 
-#: dialog/AssetDialog.cpp:196
+#: dialog/AssetDialog.cpp:197
 msgid "Change in Value"
 msgstr "Değerdeki Değişim"
 
-#: dialog/AssetDialog.cpp:206
+#: dialog/AssetDialog.cpp:207
 msgid "Specify if the value of the asset changes over time"
 msgstr "Varlığın değeri zamanla değişiyorsa bunu belirtiniz"
 
-#: dialog/AssetDialog.cpp:213
-msgid "% Rate (yearly)"
-msgstr ""
+#: dialog/AssetDialog.cpp:214
+msgid "Compounding Period"
+msgstr "Faiz hesaplama dönemi"
 
-#: dialog/AssetDialog.cpp:222
-msgid "Enter the yearly rate at which the asset changes its value in percentage"
-msgstr ""
+#: dialog/AssetDialog.cpp:221
+msgid "Select the compounding period for the appreciation/depreciation rate"
+msgstr "Değerleme oranı için bileşik dönem seçiniz"
 
-#: dialog/AssetDialog.cpp:239
+#: dialog/AssetDialog.cpp:232
+msgid "% Rate"
+msgstr "% Oran"
+
+#: dialog/AssetDialog.cpp:241
+msgid "Enter the rate at which the asset changes its value in percentage per year"
+msgstr "Her yıl varlığın hangi oranda değişeceğini girin"
+
+#: dialog/AssetDialog.cpp:258
 msgid "Organize attachments of this asset"
 msgstr "Bu varlığın ilişiklerini düzenleyin"
 
-#: dialog/AssetDialog.cpp:246
+#: dialog/AssetDialog.cpp:265
 msgid "Enter notes associated with this asset"
 msgstr "Varlıkla ilgili notlar"
 
-#: dialog/AssetDialog.cpp:250
+#: dialog/AssetDialog.cpp:269
 msgid "New Transaction Details"
 msgstr "Yeni İşlem Ayrıntıları"
 
-#: dialog/AssetDialog.cpp:252 dialog/TrxShareDialog.cpp:282
+#: dialog/AssetDialog.cpp:271 dialog/TrxShareDialog.cpp:282
 msgid "Edit Transaction Details"
 msgstr "İşlem Ayrıntıları Düzenle"
 
-#: dialog/AssetDialog.cpp:496 dialog/TrxShareDialog.cpp:524
+#: dialog/AssetDialog.cpp:520 dialog/TrxShareDialog.cpp:524
 msgid "Invalid Transaction"
 msgstr "Geçersiz İşlem"
 
-#: dialog/AssetDialog.cpp:506
+#: dialog/AssetDialog.cpp:530
 msgid "Asset account not found."
 msgstr "Varlık hesabı bulunamadı."
 
-#: dialog/AssetDialog.cpp:506
+#: dialog/AssetDialog.cpp:530
 msgid "Do you want to create one?"
 msgstr "Bir tane oluşturmak ister misin?"
 
@@ -2679,7 +2687,7 @@ msgstr "Fiyat"
 
 #: dialog/CurrencyChoiceDialog.cpp:283 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:668 dialog/TrxFilterDialog.cpp:1082
-#: dialog/TrxFilterDialog.cpp:1961 dialog/TrxLinkDialog.cpp:149
+#: dialog/TrxFilterDialog.cpp:1962 dialog/TrxLinkDialog.cpp:149
 #: dialog/TrxUpdateDialog.cpp:177 import_export/qif_export.cpp:135
 #: import_export/qif_export.cpp:676 import_export/qif_import_gui.cpp:111
 #: import_export/qif_import_gui.cpp:306 import_export/univcsvdialog.cpp:109
@@ -2761,7 +2769,7 @@ msgid "Online Update Currency Rate"
 msgstr "Çevrimiçi Döviz Kuru Güncelleme"
 
 #: dialog/CurrencyChoiceDialog.cpp:669 dialog/ReconcileDialog.cpp:181
-#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:223
+#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:220
 #: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
 #: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
 #: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
@@ -2769,9 +2777,9 @@ msgstr "Çevrimiçi Döviz Kuru Güncelleme"
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:975
+#: util/mmTrxDialogBase.cpp:949
 msgid "Amount"
 msgstr "Tutar"
 
@@ -2831,15 +2839,16 @@ msgstr "Yeni tarih aralığı"
 
 #: dialog/DateRangeDialog.cpp:68 dialog/TrxFilterDialog.cpp:239
 #: dialog/TrxFilterDialog.cpp:590 dialog/TrxFilterDialog.cpp:929
-#: dialog/TrxFilterDialog.cpp:2348 import_export/qif_export.cpp:80
+#: dialog/TrxFilterDialog.cpp:2349 import_export/qif_export.cpp:80
 #: import_export/qif_export.cpp:81 import_export/qif_export.cpp:155
-#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:43
-#: model/PrefModel.cpp:77 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
+#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:58
+#: model/PrefModel.cpp:92 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
 #: panel/AssetPanel.cpp:422 panel/StockPanel.cpp:109
 msgid "All"
 msgstr "Tümü"
 
 #: dialog/DateRangeDialog.cpp:69 dialog/TrxFilterDialog.cpp:64
+#: model/PrefModel.cpp:46
 msgid "Year"
 msgstr "Yıl"
 
@@ -2848,14 +2857,15 @@ msgid "Quarter"
 msgstr "Çeyrek"
 
 #: dialog/DateRangeDialog.cpp:71 dialog/TrxFilterDialog.cpp:64
+#: model/PrefModel.cpp:45
 msgid "Month"
 msgstr "Ay"
 
-#: dialog/DateRangeDialog.cpp:72
+#: dialog/DateRangeDialog.cpp:72 model/PrefModel.cpp:44
 msgid "Week"
 msgstr "Hafta"
 
-#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:52 model/PrefModel.cpp:87
+#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:67 model/PrefModel.cpp:102
 #: util/mmDateRange.cpp:83
 msgid "Today"
 msgstr "Bugün"
@@ -2872,8 +2882,8 @@ msgstr "Ad:"
 msgid "Range:"
 msgstr "Aralık"
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:458
-#: util/mmTrxDialogBase.cpp:464
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
+#: util/mmTrxDialogBase.cpp:438
 msgid "From"
 msgstr "Yatıran"
 
@@ -2886,8 +2896,8 @@ msgid "Range code:"
 msgstr "Aralık kodu:"
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
-#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:282
-#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
+#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
+#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "&Kaydet"
 
@@ -2918,8 +2928,8 @@ msgstr "Teşhis"
 
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
-#: dialog/SplitDialog.cpp:286 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
+#: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
+#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "&Kapat"
 
@@ -2975,7 +2985,7 @@ msgstr "Otomatik tamamlama"
 msgid "Enables autocomplete on custom field"
 msgstr "Özel alanda otomatik tamamlamayı etkinleştir."
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:330 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -3009,7 +3019,7 @@ msgstr "Bir paneldeki öğeyi temsil edecek bir değer seçin"
 
 #: dialog/FieldDialog.cpp:231 dialog/TrxFilterDialog.cpp:1033
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1097
-#: dialog/TrxFilterDialog.cpp:1734 import_export/webappdialog.cpp:189
+#: dialog/TrxFilterDialog.cpp:1735 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 report/UsageReport.cpp:105
 msgid "Empty value"
 msgstr "Boş değer"
@@ -3254,7 +3264,7 @@ msgstr "Hesabı uzlaştır"
 msgid "Statement ending balance:"
 msgstr "Hesap özeti kapanış bakiyesi:"
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1310
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
 msgid "Open Calculator"
 msgstr "Hesap makinesini aç"
 
@@ -3263,7 +3273,7 @@ msgid "&All (un)cleared"
 msgstr ""
 
 #: dialog/ReconcileDialog.cpp:179 dialog/TrxFilterDialog.cpp:700
-#: dialog/TrxFilterDialog.cpp:1986 dialog/TrxLinkDialog.cpp:224
+#: dialog/TrxFilterDialog.cpp:1987 dialog/TrxLinkDialog.cpp:224
 #: import_export/qif_export.cpp:682 import_export/qif_import_gui.cpp:109
 #: import_export/univcsvdialog.cpp:117 model/TrxFilter.cpp:204
 #: panel/JournalList.cpp:102 panel/SchedList.cpp:88 report/TrxReport.cpp:230
@@ -3272,7 +3282,7 @@ msgid "Number"
 msgstr "No"
 
 #: dialog/ReconcileDialog.cpp:182 dialog/TrxFilterDialog.cpp:656
-#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1952
+#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1953
 #: dialog/TrxLinkDialog.cpp:192 dialog/TrxUpdateDialog.cpp:157
 #: import_export/qif_export.cpp:675 import_export/qif_import_gui.cpp:308
 #: import_export/qif_import_gui.cpp:319 import_export/qif_import_gui.cpp:329
@@ -3329,12 +3339,12 @@ msgstr "Geçersiz işlemleri dahil et"
 msgid "Include &duplicate transactions"
 msgstr "Yinelenen işlemleri dahil et"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "Özel alanlar penceresini göster/gizle"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
 msgid "Configure this dialog"
 msgstr ""
 
@@ -3433,7 +3443,7 @@ msgstr "Ödeme tarihi vade tarihinden sonra, niyetin bu mu?"
 msgid "Looks like a late payment"
 msgstr "Geç ödeme gibi görünüyor"
 
-#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:626
+#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:553
 #: dialog/TrxFilterDialog.cpp:997 dialog/TrxFilterDialog.cpp:1010
 #: dialog/TrxFilterDialog.cpp:1021 dialog/TrxFilterDialog.cpp:1053
 #: dialog/TrxFilterDialog.cpp:1071 dialog/TrxFilterDialog.cpp:1077
@@ -3444,8 +3454,8 @@ msgstr "Geç ödeme gibi görünüyor"
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1222
-#: util/mmTrxDialogBase.cpp:1291
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1265
 msgid "Invalid value"
 msgstr "Geçersiz Değer"
 
@@ -3453,10 +3463,10 @@ msgstr "Geçersiz Değer"
 msgid "Edit Split Detail"
 msgstr "Bölme Detayını Düzenle"
 
-#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:221
+#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:218
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
-#: dialog/TrxFilterDialog.cpp:1926 dialog/TrxLinkDialog.cpp:203
+#: dialog/TrxFilterDialog.cpp:1927 dialog/TrxLinkDialog.cpp:203
 #: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1942
 #: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
 #: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
@@ -3467,7 +3477,7 @@ msgstr "Bölme Detayını Düzenle"
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1223
+#: util/mmTrxDialogBase.cpp:1197
 msgid "Category"
 msgstr "Kategori"
 
@@ -3475,54 +3485,49 @@ msgstr "Kategori"
 msgid "Enter notes to describe this split transaction"
 msgstr "Bu bölünmüş işlemi açıklamak için notlar girin"
 
-#: dialog/SplitDialog.cpp:225 dialog/SplitDialog.cpp:626
+#: dialog/SplitDialog.cpp:222 dialog/SplitDialog.cpp:553
 #: dialog/TrxFilterDialog.cpp:649 dialog/TrxFilterDialog.cpp:1090
-#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1705
-#: dialog/TrxFilterDialog.cpp:1717 dialog/TrxFilterDialog.cpp:1809
-#: dialog/TrxFilterDialog.cpp:1824 dialog/TrxFilterDialog.cpp:1992
+#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1706
+#: dialog/TrxFilterDialog.cpp:1718 dialog/TrxFilterDialog.cpp:1810
+#: dialog/TrxFilterDialog.cpp:1825 dialog/TrxFilterDialog.cpp:1993
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1292
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
 msgid "Tags"
 msgstr "Etiketler"
 
-#: dialog/SplitDialog.cpp:248
+#: dialog/SplitDialog.cpp:245
 msgid "&Add Split"
 msgstr "&Bölme Ekle"
 
-#: dialog/SplitDialog.cpp:252
+#: dialog/SplitDialog.cpp:249
 msgid "&Remove Split"
 msgstr "&Bölmeyi Kaldır"
 
-#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:159
+#: dialog/SplitDialog.cpp:256 panel/DashboardWidget.cpp:159
 #: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
 #: report/InExReport.cpp:292 report/PayeeReport.cpp:222
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr "Toplam:"
 
-#: dialog/SplitDialog.cpp:421
+#: dialog/SplitDialog.cpp:411
 msgid "Invalid Total Amount"
 msgstr "Geçersiz Toplam Tutar"
 
-#: dialog/SplitDialog.cpp:462
-msgid "Are you sure you want to close the window? All data will not be saved."
-msgstr ""
-
-#: dialog/SplitDialog.cpp:463 dialog/SplitDialog.h:84
-#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
-#: util/mmTrxDialogBase.cpp:1109
-msgid "Split Transaction"
-msgstr "İşlemi Böl"
-
-#: dialog/SplitDialog.cpp:648 util/mmTextCtrl.cpp:223
+#: dialog/SplitDialog.cpp:575 util/mmTextCtrl.cpp:223
 msgid "Invalid Value"
 msgstr "Geçersiz Değer"
 
-#: dialog/SplitDialog.cpp:648
+#: dialog/SplitDialog.cpp:575
 msgid "Please enter a valid monetary amount"
 msgstr "Lütfen geçerli bir parasal tutar girin"
+
+#: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
+msgid "Split Transaction"
+msgstr "İşlemi Böl"
 
 #: dialog/StartupDialog.cpp:122
 msgid "Open Last Opened &Database"
@@ -3696,7 +3701,7 @@ msgstr "Hesap"
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1157 util/mmTrxDialogBase.cpp:1205
+#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "Hesabın açılış tarihi, bu işlemin tarihinden sonradır"
 
@@ -3857,27 +3862,27 @@ msgid "Do you really want to restore the default values?\n\n"
 msgstr "Varsayılan değerleri gerçekten geri yüklemek istiyor musunuz?\n\n"
 "Tüm özelleştirmeler kaybolacak!"
 
-#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "Yeni İşlem"
 
-#: dialog/TrxDialog.cpp:197
+#: dialog/TrxDialog.cpp:193
 msgid "Duplicate Transaction"
 msgstr "İşlemi Kopyala"
 
-#: dialog/TrxDialog.cpp:198
+#: dialog/TrxDialog.cpp:194
 msgid "Enter Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:199
+#: dialog/TrxDialog.cpp:195
 msgid "Edit Transaction"
 msgstr "İşlemi Düzenle"
 
-#: dialog/TrxDialog.cpp:200
+#: dialog/TrxDialog.cpp:196
 msgid "View Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:247
+#: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
 msgstr "Kaydet ve &Yeni"
 
@@ -3885,11 +3890,11 @@ msgstr "Kaydet ve &Yeni"
 msgid "Transactions Dialog"
 msgstr "İşlemler İletişim Kutusu"
 
-#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1950
+#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1951
 msgid "All Except Reconciled"
 msgstr "Onaylanmışlar Dışındakilerin Tümü"
 
-#: dialog/TrxFilterDialog.cpp:64
+#: dialog/TrxFilterDialog.cpp:64 model/PrefModel.cpp:43
 msgid "Day"
 msgstr "Gün"
 
@@ -3945,21 +3950,21 @@ msgstr "Dönem aralığı"
 msgid "Date Range"
 msgstr "Tarih aralığı"
 
-#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1939
+#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1940
 msgid "Include all subcategories"
 msgstr "Tüm alt kategorileri dahil et"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1312
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
 msgid "Specify the status for the transaction"
 msgstr "İşlemin durumunu belirtiniz"
 
 #: dialog/TrxFilterDialog.cpp:675 dialog/TrxFilterDialog.cpp:923
-#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 msgid "Transfer Out"
 msgstr "Dışa Aktarma"
 
-#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1681
-#: dialog/TrxFilterDialog.cpp:1781
+#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1682
+#: dialog/TrxFilterDialog.cpp:1782
 msgid "Transfer In"
 msgstr "İçe Aktarma"
 
@@ -3989,7 +3994,7 @@ msgstr "Yıldız (*) herhangi sayıda karakteri eşleştirir; örneğin \"s*d\" 
 msgid "Use regex: to match using regular expressions."
 msgstr "Normal ifadeleri kullanarak eşleştirmek için regex: kullanın."
 
-#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2014
+#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2015
 #: dialog/TrxUpdateDialog.cpp:260 dialog/TrxUpdateDialog.cpp:458
 #: import_export/qif_import_gui.cpp:400 import_export/univcsvdialog.cpp:586
 #: import_export/univcsvdialog.cpp:1464 model/TrxFilter.cpp:202
@@ -4015,12 +4020,12 @@ msgid "Presentation Options"
 msgstr "Sunum Seçenekleri"
 
 #: dialog/TrxFilterDialog.cpp:771 dialog/TrxFilterDialog.cpp:1149
-#: dialog/TrxFilterDialog.cpp:1814 dialog/TrxFilterDialog.cpp:2042
+#: dialog/TrxFilterDialog.cpp:1815 dialog/TrxFilterDialog.cpp:2043
 msgid "Hide Columns"
 msgstr "Sütunları gizle"
 
 #: dialog/TrxFilterDialog.cpp:780 dialog/TrxFilterDialog.cpp:1158
-#: dialog/TrxFilterDialog.cpp:2053
+#: dialog/TrxFilterDialog.cpp:2054
 msgid "Group By"
 msgstr "Şuna göre grupla"
 
@@ -4029,7 +4034,7 @@ msgid "Specify how the report should be grouped"
 msgstr "Raporun nasıl gruplandırılacağını belirtin"
 
 #: dialog/TrxFilterDialog.cpp:791 dialog/TrxFilterDialog.cpp:1165
-#: dialog/TrxFilterDialog.cpp:2062
+#: dialog/TrxFilterDialog.cpp:2063
 msgid "Chart"
 msgstr "Çizelge"
 
@@ -4037,7 +4042,7 @@ msgstr "Çizelge"
 msgid "Specify which chart will be included in the report"
 msgstr "Rapora hangi çizelge dahil edileceğini seçin"
 
-#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2070
+#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2071
 msgid "Combine Splits"
 msgstr "Bölmeleri Birleştir"
 
@@ -4074,63 +4079,63 @@ msgstr "Rapor Sütunlarını Gizle"
 msgid "The selected item will be deleted"
 msgstr "Seçilen öğe silinecek"
 
-#: dialog/TrxFilterDialog.cpp:1743
+#: dialog/TrxFilterDialog.cpp:1744
 msgid "Filtering Details: "
 msgstr "Süzme Ayrıntıları:"
 
-#: dialog/TrxFilterDialog.cpp:1871
+#: dialog/TrxFilterDialog.cpp:1872
 msgid "Label"
 msgstr "Etiket"
 
-#: dialog/TrxFilterDialog.cpp:1899
+#: dialog/TrxFilterDialog.cpp:1900
 msgid "Since"
 msgstr "...den beri"
 
-#: dialog/TrxFilterDialog.cpp:1901
+#: dialog/TrxFilterDialog.cpp:1902
 msgid "Before"
 msgstr "Önce"
 
-#: dialog/TrxFilterDialog.cpp:1911
+#: dialog/TrxFilterDialog.cpp:1912
 msgid "Period"
 msgstr "Dönem"
 
-#: dialog/TrxFilterDialog.cpp:1971
+#: dialog/TrxFilterDialog.cpp:1972
 msgid "Amount Min."
 msgstr "Enaz Tutar"
 
-#: dialog/TrxFilterDialog.cpp:1978
+#: dialog/TrxFilterDialog.cpp:1979
 msgid "Amount Max."
 msgstr "Ençok Tutar"
 
-#: dialog/TrxFilterDialog.cpp:2020 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
+#: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
+#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
 msgid "Attachment"
 msgstr "İlişik"
 
-#: dialog/TrxFilterDialog.cpp:2241 import_export/univcsvdialog.cpp:1221
+#: dialog/TrxFilterDialog.cpp:2242 import_export/univcsvdialog.cpp:1221
 msgid "The entered name is already in use"
 msgstr "Girilen ad zaten kullanılıyor"
 
-#: dialog/TrxFilterDialog.cpp:2241 import_export/qif_import_gui.cpp:819
+#: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
 #: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
 #: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "Uyarı"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Do you want to save them before continuing?"
 msgstr "Devam etmeden önce onları kurtarmak ister misin?"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Filter settings have changed"
 msgstr "Süzme ayarları değişti"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Please confirm"
 msgstr "Lütfen onaylayın"
 
-#: dialog/TrxFilterDialog.cpp:2320 report/_ReportBase.cpp:111
+#: dialog/TrxFilterDialog.cpp:2321 report/_ReportBase.cpp:111
 msgid "Choose Accounts"
 msgstr "Hesapları Seç"
 
@@ -4138,7 +4143,7 @@ msgstr "Hesapları Seç"
 msgid "Customize Transaction Report"
 msgstr "İşlem Raporunu Özelleştir"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1303
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
 msgid "Specify the date of the transaction"
 msgstr "İşlemin tarihini belirtin"
 
@@ -4162,7 +4167,7 @@ msgstr "&Aktarma"
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "Bu hesaptan/hesaba fon aktarımı. Gelir/gider olarak ayarlamak için işareti kaldırın"
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1339
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
 msgid "Specify the amount for this transaction"
 msgstr "Bu işlem için tutar belirtiniz."
 
@@ -4190,15 +4195,15 @@ msgstr "Bu işlem için kategori belirtiniz"
 msgid "Specify a transaction code or associated check details"
 msgstr "Bir işlem kodu ve ilgili çek ayrıntılarını belirtin"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1317
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
 msgid "Manage transaction attachments"
 msgstr "İşlem eklerini yönetin"
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1315
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
 msgid "Select one of the frequently used notes"
 msgstr "Sık kullanılan notların birini seçin"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1318
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "İşleme eklemek istediğiniz not varsa belirtiniz"
 
@@ -4271,18 +4276,18 @@ msgstr "Alan"
 msgid "Append"
 msgstr "İliştir"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1316
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
 msgid "User Colors"
 msgstr "Kullanıcı Renkleri"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1180
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr "Alacaklı adı daha önce kullanılmamıştır. Ad doğru mu?\n"
 "%s"
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1181
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
 msgid "Confirm payee name"
 msgstr "Alacaklı adını onayla"
 
@@ -4620,7 +4625,7 @@ msgstr "Parametreler"
 msgid "Log"
 msgstr "Kayıt"
 
-#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:156
+#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:173
 msgid "CSV"
 msgstr "CSV"
 
@@ -4808,9 +4813,9 @@ msgstr "Ondalık Karakter"
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1016
-#: util/mmTrxDialogBase.cpp:1019 util/mmTrxDialogBase.cpp:1024
-#: util/mmTrxDialogBase.cpp:1061 util/mmTrxDialogBase.cpp:1065
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
+#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
+#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
 msgid "Unknown"
 msgstr "Bilinmeyen"
 
@@ -5146,7 +5151,7 @@ msgstr "Yukarı Taşı"
 msgid "Move Down"
 msgstr "Aşağı Taşı"
 
-#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:166
+#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:183
 msgid "Specify the delimiter to use when importing/exporting CSV files"
 msgstr "CVS dosyaları verilirken/alınırken kullanılacak ayracı belirle"
 
@@ -5453,11 +5458,11 @@ msgstr "WebApp işlemlerini al"
 msgid "Network status (click to refresh)"
 msgstr "Ağ durumu (yenilemek için tıklayın)"
 
-#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:96
+#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:78
 msgid "URL"
 msgstr "URL"
 
-#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:103
+#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:85
 msgid "GUID"
 msgstr "GUID"
 
@@ -5810,7 +5815,7 @@ msgstr "Varsayılan aralıkları gerçekten geri yüklemek istiyor musunuz?  \n\
 msgid "Default date ranges"
 msgstr "Varsayılan tarih aralıkları"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr "Daha fazla tarih aralığı…"
@@ -6377,115 +6382,115 @@ msgstr "Varlık Hatası"
 msgid "Payee Error"
 msgstr "Alacaklı Hatası"
 
-#: model/PrefModel.cpp:44 model/PrefModel.cpp:78
+#: model/PrefModel.cpp:59 model/PrefModel.cpp:93
 msgid "All to week"
 msgstr "Tümü → Haftalık"
 
-#: model/PrefModel.cpp:45 model/PrefModel.cpp:79
+#: model/PrefModel.cpp:60 model/PrefModel.cpp:94
 msgid "All to month"
 msgstr "Tümü → Aylık"
 
-#: model/PrefModel.cpp:46 model/PrefModel.cpp:81
+#: model/PrefModel.cpp:61 model/PrefModel.cpp:96
 msgid "All to year"
 msgstr "Tümü → Yıllık"
 
-#: model/PrefModel.cpp:47 model/PrefModel.cpp:82
+#: model/PrefModel.cpp:62 model/PrefModel.cpp:97
 msgid "Current year"
 msgstr "Mevcut Yıl"
 
-#: model/PrefModel.cpp:48 model/PrefModel.cpp:83
+#: model/PrefModel.cpp:63 model/PrefModel.cpp:98
 msgid "Current financial year"
 msgstr "Mevcut Mali Yıl"
 
-#: model/PrefModel.cpp:49 model/PrefModel.cpp:84
+#: model/PrefModel.cpp:64 model/PrefModel.cpp:99
 msgid "Current quarter"
 msgstr "Mevcut çeyrek"
 
-#: model/PrefModel.cpp:50 model/PrefModel.cpp:85
+#: model/PrefModel.cpp:65 model/PrefModel.cpp:100
 msgid "Current month"
 msgstr "Mevcut ay"
 
-#: model/PrefModel.cpp:51 model/PrefModel.cpp:86
+#: model/PrefModel.cpp:66 model/PrefModel.cpp:101
 msgid "Current week"
 msgstr "Mevcut hafta"
 
-#: model/PrefModel.cpp:53
+#: model/PrefModel.cpp:68
 msgid "From statement"
 msgstr "Hesap Özeti’nden"
 
-#: model/PrefModel.cpp:54
+#: model/PrefModel.cpp:69
 msgid "From 1 day after statement"
 msgstr "Ekstre’den 1 Gün Sonra"
 
-#: model/PrefModel.cpp:56 model/PrefModel.cpp:89
+#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
 msgid "From current year to week"
 msgstr "Mevcut Yıldan → Haftalık"
 
-#: model/PrefModel.cpp:57 model/PrefModel.cpp:90
+#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
 msgid "From current year to month"
 msgstr "Mevcut Yıldan → Aylık"
 
-#: model/PrefModel.cpp:58 model/PrefModel.cpp:91
+#: model/PrefModel.cpp:73 model/PrefModel.cpp:106
 msgid "From current month to week"
 msgstr "Mevcut Aydan → Haftalık"
 
-#: model/PrefModel.cpp:59 model/PrefModel.cpp:92
+#: model/PrefModel.cpp:74 model/PrefModel.cpp:107
 msgid "Previous year"
 msgstr "Önceki yıl"
 
-#: model/PrefModel.cpp:60 model/PrefModel.cpp:93
+#: model/PrefModel.cpp:75 model/PrefModel.cpp:108
 msgid "Previous month"
 msgstr "Önceki ay"
 
-#: model/PrefModel.cpp:61 model/PrefModel.cpp:94
+#: model/PrefModel.cpp:76 model/PrefModel.cpp:109
 msgid "Previous week"
 msgstr "Önceki hafta"
 
-#: model/PrefModel.cpp:62 model/PrefModel.cpp:95
+#: model/PrefModel.cpp:77 model/PrefModel.cpp:110
 msgid "From previous year"
 msgstr "Geçen Yıldan"
 
-#: model/PrefModel.cpp:63 model/PrefModel.cpp:96
+#: model/PrefModel.cpp:78 model/PrefModel.cpp:111
 msgid "From previous year to month"
 msgstr ""
 
-#: model/PrefModel.cpp:64 model/PrefModel.cpp:97
+#: model/PrefModel.cpp:79 model/PrefModel.cpp:112
 msgid "From previous month"
 msgstr "Geçen Aydan"
 
-#: model/PrefModel.cpp:65 model/PrefModel.cpp:98
+#: model/PrefModel.cpp:80 model/PrefModel.cpp:113
 msgid "From previous month to week"
 msgstr "Önceki aydan haftaya"
 
-#: model/PrefModel.cpp:66 model/PrefModel.cpp:99
+#: model/PrefModel.cpp:81 model/PrefModel.cpp:114
 msgid "From previous week"
 msgstr "Önceki haftadan"
 
-#: model/PrefModel.cpp:67 model/PrefModel.cpp:100
+#: model/PrefModel.cpp:82 model/PrefModel.cpp:115
 msgid "From previous to current week"
 msgstr "Öncekinden mevcut haftaya"
 
-#: model/PrefModel.cpp:68 model/PrefModel.cpp:101
+#: model/PrefModel.cpp:83 model/PrefModel.cpp:116
 msgid "From 1 year ago"
 msgstr "Bir yıl önce"
 
-#: model/PrefModel.cpp:69 model/PrefModel.cpp:102
+#: model/PrefModel.cpp:84 model/PrefModel.cpp:117
 msgid "From 1 quarter ago"
 msgstr "Bir çeyrek önce"
 
-#: model/PrefModel.cpp:70 model/PrefModel.cpp:103
+#: model/PrefModel.cpp:85 model/PrefModel.cpp:118
 msgid "From 1 month ago"
 msgstr "Bir ay önce"
 
-#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
+#: model/PrefModel.cpp:86 model/PrefModel.cpp:119
 msgid "From 1 week ago"
 msgstr "Bir hafta önce"
 
-#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
+#: model/PrefModel.cpp:87 model/PrefModel.cpp:120
 msgid "Year before last"
 msgstr "Önceki yıl"
 
-#: model/PrefModel.cpp:80
+#: model/PrefModel.cpp:95
 msgid "All to quarter"
 msgstr ""
 
@@ -6513,7 +6518,7 @@ msgstr "Yıl:"
 msgid "Stock name:"
 msgstr "Hisse senedi adı:"
 
-#: model/ReportModel.cpp:64 pref/OtherPref.cpp:171
+#: model/ReportModel.cpp:64 pref/OtherPref.cpp:188
 msgid "Filter"
 msgstr "Filtre"
 
@@ -6569,7 +6574,7 @@ msgid "Stock Error"
 msgstr "Stok Hatası"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:444
+#: util/mmTrxDialogBase.cpp:418
 msgid "Transaction Details"
 msgstr "İşlem Ayrıntıları"
 
@@ -6950,8 +6955,8 @@ msgid "Locked transaction to date: %s\n\n"
 msgstr "İşlem tarihe sabitlendi: %s\n\n"
 "Onaylanmış işlemler."
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1242
-#: util/mmTrxDialogBase.cpp:1265
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
+#: util/mmTrxDialogBase.cpp:1239
 msgid "MMEX Transaction Check"
 msgstr "MMEX İşlem Kontrolü"
 
@@ -7262,76 +7267,76 @@ msgstr "En yakın işlem verilerinde bulmak için herhangi bir dize girin"
 msgid "Click to copy to clipboard"
 msgstr "Kopyalamak için tıklayın"
 
-#: panel/JournalPanel.cpp:1019
+#: panel/JournalPanel.cpp:1029
 msgid "Account Bal: "
 msgstr "Hesap Kal:"
 
-#: panel/JournalPanel.cpp:1023
+#: panel/JournalPanel.cpp:1033
 msgid "Reconciled Bal: "
 msgstr "Onaylanmış Kal:"
 
-#: panel/JournalPanel.cpp:1028
+#: panel/JournalPanel.cpp:1038
 msgid "Diff: "
 msgstr "Fark:"
 
-#: panel/JournalPanel.cpp:1035
+#: panel/JournalPanel.cpp:1045
 msgid "Filtered Flow: "
 msgstr "Filtrelenmiş Akış"
 
-#: panel/JournalPanel.cpp:1056
+#: panel/JournalPanel.cpp:1066
 msgid "Market Value: "
 msgstr "Piyasa Değeri:"
 
-#: panel/JournalPanel.cpp:1063
+#: panel/JournalPanel.cpp:1073
 msgid "Invested: "
 msgstr "Yatırılan Tutar:"
 
-#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
+#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "Tarih Aralığı"
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "Planlanmış işlemleri göstermek için tıklayın.  \n"
 "Bu özellik, geleceğe uzanan filtre seçenekleriyle (ör. Geçerli Ay) en iyi şekilde çalışır."
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "Planlanmış işlemler kullanılamıyor, çünkü geçerli filtre geçmişte sona eriyor"
 
-#: panel/JournalPanel.cpp:1150
+#: panel/JournalPanel.cpp:1160
 msgid "Click to hide scheduled transactions."
 msgstr "Planlanmış işlemleri gizlemek için tıklayın"
 
-#: panel/JournalPanel.cpp:1281
+#: panel/JournalPanel.cpp:1291
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "Seçilen işlemler: %zu"
 
-#: panel/JournalPanel.cpp:1284
+#: panel/JournalPanel.cpp:1294
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "Seçili işlemlerin toplamı: %s"
 
-#: panel/JournalPanel.cpp:1289
+#: panel/JournalPanel.cpp:1299
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "Seçilen işlemler arasındaki günler: %d"
 
-#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "Tarih aralıklarını düzenle…"
 
-#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "&Yeni Ödeme…"
 
-#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "&Yeni Gelir…"
 
-#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "&Yeni Aktarma…"
 
@@ -7834,158 +7839,85 @@ msgstr "Para birimi değeri örneği: %s"
 msgid "Bad locale name"
 msgstr "Kötü yerel ayar adı"
 
-#: pref/NetworkPref.cpp:42
-#, c-format
-msgid "%lld B"
-msgstr ""
-
-#: pref/NetworkPref.cpp:44
-#, c-format
-msgid "%.1f KiB"
-msgstr ""
-
-#: pref/NetworkPref.cpp:45
-#, c-format
-msgid "%.1f MiB"
-msgstr ""
-
-#: pref/NetworkPref.cpp:88
+#: pref/NetworkPref.cpp:70
 msgid "WebApp"
 msgstr "Web Uygulaması"
 
-#: pref/NetworkPref.cpp:100
+#: pref/NetworkPref.cpp:82
 msgid "Specify the Web App URL without final slash"
 msgstr "Son ters bölü işaretsiz Web Uygulaması URL'si belirtin."
 
-#: pref/NetworkPref.cpp:107
+#: pref/NetworkPref.cpp:89
 msgid "Specify the Web App GUID"
 msgstr "Web Uygulaması GUİD belirtin."
 
-#: pref/NetworkPref.cpp:111
+#: pref/NetworkPref.cpp:93
 msgid "More information about WebApp"
 msgstr "WebApp hakkında daha fazla bilgi"
 
-#: pref/NetworkPref.cpp:115 pref/NetworkPref.cpp:132
+#: pref/NetworkPref.cpp:97 pref/NetworkPref.cpp:114
 msgid "Proxy"
 msgstr "Vekil Sunucu"
 
-#: pref/NetworkPref.cpp:122
+#: pref/NetworkPref.cpp:104
 msgid "Specify the proxy IP address"
 msgstr "Vekil sunucu IP adresini belirtin"
 
-#: pref/NetworkPref.cpp:128
+#: pref/NetworkPref.cpp:110
 msgid "Specify proxy port number"
 msgstr "Vekil sunucu port numarasını belirtin"
 
-#: pref/NetworkPref.cpp:134
+#: pref/NetworkPref.cpp:116
 msgid "Port"
 msgstr "Bağlantı Noktası (port)"
 
-#: pref/NetworkPref.cpp:140
+#: pref/NetworkPref.cpp:122
 msgid "Usage Statistics"
 msgstr "Kullanım İstatistikleri"
 
-#: pref/NetworkPref.cpp:153
-msgid "Number of stored usage history entries and\n"
-"current size of the settings database (mmexini.db3)."
-msgstr ""
-
-#: pref/NetworkPref.cpp:158 pref/NetworkPref.cpp:275 pref/NetworkPref.cpp:285
-#: pref/NetworkPref.cpp:299
-msgid "Delete usage history"
-msgstr ""
-
-#: pref/NetworkPref.cpp:159
-msgid "Deletes all stored usage history entries and\n"
-"compacts the settings database to reclaim disk space."
-msgstr ""
-
-#: pref/NetworkPref.cpp:171
+#: pref/NetworkPref.cpp:139
 msgid "Check for latest news on startup"
 msgstr "Başlangıçta en son haberleri kontrol edin"
 
-#: pref/NetworkPref.cpp:173
+#: pref/NetworkPref.cpp:141
 msgid "Enable to allow news to be checked on application start"
 msgstr "Uygulama başlangıcında haberlerin kontrol edilmesine izin vermek için etkinleştir"
 
-#: pref/NetworkPref.cpp:178
+#: pref/NetworkPref.cpp:146
 msgid "Timeout"
 msgstr "Zaman Aşımı"
 
-#: pref/NetworkPref.cpp:186
+#: pref/NetworkPref.cpp:154
 msgid "Specify a network communication timeout value to use."
 msgstr "Kullanılacak ağ iletişimi zamanaşımı değerini belirtin."
 
-#: pref/NetworkPref.cpp:189
+#: pref/NetworkPref.cpp:157
 msgid "Seconds"
 msgstr "Saniye"
 
-#: pref/NetworkPref.cpp:195
+#: pref/NetworkPref.cpp:163
 msgid "Updates"
 msgstr "Güncellemeler"
 
-#: pref/NetworkPref.cpp:200
+#: pref/NetworkPref.cpp:168
 msgid "Check for updates at StartUp"
 msgstr "Başlangıçta güncellemeleri kontrol et"
 
-#: pref/NetworkPref.cpp:202
+#: pref/NetworkPref.cpp:170
 msgid "Enable to automatically check if new MMEX version is available at StartUp"
 msgstr "Başlangıçta yeni bir MMEX sürümü olup olmadığını otomatik olarak kontrol et."
 
-#: pref/NetworkPref.cpp:205 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:173 wizard/wizard_update.cpp:114
 msgid "Stable"
 msgstr "Kararlı"
 
-#: pref/NetworkPref.cpp:206 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:174 wizard/wizard_update.cpp:114
 msgid "Unstable"
 msgstr "Kararsız"
 
-#: pref/NetworkPref.cpp:211
+#: pref/NetworkPref.cpp:179
 msgid "Updates source"
 msgstr "Güncelleme kaynağı"
-
-#: pref/NetworkPref.cpp:254
-#, c-format
-msgid "%lld usage history entry stored; settings database size: %s"
-msgid_plural "%lld usage history entries stored; settings database size: %s"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:269
-#, c-format
-msgid "This will delete %lld usage history entry from the settings database"
-msgid_plural "This will delete %lld usage history entries from the settings database"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:273
-msgid "Current size: "
-msgstr ""
-
-#: pref/NetworkPref.cpp:274
-msgid "\n"
-"The database will be compacted afterwards.\n\n"
-"Do you want to continue?"
-msgstr ""
-
-#: pref/NetworkPref.cpp:284
-msgid "Failed to delete the usage history. See the error log for details."
-msgstr ""
-
-#: pref/NetworkPref.cpp:294
-#, c-format
-msgid "Deleted %lld usage history entry."
-msgid_plural "Deleted %lld usage history entries."
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:297
-msgid "Size before: "
-msgstr ""
-
-#: pref/NetworkPref.cpp:298
-msgid ", size after: "
-msgstr ""
 
 #: pref/OtherPref.cpp:72
 msgid "Stock Quote Web Page"
@@ -8007,55 +7939,63 @@ msgstr "Menkul Değer fiyatları için ondalık hane sayısını ayarlayın"
 msgid "Refresh at Startup"
 msgstr "Başlangıçta Yenile"
 
-#: pref/OtherPref.cpp:114
+#: pref/OtherPref.cpp:111
+msgid "Asset Compounding Period"
+msgstr "Varlık Bileşik Dönemi"
+
+#: pref/OtherPref.cpp:117
+msgid "Select the compounding period for the appreciation/depreciation rate of assets"
+msgstr "Varlıkların değer artış/azalış oranı için bileşik dönemi seçin"
+
+#: pref/OtherPref.cpp:131
 msgid "Database"
 msgstr "Veritabanı"
 
-#: pref/OtherPref.cpp:119
+#: pref/OtherPref.cpp:136
 msgid "Backup database on startup"
 msgstr "Başlangıçta veri tabanını yedekle"
 
-#: pref/OtherPref.cpp:121
+#: pref/OtherPref.cpp:138
 msgid "When MMEX starts,\n"
 "create the backup database: dbFile_start_YYYY-MM-DD.bak"
 msgstr "MMEX başladığında, \n"
 "yedekleme veri tabanını oluştur: dbFile_start_YYYY-MM-DD.bak"
 
-#: pref/OtherPref.cpp:126
+#: pref/OtherPref.cpp:143
 msgid "Backup database on exit"
 msgstr "Çıkışta veritabanını yedekle"
 
-#: pref/OtherPref.cpp:128
+#: pref/OtherPref.cpp:145
 msgid "When MMEX shuts down and changes were made to the database,\n"
 "create or update the backup database: dbFile_update_YYYY-MM-DD.bak"
 msgstr "MMEX kapatıldığında ve veri tabanında değişiklikler yapıldığında, \n"
 "yedekleme veri tabanını oluştur veya güncelle: dbFile_update_YYYY-MM-DD.bak"
 
-#: pref/OtherPref.cpp:136
+#: pref/OtherPref.cpp:153
 msgid "Specify max number of backup files"
 msgstr "En fazla yedek dosyası sayısını belirtin."
 
-#: pref/OtherPref.cpp:139
+#: pref/OtherPref.cpp:156
 msgid "Max Files"
 msgstr "En çok dosya"
 
-#: pref/OtherPref.cpp:147
+#: pref/OtherPref.cpp:164
 msgid "Specify number of days to retain deleted transactions. Transactions older than this will be automatically purged upon database open."
 msgstr "Silinen işlemlerin saklanacağı gün sayısını belirtin. Bundan daha eski olan işlemler, veritabanı açıldığında otomatik olarak temizlenecektir."
 
-#: pref/OtherPref.cpp:149
+#: pref/OtherPref.cpp:166
 msgid "Days to retain deleted transactions"
 msgstr "Silinen işlemlerin saklanacağı gün sayısı"
 
-#: pref/OtherPref.cpp:163
+#: pref/OtherPref.cpp:180
 msgid "Delimiter"
 msgstr "Ayraç"
 
-#: pref/OtherPref.cpp:177
+#: pref/OtherPref.cpp:194
 msgid "Enable date range filter per account or report"
 msgstr "Hesap veya rapor için tarih aralığı filtresini etkinleştir"
 
-#: pref/OtherPref.cpp:179
+#: pref/OtherPref.cpp:196
 msgid "Store filter values per account or report and not globally"
 msgstr "Filtre değerlerini hesap veya rapor bazında sakla, genel olarak değil"
 
@@ -8325,153 +8265,125 @@ msgstr "Alacaklı için son kullanılan"
 msgid "Use default for payee"
 msgstr "Alacaklı için varsayılanı kullan"
 
-#: pref/TrxPref.cpp:115
-msgid "First field (Date)"
-msgstr ""
-
-#: pref/TrxPref.cpp:124
-msgid "Field that gets the focus when a new transaction is entered"
-msgstr ""
-
-#: pref/TrxPref.cpp:129
+#: pref/TrxPref.cpp:116
 msgid "Default Date"
 msgstr "Varsayılan Tarih"
 
-#: pref/TrxPref.cpp:131
+#: pref/TrxPref.cpp:118
 msgid "Default Payee"
 msgstr "Varsayılan Alacaklı"
 
-#: pref/TrxPref.cpp:133
+#: pref/TrxPref.cpp:120
 msgid "Default Deposit/Withdrawal Category"
 msgstr "Varsayılan gelir/gider kategorisi"
 
-#: pref/TrxPref.cpp:135
+#: pref/TrxPref.cpp:122
 msgid "Default Transfer Category"
 msgstr "Varsayılan Aktarma Kategorisi"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:124
 msgid "Default Status"
 msgstr "Varsayılan Durum"
 
-#: pref/TrxPref.cpp:139
-msgid "Initial Focus"
-msgstr ""
-
-#: pref/TrxPref.cpp:143
-msgid "Category search: match text anywhere in the name"
-msgstr ""
-
-#: pref/TrxPref.cpp:148
-msgid "When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it"
-msgstr ""
-
-#: pref/TrxPref.cpp:153
-msgid "Payee search: match text anywhere in the name"
-msgstr ""
-
-#: pref/TrxPref.cpp:158
-msgid "When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it"
-msgstr ""
-
-#: pref/TrxPref.cpp:167
+#: pref/TrxPref.cpp:132
 msgid "Use Original Date when Pasting Transactions"
 msgstr "İşlemleri Kopyalarken Orjinal Tarihi Kullan"
 
-#: pref/TrxPref.cpp:169
+#: pref/TrxPref.cpp:134
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "İşlemlerii kopyalayıp / yapıştırırken orjinal hareket tarihinin mi yoksa günün tarihinin mi kullanılacağını belirtin."
 
-#: pref/TrxPref.cpp:172
+#: pref/TrxPref.cpp:137
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "İşlemleri Kopyalarken Orijinal Tarihi Kullanın"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:139
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "Hareketleri kopyalarken orijinal işlem tarihini mi yoksa geçerli tarihi mi kullanacağınızı seçin"
 
-#: pref/TrxPref.cpp:177
+#: pref/TrxPref.cpp:142
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "İşlemleri çoğaltırken veya yapıştırırken özgün durumu kullan"
 
-#: pref/TrxPref.cpp:179
+#: pref/TrxPref.cpp:144
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "İşlemleri çoğaltırken veya kopyalayıp yapıştırırken özgün durumu mu yoksa varsayılan durumu mu kullanacağınızı seçin"
 
-#: pref/TrxPref.cpp:189
+#: pref/TrxPref.cpp:154
 msgid "Transaction Sound"
 msgstr "İşlem Sesi"
 
-#: pref/TrxPref.cpp:194
+#: pref/TrxPref.cpp:159
 msgid "Select whether to use sounds when entering transactions"
 msgstr "İşlem girişi yapılırken sesli uyarı yapılıp yapılmayacağını seçin"
 
-#: pref/TrxPref.cpp:202
+#: pref/TrxPref.cpp:167
 msgid "Transaction/Budget"
 msgstr "İşlem/Bütçe"
 
-#: pref/TrxPref.cpp:209
+#: pref/TrxPref.cpp:174
 msgid "View Budgets as Financial Years"
 msgstr "Bütçeleri Mali Yıllar Olarak Görüntüleme"
 
-#: pref/TrxPref.cpp:217
+#: pref/TrxPref.cpp:182
 msgid "View Budgets with 'transfer' transactions"
 msgstr "Bütçeleri 'aktarma' işlemleriyle görüntüleyin"
 
-#: pref/TrxPref.cpp:225
+#: pref/TrxPref.cpp:190
 msgid "View Budget Category Report with Summaries"
 msgstr "Özetlerle Bütçe Kategorisi Raporunu Görüntüle"
 
-#: pref/TrxPref.cpp:234
+#: pref/TrxPref.cpp:199
 msgid "Override yearly budget with monthly budget"
 msgstr "Yıllık bütçeyi aylık bütçeyle geçersiz kıl"
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:202
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "Aylık bütçe mevcutsa yıllık bütçeyi geçersiz kılmak için bunu kullanın; aksi takdirde bunları birleştirin"
 
-#: pref/TrxPref.cpp:244
+#: pref/TrxPref.cpp:209
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "Raporlamada aylık bütçeleri yıllık bütçeden çıkarın"
 
-#: pref/TrxPref.cpp:247
+#: pref/TrxPref.cpp:212
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "Yıllık bütçe, aylık bütçelenen tutar kadar azaltılacaktır.\n"
 "Yıla ilişkin toplam tahmin, hangisi daha büyükse, yıllık bütçe VEYA aylık bütçelerin toplamı olarak rapor edilecektir."
 
-#: pref/TrxPref.cpp:254
+#: pref/TrxPref.cpp:219
 msgid "Budget Offset (days)"
 msgstr "Bütçe Kaydır (gün)"
 
-#: pref/TrxPref.cpp:259
+#: pref/TrxPref.cpp:224
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "Ayın ilk gününü (normalde 1) bütçe hesaplamaları için ayarlar"
 
-#: pref/TrxPref.cpp:263
+#: pref/TrxPref.cpp:228
 msgid "First Day of Month"
 msgstr "Ayın İlk Günü"
 
-#: pref/TrxPref.cpp:268
+#: pref/TrxPref.cpp:233
 msgid "Adjusts the first day of month for reporting"
 msgstr "Raporlama için ayın ilk gününü ayarla"
 
-#: pref/TrxPref.cpp:272
+#: pref/TrxPref.cpp:237
 msgid "First Weekday"
 msgstr "İlk Hafta içi"
 
-#: pref/TrxPref.cpp:277
+#: pref/TrxPref.cpp:242
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "Süzme ve raporlama için haftanın ilk gününü ayarla"
 
-#: pref/TrxPref.cpp:288
+#: pref/TrxPref.cpp:253
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "İşlem kaydında/raporlamada 'Zaman'ı kullanın"
 
-#: pref/TrxPref.cpp:292
+#: pref/TrxPref.cpp:257
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "Tarihi, Sıra Numarası (SN) ile aynı şekilde sırala"
 
-#: pref/TrxPref.cpp:297
+#: pref/TrxPref.cpp:262
 msgid "Transaction Colors"
 msgstr "İşlem Renkleri"
 
@@ -10012,12 +9924,12 @@ msgstr "Aranacak etiketleri, isteğe bağlı olarak '&' ve '|' operatörleriyle 
 msgid "The default operator between consecutive tags is AND, use '|' to change the operator to OR."
 msgstr "Ardışık etiketler arasındaki varsayılan operatör AND'dir, Operatörü OR olarak değiştirmek için '|' kullanın."
 
-#: util/_simple.cpp:951
+#: util/_simple.cpp:977
 #, c-format
 msgid "Create new tag '%s'?"
 msgstr "Yeni Etiket Oluştur '%s'?"
 
-#: util/_simple.cpp:952
+#: util/_simple.cpp:978
 msgid "New tag entered"
 msgstr "Yeni etiket girildi"
 
@@ -10375,159 +10287,159 @@ msgstr "Tip: Hesaplamalar için (2+2)*(2+2) gibi ifadeler girin\n"
 msgid "&Advanced"
 msgstr "&Gelişmiş"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:459
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
 msgid "To"
 msgstr "Alıcı"
 
-#: util/mmTrxDialogBase.cpp:563
+#: util/mmTrxDialogBase.cpp:537
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:564
+#: util/mmTrxDialogBase.cpp:538
 msgid "Set standard category"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:706
+#: util/mmTrxDialogBase.cpp:680
 msgid "Show type selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:707
+#: util/mmTrxDialogBase.cpp:681
 msgid "Show extended type checkbox"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:708
+#: util/mmTrxDialogBase.cpp:682
 msgid "Show own account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:709
+#: util/mmTrxDialogBase.cpp:683
 msgid "Show tag selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:710
+#: util/mmTrxDialogBase.cpp:684
 msgid "Show status selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:711
+#: util/mmTrxDialogBase.cpp:685
 msgid "Show number selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:712
+#: util/mmTrxDialogBase.cpp:686
 msgid "Show notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:713
+#: util/mmTrxDialogBase.cpp:687
 msgid "Show frequently used notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:714
+#: util/mmTrxDialogBase.cpp:688
 msgid "Show color selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:715
+#: util/mmTrxDialogBase.cpp:689
 msgid "Show attachment selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:717
+#: util/mmTrxDialogBase.cpp:691
 msgid "&Show amount last"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:718
+#: util/mmTrxDialogBase.cpp:692
 msgid "Always extend custom fields"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:720
+#: util/mmTrxDialogBase.cpp:694
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1240
+#: util/mmTrxDialogBase.cpp:1214
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr "İşlemi şu tarihe kilitle: %s"
 
-#: util/mmTrxDialogBase.cpp:1263
+#: util/mmTrxDialogBase.cpp:1237
 msgid "The transaction will exceed the account limit."
 msgstr "İşlem, hesap limitini aşacak."
 
-#: util/mmTrxDialogBase.cpp:1280
+#: util/mmTrxDialogBase.cpp:1254
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr "İki hesabın para birimleri farklı, ancak gelişmiş bir işlem tanımlanmamış. Bu doğru mu?"
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1255
 msgid "Currencies are different"
 msgstr "Para birimleri farklı"
 
-#: util/mmTrxDialogBase.cpp:1304
+#: util/mmTrxDialogBase.cpp:1278
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1281
 msgid "Specify the type of transactions to be created."
 msgstr "Oluşturulacak işlemlerin türünü belirtiniz."
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1282
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "Gönderen ve alan hesaplarda farklı tutarlara izin ver."
 
-#: util/mmTrxDialogBase.cpp:1309 util/mmTrxDialogBase.cpp:1336
+#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
 msgid "Specify the transfer amount in the To Account"
 msgstr "Alıcı hesapta aktarılacak tutarı belirtin"
 
-#: util/mmTrxDialogBase.cpp:1311
+#: util/mmTrxDialogBase.cpp:1285
 msgid "Exchange to and from accounts"
 msgstr "Hesaplar arasında aktarım"
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1287
 msgid "Specify any associated check number or transaction number"
 msgstr "Varsa ilişkili işlem veya dekont (çek) no belirtiniz"
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1288
 msgid "Populate Transaction #"
 msgstr "# İşlem Yerleştir"
 
-#: util/mmTrxDialogBase.cpp:1319
+#: util/mmTrxDialogBase.cpp:1293
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1320
+#: util/mmTrxDialogBase.cpp:1294
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1332
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the transfer amount in the From Account."
 msgstr "Gönderen hesapta aktarma tutarını belirtin."
 
-#: util/mmTrxDialogBase.cpp:1333
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Specify account the money is taken from"
 msgstr "Paranın alınacağı hesabı belirtin"
 
-#: util/mmTrxDialogBase.cpp:1334
+#: util/mmTrxDialogBase.cpp:1308
 msgid "Specify account the money is moved to"
 msgstr "Paranın aktarılacağı hesabı belirtin"
 
-#: util/mmTrxDialogBase.cpp:1340
+#: util/mmTrxDialogBase.cpp:1314
 msgid "Specify account for the transaction"
 msgstr "İşlem için hesap belirtin"
 
-#: util/mmTrxDialogBase.cpp:1342
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Specify to whom the transaction is going to"
 msgstr "Aktarımın kime gittiğini belirtin"
 
-#: util/mmTrxDialogBase.cpp:1344
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify where the transaction is coming from"
 msgstr "İşlemin nereden geldiğini belirtin"
 
-#: util/mmTrxDialogBase.cpp:1356
+#: util/mmTrxDialogBase.cpp:1330
 msgid "Use split Categories"
 msgstr "Parçalı Kategorileri kullan"
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Restart dialog to use the new setting"
 msgstr ""
 

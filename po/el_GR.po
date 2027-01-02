@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-31 12:50+0000\n"
-"PO-Revision-Date: 2027-01-01 04:46\n"
+"POT-Creation-Date: 2026-12-17 22:58+0800\n"
+"PO-Revision-Date: 2026-12-18 03:22\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -39,461 +39,461 @@ msgstr "Συναλλαγές Αυτόματης Επανάληψης"
 msgid "Cash Ledger"
 msgstr ""
 
-#: app/mmFrame.cpp:1545 app/mmFrame.cpp:2836 app/mmFrame.cpp:2903
-#: app/mmFrame.cpp:2921 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
+#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2833 app/mmFrame.cpp:2900
+#: app/mmFrame.cpp:2918 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1240 util/mmTrxDialogBase.cpp:1264
+#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
 msgid "Do you want to continue?"
 msgstr ""
 
-#: app/mmFrame.cpp:1545
+#: app/mmFrame.cpp:1544
 msgid "The selected item will be deleted."
 msgstr "Το επιλεγμένο στοιχείο θα διαγραφεί."
 
-#: app/mmFrame.cpp:1546 dialog/TrxFilterDialog.cpp:1384
+#: app/mmFrame.cpp:1545 dialog/TrxFilterDialog.cpp:1384
 msgid "Settings item deletion"
 msgstr "Διαγραφή ρυθμίσεων στοιχείου"
 
-#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Please Enter"
 msgstr "Παρακαλούμε εισάγετε"
 
-#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
+#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
 msgid "Setting Name"
 msgstr "Όνομα Ρύθμισης"
 
-#: app/mmFrame.cpp:1580
+#: app/mmFrame.cpp:1579
 msgid "A setting with this name already exists"
 msgstr "Υπάρχει ήδη μια ρύθμιση με αυτό το όνομα"
 
-#: app/mmFrame.cpp:1582
+#: app/mmFrame.cpp:1581
 msgid "Please specify a new name for the setting"
 msgstr "Παρακαλώ ορίστε ένα νέο όνομα για την ρύθμιση"
 
-#: app/mmFrame.cpp:1583
+#: app/mmFrame.cpp:1582
 msgid "Name in use"
 msgstr "Όνομα σε χρήση"
 
-#: app/mmFrame.cpp:1604 app/mmFrame.cpp:1624 app/mmFrame.cpp:2151
-#: app/mmFrame.cpp:3328 util/mmNavigatorList.cpp:69
+#: app/mmFrame.cpp:1603 app/mmFrame.cpp:1623 app/mmFrame.cpp:2150
+#: app/mmFrame.cpp:3325 util/mmNavigatorList.cpp:69
 msgid "Transaction Report"
 msgstr "Έκθεση των συναλλαγών"
 
-#: app/mmFrame.cpp:1644
+#: app/mmFrame.cpp:1643
 msgid "Do you want to delete the account?"
 msgstr "Θέλετε να διαγράψετε το λογαριασμό;"
 
-#: app/mmFrame.cpp:1648
+#: app/mmFrame.cpp:1647
 msgid "This will also delete any associated Shares."
 msgstr "Αυτό θα διαγράψει επίσης τυχόν σχετιζόμενες Μερίσματα."
 
-#: app/mmFrame.cpp:1652 app/mmFrame.cpp:4124
+#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4121
 msgid "Confirm Account Deletion"
 msgstr "Επιβεβαιώστε τη διαγραφή του λογαριασμού"
 
-#: app/mmFrame.cpp:1666 app/mmFrame.cpp:1876
+#: app/mmFrame.cpp:1665 app/mmFrame.cpp:1875
 msgid "&Import from"
 msgstr "&Εισαγωγή από"
 
-#: app/mmFrame.cpp:1667
+#: app/mmFrame.cpp:1666
 msgid "&CSV Files…"
 msgstr "&CSV Αρχεία…"
 
-#: app/mmFrame.cpp:1668
+#: app/mmFrame.cpp:1667
 msgid "&XML Files…"
 msgstr "&XML Αρχεία…"
 
-#: app/mmFrame.cpp:1668 app/mmFrame.cpp:1878
+#: app/mmFrame.cpp:1667 app/mmFrame.cpp:1877
 msgid "Import from XML file (Excel format)"
 msgstr "Εισαγωγή από αρχείο XML (μορφή Excel)"
 
-#: app/mmFrame.cpp:1670
+#: app/mmFrame.cpp:1669
 msgid "&QIF Files…"
 msgstr "&QIF Αρχεία…"
 
-#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1887
+#: app/mmFrame.cpp:1672 app/mmFrame.cpp:1886
 msgid "&Export as"
 msgstr "&Εξαγωγή ως"
 
-#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
+#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1876 app/mmFrame.cpp:1887
 msgid "&CSV File…"
 msgstr "&CSV Αρχείο…"
 
-#: app/mmFrame.cpp:1675 app/mmFrame.cpp:1878 app/mmFrame.cpp:1889
+#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
 msgid "&XML File…"
 msgstr "&XML Αρχείο…"
 
-#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
+#: app/mmFrame.cpp:1676 app/mmFrame.cpp:1890
 msgid "&MMEX CSV File…"
 msgstr "&Αρχείο MMEX CSV…"
 
-#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1892
+#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
 msgid "&JSON File…"
 msgstr "&Αρχείο JSON…"
 
-#: app/mmFrame.cpp:1679 app/mmFrame.cpp:1880 app/mmFrame.cpp:1893
+#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1879 app/mmFrame.cpp:1892
 msgid "&QIF File…"
 msgstr "&Αρχείο QIF…"
 
-#: app/mmFrame.cpp:1705
+#: app/mmFrame.cpp:1704
 msgid "&Customize Report…"
 msgstr "&Προσαρμογή Αναφοράς…"
 
-#: app/mmFrame.cpp:1706
+#: app/mmFrame.cpp:1705
 msgid "&Rename Report…"
 msgstr "&Μετονομασία Αναφοράς…"
 
-#: app/mmFrame.cpp:1707
+#: app/mmFrame.cpp:1706
 msgid "&Delete Report…"
 msgstr "&Διαγραφή Αναφοράς…"
 
-#: app/mmFrame.cpp:1723 app/mmFrame.cpp:1742
+#: app/mmFrame.cpp:1722 app/mmFrame.cpp:1741
 msgid "&Reconcile Account"
 msgstr "&Τακτοποίηση λογαριασμού"
 
-#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
+#: app/mmFrame.cpp:1724 app/mmFrame.cpp:1743
 msgid "&Launch Account Website"
 msgstr "&Εκκίνηση ιστοσελίδας του λογαριασμού"
 
-#: app/mmFrame.cpp:1726 app/mmFrame.cpp:1745
+#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
 msgid "&Attachment Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1749 app/mmFrame.cpp:1772
-#: app/mmFrame.cpp:2057
+#: app/mmFrame.cpp:1727 app/mmFrame.cpp:1748 app/mmFrame.cpp:1771
+#: app/mmFrame.cpp:2056
 msgid "&Edit Account…"
 msgstr "&Επεξεργασία Λογαριασμού…"
 
-#: app/mmFrame.cpp:1729 app/mmFrame.cpp:1752 app/mmFrame.cpp:1778
-#: app/mmFrame.cpp:2071
+#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1751 app/mmFrame.cpp:1777
+#: app/mmFrame.cpp:2070
 msgid "&Delete Account…"
 msgstr "&Διαγραφή Λογαριασμού…"
 
-#: app/mmFrame.cpp:1750 app/mmFrame.cpp:2064
+#: app/mmFrame.cpp:1749 app/mmFrame.cpp:2063
 msgid "&Change Account Type…"
 msgstr "&Αλλαγή Τύπου Λογαριασμού…"
 
-#: app/mmFrame.cpp:1768 app/mmFrame.cpp:2050
+#: app/mmFrame.cpp:1767 app/mmFrame.cpp:2049
 msgid "&New Account…"
 msgstr "&Νέος Λογαριασμός…"
 
-#: app/mmFrame.cpp:1774
+#: app/mmFrame.cpp:1773
 msgid "Account &List"
 msgstr "Λίστα &Λογαριασμών"
 
-#: app/mmFrame.cpp:1788
+#: app/mmFrame.cpp:1787
 msgid "&All"
 msgstr "&Όλα"
 
-#: app/mmFrame.cpp:1792
+#: app/mmFrame.cpp:1791
 msgid "&Favorites"
 msgstr "&Αγαπημένα"
 
-#: app/mmFrame.cpp:1796
+#: app/mmFrame.cpp:1795
 msgid "&Open"
 msgstr "&Άνοιγμα"
 
-#: app/mmFrame.cpp:1800
+#: app/mmFrame.cpp:1799
 msgid "&Closed"
 msgstr "&Κλείσιμο"
 
-#: app/mmFrame.cpp:1802
+#: app/mmFrame.cpp:1801
 msgid "Accounts &Visible"
 msgstr "&Ορατοί Λογαριασμοί"
 
-#: app/mmFrame.cpp:1805
+#: app/mmFrame.cpp:1804
 msgid "Co&llapse All"
 msgstr "Σ&ύμπτυξη Όλων"
 
-#: app/mmFrame.cpp:1815
+#: app/mmFrame.cpp:1814
 msgid "&Expand All"
 msgstr "&Ανάπτυξη Όλων"
 
-#: app/mmFrame.cpp:1816
+#: app/mmFrame.cpp:1815
 msgid "&Collapse All"
 msgstr "&Σύμπτυξη Όλων"
 
-#: app/mmFrame.cpp:1818
+#: app/mmFrame.cpp:1817
 msgid "&Navigator configuration…"
 msgstr ""
 
-#: app/mmFrame.cpp:1819 app/mmFrame.cpp:2143
+#: app/mmFrame.cpp:1818 app/mmFrame.cpp:2142
 msgid "T&heme Manager…"
 msgstr "Δ&ιαχειριστής Θεμάτων…"
 
-#: app/mmFrame.cpp:1861
+#: app/mmFrame.cpp:1860
 msgid "&New Database…"
 msgstr "&Νέα Βάση Δεδομένων…"
 
-#: app/mmFrame.cpp:1861 wizard/wizard_newdb.cpp:143
+#: app/mmFrame.cpp:1860 wizard/wizard_newdb.cpp:143
 msgid "New Database"
 msgstr "Νέα βάση δεδομένων"
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1861
 msgid "&Open Database…"
 msgstr "&Άνοιγμα Βάσης Δεδομένων..."
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1861
 msgid "Open Database"
 msgstr "Άνοιγμα  βάσης δεδομένων"
 
-#: app/mmFrame.cpp:1863
+#: app/mmFrame.cpp:1862
 msgid "Save Database &As…"
 msgstr "Αποθήκευση Βάσης Δεδομένων &Ως…"
 
-#: app/mmFrame.cpp:1863
+#: app/mmFrame.cpp:1862
 msgid "Save Database As"
 msgstr "Αποθήκευση βάσης δεδομένων ως"
 
-#: app/mmFrame.cpp:1870
+#: app/mmFrame.cpp:1869
 msgid "&Recent Files"
 msgstr "&Πρόσφατα Αρχεία"
 
-#: app/mmFrame.cpp:1871
+#: app/mmFrame.cpp:1870
 msgid "&Clear Recent Files"
 msgstr "&Καθαρισμός πρόσφατων αρχείων"
 
-#: app/mmFrame.cpp:1877 import_export/univcsvdialog.cpp:139
+#: app/mmFrame.cpp:1876 import_export/univcsvdialog.cpp:139
 msgid "Import from CSV file"
 msgstr "Εισαγωγή από αρχείο CSV"
 
-#: app/mmFrame.cpp:1880 import_export/qif_import_gui.cpp:1283
+#: app/mmFrame.cpp:1879 import_export/qif_import_gui.cpp:1283
 #: import_export/qif_import_gui.h:52
 msgid "Import from QIF file"
 msgstr "Εισαγωγή από αρχείο QIF"
 
-#: app/mmFrame.cpp:1882
+#: app/mmFrame.cpp:1881
 msgid "&OFX File…"
 msgstr "&OFX Αρχείο…"
 
-#: app/mmFrame.cpp:1882
+#: app/mmFrame.cpp:1881
 msgid "Import from OFX file"
 msgstr "Εισαγωγή από αρχείο OFX"
 
-#: app/mmFrame.cpp:1884
+#: app/mmFrame.cpp:1883
 msgid "&WebApp…"
 msgstr ""
 
-#: app/mmFrame.cpp:1884
+#: app/mmFrame.cpp:1883
 msgid "Import from the WebApp"
 msgstr ""
 
-#: app/mmFrame.cpp:1888 import_export/qif_export.cpp:55
+#: app/mmFrame.cpp:1887 import_export/qif_export.cpp:55
 #: import_export/univcsvdialog.cpp:142
 msgid "Export as CSV file"
 msgstr "Εξαγωγή ως αρχείο CSV"
 
-#: app/mmFrame.cpp:1889 import_export/univcsvdialog.cpp:148
+#: app/mmFrame.cpp:1888 import_export/univcsvdialog.cpp:148
 msgid "Export as XML file"
 msgstr "Εξαγωγή ως αρχείο XML"
 
-#: app/mmFrame.cpp:1891
+#: app/mmFrame.cpp:1890
 msgid "Export as fixed CSV file"
 msgstr "Εξαγωγή ως σταθερό αρχείο CSV"
 
-#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:54
+#: app/mmFrame.cpp:1891 import_export/qif_export.cpp:54
 msgid "Export as JSON file"
 msgstr "Εξαγωγή ως αρχείο JSON"
 
-#: app/mmFrame.cpp:1893 import_export/qif_export.cpp:53
+#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:53
 #: import_export/qif_export.cpp:734
 msgid "Export as QIF file"
 msgstr "Εξαγωγή ως αρχείο QIF"
 
-#: app/mmFrame.cpp:1895
+#: app/mmFrame.cpp:1894
 msgid "&HTML File…"
 msgstr "&HTML Αρχείο…"
 
-#: app/mmFrame.cpp:1895
+#: app/mmFrame.cpp:1894
 msgid "Export as HTML file"
 msgstr "Εξαγωγή ως αρχείο HTML"
 
-#: app/mmFrame.cpp:1900
+#: app/mmFrame.cpp:1899
 msgid "&Print…"
 msgstr "&Εκτύπωση…"
 
-#: app/mmFrame.cpp:1900
+#: app/mmFrame.cpp:1899
 msgid "Print current view"
 msgstr "Εκτύπωση τρέχουσας προβολής"
 
-#: app/mmFrame.cpp:1906
+#: app/mmFrame.cpp:1905
 msgid "E&xit"
 msgstr "Έ&ξοδος"
 
-#: app/mmFrame.cpp:1906
+#: app/mmFrame.cpp:1905
 msgid "Quit this program"
 msgstr "Κλείστε αυτό το πρόγραμμα"
 
-#: app/mmFrame.cpp:1914
+#: app/mmFrame.cpp:1913
 msgid "&Toolbar"
 msgstr "&Γραμμή εργαλείων"
 
-#: app/mmFrame.cpp:1915
+#: app/mmFrame.cpp:1914
 msgid "Show/Hide the toolbar"
 msgstr "Εμφάνιση/Απόκρυψη γραμμής εργαλείων"
 
-#: app/mmFrame.cpp:1921
+#: app/mmFrame.cpp:1920
 msgid "&Navigator"
 msgstr "&Πλοηγός"
 
-#: app/mmFrame.cpp:1922
+#: app/mmFrame.cpp:1921
 msgid "Show/Hide Navigator"
 msgstr ""
 
-#: app/mmFrame.cpp:1928
+#: app/mmFrame.cpp:1927
 msgid "&Display Share Accounts"
 msgstr "&Εμφάνιση Κοινόχρηστων Λογαριασμών"
 
-#: app/mmFrame.cpp:1929
+#: app/mmFrame.cpp:1928
 msgid "Show/Hide Share Accounts in Navigator"
 msgstr ""
 
-#: app/mmFrame.cpp:1935
+#: app/mmFrame.cpp:1934
 msgid "&Display Deleted Transactions"
 msgstr "&Εμφάνιση Διαγραμμένων Συναλλαγών"
 
-#: app/mmFrame.cpp:1936
+#: app/mmFrame.cpp:1935
 msgid "Show/Hide Deleted Transactions in Navigator"
 msgstr ""
 
-#: app/mmFrame.cpp:1942
+#: app/mmFrame.cpp:1941
 msgid "Budgets: As Financial &Years"
 msgstr "Προϋπολογισμοί: Κατά &Οικονομικά Έτη"
 
-#: app/mmFrame.cpp:1943
+#: app/mmFrame.cpp:1942
 msgid "Display Budgets in Financial Year Format"
 msgstr "Εμφάνιση των προϋπολογισμών σε μορφή οικονομικού έτους"
 
-#: app/mmFrame.cpp:1949
+#: app/mmFrame.cpp:1948
 msgid "Budgets: &Include Transfers in Totals"
 msgstr "Προϋπολογισμοί: &Να συμπεριλαμβάνονται οι μεταφορές στα σύνολα"
 
-#: app/mmFrame.cpp:1950
+#: app/mmFrame.cpp:1949
 msgid "Include the transfer transactions in the Budget Totals"
 msgstr "Συμπεριλάβετε τις συναλλαγές μεταφοράς στα σύνολα των προϋπολογισμών"
 
-#: app/mmFrame.cpp:1956
+#: app/mmFrame.cpp:1955
 msgid "Budget Category Report: with &Summaries"
 msgstr "Έκθεση κατηγορίας προϋπολογισμού: με &περιλήψεις"
 
-#: app/mmFrame.cpp:1957
+#: app/mmFrame.cpp:1956
 msgid "Include the category summaries in the Budget Category Summary"
 msgstr "Συμπεριλάβετε τις περιλήψεις κατηγοριών στη Περίληψη της Κατηγορίας Προϋπολογισμού"
 
-#: app/mmFrame.cpp:1963
+#: app/mmFrame.cpp:1962
 msgid "Ignore F&uture Transactions"
 msgstr "Αγνόηση &μελλοντικών συναλλαγών"
 
-#: app/mmFrame.cpp:1964 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:282
+#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
 msgid "Ignore Future Transactions"
 msgstr "Αγνόηση Μελλοντικών Συναλλαγών"
 
-#: app/mmFrame.cpp:1970
+#: app/mmFrame.cpp:1969
 msgid "Show T&ooltips"
 msgstr "Εμφάνιση Υ&ποδείξεων"
 
-#: app/mmFrame.cpp:1971 pref/ViewPref.cpp:138
+#: app/mmFrame.cpp:1970 pref/ViewPref.cpp:138
 msgid "Show Tooltips"
 msgstr "Εμφάνιση Υποδείξεων"
 
-#: app/mmFrame.cpp:1977
+#: app/mmFrame.cpp:1976
 msgid "Show &Money Tips"
 msgstr "Εμφάνιση Συμβουλών &Χρημάτων"
 
-#: app/mmFrame.cpp:1978 pref/ViewPref.cpp:142
+#: app/mmFrame.cpp:1977 pref/ViewPref.cpp:142
 msgid "Show Money Tips"
 msgstr "Εμφάνιση Συμβουλών Χρημάτων"
 
-#: app/mmFrame.cpp:2002
+#: app/mmFrame.cpp:2001
 msgid "&Full Screen"
 msgstr "&Πλήρης Οθόνη"
 
-#: app/mmFrame.cpp:2003
+#: app/mmFrame.cpp:2002
 msgid "Toggle full screen"
 msgstr "Εναλλαγή πλήρους οθόνης"
 
-#: app/mmFrame.cpp:2012
+#: app/mmFrame.cpp:2011
 msgid "&Reset View"
 msgstr "&Επαναφορά Προβολής"
 
-#: app/mmFrame.cpp:2013
+#: app/mmFrame.cpp:2012
 msgid "Reset view and dock tools"
 msgstr "Επαναφορά εργαλείων προβολής και προσάρτησης"
 
-#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:133
+#: app/mmFrame.cpp:2020 dialog/StartupDialog.cpp:133
 msgid "User Interface &Language"
 msgstr "Γλώσσα περιβάλλοντος χρήστη"
 
-#: app/mmFrame.cpp:2022 dialog/StartupDialog.cpp:134
+#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:134
 #: dialog/StartupDialog.cpp:244 pref/GeneralPref.cpp:119
 msgid "Change user interface language"
 msgstr "Αλλαγή ρυθμίσεων περιβάλλοντος χρήστη"
 
-#: app/mmFrame.cpp:2043
+#: app/mmFrame.cpp:2042
 msgid "Dash&board"
 msgstr ""
 
-#: app/mmFrame.cpp:2044
+#: app/mmFrame.cpp:2043
 msgid "Open Dashboard"
 msgstr "Άνοιγμα Πίνακα Ελέγχου"
 
-#: app/mmFrame.cpp:2051 dialog/AccountDialog.h:66
+#: app/mmFrame.cpp:2050 dialog/AccountDialog.h:66
 #: wizard/wizard_newaccount.cpp:86 wizard/wizard_newaccount.cpp:93
 #: wizard/wizard_newaccount.cpp:174
 msgid "New Account"
 msgstr "Νέος λογαριασμός"
 
-#: app/mmFrame.cpp:2058 dialog/AccountDialog.cpp:102
+#: app/mmFrame.cpp:2057 dialog/AccountDialog.cpp:102
 msgid "Edit Account"
 msgstr "Επεξεργασία λογαριασμού"
 
-#: app/mmFrame.cpp:2065
+#: app/mmFrame.cpp:2064
 msgid "Change the account type of an account"
 msgstr "Αλλάξτε τον τύπο λογαριασμού ενός λογαριασμού"
 
-#: app/mmFrame.cpp:2072
+#: app/mmFrame.cpp:2071
 msgid "Delete Account from database"
 msgstr "Διαγραφή λογαριασμού από τη βάση δεδομένων"
 
-#: app/mmFrame.cpp:2086
+#: app/mmFrame.cpp:2085
 msgid "Do&wnload Rates"
 msgstr "Κατε&βάστε τις Ισοτιμίες"
 
-#: app/mmFrame.cpp:2086
+#: app/mmFrame.cpp:2085
 msgid "Download Currency and Stock Rates"
 msgstr "Κατεβάστε τις ισοτιμίες Νομισμάτων και Αποθεμάτων"
 
-#: app/mmFrame.cpp:2092
+#: app/mmFrame.cpp:2091
 msgid "&Payee Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2092 manager/PayeeManager.cpp:521
+#: app/mmFrame.cpp:2091 manager/PayeeManager.cpp:521
 msgid "Payee Manager"
 msgstr ""
 
-#: app/mmFrame.cpp:2096
+#: app/mmFrame.cpp:2095
 msgid "&Category Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2096 manager/CategoryManager.h:71
+#: app/mmFrame.cpp:2095 manager/CategoryManager.h:71
 msgid "Category Manager"
 msgstr "Διαχειριστής Κατηγοριών"
 
-#: app/mmFrame.cpp:2100
+#: app/mmFrame.cpp:2099
 msgid "&Tag Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2100 manager/TagManager.h:70
+#: app/mmFrame.cpp:2099 manager/TagManager.h:70
 msgid "Tag Manager"
 msgstr ""
 
-#: app/mmFrame.cpp:2104
+#: app/mmFrame.cpp:2103
 msgid "Curre&ncy Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2104 dialog/CurrencyChoiceDialog.cpp:391
+#: app/mmFrame.cpp:2103 dialog/CurrencyChoiceDialog.cpp:391
 #: dialog/CurrencyChoiceDialog.cpp:470 dialog/CurrencyChoiceDialog.cpp:723
 #: dialog/CurrencyChoiceDialog.cpp:856 dialog/CurrencyChoiceDialog.cpp:875
 #: dialog/CurrencyChoiceDialog.h:102 manager/CurrencyManager.h:71
@@ -501,502 +501,503 @@ msgstr ""
 msgid "Currency Manager"
 msgstr "Διαχειριστής Νομίσματος"
 
-#: app/mmFrame.cpp:2108
+#: app/mmFrame.cpp:2107
 msgid "&Categories…"
 msgstr "&Κατηγορίες…"
 
-#: app/mmFrame.cpp:2109
+#: app/mmFrame.cpp:2108
 msgid "Merge categories"
 msgstr "Συγχώνευση κατηγοριών"
 
-#: app/mmFrame.cpp:2111
+#: app/mmFrame.cpp:2110
 msgid "&Payees…"
 msgstr "&Δικαιούχοι…"
 
-#: app/mmFrame.cpp:2112
+#: app/mmFrame.cpp:2111
 msgid "Merge payees"
 msgstr "Συγχώνευση δικαιούχων"
 
-#: app/mmFrame.cpp:2114
+#: app/mmFrame.cpp:2113
 msgid "&Tags…"
 msgstr "&Ετικέτες…"
 
-#: app/mmFrame.cpp:2115
+#: app/mmFrame.cpp:2114
 msgid "Merge tags"
 msgstr "Συγχώνευση ετικετών"
 
-#: app/mmFrame.cpp:2117 dialog/MergeCategoryDialog.cpp:136
+#: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:136
 #: dialog/MergePayeeDialog.cpp:135 dialog/MergeTagDialog.cpp:152
 msgid "&Merge"
 msgstr "&Συγχώνευση"
 
-#: app/mmFrame.cpp:2118
+#: app/mmFrame.cpp:2117
 msgid "Merge categories, payees, and tags"
 msgstr "Συγχώνευση κατηγοριών, δικαιούχων και ετικετών"
 
-#: app/mmFrame.cpp:2129
+#: app/mmFrame.cpp:2128
 msgid "&Budget Planner…"
 msgstr ""
 
-#: app/mmFrame.cpp:2129 app/mmFrame.cpp:3350 util/mmNavigatorList.cpp:68
+#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3347 util/mmNavigatorList.cpp:68
 msgid "Budget Planner"
 msgstr ""
 
-#: app/mmFrame.cpp:2133
+#: app/mmFrame.cpp:2132
 msgid "&Scheduled Transactions"
 msgstr "&Προγραμματισμένες Συναλλαγές"
 
-#: app/mmFrame.cpp:2133
+#: app/mmFrame.cpp:2132
 msgid "Bills and Deposits"
 msgstr ""
 
-#: app/mmFrame.cpp:2137
+#: app/mmFrame.cpp:2136
 msgid "&Assets"
 msgstr "&Ενεργητικό"
 
-#: app/mmFrame.cpp:2137 app/mmFrame.cpp:3968
+#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3965
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
 #: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
-#: report/BalanceReport.cpp:193 util/mmNavigatorList.cpp:66
+#: pref/OtherPref.cpp:106 report/BalanceReport.cpp:193
+#: util/mmNavigatorList.cpp:66
 msgid "Assets"
 msgstr "Περιουσιακά στοιχεία"
 
-#: app/mmFrame.cpp:2143 manager/ThemeManager.cpp:148
+#: app/mmFrame.cpp:2142 manager/ThemeManager.cpp:148
 msgid "Theme Manager"
 msgstr "Διαχειριστής Θεμάτων"
 
-#: app/mmFrame.cpp:2146
+#: app/mmFrame.cpp:2145
 msgid "Date Range Manager"
 msgstr "Διαχειριστής Εύρους Ημερομηνίας"
 
-#: app/mmFrame.cpp:2146
+#: app/mmFrame.cpp:2145
 msgid "Date Range Manager…"
 msgstr "Διαχειριστής Εύρους Ημερομηνίας…"
 
-#: app/mmFrame.cpp:2151
+#: app/mmFrame.cpp:2150
 msgid "Tra&nsaction Report…"
 msgstr "Έκθεση των συναλλαγών…"
 
-#: app/mmFrame.cpp:2157
+#: app/mmFrame.cpp:2156
 msgid "&General Report Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2157 manager/GeneralReportManager.cpp:754
+#: app/mmFrame.cpp:2156 manager/GeneralReportManager.cpp:754
 #: manager/GeneralReportManager.cpp:906 manager/GeneralReportManager.cpp:984
 #: manager/GeneralReportManager.cpp:1051 manager/GeneralReportManager.cpp:1211
 #: manager/GeneralReportManager.h:78 util/mmNavigatorList.cpp:71
 msgid "General Report Manager"
 msgstr "Διαχείριση Γενικών Αναφορών"
 
-#: app/mmFrame.cpp:2161
+#: app/mmFrame.cpp:2160
 msgid "C&ustom Field Manager…"
 msgstr ""
 
-#: app/mmFrame.cpp:2161 manager/FieldManager.cpp:67
+#: app/mmFrame.cpp:2160 manager/FieldManager.cpp:67
 msgid "Custom Field Manager"
 msgstr "Διαχειριστής Προσαρμοσμένων Πεδίων"
 
-#: app/mmFrame.cpp:2167
+#: app/mmFrame.cpp:2166
 msgid "Refresh &WebApp…"
 msgstr ""
 
-#: app/mmFrame.cpp:2167 app/mmFrame.cpp:3456 app/mmFrame.cpp:3464
+#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
 msgid "Refresh WebApp"
 msgstr "Ανανέωση του WebApp"
 
-#: app/mmFrame.cpp:2172
+#: app/mmFrame.cpp:2171
 msgid "&Settings…"
 msgstr "&Ρυθμίσεις..."
 
-#: app/mmFrame.cpp:2172 app/mmFrame.cpp:3401 dialog/ReconcileDialog.cpp:167
+#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
 #: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
 #: manager/PrefManager.h:48
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: app/mmFrame.cpp:2179
+#: app/mmFrame.cpp:2178
 msgid "&Decrypt Encrypted Database…"
 msgstr "&Αποκρυπτογράφηση Κρυπτογραφημένης Βάσης Δεδομένων…"
 
-#: app/mmFrame.cpp:2180
+#: app/mmFrame.cpp:2179
 msgid "Convert encrypted database to unencrypted database"
 msgstr "Μετατροπή κρυπτογραφημένης βάσης δεδομένων σε μη κρυπτογραφημένη βάση δεδομένων"
 
-#: app/mmFrame.cpp:2182
+#: app/mmFrame.cpp:2181
 msgid "Change Encrypted &Password…"
 msgstr "Αλλαγή Κρυπτογραφημένου &Κωδικού Πρόσβασης…"
 
-#: app/mmFrame.cpp:2183
+#: app/mmFrame.cpp:2182
 msgid "Change the password of an encrypted database"
 msgstr "Αλλάξτε τον κωδικό πρόσβασης μιας κρυπτογραφημένης βάσης δεδομένων"
 
-#: app/mmFrame.cpp:2185
+#: app/mmFrame.cpp:2184
 msgid "&Optimize Database…"
 msgstr ""
 
-#: app/mmFrame.cpp:2186
+#: app/mmFrame.cpp:2185
 msgid "Optimize database for space and performance"
 msgstr "Βελτιστοποίηση βάσης δεδομένων για χώρο και απόδοση"
 
-#: app/mmFrame.cpp:2188
+#: app/mmFrame.cpp:2187
 msgid "Database Check and De&bug…"
 msgstr "Έλεγχος και Απο&σφαλμάτωση Βάσης Δεδομένων…"
 
-#: app/mmFrame.cpp:2189
+#: app/mmFrame.cpp:2188
 msgid "Generate database report or fix errors"
 msgstr "Δημιουργία αναφοράς βάσης δεδομένων ή σφάλματα διόρθωσης"
 
-#: app/mmFrame.cpp:2191
+#: app/mmFrame.cpp:2190
 msgid "Reset Web API Cookies…"
 msgstr ""
 
-#: app/mmFrame.cpp:2192
+#: app/mmFrame.cpp:2191
 msgid "Used to reset stored cookies for web API access"
 msgstr "Χρησιμοποιείται για επαναφορά αποθηκευμένων cookies για πρόσβαση στο API"
 
-#: app/mmFrame.cpp:2198
+#: app/mmFrame.cpp:2197
 msgid "&Database"
 msgstr "&Βάση Δεδομένων"
 
-#: app/mmFrame.cpp:2199
+#: app/mmFrame.cpp:2198
 msgid "Database management"
 msgstr "Διαχείριση βάσεων δεδομένων"
 
-#: app/mmFrame.cpp:2206 app/mmFrame.cpp:2301
+#: app/mmFrame.cpp:2205 app/mmFrame.cpp:2300
 msgid "&Help"
 msgstr "&Βοήθεια"
 
-#: app/mmFrame.cpp:2206
+#: app/mmFrame.cpp:2205
 msgid "Show Help"
 msgstr "Εμφάνιση Βοήθειας"
 
-#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:141
+#: app/mmFrame.cpp:2210 dialog/StartupDialog.cpp:141
 msgid "&Website"
 msgstr "&Ιστοσελίδα"
 
-#: app/mmFrame.cpp:2212 dialog/StartupDialog.cpp:143
+#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:143
 msgid "Visit MMEX website for the latest news and updates"
 msgstr "Επισκεφθείτε την ιστοσελίδα MMEX για τα τελευταία νέα και ενημερώσεις"
 
-#: app/mmFrame.cpp:2214
+#: app/mmFrame.cpp:2213
 msgid "Face&book"
 msgstr "Face&book"
 
-#: app/mmFrame.cpp:2214
+#: app/mmFrame.cpp:2213
 msgid "Visit MMEX Facebook page"
 msgstr "Επισκεφθείτε τη σελίδα MMEX στο Facebook"
 
-#: app/mmFrame.cpp:2216
+#: app/mmFrame.cpp:2215
 msgid "&Crowdin"
 msgstr "&Crowdin"
 
-#: app/mmFrame.cpp:2216
+#: app/mmFrame.cpp:2215
 msgid "Help translate MMEX on Crowdin"
 msgstr "Βοηθήστε στη μετάφραση του MMEX στο Crowdin"
 
-#: app/mmFrame.cpp:2218
+#: app/mmFrame.cpp:2217
 msgid "&X"
 msgstr "&X"
 
-#: app/mmFrame.cpp:2218
+#: app/mmFrame.cpp:2217
 msgid "Follow MMEX on X"
 msgstr "Ακολουθήστε το MMEX στο X"
 
-#: app/mmFrame.cpp:2220
+#: app/mmFrame.cpp:2219
 msgid "&YouTube"
 msgstr "&YouTube"
 
-#: app/mmFrame.cpp:2220
+#: app/mmFrame.cpp:2219
 msgid "Watch MMEX videos on YouTube"
 msgstr "Παρακολουθήστε βίντεο MMEX στο YouTube"
 
-#: app/mmFrame.cpp:2222
+#: app/mmFrame.cpp:2221
 msgid "&Slack"
 msgstr "&Slack"
 
-#: app/mmFrame.cpp:2222
+#: app/mmFrame.cpp:2221
 msgid "Communicate with the MMEX team online"
 msgstr "Επικοινωνία με την online ομάδα MMEX"
 
-#: app/mmFrame.cpp:2224
+#: app/mmFrame.cpp:2223
 msgid "&GitHub"
 msgstr "&GitHub"
 
-#: app/mmFrame.cpp:2224
+#: app/mmFrame.cpp:2223
 msgid "Access open source code repository and track reported bug statuses"
 msgstr "Πρόσβαση στο ανοικτού κώδικα αποθετήριο και παρακολουθείτε καταστάσεις αναφερόμενων σφαλμάτων"
 
-#: app/mmFrame.cpp:2226
+#: app/mmFrame.cpp:2225
 msgid "Read and update MMEX wiki"
 msgstr "Ανάγνωση και ενημέρωση του MMEX wiki"
 
-#: app/mmFrame.cpp:2226
+#: app/mmFrame.cpp:2225
 msgid "Wi&ki"
 msgstr "Wi&ki"
 
-#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:147
+#: app/mmFrame.cpp:2227 dialog/StartupDialog.cpp:147
 msgid "&Forum"
 msgstr "&Φόρουμ"
 
-#: app/mmFrame.cpp:2229 dialog/StartupDialog.cpp:149
+#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:149
 msgid "Visit MMEX forum to read and post comments and for support"
 msgstr "Επισκεφθείτε το φόρουμ MMEX για να διαβάσετε και να δημοσιεύσετε σχόλια και για υποστήριξη"
 
-#: app/mmFrame.cpp:2231
+#: app/mmFrame.cpp:2230
 msgid "MMEX for &iOS"
 msgstr "MMEX για &iOS"
 
-#: app/mmFrame.cpp:2232
+#: app/mmFrame.cpp:2231
 msgid "Install MMEX on iPads and iPhones"
 msgstr "Εγκατάσταση MMEX σε iPads και iPhones"
 
-#: app/mmFrame.cpp:2234
+#: app/mmFrame.cpp:2233
 msgid "MMEX for &Android"
 msgstr "MMEX για &Android"
 
-#: app/mmFrame.cpp:2235
+#: app/mmFrame.cpp:2234
 msgid "Install MMEX for Android based smartphones and tablets"
 msgstr "Εγκαταστήστε το MMEX για smartphones και tablet που βασίζονται στο Android"
 
-#: app/mmFrame.cpp:2237
+#: app/mmFrame.cpp:2236
 msgid "&Newsletter"
 msgstr "&Ενημερωτικό Δελτίο"
 
-#: app/mmFrame.cpp:2238
+#: app/mmFrame.cpp:2237
 msgid "Visit the MMEX blog to view announcements"
 msgstr "Επισκεφθείτε το MMEX blog για να δείτε ανακοινώσεις"
 
-#: app/mmFrame.cpp:2240
+#: app/mmFrame.cpp:2239
 msgid "&RSS Feed"
 msgstr "&Ροή RSS"
 
-#: app/mmFrame.cpp:2240
+#: app/mmFrame.cpp:2239
 msgid "Connect RSS web feed to news aggregator"
 msgstr "Συνδέστε την τροφοδοσία ιστού RSS με τον συγκεντρωτή ειδήσεων"
 
-#: app/mmFrame.cpp:2242
+#: app/mmFrame.cpp:2241
 msgid "Make a &Donation"
 msgstr "Κάντε μία &Δωρεά"
 
-#: app/mmFrame.cpp:2243
+#: app/mmFrame.cpp:2242
 msgid "Donate to the MMEX team to support infrastructure and development"
 msgstr "Δωρεά στην ομάδα MMEX για την υποστήριξη της υποδομής και της ανάπτυξης"
 
-#: app/mmFrame.cpp:2245
+#: app/mmFrame.cpp:2244
 msgid "&Buy us a Coffee"
 msgstr "&Αγοράστε μας έναν καφέ"
 
-#: app/mmFrame.cpp:2246
+#: app/mmFrame.cpp:2245
 msgid "Buy a key developer a coffee"
 msgstr "Κεράστε τον υπεύθυνο ανάπτυξης έναν καφέ"
 
-#: app/mmFrame.cpp:2249
+#: app/mmFrame.cpp:2248
 msgid "&Community"
 msgstr "&Κοινότητα"
 
-#: app/mmFrame.cpp:2250
+#: app/mmFrame.cpp:2249
 msgid "Stay in touch with MMEX community"
 msgstr "Μείνετε σε επαφή με την κοινότητα MMEX"
 
-#: app/mmFrame.cpp:2275
+#: app/mmFrame.cpp:2274
 msgid "Report a &Bug"
 msgstr "Αναφορά σφάλματος"
 
-#: app/mmFrame.cpp:2276
+#: app/mmFrame.cpp:2275
 msgid "Report an error in application to the developers"
 msgstr "Αναφέρετε ένα σφάλμα στην εφαρμογή στους προγραμματιστές"
 
-#: app/mmFrame.cpp:2280
+#: app/mmFrame.cpp:2279
 msgid "View &Diagnostics"
 msgstr "Προβολή &Διαγνωστικών"
 
-#: app/mmFrame.cpp:2281
+#: app/mmFrame.cpp:2280
 msgid "Help provide information to the developers"
 msgstr "Βοήθεια για την παροχή πληροφοριών στους προγραμματιστές"
 
-#: app/mmFrame.cpp:2285
+#: app/mmFrame.cpp:2284
 msgid "&Show App Start Dialog"
 msgstr "&Εμφάνιση Παραθύρου Εκκίνησης Εφαρμογών"
 
-#: app/mmFrame.cpp:2285
+#: app/mmFrame.cpp:2284
 msgid "App Start Dialog"
 msgstr "Εκκίνηση Διαλόγου Εφαρμογής"
 
-#: app/mmFrame.cpp:2289
+#: app/mmFrame.cpp:2288
 msgid "Check For Updates"
 msgstr "Ελέγχος Για Ενημερώσεις"
 
-#: app/mmFrame.cpp:2289
+#: app/mmFrame.cpp:2288
 msgid "Check for &Updates"
 msgstr "Έλεγχος για &ενημερώσεις"
 
-#: app/mmFrame.cpp:2293
+#: app/mmFrame.cpp:2292
 msgid "&About"
 msgstr "&Σχετικά"
 
-#: app/mmFrame.cpp:2293
+#: app/mmFrame.cpp:2292
 msgid "About dialog"
 msgstr "Εμφάνιση Παραθύρου Πληροφοριών"
 
-#: app/mmFrame.cpp:2297
+#: app/mmFrame.cpp:2296
 msgid "&File"
 msgstr "&Αρχείο"
 
-#: app/mmFrame.cpp:2298
+#: app/mmFrame.cpp:2297
 msgid "&Accounts"
 msgstr "&Λογαριασμοί"
 
-#: app/mmFrame.cpp:2299
+#: app/mmFrame.cpp:2298
 msgid "&Tools"
 msgstr "&Εργαλεία"
 
-#: app/mmFrame.cpp:2300
+#: app/mmFrame.cpp:2299
 msgid "&View"
 msgstr "&Προβολή"
 
-#: app/mmFrame.cpp:2348 app/mmFrame.cpp:2351 app/mmFrame.cpp:3528
-#: pref/NetworkPref.cpp:166
+#: app/mmFrame.cpp:2345 app/mmFrame.cpp:2348 app/mmFrame.cpp:3525
+#: pref/NetworkPref.cpp:134
 msgid "News"
 msgstr "Νέα"
 
-#: app/mmFrame.cpp:2445
+#: app/mmFrame.cpp:2442
 #, c-format
 msgid "Please enter password for Database\n\n"
 "%s"
 msgstr "Παρακαλώ εισάγετε τον κωδικό πρόσβασης για τη βάση δεδομένων %s"
 
-#: app/mmFrame.cpp:2449 app/mmFrame.cpp:2752 app/mmFrame.cpp:2980
+#: app/mmFrame.cpp:2446 app/mmFrame.cpp:2749 app/mmFrame.cpp:2977
 msgid "MMEX: Encrypted Database"
 msgstr "MMEX: Κρυπτογραφημένη Βάση Δεδομένων"
 
-#: app/mmFrame.cpp:2455 db/dbwrapper.cpp:126
+#: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
 msgstr "Άνοιγμα Βάσης Δεδομένων MMEX – Σφάλμα"
 
-#: app/mmFrame.cpp:2489
+#: app/mmFrame.cpp:2486
 msgid "Have MMEX support provided a debug/patch file?"
 msgstr "Σας παρείχε η υποστήριξη του MMEX ένα αρχείο debug/patch;"
 
-#: app/mmFrame.cpp:2489
+#: app/mmFrame.cpp:2486
 msgid "MMEX upgrade"
 msgstr "Αναβάθμιση MMEX"
 
-#: app/mmFrame.cpp:2513 app/mmFrame.cpp:2592
+#: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
 msgid "No File opened"
 msgstr "Κανένα αρχείο δεν έχει ανοίξει"
 
-#: app/mmFrame.cpp:2515
+#: app/mmFrame.cpp:2512
 msgid "Sorry. The Database version is too old or Database password is incorrect"
 msgstr "Λυπούμαστε. Η έκδοση της βάσης δεδομένων είναι πολύ παλιά ή ο κωδικός πρόσβασης της βάσης δεδομένων είναι εσφαλμένος"
 
-#: app/mmFrame.cpp:2580
+#: app/mmFrame.cpp:2577
 msgid "&Next →"
 msgstr "&Επόμενο →"
 
-#: app/mmFrame.cpp:2596
+#: app/mmFrame.cpp:2593
 msgid "Unable to find previously opened database."
 msgstr "Αδυναμία εντοπισμού της προηγουμένως ανοιγμένης βάσης δεδομένων."
 
-#: app/mmFrame.cpp:2598
+#: app/mmFrame.cpp:2595
 msgid "Password not entered for encrypted database."
 msgstr "Δεν εισήχθη κωδικός πρόσβασης για την κρυπτογραφημένη βάση δεδομένων."
 
-#: app/mmFrame.cpp:2621
+#: app/mmFrame.cpp:2618
 msgid "portable mode"
 msgstr "φορητή λειτουργία"
 
-#: app/mmFrame.cpp:2655
+#: app/mmFrame.cpp:2652
 msgid "Attempting to open a database that has been marked as opened by another instance of MMEX.\n"
 "To avoid data loss or conflict, it's strongly recommended that you close all other applications that may be using the database.\n\n"
 "If nothing else is running, it's possible that the database was left open as a result of a crash during previous usage of MMEX."
 msgstr ""
 
-#: app/mmFrame.cpp:2659
+#: app/mmFrame.cpp:2656
 msgid "Do you want to open the database?"
 msgstr "Θέλετε να ανοίξετε τη βάση δεδομένων;"
 
-#: app/mmFrame.cpp:2660
+#: app/mmFrame.cpp:2657
 msgid "MMEX Instance Check"
 msgstr "Έλεγχος Παρουσίας MMEX"
 
-#: app/mmFrame.cpp:2683
+#: app/mmFrame.cpp:2680
 msgid "Choose database file to create"
 msgstr "Επιλέξτε αρχείο βάσης δεδομένων για δημιουργία"
 
-#: app/mmFrame.cpp:2686 app/mmFrame.cpp:2713 app/mmFrame.cpp:2762
-#: app/mmFrame.cpp:2947
+#: app/mmFrame.cpp:2683 app/mmFrame.cpp:2710 app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2944
 msgid "MMEX Database"
 msgstr "Βάση Δεδομένων MMEX"
 
-#: app/mmFrame.cpp:2710
+#: app/mmFrame.cpp:2707
 msgid "Choose database file to open"
 msgstr "Επιλέξτε βάση δεδομένων για άνοιγμα"
 
-#: app/mmFrame.cpp:2713 app/mmFrame.cpp:2742 app/mmFrame.cpp:2947
+#: app/mmFrame.cpp:2710 app/mmFrame.cpp:2739 app/mmFrame.cpp:2944
 msgid "Encrypted MMEX Database"
 msgstr "Κρυπτογραφημένη Βάση Δεδομένων MMEX"
 
-#: app/mmFrame.cpp:2714
+#: app/mmFrame.cpp:2711
 msgid "MMEX Database Backup"
 msgstr "Αντίγραφο Ασφαλείας Βάσης Δεδομένων Mmex"
 
-#: app/mmFrame.cpp:2715
+#: app/mmFrame.cpp:2712
 msgid "Encrypted MMEX Database Backup"
 msgstr "Κρυπτογραφημένη Βάση Δεδομένων MMEX"
 
-#: app/mmFrame.cpp:2740
+#: app/mmFrame.cpp:2737
 msgid "Choose Encrypted database file to open"
 msgstr "Επιλογή κρυπτογραφημένης βάσης δεδομένων για άνοιγμα"
 
-#: app/mmFrame.cpp:2751
+#: app/mmFrame.cpp:2748
 msgid "Enter password for database"
 msgstr "Εισάγετε το κωδικό πρόσβασης για τη βάση δεδομένων"
 
-#: app/mmFrame.cpp:2759
+#: app/mmFrame.cpp:2756
 msgid "Choose database file to Save As"
 msgstr "Επιλέξτε αρχείο βάσης δεδομένων για Αποθήκευση Ως"
 
-#: app/mmFrame.cpp:2785
+#: app/mmFrame.cpp:2782
 msgid "Converted database!"
 msgstr "Μετατραπείσα βάση δεδομένων!"
 
-#: app/mmFrame.cpp:2785
+#: app/mmFrame.cpp:2782
 msgid "MMEX message"
 msgstr "Μήνυμα MMEX"
 
-#: app/mmFrame.cpp:2791
+#: app/mmFrame.cpp:2788
 msgid "MMEX: Encryption Password Change"
 msgstr "MMEX: Έγινε αλλαγή του κωδικού πρόσβασης κρυπτογράφησης"
 
-#: app/mmFrame.cpp:2793
+#: app/mmFrame.cpp:2790
 msgid "New password for database:"
 msgstr "Νέος κωδικός πρόσβασης για τη βάση δεδομένων:"
 
-#: app/mmFrame.cpp:2802
+#: app/mmFrame.cpp:2799
 msgid "New password must not be empty."
 msgstr "Ο νέος κωδικός πρόσβασης δεν μπορεί να είναι κενός."
 
-#: app/mmFrame.cpp:2810
+#: app/mmFrame.cpp:2807
 msgid "Please confirm new password"
 msgstr "Παρακαλώ επιβεβαιώστε το νέο κωδικό πρόσβασης"
 
-#: app/mmFrame.cpp:2821
+#: app/mmFrame.cpp:2818
 msgid "Password change completed"
 msgstr "Η αλλαγή κωδικού ολοκληρώθηκε"
 
-#: app/mmFrame.cpp:2824
+#: app/mmFrame.cpp:2821
 msgid "Confirm password failed."
 msgstr "Αποτυχία επιβεβαίωσης κωδικού πρόσβασης."
 
-#: app/mmFrame.cpp:2836
+#: app/mmFrame.cpp:2833
 msgid "Backup database before optimization."
 msgstr "Πάρτε Αντίγραφο Ασφαλείας της βάσης δεδομένων πριν από τη βελτιστοποίηση."
 
-#: app/mmFrame.cpp:2837 app/mmFrame.cpp:2850
+#: app/mmFrame.cpp:2834 app/mmFrame.cpp:2847
 msgid "DB Optimization"
 msgstr "Βελτιστοποίηση Βάσης Δεδομένων"
 
-#: app/mmFrame.cpp:2845
+#: app/mmFrame.cpp:2842
 #, c-format
 msgid "Database Optimization Completed!\n\n"
 "Size before: %1$s\n"
@@ -1005,78 +1006,78 @@ msgstr "Η βελτιστοποίηση της Βάσης Δεδομένων ο�
 "Μέγεθος πριν: %1$s\n"
 "Μέγεθος μετά: %2$s\n"
 
-#: app/mmFrame.cpp:2874 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
+#: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
 msgstr "Σφάλμα ερωτήματος, παρακαλώ επικοινωνήστε με την υποστήριξη MMEX!"
 
-#: app/mmFrame.cpp:2875 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
+#: app/mmFrame.cpp:2872 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:278 db/dbupgrade.cpp:289
 msgid "MMEX debug error"
 msgstr "Σφάλμα εντοπισμού σφαλμάτων MMEX"
 
-#: app/mmFrame.cpp:2883
+#: app/mmFrame.cpp:2880
 msgid "Database Check"
 msgstr "Έλεγχος Βάσης Δεδομένων"
 
-#: app/mmFrame.cpp:2883
+#: app/mmFrame.cpp:2880
 msgid "Result of database integrity check:"
 msgstr "Αποτέλεσμα ελέγχου ακεραιότητας της βάσης δεδομένων:"
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2899
 msgid "Please use this function only if requested by MMEX support and an .mmdbg debug file has been supplied."
 msgstr ""
 
-#: app/mmFrame.cpp:2905
+#: app/mmFrame.cpp:2902
 msgid "Database Debug"
 msgstr "Αποσφαλμάτωση Βάσης Δεδομένων"
 
-#: app/mmFrame.cpp:2909
+#: app/mmFrame.cpp:2906
 msgid "&No"
 msgstr "&Όχι"
 
-#: app/mmFrame.cpp:2909
+#: app/mmFrame.cpp:2906
 msgid "&Yes"
 msgstr "&Ναι"
 
-#: app/mmFrame.cpp:2921
+#: app/mmFrame.cpp:2918
 msgid "Reset cookies used for Web API access."
 msgstr "Επαναφορά cookies που χρησιμοποιούνται για την πρόσβαση Web API."
 
-#: app/mmFrame.cpp:2922 app/mmFrame.cpp:2928
+#: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
 msgid "Cookie Reset"
 msgstr "Επαναφορά Cookie"
 
-#: app/mmFrame.cpp:2928
+#: app/mmFrame.cpp:2925
 msgid "Cookies have been reset"
 msgstr "Έγινε επαναφορά των cookies"
 
-#: app/mmFrame.cpp:2944 app/mmFrame.cpp:2967
+#: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
 msgid "Save database file as"
 msgstr "Αποθήκευση βάσης δεδομένων ως"
 
-#: app/mmFrame.cpp:2966
+#: app/mmFrame.cpp:2963
 msgid "Unable to copy file to itself"
 msgstr ""
 
-#: app/mmFrame.cpp:2980
+#: app/mmFrame.cpp:2977
 msgid "Enter password for new database"
 msgstr "Εισάγετε το κωδικό πρόσβασης για τη νέα βάση δεδομένων"
 
-#: app/mmFrame.cpp:3077 app/mmFrame.cpp:3105
+#: app/mmFrame.cpp:3074 app/mmFrame.cpp:3102
 msgid "No account available to import"
 msgstr "Κανένας λογαριασμός διαθέσιμος για εισαγωγή"
 
-#: app/mmFrame.cpp:3078 app/mmFrame.cpp:3106 import_export/parsers.cpp:48
+#: app/mmFrame.cpp:3075 app/mmFrame.cpp:3103 import_export/parsers.cpp:48
 #: import_export/parsers.cpp:102 import_export/univcsvdialog.cpp:1474
 msgid "Universal CSV Import"
 msgstr "Εισαγωγή γενικής μορφής CSV"
 
-#: app/mmFrame.cpp:3136 app/mmFrame.cpp:3482 panel/HelpPanel.cpp:83
+#: app/mmFrame.cpp:3133 app/mmFrame.cpp:3479 panel/HelpPanel.cpp:83
 #: util/mmNavigatorList.cpp:73
 msgid "Help"
 msgstr "Βοήθεια"
 
-#: app/mmFrame.cpp:3161
+#: app/mmFrame.cpp:3158
 msgid "Asset Accounts hold Asset transactions\n\n"
 "Asset transactions are created within the Assets View\n"
 "after the selection of the Asset within that view.\n\n"
@@ -1086,11 +1087,11 @@ msgstr "Οι λογαριασμοί περιουσιακών στοιχείων 
 "μετά την επιλογή του περιουσιακού στοιχείου μέσα σε αυτή την άποψη.\n"
 "Οι Ενεργητικοί Λογαριασμοί μπορούν επίσης να διατηρούν κανονικές συναλλαγές σε τακτικούς λογαριασμούς."
 
-#: app/mmFrame.cpp:3165
+#: app/mmFrame.cpp:3162
 msgid "Asset Account Creation"
 msgstr "Δημιουργία Ενεργητικού Λογαριασμού"
 
-#: app/mmFrame.cpp:3170
+#: app/mmFrame.cpp:3167
 msgid "Share Accounts hold Share transactions\n\n"
 "Share transactions are created within the Stock Portfolio View\n"
 "after the selection of the Company Stock within the associated view.\n\n"
@@ -1104,138 +1105,138 @@ msgstr "Οι Λογαριασμοί μετοχών κατέχουν συναλλ
 "Ή χρησιμοποιώντας το μενού Προβολή --> 'Προβολή Συναλλαγές Μετοχών'\n"
 "Οι λογαριασμοί μετοχών μπορούν επίσης να κρατήσουν κανονικές συναλλαγές σε κανονικό λογαριασμό."
 
-#: app/mmFrame.cpp:3176
+#: app/mmFrame.cpp:3173
 msgid "Share Account Creation"
 msgstr "Διαμοιρασμός Δημιουργίας Λογαριασμού"
 
-#: app/mmFrame.cpp:3257
+#: app/mmFrame.cpp:3254
 msgid "Transactions per payee"
 msgstr "Συναλλαγές ανά δικαιούχο"
 
-#: app/mmFrame.cpp:3399
+#: app/mmFrame.cpp:3396
 msgid "Settings have been updated."
 msgstr "Οι ρυθμίσεις ενημερώθηκαν."
 
-#: app/mmFrame.cpp:3400
+#: app/mmFrame.cpp:3397
 msgid "Some settings take effect only after an application restart."
 msgstr "Ορισμένες ρυθμίσεις εφαρμόζονται μόνο μετά την επανεκκίνηση της εφαρμογής."
 
-#: app/mmFrame.cpp:3456
+#: app/mmFrame.cpp:3453
 msgid "Accounts, Payees, and Categories Updated"
 msgstr "Οι Λογαριασμοί, Δικαιούχοι και Κατηγορίες Ενημερώθηκαν"
 
-#: app/mmFrame.cpp:3463
+#: app/mmFrame.cpp:3460
 msgid "Issue encountered updating WebApp, check Web server and WebApp settings"
 msgstr "Εμφανίστηκε ένα πρόβλημα κατά την ενημέρωση του WebApp, ελέγξτε τον Web Server και τις ρυθμίσεις του WebApp"
 
-#: app/mmFrame.cpp:3535 app/mmFrame.cpp:4767 app/mmFrame.cpp:4791
+#: app/mmFrame.cpp:3532 app/mmFrame.cpp:4764 app/mmFrame.cpp:4788
 #: manager/GeneralReportManager.cpp:350 report/UsageReport.cpp:147
 #: report/UsageReport.cpp:164 util/mmNavigatorList.cpp:70
 msgid "Reports"
 msgstr "Αναφορές"
 
-#: app/mmFrame.cpp:3611
+#: app/mmFrame.cpp:3608
 msgid "Choose HTML file to export"
 msgstr "Επιλέξτε αρχείο HTML για εξαγωγή"
 
-#: app/mmFrame.cpp:3754 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
+#: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
 msgstr "Προγραμματισμένες συναλλαγές"
 
-#: app/mmFrame.cpp:3993 app/mmFrame.cpp:4000
+#: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
 msgid "Downloading stock prices from Yahoo"
 msgstr "Λήψη τιμών αποθέματος από το Yahoo"
 
-#: app/mmFrame.cpp:3994 import_export/qif_export.cpp:498
+#: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
 msgid "Please wait…"
 msgstr "Παρακαλώ περιμένετε…"
 
-#: app/mmFrame.cpp:4047 panel/StockPanel.cpp:666
+#: app/mmFrame.cpp:4044 panel/StockPanel.cpp:666
 #, c-format
 msgid "%1$s on %2$s"
 msgstr "%1$s σε %2$s"
 
-#: app/mmFrame.cpp:4068
+#: app/mmFrame.cpp:4065
 msgid "No account available to edit!"
 msgstr "Κανείς λογαριασμός διαθέσιμος για επεξεργασία!"
 
-#: app/mmFrame.cpp:4069 app/mmFrame.cpp:4077 app/mmFrame.cpp:4102
-#: app/mmFrame.cpp:4110 import_export/qif_export.cpp:153
+#: app/mmFrame.cpp:4066 app/mmFrame.cpp:4074 app/mmFrame.cpp:4099
+#: app/mmFrame.cpp:4107 import_export/qif_export.cpp:153
 #: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr "Λογαριασμοί"
 
-#: app/mmFrame.cpp:4076
+#: app/mmFrame.cpp:4073
 msgid "Choose Account to Edit"
 msgstr "Επιλέξτε λογαριασμό για επεξεργασία"
 
-#: app/mmFrame.cpp:4101
+#: app/mmFrame.cpp:4098
 msgid "No account available to delete!"
 msgstr "Κανείς λογαριασμός διαθέσιμος προς διαγραφή!"
 
-#: app/mmFrame.cpp:4109
+#: app/mmFrame.cpp:4106
 msgid "Choose Account to Delete"
 msgstr "Επέλεξε λογαριασμό για διαγραφή"
 
-#: app/mmFrame.cpp:4118
+#: app/mmFrame.cpp:4115
 #, c-format
 msgid "Do you you want to delete\n"
 "%1$s account: %2$s?"
 msgstr ""
 
-#: app/mmFrame.cpp:4139
+#: app/mmFrame.cpp:4136
 msgid "Select account"
 msgstr "Επιλογή λογαριασμού"
 
-#: app/mmFrame.cpp:4140 app/mmFrame.cpp:4163
+#: app/mmFrame.cpp:4137 app/mmFrame.cpp:4160
 msgid "Change Account Type"
 msgstr "Αλλαγή Τύπου Λογαριασμού"
 
-#: app/mmFrame.cpp:4162
+#: app/mmFrame.cpp:4159
 #, c-format
 msgid "Select new account type for %s"
 msgstr "Επιλέξτε νέο τύπο λογαριασμού για %s"
 
-#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:744
+#: app/mmFrame.cpp:4326 manager/CategoryManager.cpp:744
 msgid "Merge categories completed"
 msgstr "Η συγχώνευση κατηγοριών ολοκληρώθηκε"
 
-#: app/mmFrame.cpp:4330 app/mmFrame.cpp:4344 app/mmFrame.cpp:4359
+#: app/mmFrame.cpp:4327 app/mmFrame.cpp:4341 app/mmFrame.cpp:4356
 #: manager/CategoryManager.cpp:745 manager/PayeeManager.cpp:869
 #, c-format
 msgid "Records have been updated in the database: %i"
 msgstr "Οι εγγραφές έχουν ενημερωθεί στη βάση δεδομένων: %i"
 
-#: app/mmFrame.cpp:4332 manager/CategoryManager.cpp:747
+#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:747
 msgid "Merge categories result"
 msgstr "Συγχώνευση αποτελεσμάτων κατηγοριών"
 
-#: app/mmFrame.cpp:4343 manager/PayeeManager.cpp:868
+#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:868
 msgid "Merge payees completed"
 msgstr "Η συγχώνευση δικαιούχων ολοκληρώθηκε"
 
-#: app/mmFrame.cpp:4347 manager/PayeeManager.cpp:872
+#: app/mmFrame.cpp:4344 manager/PayeeManager.cpp:872
 msgid "Merge payees result"
 msgstr "Συγχώνευση αποτελεσμάτων δικαιούχων"
 
-#: app/mmFrame.cpp:4358
+#: app/mmFrame.cpp:4355
 msgid "Merge tags completed"
 msgstr "Συγχώνευση ετικετών ολοκληρώθηκε"
 
-#: app/mmFrame.cpp:4362
+#: app/mmFrame.cpp:4359
 msgid "Merge tags result"
 msgstr "Συγχώνευση αποτελεσμάτων ετικετών"
 
-#: app/mmFrame.cpp:4429
+#: app/mmFrame.cpp:4426
 #, c-format
 msgid "File %s not found."
 msgstr "Το αρχείο %s δεν βρέθηκε."
 
-#: app/mmFrame.cpp:4430 dialog/CurrencyChoiceDialog.cpp:515
+#: app/mmFrame.cpp:4427 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
-#: dialog/SplitDialog.cpp:421 import_export/ofx_import_gui.cpp:298
+#: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
 #: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
 #: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
@@ -1247,90 +1248,90 @@ msgstr "Το αρχείο %s δεν βρέθηκε."
 msgid "Error"
 msgstr "Σφάλμα"
 
-#: app/mmFrame.cpp:4476 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
+#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
 msgid "The language for this application has been changed. The change will take effect the next time the application is started."
 msgstr "Η γλώσσα αυτής της εφαρμογής έχει αλλάξει. Η αλλαγή θα τεθεί σε ισχύ την επόμενη φορά που θα ξεκινήσει η εφαρμογή."
 
-#: app/mmFrame.cpp:4478 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
+#: app/mmFrame.cpp:4475 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
 msgid "Language change"
 msgstr "Αλλαγή γλώσσας"
 
-#: app/mmFrame.cpp:4545
+#: app/mmFrame.cpp:4542
 msgid "Cash Flow"
 msgstr "Χρηματική ροή"
 
-#: app/mmFrame.cpp:4548 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
+#: app/mmFrame.cpp:4545 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
 msgid "Daily"
 msgstr "Ανά ημέρα"
 
-#: app/mmFrame.cpp:4551 app/mmFrame.cpp:4565 app/mmFrame.cpp:4593
-#: app/mmFrame.cpp:4620 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
+#: app/mmFrame.cpp:4548 app/mmFrame.cpp:4562 app/mmFrame.cpp:4590
+#: app/mmFrame.cpp:4617 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
 msgid "Monthly"
 msgstr "Ανά μήνα"
 
-#: app/mmFrame.cpp:4554 import_export/parsers.cpp:230
+#: app/mmFrame.cpp:4551 import_export/parsers.cpp:230
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:126
 msgid "Transactions"
 msgstr "Συναλλαγές"
 
-#: app/mmFrame.cpp:4562 import_export/qif_export.cpp:147
+#: app/mmFrame.cpp:4559 import_export/qif_export.cpp:147
 #: manager/CategoryManager.cpp:208
 msgid "Categories"
 msgstr "Κατηγορίες"
 
-#: app/mmFrame.cpp:4568 app/mmFrame.cpp:4670 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4565 app/mmFrame.cpp:4667 panel/DashboardWidget.cpp:209
 msgid "Summary"
 msgstr "Περίληψη"
 
-#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:331
+#: app/mmFrame.cpp:4568 report/CategoryReport.cpp:331
 msgid "Where the Money Goes"
 msgstr "Πού πηγαίνουν τα χρήματα"
 
-#: app/mmFrame.cpp:4574 report/CategoryReport.cpp:337
+#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:337
 msgid "Where the Money Comes From"
 msgstr "Από πού έρχονται τα χρήματα"
 
-#: app/mmFrame.cpp:4582
+#: app/mmFrame.cpp:4579
 msgid "Forecast Report"
 msgstr "Έκθεση Προβλέψεων"
 
-#: app/mmFrame.cpp:4590 pref/DashboardPref.cpp:83
+#: app/mmFrame.cpp:4587 pref/DashboardPref.cpp:83
 msgid "Income vs. Expenses"
 msgstr "Έσοδα προς έξοδα"
 
-#: app/mmFrame.cpp:4601
+#: app/mmFrame.cpp:4598
 msgid "My Usage"
 msgstr "Η χρήση μου"
 
-#: app/mmFrame.cpp:4609 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4606 report/PayeeReport.cpp:172
 msgid "Payees"
 msgstr "Δικαιούχοι"
 
-#: app/mmFrame.cpp:4617
+#: app/mmFrame.cpp:4614
 msgid "Summary of Accounts"
 msgstr "Περίληψη των λογαριασμών"
 
-#: app/mmFrame.cpp:4628 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
+#: app/mmFrame.cpp:4625 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
 msgid "Yearly"
 msgstr "Ανά έτος"
 
-#: app/mmFrame.cpp:4641
+#: app/mmFrame.cpp:4638
 msgid "Budgets"
 msgstr "Προϋπολογισμοί"
 
-#: app/mmFrame.cpp:4644
+#: app/mmFrame.cpp:4641
 msgid "Budget Performance"
 msgstr "Απόδοση Του Προϋπολογισμού"
 
-#: app/mmFrame.cpp:4647
+#: app/mmFrame.cpp:4644
 msgid "Budget Category Summary"
 msgstr "Εμφάνιση της περίληψης των κατηγοριών του προϋπολογισμού"
 
-#: app/mmFrame.cpp:4660
+#: app/mmFrame.cpp:4657
 msgid "Stocks Report"
 msgstr "Αναφορά Αποθεμάτων"
 
-#: app/mmFrame.cpp:4767 panel/ReportPanel.cpp:390
+#: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
 msgid "Hide"
 msgstr "Απόκρυψη"
 
@@ -1341,7 +1342,7 @@ msgid "OK"
 msgstr "Εντάξει"
 
 #: base/_constants.cpp:91 dialog/AboutDialog.cpp:252
-#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:289
+#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:308
 #: dialog/AttachmentDialog.cpp:174 dialog/BudgetEntryDialog.cpp:181
 #: dialog/BudgetYearDialog.cpp:120 dialog/BudgetYearEntryDialog.cpp:152
 #: dialog/FieldDialog.cpp:202 dialog/StartupDialog.cpp:172
@@ -1358,7 +1359,7 @@ msgstr "&Εντάξει "
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: base/_constants.cpp:97 dialog/AssetDialog.cpp:290
+#: base/_constants.cpp:97 dialog/AssetDialog.cpp:309
 #: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:320
 #: dialog/TrxShareDialog.cpp:313
 msgid "&Cancel "
@@ -1631,7 +1632,7 @@ msgid "Other"
 msgstr "Άλλο"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:183
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "Κανένα"
@@ -1696,7 +1697,7 @@ msgstr "Δεκαδικός"
 msgid "Boolean"
 msgstr "Λογική τιμή"
 
-#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:147
+#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:148
 #: dialog/CurrencyChoiceDialog.cpp:273 dialog/CurrencyChoiceDialog.cpp:290
 #: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:232
 #: dialog/StockDialog.cpp:727 dialog/TrxFilterDialog.cpp:1009
@@ -1728,21 +1729,21 @@ msgid "Multi Choice"
 msgstr "Πολλαπλή Επιλογή"
 
 #: data/_DataEnum.cpp:89 dialog/TrxFilterDialog.cpp:673
-#: dialog/TrxFilterDialog.cpp:1677 dialog/TrxFilterDialog.cpp:1777
+#: dialog/TrxFilterDialog.cpp:1678 dialog/TrxFilterDialog.cpp:1778
 #: import_export/univcsvdialog.cpp:120 panel/JournalList.cpp:108
 #: panel/SchedList.cpp:82 report/ForecastReport.cpp:83
 msgid "Withdrawal"
 msgstr "Ανάληψη"
 
 #: data/_DataEnum.cpp:90 dialog/TrxFilterDialog.cpp:674
-#: dialog/TrxFilterDialog.cpp:1679 dialog/TrxFilterDialog.cpp:1779
+#: dialog/TrxFilterDialog.cpp:1680 dialog/TrxFilterDialog.cpp:1780
 #: import_export/univcsvdialog.cpp:121 panel/JournalList.cpp:109
 #: panel/SchedList.cpp:83 report/ForecastReport.cpp:81
 msgid "Deposit"
 msgstr "Κατάθεση"
 
 #: data/_DataEnum.cpp:91 dialog/TrxFilterDialog.cpp:932
-#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 #: import_export/qif_import_gui.cpp:537 import_export/qif_import_gui.cpp:662
 #: table/CategoryTable.cpp:212
 msgid "Transfer"
@@ -1823,7 +1824,7 @@ msgstr "Κάθε %s Ημέρες"
 msgid "Every %s Months"
 msgstr "Κάθε %s Μήνες"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:163
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
 msgid "Transaction"
 msgstr "Συναλλαγή"
 
@@ -1837,15 +1838,15 @@ msgstr "Περιουσιακό στοιχείο"
 
 #: data/_DataEnum.cpp:132 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:587 dialog/TrxFilterDialog.cpp:996
-#: dialog/TrxFilterDialog.cpp:1877 dialog/TrxLinkDialog.cpp:118
+#: dialog/TrxFilterDialog.cpp:1878 dialog/TrxLinkDialog.cpp:118
 #: import_export/qif_export.cpp:677 import_export/qif_import_gui.cpp:107
 #: import_export/qif_import_gui.cpp:180 import_export/qif_import_gui.cpp:300
 #: import_export/univcsvdialog.cpp:110 import_export/webapp.cpp:598
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:463
-#: util/mmTrxDialogBase.cpp:468
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
+#: util/mmTrxDialogBase.cpp:442
 msgid "Account"
 msgstr "Λογαριασμός"
 
@@ -1855,17 +1856,16 @@ msgstr "Προγραμματισμός"
 
 #: data/_DataEnum.cpp:134 dialog/ReconcileDialog.cpp:180
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:624
-#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1920
+#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1921
 #: dialog/TrxLinkDialog.cpp:196 dialog/TrxUpdateDialog.cpp:212
 #: import_export/qif_export.cpp:678 import_export/qif_import_gui.cpp:110
 #: import_export/qif_import_gui.cpp:313 import_export/univcsvdialog.cpp:111
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
-#: report/FlowReport.cpp:415 report/PayeeReport.cpp:189
-#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
-#: util/mmTrxDialogBase.cpp:469
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
+#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
+#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
 msgid "Payee"
 msgstr "Δικαιούχος"
 
@@ -2020,11 +2020,11 @@ msgstr "Άδεια"
 msgid "Privacy"
 msgstr "Ιδιωτικό απόρρητο"
 
-#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:145
+#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:127
 msgid "Send anonymous statistics usage data"
 msgstr "Αποστολή ανώνυμα στατιστικών δεδομένων χρήσης"
 
-#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:147
+#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:129
 msgid "Enable to help us sending anonymous data about MMEX usage."
 msgstr "Ενεργοποιήστε για να μας βοηθήσετε να στέλνουμε ανώνυμα δεδομένα σχετικά με τη χρήση MMEX."
 
@@ -2090,10 +2090,10 @@ msgstr "Αγαπημένος λογαριασμός"
 msgid "Select whether this is an account that is used often. This is used to filter accounts display view."
 msgstr "Δηλώστε εάν αυτός ο λογαριασμός χρησιμοποιείται συχνά. Αυτό χρησιμοποιείται για το φιλτράρισμα εμφάνισης των λογαριασμών."
 
-#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:228
+#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:247
 #: dialog/BudgetEntryDialog.cpp:169 dialog/SplitDialog.cpp:101
-#: dialog/SplitDialog.cpp:367 dialog/StockDialog.cpp:199
-#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2008
+#: dialog/SplitDialog.cpp:357 dialog/StockDialog.cpp:199
+#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2009
 #: dialog/TrxLinkDialog.cpp:228 dialog/TrxShareDialog.cpp:248
 #: dialog/TrxUpdateDialog.cpp:269 import_export/qif_export.cpp:683
 #: import_export/qif_import_gui.cpp:115 import_export/univcsvdialog.cpp:118
@@ -2190,7 +2190,7 @@ msgstr "Κατώτατο όριο υπόλοιπου λογαριασμού. Μ�
 msgid "Credit"
 msgstr "Πίστωση"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
 msgid "Credit Limit:"
 msgstr "Πιστωτικό Όριο:"
 
@@ -2264,8 +2264,8 @@ msgstr "Η ημερομηνία έναρξης δεν μπορεί να είνα
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
 #: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1158
-#: util/mmTrxDialogBase.cpp:1206
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
+#: util/mmTrxDialogBase.cpp:1180
 msgid "Invalid Date"
 msgstr "Μη έγκυρη ημερομηνία"
 
@@ -2281,28 +2281,28 @@ msgstr "Αγορές μετοχών για αυτόν τον λογαριασμ�
 msgid "Scheduled transactions for this account are scheduled before this date."
 msgstr "Οι προγραμματισμένες συναλλαγές για αυτό τον λογαριασμό έχουν προγραμματιστεί πριν από αυτή την ημερομηνία."
 
-#: dialog/AssetDialog.cpp:60 dialog/AssetDialog.cpp:83 panel/AssetPanel.cpp:172
+#: dialog/AssetDialog.cpp:61 dialog/AssetDialog.cpp:84 panel/AssetPanel.cpp:172
 msgid "Add Asset Transaction"
 msgstr "Προσθήκη συναλλαγής περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:61 panel/AssetPanel.cpp:184
+#: dialog/AssetDialog.cpp:62 panel/AssetPanel.cpp:184
 msgid "Edit Asset"
 msgstr "Επεξεργασία περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:62 dialog/AssetDialog.cpp:507 dialog/AssetDialog.h:55
+#: dialog/AssetDialog.cpp:63 dialog/AssetDialog.cpp:531 dialog/AssetDialog.h:57
 #: panel/AssetPanel.cpp:166
 msgid "New Asset"
 msgstr "Νέο περιουσιακό στοιχείο"
 
-#: dialog/AssetDialog.cpp:82
+#: dialog/AssetDialog.cpp:83
 msgid "Edit Asset Transaction"
 msgstr "Επεξεργασία συναλλαγής περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:128
+#: dialog/AssetDialog.cpp:129
 msgid "Asset Details"
 msgstr "Λεπτομέρειες περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:138 dialog/CurrencyChoiceDialog.cpp:79
+#: dialog/AssetDialog.cpp:139 dialog/CurrencyChoiceDialog.cpp:79
 #: dialog/FieldDialog.cpp:141 dialog/NavigatorDialog.cpp:56
 #: dialog/NavigatorEditDialog.cpp:88 import_export/qif_import_gui.cpp:305
 #: import_export/qif_import_gui.cpp:318 import_export/qif_import_gui.cpp:328
@@ -2312,81 +2312,89 @@ msgstr "Λεπτομέρειες περιουσιακού στοιχείου"
 msgid "Name"
 msgstr "Όνομα"
 
-#: dialog/AssetDialog.cpp:143
+#: dialog/AssetDialog.cpp:144
 msgid "Enter the name of the asset"
 msgstr "Εισάγετε το όνομα του περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:152
+#: dialog/AssetDialog.cpp:153
 msgid "Specify the date of purchase of asset"
 msgstr "Δηλώστε την ημερομηνία αγοράς του περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:155
+#: dialog/AssetDialog.cpp:156
 msgid "Asset Type"
 msgstr "Τύπος περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:168
+#: dialog/AssetDialog.cpp:169
 msgid "Select type of asset"
 msgstr "Επιλέξτε τύπο περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:172 panel/AssetList.cpp:64
+#: dialog/AssetDialog.cpp:173 panel/AssetList.cpp:64
 #: panel/DashboardWidget.cpp:612
 msgid "Initial Value"
 msgstr "Αρχική Τιμή"
 
-#: dialog/AssetDialog.cpp:180
+#: dialog/AssetDialog.cpp:181
 msgid "Enter the current value of the asset"
 msgstr "Εισάγετε την τρέχουσα αξία του περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:183 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
+#: dialog/AssetDialog.cpp:184 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
 #: panel/DashboardWidget.cpp:613 report/StocksReport.cpp:131
 msgid "Current Value"
 msgstr "Τρέχουσα Τιμή"
 
-#: dialog/AssetDialog.cpp:192
+#: dialog/AssetDialog.cpp:193
 msgid "The current value of the asset"
 msgstr "Η τρέχουσα αξία του περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:196
+#: dialog/AssetDialog.cpp:197
 msgid "Change in Value"
 msgstr "Αλλαγή αξίας"
 
-#: dialog/AssetDialog.cpp:206
+#: dialog/AssetDialog.cpp:207
 msgid "Specify if the value of the asset changes over time"
 msgstr "Καθορίστε αν η αξία του περιουσιακού στοιχείου μεταβάλλεται με το χρόνο"
 
-#: dialog/AssetDialog.cpp:213
-msgid "% Rate (yearly)"
-msgstr "% Ποσοστό (ετησίως)"
+#: dialog/AssetDialog.cpp:214
+msgid "Compounding Period"
+msgstr ""
 
-#: dialog/AssetDialog.cpp:222
-msgid "Enter the yearly rate at which the asset changes its value in percentage"
-msgstr "Εισάγετε το ετήσιο επιτόκιο με το οποίο το περιουσιακό στοιχείο μεταβάλλει την αξία του σε ποσοστό"
+#: dialog/AssetDialog.cpp:221
+msgid "Select the compounding period for the appreciation/depreciation rate"
+msgstr ""
 
-#: dialog/AssetDialog.cpp:239
+#: dialog/AssetDialog.cpp:232
+msgid "% Rate"
+msgstr "% ποσοστό"
+
+#: dialog/AssetDialog.cpp:241
+msgid "Enter the rate at which the asset changes its value in percentage per year"
+msgstr "Εισάγετε το επιτόκιο με το οποίο το περιουσιακό στοιχείο μεταβάλλει την αξία του σε ποσοστό ανά έτος"
+
+#: dialog/AssetDialog.cpp:258
 msgid "Organize attachments of this asset"
 msgstr "Οργάνωση συνημμένων αυτού του περιουσιακού στοιχείου"
 
-#: dialog/AssetDialog.cpp:246
+#: dialog/AssetDialog.cpp:265
 msgid "Enter notes associated with this asset"
 msgstr "Εισάγετε σημειώσεις που συνδέονται με αυτό το περιουσιακό στοιχείο"
 
-#: dialog/AssetDialog.cpp:250
+#: dialog/AssetDialog.cpp:269
 msgid "New Transaction Details"
 msgstr "Λεπτομέρειες Νέας Συναλλαγής"
 
-#: dialog/AssetDialog.cpp:252 dialog/TrxShareDialog.cpp:282
+#: dialog/AssetDialog.cpp:271 dialog/TrxShareDialog.cpp:282
 msgid "Edit Transaction Details"
 msgstr "Επεξεργασία Λεπτομερειών Συναλλαγής"
 
-#: dialog/AssetDialog.cpp:496 dialog/TrxShareDialog.cpp:524
+#: dialog/AssetDialog.cpp:520 dialog/TrxShareDialog.cpp:524
 msgid "Invalid Transaction"
 msgstr "Μη έγκυρη συναλλαγή"
 
-#: dialog/AssetDialog.cpp:506
+#: dialog/AssetDialog.cpp:530
 msgid "Asset account not found."
 msgstr "Ο αποταμιευτικός λογαριασμός δεν βρέθηκε."
 
-#: dialog/AssetDialog.cpp:506
+#: dialog/AssetDialog.cpp:530
 msgid "Do you want to create one?"
 msgstr "Θέλετε να δημιουργήσετε ένα;"
 
@@ -2676,7 +2684,7 @@ msgstr "Τιμή"
 
 #: dialog/CurrencyChoiceDialog.cpp:283 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:668 dialog/TrxFilterDialog.cpp:1082
-#: dialog/TrxFilterDialog.cpp:1961 dialog/TrxLinkDialog.cpp:149
+#: dialog/TrxFilterDialog.cpp:1962 dialog/TrxLinkDialog.cpp:149
 #: dialog/TrxUpdateDialog.cpp:177 import_export/qif_export.cpp:135
 #: import_export/qif_export.cpp:676 import_export/qif_import_gui.cpp:111
 #: import_export/qif_import_gui.cpp:306 import_export/univcsvdialog.cpp:109
@@ -2757,7 +2765,7 @@ msgid "Online Update Currency Rate"
 msgstr "Διαδικτυακή ενημέρωση ισοτιμίας Συναλλάγματος"
 
 #: dialog/CurrencyChoiceDialog.cpp:669 dialog/ReconcileDialog.cpp:181
-#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:223
+#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:220
 #: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
 #: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
 #: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
@@ -2765,9 +2773,9 @@ msgstr "Διαδικτυακή ενημέρωση ισοτιμίας Συναλ�
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
 #: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:975
+#: util/mmTrxDialogBase.cpp:949
 msgid "Amount"
 msgstr "Ποσό"
 
@@ -2827,15 +2835,16 @@ msgstr "Νέο εύρος ημερομηνιών"
 
 #: dialog/DateRangeDialog.cpp:68 dialog/TrxFilterDialog.cpp:239
 #: dialog/TrxFilterDialog.cpp:590 dialog/TrxFilterDialog.cpp:929
-#: dialog/TrxFilterDialog.cpp:2348 import_export/qif_export.cpp:80
+#: dialog/TrxFilterDialog.cpp:2349 import_export/qif_export.cpp:80
 #: import_export/qif_export.cpp:81 import_export/qif_export.cpp:155
-#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:43
-#: model/PrefModel.cpp:77 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
+#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:58
+#: model/PrefModel.cpp:92 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
 #: panel/AssetPanel.cpp:422 panel/StockPanel.cpp:109
 msgid "All"
 msgstr "Όλοι"
 
 #: dialog/DateRangeDialog.cpp:69 dialog/TrxFilterDialog.cpp:64
+#: model/PrefModel.cpp:46
 msgid "Year"
 msgstr "Έτος"
 
@@ -2844,14 +2853,15 @@ msgid "Quarter"
 msgstr "Τρίμηνο"
 
 #: dialog/DateRangeDialog.cpp:71 dialog/TrxFilterDialog.cpp:64
+#: model/PrefModel.cpp:45
 msgid "Month"
 msgstr "Μήνας"
 
-#: dialog/DateRangeDialog.cpp:72
+#: dialog/DateRangeDialog.cpp:72 model/PrefModel.cpp:44
 msgid "Week"
 msgstr "Εβδομάδα"
 
-#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:52 model/PrefModel.cpp:87
+#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:67 model/PrefModel.cpp:102
 #: util/mmDateRange.cpp:83
 msgid "Today"
 msgstr "Σήμερα"
@@ -2868,8 +2878,8 @@ msgstr "Όνομα:"
 msgid "Range:"
 msgstr ""
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:458
-#: util/mmTrxDialogBase.cpp:464
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
+#: util/mmTrxDialogBase.cpp:438
 msgid "From"
 msgstr "Από"
 
@@ -2882,8 +2892,8 @@ msgid "Range code:"
 msgstr "Κωδικός εύρους:"
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
-#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:282
-#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
+#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
+#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "&Αποθήκευση"
 
@@ -2914,8 +2924,8 @@ msgstr "Διαγνωστικός Έλεγχος"
 
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
-#: dialog/SplitDialog.cpp:286 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
+#: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
+#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "&Κλείσιμο"
 
@@ -2971,7 +2981,7 @@ msgstr "Αυτόματη Συμπλήρωση"
 msgid "Enables autocomplete on custom field"
 msgstr "Ενεργοποιεί την αυτόματη συμπλήρωση σε προσαρμοσμένο πεδίο"
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:330 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
 msgid "Default"
 msgstr "Προεπιλογή"
 
@@ -3005,7 +3015,7 @@ msgstr "Επιλέξτε μια τιμή για την απεικόνιση το
 
 #: dialog/FieldDialog.cpp:231 dialog/TrxFilterDialog.cpp:1033
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1097
-#: dialog/TrxFilterDialog.cpp:1734 import_export/webappdialog.cpp:189
+#: dialog/TrxFilterDialog.cpp:1735 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 report/UsageReport.cpp:105
 msgid "Empty value"
 msgstr "Κενή τιμή"
@@ -3250,7 +3260,7 @@ msgstr "Τακτοποίηση λογαριασμού"
 msgid "Statement ending balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1310
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
 msgid "Open Calculator"
 msgstr "Άνοιγμα Αριθμομηχανής"
 
@@ -3259,7 +3269,7 @@ msgid "&All (un)cleared"
 msgstr "&Όλα (μη)εκκαθαρισμένα"
 
 #: dialog/ReconcileDialog.cpp:179 dialog/TrxFilterDialog.cpp:700
-#: dialog/TrxFilterDialog.cpp:1986 dialog/TrxLinkDialog.cpp:224
+#: dialog/TrxFilterDialog.cpp:1987 dialog/TrxLinkDialog.cpp:224
 #: import_export/qif_export.cpp:682 import_export/qif_import_gui.cpp:109
 #: import_export/univcsvdialog.cpp:117 model/TrxFilter.cpp:204
 #: panel/JournalList.cpp:102 panel/SchedList.cpp:88 report/TrxReport.cpp:230
@@ -3268,7 +3278,7 @@ msgid "Number"
 msgstr "Αριθμός"
 
 #: dialog/ReconcileDialog.cpp:182 dialog/TrxFilterDialog.cpp:656
-#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1952
+#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1953
 #: dialog/TrxLinkDialog.cpp:192 dialog/TrxUpdateDialog.cpp:157
 #: import_export/qif_export.cpp:675 import_export/qif_import_gui.cpp:308
 #: import_export/qif_import_gui.cpp:319 import_export/qif_import_gui.cpp:329
@@ -3325,12 +3335,12 @@ msgstr "Συμπερίληψη &άκυρων συναλλαγών"
 msgid "Include &duplicate transactions"
 msgstr "Συμπερίληψη &διπλότυπων συναλλαγών"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "Εμφάνιση/Απόκρυψη προσαρμοσμένου παραθύρου πεδίων"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
 msgid "Configure this dialog"
 msgstr "Ρύθμιση αυτού του διαλόγου"
 
@@ -3429,7 +3439,7 @@ msgstr ""
 msgid "Looks like a late payment"
 msgstr "Φαίνεται σαν μια καθυστερημένη πληρωμή"
 
-#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:626
+#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:553
 #: dialog/TrxFilterDialog.cpp:997 dialog/TrxFilterDialog.cpp:1010
 #: dialog/TrxFilterDialog.cpp:1021 dialog/TrxFilterDialog.cpp:1053
 #: dialog/TrxFilterDialog.cpp:1071 dialog/TrxFilterDialog.cpp:1077
@@ -3440,8 +3450,8 @@ msgstr "Φαίνεται σαν μια καθυστερημένη πληρωμή
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1222
-#: util/mmTrxDialogBase.cpp:1291
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
+#: util/mmTrxDialogBase.cpp:1265
 msgid "Invalid value"
 msgstr "Μη έγκυρη τιμή"
 
@@ -3449,10 +3459,10 @@ msgstr "Μη έγκυρη τιμή"
 msgid "Edit Split Detail"
 msgstr "Επεξεργασία Λεπτομερειών Διαχωρισμού"
 
-#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:221
+#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:218
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
-#: dialog/TrxFilterDialog.cpp:1926 dialog/TrxLinkDialog.cpp:203
+#: dialog/TrxFilterDialog.cpp:1927 dialog/TrxLinkDialog.cpp:203
 #: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1942
 #: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
 #: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
@@ -3463,7 +3473,7 @@ msgstr "Επεξεργασία Λεπτομερειών Διαχωρισμού"
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1223
+#: util/mmTrxDialogBase.cpp:1197
 msgid "Category"
 msgstr "Κατηγορία"
 
@@ -3471,54 +3481,49 @@ msgstr "Κατηγορία"
 msgid "Enter notes to describe this split transaction"
 msgstr "Εισάγετε σημειώσεις για να περιγράψετε αυτή τη διαχωρισμένη συναλλαγή"
 
-#: dialog/SplitDialog.cpp:225 dialog/SplitDialog.cpp:626
+#: dialog/SplitDialog.cpp:222 dialog/SplitDialog.cpp:553
 #: dialog/TrxFilterDialog.cpp:649 dialog/TrxFilterDialog.cpp:1090
-#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1705
-#: dialog/TrxFilterDialog.cpp:1717 dialog/TrxFilterDialog.cpp:1809
-#: dialog/TrxFilterDialog.cpp:1824 dialog/TrxFilterDialog.cpp:1992
+#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1706
+#: dialog/TrxFilterDialog.cpp:1718 dialog/TrxFilterDialog.cpp:1810
+#: dialog/TrxFilterDialog.cpp:1825 dialog/TrxFilterDialog.cpp:1993
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1292
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
 msgid "Tags"
 msgstr "Ετικέτες"
 
-#: dialog/SplitDialog.cpp:248
+#: dialog/SplitDialog.cpp:245
 msgid "&Add Split"
 msgstr "&Προσθήκη Διαχωρισμού"
 
-#: dialog/SplitDialog.cpp:252
+#: dialog/SplitDialog.cpp:249
 msgid "&Remove Split"
 msgstr "&Αφαίρεση Διαχωρισμού"
 
-#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:159
+#: dialog/SplitDialog.cpp:256 panel/DashboardWidget.cpp:159
 #: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
 #: report/InExReport.cpp:292 report/PayeeReport.cpp:222
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr "Σύνολο:"
 
-#: dialog/SplitDialog.cpp:421
+#: dialog/SplitDialog.cpp:411
 msgid "Invalid Total Amount"
 msgstr "Άκυρο Συνολικό Ποσό"
 
-#: dialog/SplitDialog.cpp:462
-msgid "Are you sure you want to close the window? All data will not be saved."
-msgstr "Είστε βέβαιοι ότι θέλετε να κλείσετε το παράθυρο? Όλα τα δεδομένα δεν θα αποθηκευτούν."
-
-#: dialog/SplitDialog.cpp:463 dialog/SplitDialog.h:84
-#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
-#: util/mmTrxDialogBase.cpp:1109
-msgid "Split Transaction"
-msgstr "Διαχωρισμός Συναλλαγής"
-
-#: dialog/SplitDialog.cpp:648 util/mmTextCtrl.cpp:223
+#: dialog/SplitDialog.cpp:575 util/mmTextCtrl.cpp:223
 msgid "Invalid Value"
 msgstr "Μη έγκυρη τιμή"
 
-#: dialog/SplitDialog.cpp:648
+#: dialog/SplitDialog.cpp:575
 msgid "Please enter a valid monetary amount"
 msgstr "Παρακαλώ εισάγετε ένα έγκυρο χρηματικό ποσό"
+
+#: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
+#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
+msgid "Split Transaction"
+msgstr "Διαχωρισμός Συναλλαγής"
 
 #: dialog/StartupDialog.cpp:122
 msgid "Open Last Opened &Database"
@@ -3692,7 +3697,7 @@ msgstr "Διατηρείται σε"
 
 #: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1157 util/mmTrxDialogBase.cpp:1205
+#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "Η ημερομηνία έναρξης του λογαριασμού είναι μεταγενέστερη από την ημερομηνία της συναλλαγής"
 
@@ -3848,27 +3853,27 @@ msgid "Do you really want to restore the default values?\n\n"
 "All customization will be lost!"
 msgstr "Είστε σίγουροι ότι θέλετε να επαναφέρετε τις προεπιλεγμένες τιμές;"
 
-#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "Νέα συναλλαγή"
 
-#: dialog/TrxDialog.cpp:197
+#: dialog/TrxDialog.cpp:193
 msgid "Duplicate Transaction"
 msgstr "Διπλότυπη συναλλαγή"
 
-#: dialog/TrxDialog.cpp:198
+#: dialog/TrxDialog.cpp:194
 msgid "Enter Transaction"
 msgstr "Επεξεργασία Συναλλαγής"
 
-#: dialog/TrxDialog.cpp:199
+#: dialog/TrxDialog.cpp:195
 msgid "Edit Transaction"
 msgstr "Επεξεργασία κίνησης"
 
-#: dialog/TrxDialog.cpp:200
+#: dialog/TrxDialog.cpp:196
 msgid "View Transaction"
 msgstr "Προβολή Συναλλαγής"
 
-#: dialog/TrxDialog.cpp:247
+#: dialog/TrxDialog.cpp:243
 msgid "Save and &New"
 msgstr "Αποθήκευση και &Νέο"
 
@@ -3876,11 +3881,11 @@ msgstr "Αποθήκευση και &Νέο"
 msgid "Transactions Dialog"
 msgstr "Διάλογος Συναλλαγών"
 
-#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1950
+#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1951
 msgid "All Except Reconciled"
 msgstr "Όλα Εκτός Επανασύνδεσης"
 
-#: dialog/TrxFilterDialog.cpp:64
+#: dialog/TrxFilterDialog.cpp:64 model/PrefModel.cpp:43
 msgid "Day"
 msgstr "Ημέρα"
 
@@ -3936,21 +3941,21 @@ msgstr "Εύρος Περιόδου"
 msgid "Date Range"
 msgstr "Εύρος ημερομηνιών"
 
-#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1939
+#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1940
 msgid "Include all subcategories"
 msgstr "Συμπερίληψη όλων των υποκατηγοριών"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1312
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
 msgid "Specify the status for the transaction"
 msgstr "Δηλώστε την κατάσταση της συναλλαγής"
 
 #: dialog/TrxFilterDialog.cpp:675 dialog/TrxFilterDialog.cpp:923
-#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
+#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
 msgid "Transfer Out"
 msgstr "Εξερχόμενη Μεταφορά"
 
-#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1681
-#: dialog/TrxFilterDialog.cpp:1781
+#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1682
+#: dialog/TrxFilterDialog.cpp:1782
 msgid "Transfer In"
 msgstr "Μεταφορά"
 
@@ -3980,7 +3985,7 @@ msgstr "Ο αστερίσκος (*) ταιριάζει οποιονδήποτε 
 msgid "Use regex: to match using regular expressions."
 msgstr "Χρήση regex: για αντιστοίχιση με τη χρήση κανονικών εκφράσεων."
 
-#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2014
+#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2015
 #: dialog/TrxUpdateDialog.cpp:260 dialog/TrxUpdateDialog.cpp:458
 #: import_export/qif_import_gui.cpp:400 import_export/univcsvdialog.cpp:586
 #: import_export/univcsvdialog.cpp:1464 model/TrxFilter.cpp:202
@@ -4006,12 +4011,12 @@ msgid "Presentation Options"
 msgstr "Επιλογές παρουσίασης"
 
 #: dialog/TrxFilterDialog.cpp:771 dialog/TrxFilterDialog.cpp:1149
-#: dialog/TrxFilterDialog.cpp:1814 dialog/TrxFilterDialog.cpp:2042
+#: dialog/TrxFilterDialog.cpp:1815 dialog/TrxFilterDialog.cpp:2043
 msgid "Hide Columns"
 msgstr "Απόκρυψη Στηλών"
 
 #: dialog/TrxFilterDialog.cpp:780 dialog/TrxFilterDialog.cpp:1158
-#: dialog/TrxFilterDialog.cpp:2053
+#: dialog/TrxFilterDialog.cpp:2054
 msgid "Group By"
 msgstr "Ομαδοποίηση κατά"
 
@@ -4020,7 +4025,7 @@ msgid "Specify how the report should be grouped"
 msgstr "Καθορίστε τον τρόπο ομαδοποίησης της έκθεσης"
 
 #: dialog/TrxFilterDialog.cpp:791 dialog/TrxFilterDialog.cpp:1165
-#: dialog/TrxFilterDialog.cpp:2062
+#: dialog/TrxFilterDialog.cpp:2063
 msgid "Chart"
 msgstr "Γράφημα"
 
@@ -4028,7 +4033,7 @@ msgstr "Γράφημα"
 msgid "Specify which chart will be included in the report"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2070
+#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2071
 msgid "Combine Splits"
 msgstr "Συνδυασμός Διαχωρισμών"
 
@@ -4063,63 +4068,63 @@ msgstr "Απόκρυψη Στηλών Αναφοράς"
 msgid "The selected item will be deleted"
 msgstr "Το επιλεγμένο στοιχείο θα διαγραφεί"
 
-#: dialog/TrxFilterDialog.cpp:1743
+#: dialog/TrxFilterDialog.cpp:1744
 msgid "Filtering Details: "
 msgstr "Λεπτομέρειες φιλτραρίσματος: "
 
-#: dialog/TrxFilterDialog.cpp:1871
+#: dialog/TrxFilterDialog.cpp:1872
 msgid "Label"
 msgstr "Ετικέτα"
 
-#: dialog/TrxFilterDialog.cpp:1899
+#: dialog/TrxFilterDialog.cpp:1900
 msgid "Since"
 msgstr "Από"
 
-#: dialog/TrxFilterDialog.cpp:1901
+#: dialog/TrxFilterDialog.cpp:1902
 msgid "Before"
 msgstr "Πριν"
 
-#: dialog/TrxFilterDialog.cpp:1911
+#: dialog/TrxFilterDialog.cpp:1912
 msgid "Period"
 msgstr "Περίοδος"
 
-#: dialog/TrxFilterDialog.cpp:1971
+#: dialog/TrxFilterDialog.cpp:1972
 msgid "Amount Min."
 msgstr "Ελάχιστο Ποσό"
 
-#: dialog/TrxFilterDialog.cpp:1978
+#: dialog/TrxFilterDialog.cpp:1979
 msgid "Amount Max."
 msgstr "Μέγιστο Ποσό"
 
-#: dialog/TrxFilterDialog.cpp:2020 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
+#: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
+#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
 msgid "Attachment"
 msgstr "Συνημμένο"
 
-#: dialog/TrxFilterDialog.cpp:2241 import_export/univcsvdialog.cpp:1221
+#: dialog/TrxFilterDialog.cpp:2242 import_export/univcsvdialog.cpp:1221
 msgid "The entered name is already in use"
 msgstr "Το όνομα χρησιμοποιείται ήδη"
 
-#: dialog/TrxFilterDialog.cpp:2241 import_export/qif_import_gui.cpp:819
+#: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
 #: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
 #: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "Προειδοποίηση"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Do you want to save them before continuing?"
 msgstr "Θέλετε να τα αποθηκεύσετε πριν συνεχίσετε;"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Filter settings have changed"
 msgstr "Οι ρυθμίσεις φίλτρου έχουν αλλάξει"
 
-#: dialog/TrxFilterDialog.cpp:2270
+#: dialog/TrxFilterDialog.cpp:2271
 msgid "Please confirm"
 msgstr "Παρακαλώ επιβεβαιώστε"
 
-#: dialog/TrxFilterDialog.cpp:2320 report/_ReportBase.cpp:111
+#: dialog/TrxFilterDialog.cpp:2321 report/_ReportBase.cpp:111
 msgid "Choose Accounts"
 msgstr "Επιλέξτε λογαριασμούς"
 
@@ -4127,7 +4132,7 @@ msgstr "Επιλέξτε λογαριασμούς"
 msgid "Customize Transaction Report"
 msgstr "Προσαρμογή Αναφοράς Συναλλαγών"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1303
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
 msgid "Specify the date of the transaction"
 msgstr "Δηλώστε την ημερομηνία της συναλλαγής"
 
@@ -4151,7 +4156,7 @@ msgstr "&Μεταφορά"
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "Μεταφορά κεφαλαίων από/σε αυτόν τον λογαριασμό. Αποεπιλέξτε για να ορίσετε ως Έξοδο/Έσοδα."
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1339
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
 msgid "Specify the amount for this transaction"
 msgstr "Δηλώστε το ποσό της συναλλαγής"
 
@@ -4179,15 +4184,15 @@ msgstr "Καθορίστε κατηγορία γι αυτήν την συναλ�
 msgid "Specify a transaction code or associated check details"
 msgstr "Καθορίστε έναν κωδικό συναλλαγής ή σχετικές λεπτομέρειες ελέγχου"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1317
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
 msgid "Manage transaction attachments"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1315
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
 msgid "Select one of the frequently used notes"
 msgstr "Επιλέξτε μια από τις συχνότερα χρησιμοποιούμενες σημειώσεις"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1318
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "Δηλώστε τυχόν σημειώσεις που θέλετε να προσθέσετε σε αυτήν τη συναλλαγή."
 
@@ -4260,17 +4265,17 @@ msgstr "Μεταφορά Σε"
 msgid "Append"
 msgstr "Προσθήκη"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1316
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
 msgid "User Colors"
 msgstr "Χρώματα Χρήστη"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1180
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1181
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
 msgid "Confirm payee name"
 msgstr "Επιβεβαίωση ονόματος δικαιούχου"
 
@@ -4603,7 +4608,7 @@ msgstr "Παράμετροι"
 msgid "Log"
 msgstr "Αρχείο καταγραφής"
 
-#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:156
+#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:173
 msgid "CSV"
 msgstr "CSV"
 
@@ -4791,9 +4796,9 @@ msgstr "Χαρακτήρας Δεκαδικών:"
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1016
-#: util/mmTrxDialogBase.cpp:1019 util/mmTrxDialogBase.cpp:1024
-#: util/mmTrxDialogBase.cpp:1061 util/mmTrxDialogBase.cpp:1065
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
+#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
+#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
 msgid "Unknown"
 msgstr "Άγνωστο"
 
@@ -5128,7 +5133,7 @@ msgstr "Μετακίνηση επάνω"
 msgid "Move Down"
 msgstr "Μετακίνηση Κάτω"
 
-#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:166
+#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:183
 msgid "Specify the delimiter to use when importing/exporting CSV files"
 msgstr "Καθορίστε το διαχωριστικό προς χρήση κατά την εισαγωγή/εξαγωγή αρχείων CSV"
 
@@ -5433,11 +5438,11 @@ msgstr "Εισαγωγή συναλλαγών WebApp"
 msgid "Network status (click to refresh)"
 msgstr "Κατάσταση δικτύου (κάντε κλικ για ανανέωση)"
 
-#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:96
+#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:78
 msgid "URL"
 msgstr "URL"
 
-#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:103
+#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:85
 msgid "GUID"
 msgstr "GUID"
 
@@ -5786,7 +5791,7 @@ msgstr ""
 msgid "Default date ranges"
 msgstr "Προεπιλεγμένο εύρος ημερομηνιών"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr ""
@@ -6352,115 +6357,115 @@ msgstr "Σφάλμα Περιουσιακού Στοιχείου"
 msgid "Payee Error"
 msgstr "Σφάλμα δικαιούχου"
 
-#: model/PrefModel.cpp:44 model/PrefModel.cpp:78
+#: model/PrefModel.cpp:59 model/PrefModel.cpp:93
 msgid "All to week"
 msgstr "Όλα έως εβδομάδα"
 
-#: model/PrefModel.cpp:45 model/PrefModel.cpp:79
+#: model/PrefModel.cpp:60 model/PrefModel.cpp:94
 msgid "All to month"
 msgstr "Όλα έως μήνα"
 
-#: model/PrefModel.cpp:46 model/PrefModel.cpp:81
+#: model/PrefModel.cpp:61 model/PrefModel.cpp:96
 msgid "All to year"
 msgstr "Όλα έως έτος"
 
-#: model/PrefModel.cpp:47 model/PrefModel.cpp:82
+#: model/PrefModel.cpp:62 model/PrefModel.cpp:97
 msgid "Current year"
 msgstr "Τρέχων έτος"
 
-#: model/PrefModel.cpp:48 model/PrefModel.cpp:83
+#: model/PrefModel.cpp:63 model/PrefModel.cpp:98
 msgid "Current financial year"
 msgstr "Τρέχον οικονομικό έτος"
 
-#: model/PrefModel.cpp:49 model/PrefModel.cpp:84
+#: model/PrefModel.cpp:64 model/PrefModel.cpp:99
 msgid "Current quarter"
 msgstr "Τρέχον τρίμηνο"
 
-#: model/PrefModel.cpp:50 model/PrefModel.cpp:85
+#: model/PrefModel.cpp:65 model/PrefModel.cpp:100
 msgid "Current month"
 msgstr "Τρέχων μήνας"
 
-#: model/PrefModel.cpp:51 model/PrefModel.cpp:86
+#: model/PrefModel.cpp:66 model/PrefModel.cpp:101
 msgid "Current week"
 msgstr "Τρέχουσα εβδομάδα"
 
-#: model/PrefModel.cpp:53
+#: model/PrefModel.cpp:68
 msgid "From statement"
 msgstr ""
 
-#: model/PrefModel.cpp:54
+#: model/PrefModel.cpp:69
 msgid "From 1 day after statement"
 msgstr ""
 
-#: model/PrefModel.cpp:56 model/PrefModel.cpp:89
+#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
 msgid "From current year to week"
 msgstr ""
 
-#: model/PrefModel.cpp:57 model/PrefModel.cpp:90
+#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
 msgid "From current year to month"
 msgstr ""
 
-#: model/PrefModel.cpp:58 model/PrefModel.cpp:91
+#: model/PrefModel.cpp:73 model/PrefModel.cpp:106
 msgid "From current month to week"
 msgstr ""
 
-#: model/PrefModel.cpp:59 model/PrefModel.cpp:92
+#: model/PrefModel.cpp:74 model/PrefModel.cpp:107
 msgid "Previous year"
 msgstr "Προηγούμενο έτος"
 
-#: model/PrefModel.cpp:60 model/PrefModel.cpp:93
+#: model/PrefModel.cpp:75 model/PrefModel.cpp:108
 msgid "Previous month"
 msgstr "Προηγούμενος μήνας"
 
-#: model/PrefModel.cpp:61 model/PrefModel.cpp:94
+#: model/PrefModel.cpp:76 model/PrefModel.cpp:109
 msgid "Previous week"
 msgstr "Προηγούμενη εβδομάδα"
 
-#: model/PrefModel.cpp:62 model/PrefModel.cpp:95
+#: model/PrefModel.cpp:77 model/PrefModel.cpp:110
 msgid "From previous year"
 msgstr "Από το προηγούμενο έτος"
 
-#: model/PrefModel.cpp:63 model/PrefModel.cpp:96
+#: model/PrefModel.cpp:78 model/PrefModel.cpp:111
 msgid "From previous year to month"
 msgstr ""
 
-#: model/PrefModel.cpp:64 model/PrefModel.cpp:97
+#: model/PrefModel.cpp:79 model/PrefModel.cpp:112
 msgid "From previous month"
 msgstr "Από τον προηγούμενο μήνα"
 
-#: model/PrefModel.cpp:65 model/PrefModel.cpp:98
+#: model/PrefModel.cpp:80 model/PrefModel.cpp:113
 msgid "From previous month to week"
 msgstr ""
 
-#: model/PrefModel.cpp:66 model/PrefModel.cpp:99
+#: model/PrefModel.cpp:81 model/PrefModel.cpp:114
 msgid "From previous week"
 msgstr "Από την προηγούμενη εβδομάδα"
 
-#: model/PrefModel.cpp:67 model/PrefModel.cpp:100
+#: model/PrefModel.cpp:82 model/PrefModel.cpp:115
 msgid "From previous to current week"
 msgstr ""
 
-#: model/PrefModel.cpp:68 model/PrefModel.cpp:101
+#: model/PrefModel.cpp:83 model/PrefModel.cpp:116
 msgid "From 1 year ago"
 msgstr "Από 1 έτος πριν"
 
-#: model/PrefModel.cpp:69 model/PrefModel.cpp:102
+#: model/PrefModel.cpp:84 model/PrefModel.cpp:117
 msgid "From 1 quarter ago"
 msgstr "Από 1 τρίμηνο πριν"
 
-#: model/PrefModel.cpp:70 model/PrefModel.cpp:103
+#: model/PrefModel.cpp:85 model/PrefModel.cpp:118
 msgid "From 1 month ago"
 msgstr "Από 1 μήνα πριν"
 
-#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
+#: model/PrefModel.cpp:86 model/PrefModel.cpp:119
 msgid "From 1 week ago"
 msgstr "Από 1 εβδομάδα πριν"
 
-#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
+#: model/PrefModel.cpp:87 model/PrefModel.cpp:120
 msgid "Year before last"
 msgstr "Έτος πριν το τελευταίο"
 
-#: model/PrefModel.cpp:80
+#: model/PrefModel.cpp:95
 msgid "All to quarter"
 msgstr "Όλα σε τρίμηνο"
 
@@ -6488,7 +6493,7 @@ msgstr "Έτος:"
 msgid "Stock name:"
 msgstr "Όνομα μετοχής:"
 
-#: model/ReportModel.cpp:64 pref/OtherPref.cpp:171
+#: model/ReportModel.cpp:64 pref/OtherPref.cpp:188
 msgid "Filter"
 msgstr "Φίλτρο"
 
@@ -6543,7 +6548,7 @@ msgid "Stock Error"
 msgstr "Σφάλμα Αποθέματος"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:444
+#: util/mmTrxDialogBase.cpp:418
 msgid "Transaction Details"
 msgstr "Λεπτομέρειες Συναλλαγής"
 
@@ -6923,8 +6928,8 @@ msgid "Locked transaction to date: %s\n\n"
 "Reconciled transactions."
 msgstr "Κλειδωμένη συναλλαγή μέχρι την ημερομηνία: %s."
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1242
-#: util/mmTrxDialogBase.cpp:1265
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
+#: util/mmTrxDialogBase.cpp:1239
 msgid "MMEX Transaction Check"
 msgstr "Έλεγχος Συναλλαγής MMEX"
 
@@ -7240,75 +7245,75 @@ msgstr "Εισάγετε κάποια φράση για να τη βρείτε �
 msgid "Click to copy to clipboard"
 msgstr "Κάντε κλικ για αντιγραφή στο πρόχειρο"
 
-#: panel/JournalPanel.cpp:1019
+#: panel/JournalPanel.cpp:1029
 msgid "Account Bal: "
 msgstr "Υπόλοιπο λογαριασμού: "
 
-#: panel/JournalPanel.cpp:1023
+#: panel/JournalPanel.cpp:1033
 msgid "Reconciled Bal: "
 msgstr "Τακτοποιημένο υπόλοιπο: "
 
-#: panel/JournalPanel.cpp:1028
+#: panel/JournalPanel.cpp:1038
 msgid "Diff: "
 msgstr "Διαφορά: "
 
-#: panel/JournalPanel.cpp:1035
+#: panel/JournalPanel.cpp:1045
 msgid "Filtered Flow: "
 msgstr "Φιλτραρισμένη Ροή: "
 
-#: panel/JournalPanel.cpp:1056
+#: panel/JournalPanel.cpp:1066
 msgid "Market Value: "
 msgstr "Αξία Αγοράς: "
 
-#: panel/JournalPanel.cpp:1063
+#: panel/JournalPanel.cpp:1073
 msgid "Invested: "
 msgstr "Επενδύεται: "
 
-#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
+#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "Εύρος ημερομηνιών"
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "Κάντε κλικ για να εμφανίσετε τις προγραμματισμένες συναλλαγές. Αυτή η λειτουργία λειτουργεί καλύτερα με επιλογές φίλτρων που επεκτείνονται στο μέλλον (π.χ., Τρέχων Μήνας)."
 
-#: panel/JournalPanel.cpp:1149
+#: panel/JournalPanel.cpp:1159
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "Οι προγραμματισμένες συναλλαγές δεν είναι διαθέσιμες, επειδή το τρέχον φίλτρο τελειώνει στο παρελθόν"
 
-#: panel/JournalPanel.cpp:1150
+#: panel/JournalPanel.cpp:1160
 msgid "Click to hide scheduled transactions."
 msgstr "Κάντε κλικ για να αποκρύψετε προγραμματισμένες συναλλαγές."
 
-#: panel/JournalPanel.cpp:1281
+#: panel/JournalPanel.cpp:1291
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "Επιλεγμένες συναλλαγές: %zu"
 
-#: panel/JournalPanel.cpp:1284
+#: panel/JournalPanel.cpp:1294
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "Σύνολο Επιλεγμένων συναλλαγών: %s"
 
-#: panel/JournalPanel.cpp:1289
+#: panel/JournalPanel.cpp:1299
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "Ημέρες μεταξύ επιλεγμένων συναλλαγών: %d"
 
-#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "Επεξεργασία εύρους ημερομηνιών…"
 
-#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "&Νέα Ανάληψη…"
 
-#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "&Νέα Κατάθεση…"
 
-#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "&Νέα Μεταφορά…"
 
@@ -7810,162 +7815,85 @@ msgstr "Δείγμα αξίας νομίσματος: %s"
 msgid "Bad locale name"
 msgstr "Λάθος όνομα γλώσσας"
 
-#: pref/NetworkPref.cpp:42
-#, c-format
-msgid "%lld B"
-msgstr "%lld B"
-
-#: pref/NetworkPref.cpp:44
-#, c-format
-msgid "%.1f KiB"
-msgstr "%.1f KiB"
-
-#: pref/NetworkPref.cpp:45
-#, c-format
-msgid "%.1f MiB"
-msgstr "%.1f MiB"
-
-#: pref/NetworkPref.cpp:88
+#: pref/NetworkPref.cpp:70
 msgid "WebApp"
 msgstr "WebApp"
 
-#: pref/NetworkPref.cpp:100
+#: pref/NetworkPref.cpp:82
 msgid "Specify the Web App URL without final slash"
 msgstr "Καθορίστε το URL της εφαρμογής Web χωρίς τελική κάθετο"
 
-#: pref/NetworkPref.cpp:107
+#: pref/NetworkPref.cpp:89
 msgid "Specify the Web App GUID"
 msgstr "Καθορίστε το GUID της εφαρμογής Web"
 
-#: pref/NetworkPref.cpp:111
+#: pref/NetworkPref.cpp:93
 msgid "More information about WebApp"
 msgstr "Περισσότερες πληροφορίες σχετικά με το WebApp"
 
-#: pref/NetworkPref.cpp:115 pref/NetworkPref.cpp:132
+#: pref/NetworkPref.cpp:97 pref/NetworkPref.cpp:114
 msgid "Proxy"
 msgstr "Διαμεσολαβητής"
 
-#: pref/NetworkPref.cpp:122
+#: pref/NetworkPref.cpp:104
 msgid "Specify the proxy IP address"
 msgstr "Καθορίστε τη διεύθυνση IP του διαμεσολαβητή"
 
-#: pref/NetworkPref.cpp:128
+#: pref/NetworkPref.cpp:110
 msgid "Specify proxy port number"
 msgstr "Καθορισμός αριθμού θύρας διαμεσολαβητή"
 
-#: pref/NetworkPref.cpp:134
+#: pref/NetworkPref.cpp:116
 msgid "Port"
 msgstr "Θύρα"
 
-#: pref/NetworkPref.cpp:140
+#: pref/NetworkPref.cpp:122
 msgid "Usage Statistics"
 msgstr "Στατιστικά χρήσης"
 
-#: pref/NetworkPref.cpp:153
-msgid "Number of stored usage history entries and\n"
-"current size of the settings database (mmexini.db3)."
-msgstr "Αριθμός αποθηκευμένων καταχωρήσεων ιστορικού χρήσης και\n"
-"τρέχον μέγεθος της βάσης δεδομένων ρυθμίσεων (mmexini.db3)."
-
-#: pref/NetworkPref.cpp:158 pref/NetworkPref.cpp:275 pref/NetworkPref.cpp:285
-#: pref/NetworkPref.cpp:299
-msgid "Delete usage history"
-msgstr "Διαγραφή ιστορικού χρήσης"
-
-#: pref/NetworkPref.cpp:159
-msgid "Deletes all stored usage history entries and\n"
-"compacts the settings database to reclaim disk space."
-msgstr "Διαγράφει όλες τις αποθηκευμένες καταχωρήσεις ιστορικού χρήσης και\n"
-"συμπιέζει τη βάση δεδομένων ρυθμίσεων για να ανακτήσει χώρο στο δίσκο."
-
-#: pref/NetworkPref.cpp:171
+#: pref/NetworkPref.cpp:139
 msgid "Check for latest news on startup"
 msgstr "Έλεγχος για τα τελευταία νέα κατά την εκκίνηση"
 
-#: pref/NetworkPref.cpp:173
+#: pref/NetworkPref.cpp:141
 msgid "Enable to allow news to be checked on application start"
 msgstr "Ενεργοποιήστε για να επιτρέψετε τον έλεγχο των ειδήσεων κατά την έναρξη της εφαρμογής"
 
-#: pref/NetworkPref.cpp:178
+#: pref/NetworkPref.cpp:146
 msgid "Timeout"
 msgstr "Χρονικό όριο"
 
-#: pref/NetworkPref.cpp:186
+#: pref/NetworkPref.cpp:154
 msgid "Specify a network communication timeout value to use."
 msgstr "Καθορίστε μια τιμή χρονικού ορίου επικοινωνίας δικτύου που θα χρησιμοποιηθεί."
 
-#: pref/NetworkPref.cpp:189
+#: pref/NetworkPref.cpp:157
 msgid "Seconds"
 msgstr "Δευτερόλεπτα"
 
-#: pref/NetworkPref.cpp:195
+#: pref/NetworkPref.cpp:163
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
-#: pref/NetworkPref.cpp:200
+#: pref/NetworkPref.cpp:168
 msgid "Check for updates at StartUp"
 msgstr "Έλεγχος για ενημερώσεις κατά την εκκίνηση"
 
-#: pref/NetworkPref.cpp:202
+#: pref/NetworkPref.cpp:170
 msgid "Enable to automatically check if new MMEX version is available at StartUp"
 msgstr "Ενεργοποιήστε για να ελέγξετε αυτόματα αν η νέα έκδοση MMEX είναι διαθέσιμη στο StartUp"
 
-#: pref/NetworkPref.cpp:205 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:173 wizard/wizard_update.cpp:114
 msgid "Stable"
 msgstr "Σταθερό"
 
-#: pref/NetworkPref.cpp:206 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:174 wizard/wizard_update.cpp:114
 msgid "Unstable"
 msgstr "Ασταθής"
 
-#: pref/NetworkPref.cpp:211
+#: pref/NetworkPref.cpp:179
 msgid "Updates source"
 msgstr "Πηγή ενημερώσεων"
-
-#: pref/NetworkPref.cpp:254
-#, c-format
-msgid "%lld usage history entry stored; settings database size: %s"
-msgid_plural "%lld usage history entries stored; settings database size: %s"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:269
-#, c-format
-msgid "This will delete %lld usage history entry from the settings database"
-msgid_plural "This will delete %lld usage history entries from the settings database"
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:273
-msgid "Current size: "
-msgstr "Τρέχον μέγεθος: "
-
-#: pref/NetworkPref.cpp:274
-msgid "\n"
-"The database will be compacted afterwards.\n\n"
-"Do you want to continue?"
-msgstr "\n"
-"Η βάση δεδομένων θα συμπιεστεί αργότερα.\n\n"
-"Θέλετε να συνεχίσετε;"
-
-#: pref/NetworkPref.cpp:284
-msgid "Failed to delete the usage history. See the error log for details."
-msgstr "Αποτυχία διαγραφής του ιστορικού χρήσης. Δείτε το αρχείο καταγραφής σφαλμάτων για λεπτομέρειες."
-
-#: pref/NetworkPref.cpp:294
-#, c-format
-msgid "Deleted %lld usage history entry."
-msgid_plural "Deleted %lld usage history entries."
-msgstr[0] ""
-msgstr[1] ""
-
-#: pref/NetworkPref.cpp:297
-msgid "Size before: "
-msgstr "Μέγεθος πριν: "
-
-#: pref/NetworkPref.cpp:298
-msgid ", size after: "
-msgstr ", μέγεθος μετά: "
 
 #: pref/OtherPref.cpp:72
 msgid "Stock Quote Web Page"
@@ -7987,96 +7915,104 @@ msgstr "Ορίστε την ακρίβεια για τις τιμές Share"
 msgid "Refresh at Startup"
 msgstr "Ανανέωση κατά την εκκίνηση"
 
-#: pref/OtherPref.cpp:114
+#: pref/OtherPref.cpp:111
+msgid "Asset Compounding Period"
+msgstr ""
+
+#: pref/OtherPref.cpp:117
+msgid "Select the compounding period for the appreciation/depreciation rate of assets"
+msgstr ""
+
+#: pref/OtherPref.cpp:131
 msgid "Database"
 msgstr "Βάση Δεδομένων"
 
-#: pref/OtherPref.cpp:119
+#: pref/OtherPref.cpp:136
 msgid "Backup database on startup"
 msgstr "Αντίγραφο ασφαλείας βάσης δεδομένων κατά την εκκίνηση"
 
-#: pref/OtherPref.cpp:121
+#: pref/OtherPref.cpp:138
 msgid "When MMEX starts,\n"
 "create the backup database: dbFile_start_YYYY-MM-DD.bak"
 msgstr "Όταν ξεκινάει το MMEX, δημιουργεί ένα αντίγραφο ασφαλείας της βάσης δεδομένων: αρχείοΒΔ_start_ΕΕΕΕ-MM-ΗΗ.ext"
 
-#: pref/OtherPref.cpp:126
+#: pref/OtherPref.cpp:143
 msgid "Backup database on exit"
 msgstr "Αντίγραφο ασφαλείας βάσης δεδομένων κατά την έξοδο"
 
-#: pref/OtherPref.cpp:128
+#: pref/OtherPref.cpp:145
 msgid "When MMEX shuts down and changes were made to the database,\n"
 "create or update the backup database: dbFile_update_YYYY-MM-DD.bak"
 msgstr "Όταν το MMEX τερματίζει και έγιναν αλλαγές στη βάση δεδομένων,\n"
 "δημιουργεί ή ενημερώνει το αντίγραφο ασφαλείας της βάσης δεδομένων: dbFile_update_YYYY-MM-DD.ext"
 
-#: pref/OtherPref.cpp:136
+#: pref/OtherPref.cpp:153
 msgid "Specify max number of backup files"
 msgstr "Καθορίστε μέγιστο αριθμό αρχείων αντιγράφων ασφαλείας"
 
-#: pref/OtherPref.cpp:139
+#: pref/OtherPref.cpp:156
 msgid "Max Files"
 msgstr "Μέγιστος Αριθμός Αρχείων"
 
-#: pref/OtherPref.cpp:147
+#: pref/OtherPref.cpp:164
 msgid "Specify number of days to retain deleted transactions. Transactions older than this will be automatically purged upon database open."
 msgstr "Καθορίστε τον αριθμό των ημερών για να διατηρήσετε τις διαγραμμένες συναλλαγές. Οι συναλλαγές παλαιότερες από αυτόν τον αριθμό θα εκκαθαριστούν αυτόματα μετά το άνοιγμα της βάσης δεδομένων."
 
-#: pref/OtherPref.cpp:149
+#: pref/OtherPref.cpp:166
 msgid "Days to retain deleted transactions"
 msgstr "Ημέρες διατήρησης διαγραμμένων συναλλαγών"
 
-#: pref/OtherPref.cpp:163
+#: pref/OtherPref.cpp:180
 msgid "Delimiter"
 msgstr "Οριοθέτης"
 
-#: pref/OtherPref.cpp:177
+#: pref/OtherPref.cpp:194
 msgid "Enable date range filter per account or report"
 msgstr "Ενεργοποίηση φίλτρου εύρους ημερομηνιών ανά λογαριασμό ή αναφορά"
 
-#: pref/OtherPref.cpp:179
+#: pref/OtherPref.cpp:196
 msgid "Store filter values per account or report and not globally"
 msgstr "Αποθήκευση τιμών φίλτρου ανά λογαριασμό ή αναφορά και όχι συνολικώς"
 
 #: pref/PocketBasePref.cpp:24
 msgid "Failed"
-msgstr "Απέτυχε"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:25
 msgid "Partial success"
-msgstr "Μερική επιτυχία"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:26
 msgid "Success"
-msgstr "Επιτυχία"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
 msgid "ID:"
-msgstr "ID:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:55
 msgid "already listed under an earlier step."
-msgstr "έχει ήδη καταγραφεί σε προηγούμενο στάδιο."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:61
 msgid "Local:"
-msgstr "Τοπικό:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:63
 msgid "Remote:"
-msgstr "Απομακρυσμένο:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:64
 msgid "Resolution:"
-msgstr "Ανάλυση:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:66
 msgid "Reason:"
-msgstr "Αιτία:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:93
 msgid "Connection"
-msgstr "Σύνδεση"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:99
 msgid "Instance URL"
@@ -8092,7 +8028,7 @@ msgstr "Κωδικός πρόσβασης"
 
 #: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
 msgid "Check connection"
-msgstr "Έλεγχος σύνδεσης"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:299
 msgid "Sign in"
@@ -8112,11 +8048,11 @@ msgstr "Αποθηκευμένη συνεδρία διαθέσιμη"
 
 #: pref/PocketBasePref.cpp:125
 msgid "Synchronization"
-msgstr "Συγχρονισμός"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:134
 msgid "Sync all"
-msgstr "Συγχρονισμός όλων"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:137
 msgid "Sync currencies"
@@ -8144,11 +8080,11 @@ msgstr "Συγχρονισμός επενδύσεων"
 
 #: pref/PocketBasePref.cpp:153
 msgid "Results"
-msgstr "Αποτελέσματα"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:156
 msgid "No synchronization has been run in this session."
-msgstr "Δεν εκτελέστηκε συγχρονισμός σε αυτήν τη συνεδρία."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:165
 msgid "Investments include assets, stocks, price history, linked transactions and share lot details."
@@ -8168,35 +8104,35 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:266
 msgid "The saved session has expired. Enter your password and try again."
-msgstr "Η αποθηκευμένη συνεδρία έχει λήξει. Εισάγετε τον κωδικό πρόσβασής σας και προσπαθήστε ξανά."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:267
 msgid "PocketBase rejected the email or password."
-msgstr "Το PocketBase απέρριψε το email ή τον κωδικό πρόσβασης."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:287
 msgid "Signed in. Session saved in this MMEX database."
-msgstr "Έγινε σύνδεση. Η συνεδρία αποθηκεύτηκε σε αυτή τη βάση δεδομένων MMEX."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:302
 msgid "Signed out."
-msgstr "Αποσύνδεση."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:320
 msgid "Last attempt: "
-msgstr "Τελευταία προσπάθεια: "
+msgstr ""
 
 #: pref/PocketBasePref.cpp:320
 msgid "Last attempt: Never"
-msgstr "Τελευταία προσπάθεια: Ποτέ"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: "
-msgstr "Τελευταίος επιτυχημένος Συγχρονισμός Όλων: "
+msgstr ""
 
 #: pref/PocketBasePref.cpp:322
 msgid "Last successful Sync All: Never"
-msgstr "Τελευταίος επιτυχημένος Συγχρονισμός Όλων: Ποτέ"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:346
 msgid "Resolve synchronization conflict"
@@ -8233,28 +8169,28 @@ msgstr "Χρήση απομακρυσμένου"
 
 #: pref/PocketBasePref.cpp:400
 msgid "Overall result: Success"
-msgstr "Συνολικό αποτέλεσμα: Επιτυχία"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:401
 msgid "Overall result: Partial success"
-msgstr "Συνολικό αποτέλεσμα: Μερική επιτυχία"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:402
 msgid "Overall result: Failed"
-msgstr "Συνολικό αποτέλεσμα: Αποτυχία"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:412
 msgid "completed"
-msgstr "ολοκληρώθηκε"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:412
 msgid "failed"
-msgstr "απέτυχε"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:419 pref/PocketBasePref.cpp:450
 #: pref/PocketBasePref.cpp:466
 msgid "Conflicting records:"
-msgstr "Συγκρουόμενες εγγραφές:"
+msgstr ""
 
 #: pref/PocketBasePref.cpp:434 pref/PocketBasePref.cpp:487
 msgid "Connecting"
@@ -8266,11 +8202,11 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:447
 msgid "Overall result: "
-msgstr "Συνολικό αποτέλεσμα: "
+msgstr ""
 
 #: pref/PocketBasePref.cpp:456 pref/PocketBasePref.cpp:503
 msgid "Session expired. Sign in again before synchronizing."
-msgstr "Η συνεδρία έληξε. Είσοδος ξανά πριν το συγχρονισμό."
+msgstr ""
 
 #: pref/PocketBasePref.cpp:461 pref/PocketBasePref.cpp:509
 msgid "PocketBase synchronization needs attention"
@@ -8286,7 +8222,7 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:481
 msgid "Sign in before synchronizing."
-msgstr "Συνδεθείτε πριν το συγχρονισμό."
+msgstr ""
 
 #: pref/TrxPref.cpp:69
 msgid "Last Used"
@@ -8304,153 +8240,125 @@ msgstr "Τελευταία χρησιμοποιημένος ως δικαιού�
 msgid "Use default for payee"
 msgstr "Χρήση προεπιλογής για τον δικαιούχο"
 
-#: pref/TrxPref.cpp:115
-msgid "First field (Date)"
-msgstr "Πρώτο πεδίο (ημερομηνία)"
-
-#: pref/TrxPref.cpp:124
-msgid "Field that gets the focus when a new transaction is entered"
-msgstr "Πεδίο που παίρνει την εστίαση όταν εισάγεται μια νέα συναλλαγή"
-
-#: pref/TrxPref.cpp:129
+#: pref/TrxPref.cpp:116
 msgid "Default Date"
 msgstr "Προεπιλεγμένη ημερομηνία"
 
-#: pref/TrxPref.cpp:131
+#: pref/TrxPref.cpp:118
 msgid "Default Payee"
 msgstr "Προεπιλεγμένος Δικαιούχος"
 
-#: pref/TrxPref.cpp:133
+#: pref/TrxPref.cpp:120
 msgid "Default Deposit/Withdrawal Category"
 msgstr "Προεπιλεγμένη Κατηγορία Κατάθεσης/Ανάληψης"
 
-#: pref/TrxPref.cpp:135
+#: pref/TrxPref.cpp:122
 msgid "Default Transfer Category"
 msgstr "Προεπιλεγμένη Κατηγορία Μεταφοράς"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:124
 msgid "Default Status"
 msgstr "Προεπιλεγμένη Κατάσταση"
 
-#: pref/TrxPref.cpp:139
-msgid "Initial Focus"
-msgstr ""
-
-#: pref/TrxPref.cpp:143
-msgid "Category search: match text anywhere in the name"
-msgstr "Αναζήτηση Κατηγοριών: ταιριάξτε το κείμενο οπουδήποτε στο όνομα"
-
-#: pref/TrxPref.cpp:148
-msgid "When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it"
-msgstr "Όταν έχει επιλεχθεί, η πληκτρολόγηση σε ένα πεδίο κατηγορίας παραθέτει όλες τις κατηγορίες που περιέχουν το κείμενο, διαφορετικά μόνο εκείνες που ξεκινούν με αυτό"
-
-#: pref/TrxPref.cpp:153
-msgid "Payee search: match text anywhere in the name"
-msgstr "Αναζήτηση Δικαιούχου: κείμενο οπουδήποτε στο όνομα"
-
-#: pref/TrxPref.cpp:158
-msgid "When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it"
-msgstr "Όταν έχει επιλεχθεί, η πληκτρολόγηση σε ένα πεδίο δικαιούχου παραθέτει όλες τις κατηγορίες που περιέχουν το κείμενο, διαφορετικά μόνο εκείνες που ξεκινούν με αυτό"
-
-#: pref/TrxPref.cpp:167
+#: pref/TrxPref.cpp:132
 msgid "Use Original Date when Pasting Transactions"
 msgstr "Να χρησιμοποιείται η αρχική ημερομηνία όταν επικολλώνται συναλλαγές"
 
-#: pref/TrxPref.cpp:169
+#: pref/TrxPref.cpp:134
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "Επιλέξτε αν θα χρησιμοποιείτε την αρχική ημερομηνία της συναλλαγής ή την τρέχουσα ημερομηνία όταν αντιγράφετε/επικολλάτε συναλλαγές"
 
-#: pref/TrxPref.cpp:172
+#: pref/TrxPref.cpp:137
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "Χρησιμοποιήστε την αρχική ημερομηνία όταν δημιουργείτε διπλότυπες συναλλαγές"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:139
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "Επιλέξτε αν θα χρησιμοποιηθεί η αρχική ημερομηνία της συναλλαγής ή η τρέχουσα ημερομηνία όταν δημιουργείτε διπλότυπες συναλλαγές"
 
-#: pref/TrxPref.cpp:177
+#: pref/TrxPref.cpp:142
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "Χρησιμοποιήστε την αρχική κατάσταση όταν δημιουργείτε διπλότυπες ή επικολλάτε συναλλαγές"
 
-#: pref/TrxPref.cpp:179
+#: pref/TrxPref.cpp:144
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "Επιλέξτε αν θα χρησιμοποιηθεί η αρχική ή η προεπιλεγμένη κατάσταση κατά την αντιγραφή ή την επικόλληση συναλλαγών"
 
-#: pref/TrxPref.cpp:189
+#: pref/TrxPref.cpp:154
 msgid "Transaction Sound"
 msgstr "Ήχος Συναλλαγής"
 
-#: pref/TrxPref.cpp:194
+#: pref/TrxPref.cpp:159
 msgid "Select whether to use sounds when entering transactions"
 msgstr "Επιλέξτε αν θα χρησιμοποιούνται ήχοι κατά την εισαγωγή συναλλαγών"
 
-#: pref/TrxPref.cpp:202
+#: pref/TrxPref.cpp:167
 msgid "Transaction/Budget"
 msgstr "Συναλλαγή/Προϋπολογισμός"
 
-#: pref/TrxPref.cpp:209
+#: pref/TrxPref.cpp:174
 msgid "View Budgets as Financial Years"
 msgstr "Δείτε τους προϋπολογισμούς ως οικονομικά έτη"
 
-#: pref/TrxPref.cpp:217
+#: pref/TrxPref.cpp:182
 msgid "View Budgets with 'transfer' transactions"
 msgstr "Προβολή προϋπολογισμών με συναλλαγές 'μεταφοράς'"
 
-#: pref/TrxPref.cpp:225
+#: pref/TrxPref.cpp:190
 msgid "View Budget Category Report with Summaries"
 msgstr "Προβολή έκθεσης κατηγορίας προϋπολογισμού με περιλήψεις"
 
-#: pref/TrxPref.cpp:234
+#: pref/TrxPref.cpp:199
 msgid "Override yearly budget with monthly budget"
 msgstr "Παράκαμψη ετήσιου προϋπολογισμού με μηνιαίο προϋπολογισμό"
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:202
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "Εάν υπάρχει μηνιαίος προϋπολογισμός τότε χρησιμοποιήστε αυτό για να παρακάμψετε τον ετήσιο προϋπολογισμό, διαφορετικά συνδυάστε τους"
 
-#: pref/TrxPref.cpp:244
+#: pref/TrxPref.cpp:209
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "Αφαίρεση μηνιαίων προϋπολογισμών από τον ετήσιο προϋπολογισμό στην πρόβολη εκθέσεων"
 
-#: pref/TrxPref.cpp:247
+#: pref/TrxPref.cpp:212
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "Ο ετήσιος προϋπολογισμός θα μειώνεται κατά το μηνιαίο ποσό που έχει προϋπολογιστεί.\n"
 "Η συνολική εκτίμηση για το έτος θα αναφέρεται είτε ως ο ετήσιος προϋπολογισμός ΕΊΤΕ ως το άθροισμα των μηνιαίων προϋπολογισμών, όποιο είναι μεγαλύτερο."
 
-#: pref/TrxPref.cpp:254
+#: pref/TrxPref.cpp:219
 msgid "Budget Offset (days)"
 msgstr "Μετατόπιση Προϋπολογισμού (ημέρες)"
 
-#: pref/TrxPref.cpp:259
+#: pref/TrxPref.cpp:224
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "Ρυθμίζει την πρώτη ημέρα του μήνα (συνήθως 1η) για υπολογισμούς του προϋπολογισμού"
 
-#: pref/TrxPref.cpp:263
+#: pref/TrxPref.cpp:228
 msgid "First Day of Month"
 msgstr "Πρώτη Ημέρα του Μήνα"
 
-#: pref/TrxPref.cpp:268
+#: pref/TrxPref.cpp:233
 msgid "Adjusts the first day of month for reporting"
 msgstr "Ρυθμίζει την πρώτη ημέρα του μήνα για τις αναφορές"
 
-#: pref/TrxPref.cpp:272
+#: pref/TrxPref.cpp:237
 msgid "First Weekday"
 msgstr "Πρώτη Εβδομάδα"
 
-#: pref/TrxPref.cpp:277
+#: pref/TrxPref.cpp:242
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "Ρυθμίζει την πρώτη ημέρα της εβδομάδας για φιλτράρισμα και αναφορές"
 
-#: pref/TrxPref.cpp:288
+#: pref/TrxPref.cpp:253
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "Χρήση 'Ώρα' στην εγγραφή/αναφορά συναλλαγών"
 
-#: pref/TrxPref.cpp:292
+#: pref/TrxPref.cpp:257
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "Η Ημερομηνία είναι ίδια με τον Αριθμό Ακολουθίας (SN)"
 
-#: pref/TrxPref.cpp:297
+#: pref/TrxPref.cpp:262
 msgid "Transaction Colors"
 msgstr "Χρώματα Συναλλαγής"
 
@@ -9991,12 +9899,12 @@ msgstr "Εισάγετε ετικέτες για αναζήτηση, προαι�
 msgid "The default operator between consecutive tags is AND, use '|' to change the operator to OR."
 msgstr "Ο προεπιλεγμένος χειριστής μεταξύ διαδοχικών ετικετών είναι ΚΑΙ, χρησιμοποιήστε το '|' για να αλλάξετε τον χειριστή σε OR."
 
-#: util/_simple.cpp:951
+#: util/_simple.cpp:977
 #, c-format
 msgid "Create new tag '%s'?"
 msgstr "Δημιουργία νέας ετικέτας '%s';"
 
-#: util/_simple.cpp:952
+#: util/_simple.cpp:978
 msgid "New tag entered"
 msgstr "Εισήχθη νέα ετικέτα"
 
@@ -10354,159 +10262,159 @@ msgstr "Συμβουλή: Για υπολογισμούς, εισάγετε εκ
 msgid "&Advanced"
 msgstr "&Προχωρημένα"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:459
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
 msgid "To"
 msgstr "Προς"
 
-#: util/mmTrxDialogBase.cpp:563
+#: util/mmTrxDialogBase.cpp:537
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:564
+#: util/mmTrxDialogBase.cpp:538
 msgid "Set standard category"
 msgstr "Ορισμός τυπικής κατηγορίας"
 
-#: util/mmTrxDialogBase.cpp:706
+#: util/mmTrxDialogBase.cpp:680
 msgid "Show type selection"
 msgstr "Εμφάνιση επιλογής τύπου"
 
-#: util/mmTrxDialogBase.cpp:707
+#: util/mmTrxDialogBase.cpp:681
 msgid "Show extended type checkbox"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:708
+#: util/mmTrxDialogBase.cpp:682
 msgid "Show own account"
 msgstr "Εμφάνιση δικού σας λογαριασμού"
 
-#: util/mmTrxDialogBase.cpp:709
+#: util/mmTrxDialogBase.cpp:683
 msgid "Show tag selection"
 msgstr "Εμφάνιση επιλογής ετικέτας"
 
-#: util/mmTrxDialogBase.cpp:710
+#: util/mmTrxDialogBase.cpp:684
 msgid "Show status selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:711
+#: util/mmTrxDialogBase.cpp:685
 msgid "Show number selection"
 msgstr "Εμφάνιση επιλογής αριθμού"
 
-#: util/mmTrxDialogBase.cpp:712
+#: util/mmTrxDialogBase.cpp:686
 msgid "Show notes"
 msgstr "Εμφάνιση σημειώσεων"
 
-#: util/mmTrxDialogBase.cpp:713
+#: util/mmTrxDialogBase.cpp:687
 msgid "Show frequently used notes"
 msgstr "Εμφάνιση συχνά χρησιμοποιούμενων σημειώσεων"
 
-#: util/mmTrxDialogBase.cpp:714
+#: util/mmTrxDialogBase.cpp:688
 msgid "Show color selection"
 msgstr "Εμφάνιση επιλογής αριθμού"
 
-#: util/mmTrxDialogBase.cpp:715
+#: util/mmTrxDialogBase.cpp:689
 msgid "Show attachment selection"
 msgstr "Εμφάνιση επιλογής συνημμένου"
 
-#: util/mmTrxDialogBase.cpp:717
+#: util/mmTrxDialogBase.cpp:691
 msgid "&Show amount last"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:718
+#: util/mmTrxDialogBase.cpp:692
 msgid "Always extend custom fields"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:720
+#: util/mmTrxDialogBase.cpp:694
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1240
+#: util/mmTrxDialogBase.cpp:1214
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1263
+#: util/mmTrxDialogBase.cpp:1237
 msgid "The transaction will exceed the account limit."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1280
+#: util/mmTrxDialogBase.cpp:1254
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1255
 msgid "Currencies are different"
 msgstr "Τα νομίσματα είναι διαφορετικά"
 
-#: util/mmTrxDialogBase.cpp:1304
+#: util/mmTrxDialogBase.cpp:1278
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1281
 msgid "Specify the type of transactions to be created."
 msgstr "Καθορίστε τον τύπο της συναλλαγής που θα δημιουργηθεί."
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1282
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "Επιτρέπει την ρύθμιση διαφορετικών ποσών στους ΑΠΟ και ΠΡΟΣ λογαριασμούς."
 
-#: util/mmTrxDialogBase.cpp:1309 util/mmTrxDialogBase.cpp:1336
+#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
 msgid "Specify the transfer amount in the To Account"
 msgstr "Καθορίστε το ποσό της μεταφοράς στον λογαριασμό προορισμού"
 
-#: util/mmTrxDialogBase.cpp:1311
+#: util/mmTrxDialogBase.cpp:1285
 msgid "Exchange to and from accounts"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1287
 msgid "Specify any associated check number or transaction number"
 msgstr "Δηλώστε ένα συνδεόμενο αριθμό επιταγής ή ένα αριθμό συναλλαγής"
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1288
 msgid "Populate Transaction #"
 msgstr "Συμπληρώστε την συναλλαγή #"
 
-#: util/mmTrxDialogBase.cpp:1319
+#: util/mmTrxDialogBase.cpp:1293
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1320
+#: util/mmTrxDialogBase.cpp:1294
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1332
+#: util/mmTrxDialogBase.cpp:1306
 msgid "Specify the transfer amount in the From Account."
 msgstr "Καθορίστε το ποσό της μεταφοράς στο λογαριασμό από."
 
-#: util/mmTrxDialogBase.cpp:1333
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Specify account the money is taken from"
 msgstr "Καθορίστε το λογαριασμό από το οποίο λαμβάνονται τα χρήματα"
 
-#: util/mmTrxDialogBase.cpp:1334
+#: util/mmTrxDialogBase.cpp:1308
 msgid "Specify account the money is moved to"
 msgstr "Καθορίστε λογαριασμό στο οποίο τα χρήματα μετακινούνται"
 
-#: util/mmTrxDialogBase.cpp:1340
+#: util/mmTrxDialogBase.cpp:1314
 msgid "Specify account for the transaction"
 msgstr "Καθορίστε λογαριασμό για τη συναλλαγή"
 
-#: util/mmTrxDialogBase.cpp:1342
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Specify to whom the transaction is going to"
 msgstr "Καθορίστε σε ποιον θα γίνει η συναλλαγή"
 
-#: util/mmTrxDialogBase.cpp:1344
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify where the transaction is coming from"
 msgstr "Καθορίστε από πού έρχεται η συναλλαγή"
 
-#: util/mmTrxDialogBase.cpp:1356
+#: util/mmTrxDialogBase.cpp:1330
 msgid "Use split Categories"
 msgstr "Χρησιμοποιήστε την διαίρεση κατηγοριών"
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1335
 msgid "Restart dialog to use the new setting"
 msgstr ""
 
