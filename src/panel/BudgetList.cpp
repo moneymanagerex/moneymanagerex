@@ -22,6 +22,8 @@
 
 #include "base/_constants.h"
 #include "util/mmImage.h"
+#include "util/mmUpdateToolTip.h"
+#include "model/PrefModel.h"
 #include "BudgetList.h"
 #include "BudgetPanel.h"
 
@@ -95,8 +97,8 @@ void BudgetList::onMouseMove(wxMouseEvent& event)
 
     row = HitTest(event.GetPosition(), flags, &column);
 
+    wxString tooltip;
     if (LIST_ID_ICON == column && row >= 0) {
-        wxString tooltip;
         int icon = m_panel->getItemImage(row);
 
         if (-1 == icon)
@@ -107,12 +109,11 @@ void BudgetList::onMouseMove(wxMouseEvent& event)
             tooltip = _("Within budget limits");
         else if (BudgetPanel::ICON_FOLLOWUP == icon)
             tooltip = _("Alert: budget close to or over limit");
+    }
 
-        mmToolTip(this, tooltip);
-    }
-    else {
-        UnsetToolTip();
-    }
+    if (!PrefModel::instance().getShowToolTips())
+        tooltip.clear();
+    mmUpdateToolTip(this, tooltip);
 
     event.Skip();
 }
