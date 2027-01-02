@@ -19,6 +19,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #pragma once
 
 #include "base/_defs.h"
+#include <unordered_map>
 #include <vector>
 
 // http://en.wikipedia.org/wiki/QIF
@@ -118,6 +119,9 @@ public:
     typedef std::vector<QIF_Line> QIF_Record;
 public:
     mmQIFImport() {}
+
+    using Fields = std::unordered_map<int, wxString>;
+    static bool expandTransferSplits(const Fields& entry, std::vector<Fields>& parts);
 
     static bool isLineOK(const wxString& line);
     static wxString getLineData(const wxString& line);

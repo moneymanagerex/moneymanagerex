@@ -20,6 +20,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #include "qif_import_gui.h"
 
+#include <cmath>
 #include "base/_defs.h"
 #include <wx/progdlg.h>
 #include <wx/dataview.h>
@@ -445,6 +446,7 @@ bool mmQIFImportDialog::mmReadQIFFile()
 {
     size_t numLines = 0;
     vQIF_trxs_.clear();
+    m_transferSplits.clear();
     m_QIFaccounts.clear();
     m_accountNameStr.clear();
     m_QIFcategoryNames.clear();
@@ -516,8 +518,23 @@ bool mmQIFImportDialog::mmReadQIFFile()
                 }
             }
 
-            if (trx[QIF_ID_AcctType] != "Account" && completeTransaction(trx, m_accountNameStr)) {
-                vQIF_trxs_.push_back(trx);
+            if (trx[QIF_ID_AcctType] != "Account" && trx.count(QIF_ID_Date)) {
+                std::vector<mmQIFImport::Fields> parts;
+                if (!mmQIFImport::expandTransferSplits(trx, parts)) {
+                    *log_field_ << wxString::Format(_t("Error: %s"), _t("Transaction Amount is incorrect"))
+                                << wxString::Format(" (%zu)\n", numLines);
+                }
+                else if (parts.empty()) {
+                    if (completeTransaction(trx, m_accountNameStr))
+                        vQIF_trxs_.push_back(trx);
+                }
+                else {
+                    m_transferSplits.emplace_back(vQIF_trxs_.size(), parts.size(), trx.at(QIF_ID_Amount));
+                    for (auto& part : parts) {
+                        completeTransaction(part, m_accountNameStr, true);
+                        vQIF_trxs_.push_back(std::move(part));
+                    }
+                }
             }
             trx.clear();
             split_id = 0;
@@ -616,7 +633,7 @@ bool mmQIFImportDialog::mmReadQIFFile()
 
 bool mmQIFImportDialog::completeTransaction(
     std::unordered_map<int, wxString>& trx,
-    const wxString &accName
+    const wxString &accName, bool fromSplit
 ) {
     if (trx.find(QIF_ID_Date) == trx.end())
         return false;
@@ -642,7 +659,7 @@ bool mmQIFImportDialog::completeTransaction(
         }
     }
 
-    if (trx[QIF_ID_Payee] == "Opening Balance") {
+    if (!fromSplit && trx[QIF_ID_Payee] == "Opening Balance") {
         trx[QIF_ID_Memo] += (trx[QIF_ID_Memo].empty() ? "" : "\n") + trx[QIF_ID_Payee];
         trx[QIF_ID_Category] = trx[QIF_ID_Payee];
     }
@@ -1104,6 +1121,23 @@ void mmQIFImportDialog::OnOk(wxCommandEvent& WXUNUSED(event))
         , wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION);
     if (msgDlg.ShowModal() == wxID_YES)
     {
+        wxCommandEvent evt;
+        OnDecimalChange(evt);
+        for (const auto& [first, count, total] : m_transferSplits) {
+            double expected = 0;
+            double sum = 0;
+            bool valid = mmTrimAmount(total, decimal_, ".").ToCDouble(&expected);
+            for (size_t i = first; valid && i < first + count; ++i) {
+                double amount = 0;
+                valid = mmTrimAmount(vQIF_trxs_[i].at(QIF_ID_Amount), decimal_, ".").ToCDouble(&amount);
+                sum += amount;
+            }
+            if (!valid || !std::isfinite(sum) || !std::isfinite(expected) || std::abs(sum - expected) > 1e-7) {
+                wxMessageBox(_t("Transaction Amount is incorrect") + " (" + total + ")", _t("Error"), wxOK | wxICON_ERROR, this);
+                return;
+            }
+        }
+
         getOrCreateAccounts();
         int nTransactions = vQIF_trxs_.size();
         wxProgressDialog progressDlg(_tu("Please wait…"), _t("Importing")
@@ -1127,10 +1161,6 @@ void mmQIFImportDialog::OnOk(wxCommandEvent& WXUNUSED(event))
 
         const auto begin_date = toDateCtrl_->GetValue().FormatISODate();
         const auto end_date = fromDateCtrl_->GetValue().FormatISODate();
-
-        wxCommandEvent evt;
-        OnDecimalChange(evt);
-
         for (const auto& entry : vQIF_trxs_) {
             if (count % 100 == 0 || count == nTransactions) {
                 if (!progressDlg.Update(count,
@@ -1270,6 +1300,7 @@ void mmQIFImportDialog::OnOk(wxCommandEvent& WXUNUSED(event))
 
         trx_a.clear();
         vQIF_trxs_.clear();
+        m_transferSplits.clear();
         btnOK_->Enable(false);
         progressDlg.Destroy();
     }
