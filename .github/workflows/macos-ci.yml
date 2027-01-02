@@ -115,11 +115,16 @@ jobs:
             -DwxWidgets_CONFIG_EXECUTABLE="$DEPS/wx-install/bin/wx-config"
           cmake --build . --target package --parallel "$(sysctl -n hw.ncpu)"
 
-      - name: Suffix DMG with architecture
+      - name: Rename DMG with platform and architecture
         run: |
           cd build
           for f in mmex-*.dmg; do
-            [ -e "$f" ] && mv "$f" "${f%.dmg}-macos-${{ matrix.arch }}.dmg"
+            [ -e "$f" ] || continue
+            base="${f%.dmg}"
+            case "$base" in
+              *-Darwin) base="${base%-Darwin}" ;;
+            esac
+            mv "$f" "${base}-macos-${{ matrix.arch }}.dmg"
           done
           ls -1 mmex-*.dmg
 
