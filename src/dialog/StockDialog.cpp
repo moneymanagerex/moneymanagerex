@@ -87,14 +87,17 @@ bool StockDialog::create(
     wxDialog::Create(parent_win, id, caption, pos, size, style, name);
 
     createControls();
-    GetSizer()->Fit(this);
-    GetSizer()->SetSizeHints(this);
 
     SetIcon(mmPath::getProgramIcon());
 
     if (m_stock_n)
         dataToControls();
     updateControls();
+
+    // Fit only after the controls hold their real values, so the dialog is
+    // sized for the full "Current Value" text (issue #8667).
+    GetSizer()->Fit(this);
+    GetSizer()->SetSizeHints(this);
 
     Centre();
     return true;
@@ -191,9 +194,13 @@ void StockDialog::createControls()
 
     //
     itemFlexGridSizer6->Add(new wxStaticText(itemPanel5, wxID_STATIC, _t("Current Value")), g_flagsH);
-    w_value_label = new wxStaticText(itemPanel5, ID_STATIC_STOCK_VALUE, "--");
+    // Right-align the text inside the control (wxALIGN_RIGHT window style) and
+    // reserve a minimum width matching the numeric fields, so the formatted
+    // value (e.g. "661.60 €") is never clipped when it is longer than "--".
+    w_value_label = new wxStaticText(itemPanel5, ID_STATIC_STOCK_VALUE, "--"
+        , wxDefaultPosition, wxSize(150, -1), wxALIGN_RIGHT);
     w_value_label->SetFont(this->GetFont().Bold());
-    itemFlexGridSizer6->Add(w_value_label, wxSizerFlags().Align(wxALIGN_RIGHT | wxEXPAND).Border(wxALL, 10).Proportion(1));
+    itemFlexGridSizer6->Add(w_value_label, wxSizerFlags(g_flagsExpand).Border(wxALL, 10));
 
     //
     itemFlexGridSizer6->Add(new wxStaticText(itemPanel5, wxID_STATIC, _t("Notes")), wxSizerFlags().Left().Bottom().Border(wxLEFT, 5).Border(wxBOTTOM,0));
