@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MMEX\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2027-01-02 10:39+0000\n"
+"POT-Creation-Date: 2027-01-02 12:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgstr ""
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1245 util/mmTrxDialogBase.cpp:1269
+#: util/mmTrxDialogBase.cpp:1240 util/mmTrxDialogBase.cpp:1264
 msgid "Do you want to continue?"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgid "&Assets"
 msgstr ""
 
 #: app/mmFrame.cpp:2137 app/mmFrame.cpp:3968
-#: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
+#: manager/GeneralReportManager.cpp:1240 panel/AssetPanel.h:73
 #: panel/DashboardWidget.cpp:595 panel/DashboardWidget.cpp:626
 #: report/BalanceReport.cpp:193 util/mmNavigatorList.cpp:66
 msgid "Assets"
@@ -584,7 +584,7 @@ msgstr ""
 
 #: app/mmFrame.cpp:2157 manager/GeneralReportManager.cpp:754
 #: manager/GeneralReportManager.cpp:906 manager/GeneralReportManager.cpp:984
-#: manager/GeneralReportManager.cpp:1051 manager/GeneralReportManager.cpp:1211
+#: manager/GeneralReportManager.cpp:1051 manager/GeneralReportManager.cpp:1210
 #: manager/GeneralReportManager.h:78 util/mmNavigatorList.cpp:71
 msgid "General Report Manager"
 msgstr ""
@@ -1241,9 +1241,9 @@ msgstr ""
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
 #: dialog/SplitDialog.cpp:421 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
-#: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
-#: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
-#: import_export/ofx_import_gui.cpp:1202 import_export/ofx_import_gui.cpp:1213
+#: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1181
+#: import_export/ofx_import_gui.cpp:1187 import_export/ofx_import_gui.cpp:1195
+#: import_export/ofx_import_gui.cpp:1201 import_export/ofx_import_gui.cpp:1212
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
 #: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:144
@@ -1705,7 +1705,7 @@ msgstr ""
 #: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:239
 #: dialog/StockDialog.cpp:734 dialog/TrxFilterDialog.cpp:1009
 #: dialog/TrxFilterDialog.cpp:1020 dialog/TrxLinkDialog.cpp:114
-#: dialog/TrxUpdateDialog.cpp:139 import_export/ofx_import_gui.cpp:1936
+#: dialog/TrxUpdateDialog.cpp:139 import_export/ofx_import_gui.cpp:1937
 #: import_export/qif_export.cpp:674 import_export/qif_import_gui.cpp:108
 #: import_export/univcsvdialog.cpp:107 import_export/webapp.cpp:599
 #: import_export/webappdialog.cpp:143 model/TrxFilter.cpp:203
@@ -1753,7 +1753,7 @@ msgid "Transfer"
 msgstr ""
 
 #: data/_DataEnum.cpp:95 dialog/TrxFilterDialog.cpp:55
-#: panel/JournalList.cpp:2256
+#: panel/JournalList.cpp:2253
 msgid "Unreconciled"
 msgstr ""
 
@@ -1767,7 +1767,7 @@ msgid "Void"
 msgstr ""
 
 #: data/_DataEnum.cpp:98 dialog/TrxFilterDialog.cpp:58
-#: panel/JournalList.cpp:2244
+#: panel/JournalList.cpp:2241
 msgid "Follow Up"
 msgstr ""
 
@@ -2268,9 +2268,9 @@ msgstr ""
 
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
-#: dialog/StockDialog.cpp:540 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1163
-#: util/mmTrxDialogBase.cpp:1211
+#: dialog/StockDialog.cpp:540 dialog/TrxLinkDialog.cpp:526
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1158
+#: util/mmTrxDialogBase.cpp:1206
 msgid "Invalid Date"
 msgstr ""
 
@@ -2766,11 +2766,11 @@ msgstr ""
 #: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:223
 #: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
 #: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
-#: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
+#: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1938
 #: import_export/qif_export.cpp:680 import_export/univcsvdialog.cpp:112
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
 #: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:387
-#: panel/DashboardWidget.cpp:472 panel/JournalList.cpp:1571
+#: panel/DashboardWidget.cpp:472 panel/JournalList.cpp:1570
 #: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
 #: report/InExReport.cpp:117 report/TrxReport.cpp:244
 #: util/mmTrxDialogBase.cpp:975
@@ -2819,7 +2819,7 @@ msgid "Unable to download history for base symbol %s. Historical rates unavailab
 msgstr ""
 
 #: dialog/CurrencyChoiceDialog.cpp:941 panel/StockPanel.cpp:593
-#: util/_util.cpp:775
+#: util/_util.cpp:777
 msgid "Unable to find base currency symbol!"
 msgstr ""
 
@@ -2893,8 +2893,8 @@ msgstr ""
 msgid "&Save"
 msgstr ""
 
-#: dialog/DateRangeDialog.cpp:122 import_export/ofx_import_gui.cpp:816
-#: import_export/ofx_import_gui.cpp:997 manager/DateRangeManager.cpp:166
+#: dialog/DateRangeDialog.cpp:122 import_export/ofx_import_gui.cpp:815
+#: import_export/ofx_import_gui.cpp:996 manager/DateRangeManager.cpp:166
 msgid "&Cancel"
 msgstr ""
 
@@ -3048,14 +3048,14 @@ msgstr ""
 msgid "Please select"
 msgstr ""
 
-#: dialog/FieldValueDialog.cpp:822
+#: dialog/FieldValueDialog.cpp:825
 #, c-format
 msgid ""
 "Unable to save custom field \"%1$s\":\n"
 "value \"%2$s\" does not match RegEx validation \"%3$s\""
 msgstr ""
 
-#: dialog/FieldValueDialog.cpp:827
+#: dialog/FieldValueDialog.cpp:830
 msgid "CustomField validation error"
 msgstr ""
 
@@ -3256,7 +3256,7 @@ msgstr ""
 msgid "Statement ending balance:"
 msgstr ""
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1315
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1310
 msgid "Open Calculator"
 msgstr ""
 
@@ -3446,8 +3446,8 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1227
-#: util/mmTrxDialogBase.cpp:1296
+#: pref/GeneralPref.cpp:367 util/_util.cpp:870 util/mmTrxDialogBase.cpp:1222
+#: util/mmTrxDialogBase.cpp:1291
 msgid "Invalid value"
 msgstr ""
 
@@ -3459,7 +3459,7 @@ msgstr ""
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
 #: dialog/TrxFilterDialog.cpp:1926 dialog/TrxLinkDialog.cpp:203
-#: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1942
+#: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1943
 #: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
 #: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
 #: import_export/univcsvdialog.cpp:650 import_export/webappdialog.cpp:148
@@ -3469,7 +3469,7 @@ msgstr ""
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1228
+#: util/mmTrxDialogBase.cpp:1223
 msgid "Category"
 msgstr ""
 
@@ -3485,7 +3485,7 @@ msgstr ""
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1297
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1292
 msgid "Tags"
 msgstr ""
 
@@ -3513,8 +3513,8 @@ msgid "Are you sure you want to close the window? All data will not be saved."
 msgstr ""
 
 #: dialog/SplitDialog.cpp:463 dialog/SplitDialog.h:84
-#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
-#: util/mmTrxDialogBase.cpp:1114
+#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:599
+#: util/mmTrxDialogBase.cpp:1113
 msgid "Split Transaction"
 msgstr ""
 
@@ -3696,9 +3696,9 @@ msgstr ""
 msgid "Held At"
 msgstr ""
 
-#: dialog/StockDialog.cpp:539 dialog/TrxLinkDialog.cpp:526
+#: dialog/StockDialog.cpp:539 dialog/TrxLinkDialog.cpp:525
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1162 util/mmTrxDialogBase.cpp:1210
+#: util/mmTrxDialogBase.cpp:1157 util/mmTrxDialogBase.cpp:1205
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr ""
 
@@ -3951,7 +3951,7 @@ msgstr ""
 msgid "Include all subcategories"
 msgstr ""
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1317
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1312
 msgid "Specify the status for the transaction"
 msgstr ""
 
@@ -4139,7 +4139,7 @@ msgstr ""
 msgid "Customize Transaction Report"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1308
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1303
 msgid "Specify the date of the transaction"
 msgstr ""
 
@@ -4163,7 +4163,7 @@ msgstr ""
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1344
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1339
 msgid "Specify the amount for this transaction"
 msgstr ""
 
@@ -4191,23 +4191,23 @@ msgstr ""
 msgid "Specify a transaction code or associated check details"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1322
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1317
 msgid "Manage transaction attachments"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1320
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1315
 msgid "Select one of the frequently used notes"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1323
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1318
 msgid "Specify any text notes you want to add to this transaction."
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:360
+#: dialog/TrxLinkDialog.cpp:359
 msgid "Select the required account"
 msgstr ""
 
-#: dialog/TrxLinkDialog.cpp:361
+#: dialog/TrxLinkDialog.cpp:360
 msgid "Account Selection"
 msgstr ""
 
@@ -4272,18 +4272,18 @@ msgstr ""
 msgid "Append"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1321
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1316
 msgid "User Colors"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1185
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1180
 #, c-format
 msgid ""
 "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr ""
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1186
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1181
 msgid "Confirm payee name"
 msgstr ""
 
@@ -4311,7 +4311,7 @@ msgstr ""
 msgid "Unable to set “Uncategorized” as the default category for the payee"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:98 import_export/ofx_import_gui.cpp:793
+#: import_export/ofx_import_gui.cpp:98 import_export/ofx_import_gui.cpp:792
 msgid "Toggle to update payee’s default category (P) or apply to this transaction only"
 msgstr ""
 
@@ -4393,131 +4393,131 @@ msgstr ""
 msgid "Suggested Payee: “%s”"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:719
+#: import_export/ofx_import_gui.cpp:718
 msgid "Do you want to use an existing payee or create a new one?"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:723
+#: import_export/ofx_import_gui.cpp:722
 msgid "Use Existing Payee"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:727
+#: import_export/ofx_import_gui.cpp:726
 msgid "Create New Payee"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:734
+#: import_export/ofx_import_gui.cpp:733
 msgid "Select Existing Payee:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:767
+#: import_export/ofx_import_gui.cpp:766
 msgid "New Payee Name:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:770
+#: import_export/ofx_import_gui.cpp:769
 msgid "Convert to Title Case"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:778 import_export/ofx_import_gui.h:95
+#: import_export/ofx_import_gui.cpp:777 import_export/ofx_import_gui.h:95
 msgid "Uncategorized"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:797
+#: import_export/ofx_import_gui.cpp:796
 msgid "Select Category for Payee:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:800
+#: import_export/ofx_import_gui.cpp:799
 msgid "Define/Update Regex Patterns"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:803
+#: import_export/ofx_import_gui.cpp:802
 msgid "Edit Regex Patterns:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:807
+#: import_export/ofx_import_gui.cpp:806
 msgid "&Insert Row"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:808
+#: import_export/ofx_import_gui.cpp:807
 msgid "&Delete Row"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:814 import_export/ofx_import_gui.cpp:2013
+#: import_export/ofx_import_gui.cpp:813 import_export/ofx_import_gui.cpp:2014
 msgid "&OK"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:923
+#: import_export/ofx_import_gui.cpp:922
 msgid "Import OFX file"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:929
+#: import_export/ofx_import_gui.cpp:928
 msgid "&OFX File:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:931 import_export/qif_export.cpp:204
+#: import_export/ofx_import_gui.cpp:930 import_export/qif_export.cpp:204
 #: import_export/qif_import_gui.cpp:157 import_export/univcsvdialog.cpp:233
 msgid "&Browse…"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:937
+#: import_export/ofx_import_gui.cpp:936
 msgid "&Account:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:953
+#: import_export/ofx_import_gui.cpp:952
 msgid "Use &existing regex patterns to automatically match payees"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:961
+#: import_export/ofx_import_gui.cpp:960
 msgid "Use &fuzzy payee matching if exact match and regex matching are unsuccessful"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:968
+#: import_export/ofx_import_gui.cpp:967
 msgid "Minimum Fuzzy Match &Confidence Level:"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:982
+#: import_export/ofx_import_gui.cpp:981
 msgid "&Mark transactions automatically imported with Fuzzy Match as “Follow Up”"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:989
+#: import_export/ofx_import_gui.cpp:988
 msgid "Prompt to &confirm each fuzzy match"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:996 import_export/univcsvdialog.cpp:670
+#: import_export/ofx_import_gui.cpp:995 import_export/univcsvdialog.cpp:670
 #: import_export/webappdialog.cpp:407 manager/GeneralReportManager.cpp:455
 #: manager/ThemeManager.cpp:194
 msgid "&Import"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1086
+#: import_export/ofx_import_gui.cpp:1085
 msgid "Choose OFX file"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1182
+#: import_export/ofx_import_gui.cpp:1181
 msgid "No OFX file selected."
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1188
+#: import_export/ofx_import_gui.cpp:1187
 msgid "No account selected."
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1196
+#: import_export/ofx_import_gui.cpp:1195
 msgid "Invalid account selection."
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1202
+#: import_export/ofx_import_gui.cpp:1201
 msgid "Invalid account ID."
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1212
+#: import_export/ofx_import_gui.cpp:1211
 #, c-format
 msgid "Account ID %s does not exist."
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1889
+#: import_export/ofx_import_gui.cpp:1890
 msgid "OFX Import Summary"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1912
+#: import_export/ofx_import_gui.cpp:1913
 #, c-format
 msgid ""
 "Import Statistics:\n"
@@ -4528,46 +4528,46 @@ msgid ""
 "- Time Taken: %5$s"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1935
+#: import_export/ofx_import_gui.cpp:1936
 msgid "FITID"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1938
+#: import_export/ofx_import_gui.cpp:1939
 msgid "OFX Payee"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1939
+#: import_export/ofx_import_gui.cpp:1940
 msgid "Imported Payee"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1940
+#: import_export/ofx_import_gui.cpp:1941
 msgid "Match Mode"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1941
+#: import_export/ofx_import_gui.cpp:1942
 msgid "Match Pattern/Confidence"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:1943
+#: import_export/ofx_import_gui.cpp:1944
 msgid "Transaction Type"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:2067
+#: import_export/ofx_import_gui.cpp:2068
 #, c-format
 msgid "%d hours"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:2073
+#: import_export/ofx_import_gui.cpp:2074
 #, c-format
 msgid "%d minutes"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:2079
+#: import_export/ofx_import_gui.cpp:2080
 #, c-format
 msgid "%d seconds"
 msgstr ""
 
-#: import_export/ofx_import_gui.cpp:2083
+#: import_export/ofx_import_gui.cpp:2084
 msgid "0 sec"
 msgstr ""
 
@@ -4805,9 +4805,9 @@ msgstr ""
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1017
-#: util/mmTrxDialogBase.cpp:1020 util/mmTrxDialogBase.cpp:1025
-#: util/mmTrxDialogBase.cpp:1066 util/mmTrxDialogBase.cpp:1070
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1016
+#: util/mmTrxDialogBase.cpp:1019 util/mmTrxDialogBase.cpp:1024
+#: util/mmTrxDialogBase.cpp:1065 util/mmTrxDialogBase.cpp:1069
 msgid "Unknown"
 msgstr ""
 
@@ -5933,11 +5933,11 @@ msgstr ""
 msgid "Load report file:"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:690 manager/GeneralReportManager.cpp:1274
+#: manager/GeneralReportManager.cpp:690 manager/GeneralReportManager.cpp:1273
 msgid "General Report Manager files (*.grm)"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:690 manager/GeneralReportManager.cpp:1274
+#: manager/GeneralReportManager.cpp:690 manager/GeneralReportManager.cpp:1273
 msgid "ZIP files (*.zip)"
 msgstr ""
 
@@ -6003,7 +6003,7 @@ msgid "Report \"%s\" has been modified. Do you want to save it?"
 msgstr ""
 
 #: manager/GeneralReportManager.cpp:983 manager/GeneralReportManager.cpp:1050
-#: manager/GeneralReportManager.cpp:1210
+#: manager/GeneralReportManager.cpp:1209
 msgid "Enter the name for the report"
 msgstr ""
 
@@ -6015,7 +6015,7 @@ msgstr ""
 msgid "Delete the Report Title:"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1083 manager/GeneralReportManager.cpp:1191
+#: manager/GeneralReportManager.cpp:1083 manager/GeneralReportManager.cpp:1190
 msgid "Enter or choose name for the new report group"
 msgstr ""
 
@@ -6031,44 +6031,44 @@ msgstr ""
 msgid "Rename Group"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1192
+#: manager/GeneralReportManager.cpp:1191
 msgid "Add Report Group"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1205
+#: manager/GeneralReportManager.cpp:1204
 #, c-format
 msgid "New Report %s"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1224
+#: manager/GeneralReportManager.cpp:1223
 msgid "A report with this name already exists"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1225 manager/GeneralReportManager.cpp:1234
+#: manager/GeneralReportManager.cpp:1224 manager/GeneralReportManager.cpp:1233
 msgid "New Report"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1271
+#: manager/GeneralReportManager.cpp:1270
 msgid "Choose file to Save As Report"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1443
+#: manager/GeneralReportManager.cpp:1442
 msgid "Parameters:"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1456
+#: manager/GeneralReportManager.cpp:1455
 msgid "created:"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1754
+#: manager/GeneralReportManager.cpp:1753
 msgid "Copy name"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1755
+#: manager/GeneralReportManager.cpp:1754
 msgid "Copy all column names"
 msgstr ""
 
-#: manager/GeneralReportManager.cpp:1756
+#: manager/GeneralReportManager.cpp:1755
 msgid "Copy as SQL SELECT"
 msgstr ""
 
@@ -6602,7 +6602,7 @@ msgstr ""
 msgid "&Delete Asset…"
 msgstr ""
 
-#: panel/AssetList.cpp:121 panel/JournalList.cpp:1367 panel/SchedList.cpp:200
+#: panel/AssetList.cpp:121 panel/JournalList.cpp:1366 panel/SchedList.cpp:200
 #: panel/StockList.cpp:168
 msgid "&Organize Attachments…"
 msgstr ""
@@ -6921,22 +6921,22 @@ msgstr ""
 msgid "Balance is calculated in the order of SN (Sequence Number)."
 msgstr ""
 
-#: panel/JournalList.cpp:1178
+#: panel/JournalList.cpp:1177
 #, c-format
 msgid "You are about to edit a transaction involving an account that is closed."
 msgid_plural "The edit will affect %i transactions involving an account that is closed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1183
+#: panel/JournalList.cpp:1182
 msgid "Do you want to perform the edit?"
 msgstr ""
 
-#: panel/JournalList.cpp:1185
+#: panel/JournalList.cpp:1184
 msgid "Closed Account Check"
 msgstr ""
 
-#: panel/JournalList.cpp:1203
+#: panel/JournalList.cpp:1202
 #, c-format
 msgid ""
 "Locked transaction to date: %s\n"
@@ -6944,248 +6944,248 @@ msgid ""
 "Reconciled transactions."
 msgstr ""
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1247
-#: util/mmTrxDialogBase.cpp:1270
+#: panel/JournalList.cpp:1205 util/mmTrxDialogBase.cpp:1242
+#: util/mmTrxDialogBase.cpp:1265
 msgid "MMEX Transaction Check"
 msgstr ""
 
-#: panel/JournalList.cpp:1306
+#: panel/JournalList.cpp:1305
 msgid "New &Withdrawal…"
 msgstr ""
 
-#: panel/JournalList.cpp:1307
+#: panel/JournalList.cpp:1306
 msgid "New &Deposit…"
 msgstr ""
 
-#: panel/JournalList.cpp:1309
+#: panel/JournalList.cpp:1308
 msgid "New &Transfer…"
 msgstr ""
 
-#: panel/JournalList.cpp:1314
+#: panel/JournalList.cpp:1313
 msgid "&Edit Transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1315
+#: panel/JournalList.cpp:1314
 msgid "&Edit Transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1321
+#: panel/JournalList.cpp:1320
 msgid "&Copy Transaction"
 msgid_plural "&Copy Transactions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1331
+#: panel/JournalList.cpp:1330
 #, c-format
 msgid "&Paste Transaction"
 msgid_plural "&Paste Transactions (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1341
+#: panel/JournalList.cpp:1340
 msgid "D&uplicate Transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1346
+#: panel/JournalList.cpp:1345
 msgid "&Move Transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1347
+#: panel/JournalList.cpp:1346
 msgid "&Move Transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1357
+#: panel/JournalList.cpp:1356
 msgid "&View In Other Account"
 msgstr ""
 
-#: panel/JournalList.cpp:1363
+#: panel/JournalList.cpp:1362
 msgid "&View Split Categories"
 msgstr ""
 
-#: panel/JournalList.cpp:1373
+#: panel/JournalList.cpp:1372
 msgid "Create Scheduled T&ransaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1380
+#: panel/JournalList.cpp:1379
 msgid "&Restore selected transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1381
+#: panel/JournalList.cpp:1380
 msgid "&Restore selected transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1387
+#: panel/JournalList.cpp:1386
 msgid "Restore &all transactions in current view…"
 msgstr ""
 
-#: panel/JournalList.cpp:1570
+#: panel/JournalList.cpp:1569
 #, c-format
 msgid "&Find all transactions with %s '%s'"
 msgstr ""
 
-#: panel/JournalList.cpp:1576
+#: panel/JournalList.cpp:1575
 msgid "Cop&y Text to Clipboard"
 msgstr ""
 
-#: panel/JournalList.cpp:1584
+#: panel/JournalList.cpp:1583
 msgid "&Delete selected transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1585
+#: panel/JournalList.cpp:1584
 msgid "&Delete selected transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1587
+#: panel/JournalList.cpp:1586
 msgid "&Permanently delete selected transaction…"
 msgstr ""
 
-#: panel/JournalList.cpp:1588
+#: panel/JournalList.cpp:1587
 msgid "&Permanently delete selected transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1597
+#: panel/JournalList.cpp:1596
 msgid "Delete &all transactions in current view…"
 msgstr ""
 
-#: panel/JournalList.cpp:1598
+#: panel/JournalList.cpp:1597
 msgid "Permanently delete &all transactions in current view…"
 msgstr ""
 
-#: panel/JournalList.cpp:1603
+#: panel/JournalList.cpp:1602
 msgid "Delete Viewed “&Follow Up” Transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1607
+#: panel/JournalList.cpp:1606
 msgid "Delete Viewed “&Unreconciled” Transactions…"
 msgstr ""
 
-#: panel/JournalList.cpp:1610
+#: panel/JournalList.cpp:1609
 msgid "De&lete "
 msgstr ""
 
-#: panel/JournalList.cpp:1616
+#: panel/JournalList.cpp:1615
 msgid "&Unreconciled"
 msgstr ""
 
-#: panel/JournalList.cpp:1617
+#: panel/JournalList.cpp:1616
 msgid "&Reconciled"
 msgstr ""
 
-#: panel/JournalList.cpp:1618
+#: panel/JournalList.cpp:1617
 msgid "&Void"
 msgstr ""
 
-#: panel/JournalList.cpp:1619
+#: panel/JournalList.cpp:1618
 msgid "&Follow Up"
 msgstr ""
 
-#: panel/JournalList.cpp:1620
+#: panel/JournalList.cpp:1619
 msgid "D&uplicate"
 msgstr ""
 
-#: panel/JournalList.cpp:1621
+#: panel/JournalList.cpp:1620
 msgid "Mar&k as"
 msgstr ""
 
-#: panel/JournalList.cpp:1764
+#: panel/JournalList.cpp:1763
 #, c-format
 msgid "Do you want to permanently delete the selected transaction?"
 msgid_plural "Do you want to permanently delete the %i selected transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1770
+#: panel/JournalList.cpp:1769
 #, c-format
 msgid "Do you want to delete the selected transaction?"
 msgid_plural "Do you want to delete the %i selected transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2229
+#: panel/JournalList.cpp:1777 panel/JournalList.cpp:2226
 msgid "Unable to undo this action."
 msgstr ""
 
-#: panel/JournalList.cpp:1779 panel/JournalList.cpp:2230
+#: panel/JournalList.cpp:1778 panel/JournalList.cpp:2227
 msgid "Deleted transactions will be temporarily stored and can be restored from the Deleted Transactions view."
 msgstr ""
 
-#: panel/JournalList.cpp:1783 panel/JournalList.cpp:2234
-#: panel/JournalList.cpp:2246 panel/JournalList.cpp:2258
+#: panel/JournalList.cpp:1782 panel/JournalList.cpp:2231
+#: panel/JournalList.cpp:2243 panel/JournalList.cpp:2255
 msgid "Confirm Transaction Deletion"
 msgstr ""
 
-#: panel/JournalList.cpp:1856
+#: panel/JournalList.cpp:1855
 #, c-format
 msgid "Do you want to restore the selected transaction?"
 msgid_plural "Do you want to restore the %i selected transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:1865 panel/JournalList.cpp:1907
+#: panel/JournalList.cpp:1864 panel/JournalList.cpp:1905
 msgid "Confirm Transaction Restore"
 msgstr ""
 
-#: panel/JournalList.cpp:1906
+#: panel/JournalList.cpp:1904
 msgid "Do you want to restore all of the transactions shown?"
 msgstr ""
 
-#: panel/JournalList.cpp:2012
+#: panel/JournalList.cpp:2009
 #, c-format
 msgid "Do you want to move the selected transaction?"
 msgid_plural "Do you want to move the %i selected transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: panel/JournalList.cpp:2020
+#: panel/JournalList.cpp:2017
 msgid "Confirm Transaction Move"
 msgstr ""
 
-#: panel/JournalList.cpp:2026
+#: panel/JournalList.cpp:2023
 msgid "Moving transaction to…"
 msgstr ""
 
-#: panel/JournalList.cpp:2027
+#: panel/JournalList.cpp:2024
 #, c-format
 msgid "Moving %i transactions to…"
 msgstr ""
 
-#: panel/JournalList.cpp:2030 panel/StockList.cpp:387
+#: panel/JournalList.cpp:2027 panel/StockList.cpp:387
 msgid "Select the destination Account "
 msgstr ""
 
-#: panel/JournalList.cpp:2064
+#: panel/JournalList.cpp:2061
 msgid "This is due to some elements of the transaction or account detail not allowing the move"
 msgstr ""
 
-#: panel/JournalList.cpp:2065
+#: panel/JournalList.cpp:2062
 msgid "Moved"
 msgstr ""
 
-#: panel/JournalList.cpp:2067
+#: panel/JournalList.cpp:2064
 msgid "Not moved"
 msgstr ""
 
-#: panel/JournalList.cpp:2072
+#: panel/JournalList.cpp:2069
 msgid "Unable to move some transactions."
 msgstr ""
 
-#: panel/JournalList.cpp:2133
+#: panel/JournalList.cpp:2130
 msgid "Scheduled transaction saved."
 msgstr ""
 
-#: panel/JournalList.cpp:2147 util/mmNavigatorList.cpp:55
+#: panel/JournalList.cpp:2144 util/mmNavigatorList.cpp:55
 msgid "All Transactions"
 msgstr ""
 
-#: panel/JournalList.cpp:2226
+#: panel/JournalList.cpp:2223
 msgid "Do you want to permanently delete all the transactions shown?"
 msgstr ""
 
-#: panel/JournalList.cpp:2227
+#: panel/JournalList.cpp:2224
 msgid "Do you want to delete all the transactions shown?"
 msgstr ""
 
-#: panel/JournalList.cpp:2243 panel/JournalList.cpp:2255
+#: panel/JournalList.cpp:2240 panel/JournalList.cpp:2252
 #, c-format
 msgid "Do you want to delete all the “%s” transactions shown?"
 msgstr ""
@@ -7549,7 +7549,7 @@ msgstr ""
 msgid "Last updated %s"
 msgstr ""
 
-#: panel/StockPanel.cpp:598 util/_util.cpp:801 util/_util.cpp:996
+#: panel/StockPanel.cpp:598 util/_util.cpp:803 util/_util.cpp:998
 msgid "Nothing to update"
 msgstr ""
 
@@ -10018,87 +10018,87 @@ msgstr ""
 msgid "New tag entered"
 msgstr ""
 
-#: util/_util.cpp:843
+#: util/_util.cpp:845
 msgid "Currency rates have been updated"
 msgstr ""
 
-#: util/_util.cpp:959 util/_util.cpp:1062 util/_util.cpp:1068
-#: util/_util.cpp:1099 util/_util.cpp:1166
+#: util/_util.cpp:961 util/_util.cpp:1064 util/_util.cpp:1070
+#: util/_util.cpp:1101 util/_util.cpp:1168
 msgid "JSON Parse Error"
 msgstr ""
 
-#: util/_util.cpp:1107 util/_util.cpp:1174
+#: util/_util.cpp:1109 util/_util.cpp:1176
 msgid "Expected response to contain a data or error string"
 msgstr ""
 
-#: util/_util.cpp:1138
+#: util/_util.cpp:1140
 msgid "Unable to find asset for symbol."
 msgstr ""
 
-#: util/_util.cpp:1181
+#: util/_util.cpp:1183
 msgid "Unable to get base currency!"
 msgstr ""
 
-#: util/_util.cpp:1187
+#: util/_util.cpp:1189
 msgid "USD"
 msgstr ""
 
-#: util/_util.cpp:1190
+#: util/_util.cpp:1192
 msgid "Unable to find currency 'USD', required for converting historical prices"
 msgstr ""
 
-#: util/_util.cpp:1215
+#: util/_util.cpp:1217
 msgid "Unable to parse price in asset history"
 msgstr ""
 
-#: util/_util.cpp:1586 wizard/wizard_update.cpp:185
+#: util/_util.cpp:1588 wizard/wizard_update.cpp:185
 #, c-format
 msgid "Version: %s"
 msgstr ""
 
-#: util/_util.cpp:1587
+#: util/_util.cpp:1589
 #, c-format
 msgid "Built on: %1$s %2$s"
 msgstr ""
 
-#: util/_util.cpp:1588
+#: util/_util.cpp:1590
 #, c-format
 msgid "Database version: %d"
 msgstr ""
 
-#: util/_util.cpp:1595
+#: util/_util.cpp:1597
 #, c-format
 msgid "Git commit: %1$s (%2$s)"
 msgstr ""
 
-#: util/_util.cpp:1598
+#: util/_util.cpp:1600
 #, c-format
 msgid "Git branch: %s"
 msgstr ""
 
-#: util/_util.cpp:1602
+#: util/_util.cpp:1604
 msgid "MMEX is using the following support products:"
 msgstr ""
 
-#: util/_util.cpp:1619
+#: util/_util.cpp:1621
 msgid "Built with:"
 msgstr ""
 
-#: util/_util.cpp:1638
+#: util/_util.cpp:1640
 msgid "Running on:"
 msgstr ""
 
-#: util/_util.cpp:1652
+#: util/_util.cpp:1654
 #, c-format
 msgid "System Locale: %s"
 msgstr ""
 
-#: util/_util.cpp:1653
+#: util/_util.cpp:1655
 #, c-format
 msgid "User Interface Language: %s"
 msgstr ""
 
-#: util/_util.cpp:1821
+#: util/_util.cpp:1823
 msgid "The complete list of closed issues is available at this link"
 msgstr ""
 
@@ -10442,92 +10442,92 @@ msgstr ""
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1245
+#: util/mmTrxDialogBase.cpp:1240
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1268
+#: util/mmTrxDialogBase.cpp:1263
 msgid "The transaction will exceed the account limit."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1285
+#: util/mmTrxDialogBase.cpp:1280
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1286
+#: util/mmTrxDialogBase.cpp:1281
 msgid "Currencies are different"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1309
+#: util/mmTrxDialogBase.cpp:1304
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1312
+#: util/mmTrxDialogBase.cpp:1307
 msgid "Specify the type of transactions to be created."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1313
+#: util/mmTrxDialogBase.cpp:1308
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1314 util/mmTrxDialogBase.cpp:1341
+#: util/mmTrxDialogBase.cpp:1309 util/mmTrxDialogBase.cpp:1336
 msgid "Specify the transfer amount in the To Account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1316
+#: util/mmTrxDialogBase.cpp:1311
 msgid "Exchange to and from accounts"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1318
+#: util/mmTrxDialogBase.cpp:1313
 msgid "Specify any associated check number or transaction number"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1319
+#: util/mmTrxDialogBase.cpp:1314
 msgid "Populate Transaction #"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1324
+#: util/mmTrxDialogBase.cpp:1319
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1325
+#: util/mmTrxDialogBase.cpp:1320
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1337
+#: util/mmTrxDialogBase.cpp:1332
 msgid "Specify the transfer amount in the From Account."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1338
+#: util/mmTrxDialogBase.cpp:1333
 msgid "Specify account the money is taken from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1339
+#: util/mmTrxDialogBase.cpp:1334
 msgid "Specify account the money is moved to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1345
+#: util/mmTrxDialogBase.cpp:1340
 msgid "Specify account for the transaction"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1347
+#: util/mmTrxDialogBase.cpp:1342
 msgid "Specify to whom the transaction is going to"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1349
+#: util/mmTrxDialogBase.cpp:1344
 msgid "Specify where the transaction is coming from"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1361
+#: util/mmTrxDialogBase.cpp:1356
 msgid "Use split Categories"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1366
+#: util/mmTrxDialogBase.cpp:1361
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1366
+#: util/mmTrxDialogBase.cpp:1361
 msgid "Restart dialog to use the new setting"
 msgstr ""
 
