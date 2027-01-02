@@ -18,10 +18,26 @@
         body {
             font-size: <TMPL_VAR HTMLSCALE>%;
         }
+        /* Engine-agnostic two-column layout: fixed table layout + explicit
+           colgroup widths render identically on the IE backend and on
+           Chromium/WebView2 (auto table layout distributes columns by
+           min-content, which pushes the right column off screen when the
+           widget content is wide). */
+        body > table {
+            table-layout: fixed;
+        }
+        td {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
     </style>
 </head>
 <body>
     <table width="100%">
+        <colgroup>
+            <col width="50%">
+            <col width="50%">
+        </colgroup>
         <tr valign="top">
         <td colspan=2>
             <!--Grand total-->
