@@ -401,6 +401,7 @@ void CurrencyTable::ensure_data()
         m_db->ExecuteUpdate(wxString::Format("INSERT OR IGNORE INTO CURRENCYFORMATS_V1 VALUES ('166', '%s', 'VES', '', '.', ',', '', '', '100', '1', 'VES', 'Fiat')", L"Venezuelan bolívar"));
         m_db->ExecuteUpdate(wxString::Format("INSERT OR IGNORE INTO CURRENCYFORMATS_V1 VALUES ('167', '%s', 'ZK', '', '.', ',', '', '', '100', '1', 'ZMW', 'Fiat')", _("Zambian kwacha")));
         m_db->ExecuteUpdate(wxString::Format("INSERT OR IGNORE INTO CURRENCYFORMATS_V1 VALUES ('168', '%s', 'ZWL', '', '.', ',', '', '', '100', '1', 'ZWL', 'Fiat')", _("Zimbabwean dollar (2009)")));
+        m_db->ExecuteUpdate(wxString::Format("INSERT OR IGNORE INTO CURRENCYFORMATS_V1 VALUES ('169', 'Nano', '%s', '', '.', ',', '', '', '1000000', '1', 'XNO', 'Crypto')", L"Ӿ"));
     }
     catch (wxSQLite3Exception& e) {
       wxLogError("SQL Exception during creation of currency table, currency list may not be complete\n\nError '%s'", e.GetMessage());
