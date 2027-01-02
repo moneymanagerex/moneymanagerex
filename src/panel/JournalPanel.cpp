@@ -644,16 +644,16 @@ void JournalPanel::filterList()
     mmDate range_start = m_date_range.rangeStartN().value();
     mmDate range_end = m_date_range.rangeEndN().value();
 
-    // If unbounded "All" filter is selected, then extract all transactions if future transactions are needed
-    // and maximum future range for scheduled transactions is 30 days.
+    // If an open-ended range (e.g. "All", "M .. A") is selected, extract all
+    // transactions when future transactions are enabled and cap scheduled
+    // transactions at 30 days ahead.
     // For everything else use whatever the end date is.
-    mmDate extract_end = ignore_future ? range_end : mmDate::max();;
-    mmDate scheduled_range_end = mmDate::today().plusDateSpan(wxDateSpan::Days(30));
-    if (m_date_range.rangeName() != m_date_range_a[0].getName()) // Check for "All" range
-    {
-        scheduled_range_end = range_end;
-        extract_end = range_end;
-    }
+    bool is_open_end = m_filter_id == FILTER_ID_DATE_RANGE
+        && m_date_range.getRange().hasOpenEnd();
+    mmDate extract_end = (is_open_end && !ignore_future) ? mmDate::max() : range_end;
+    mmDate scheduled_range_end = is_open_end
+        ? mmDate::today().plusDateSpan(wxDateSpan::Days(30))
+        : range_end;
 
     int sn = 0; // sequence number
     m_flow = 0.0;
@@ -1089,7 +1089,11 @@ void JournalPanel::updateFilter()
         ));
         // TODO: calculate default start/end dates from model
         m_date_range.setDefStartDateN(mmDate::min());
-        m_date_range.setDefEndDateN(mmDate::today());
+        m_date_range.setDefEndDateN(
+            PrefModel::instance().getIgnoreFutureTransactions()
+                ? mmDate::today()
+                : mmDate::max()
+        );
         // copy from date range to start/end pickers
         w_start_date->SetValue(
             m_date_range.rangeStartN().value().dateTime()
