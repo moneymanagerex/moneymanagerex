@@ -158,7 +158,7 @@ void NetworkPref::Create()
         , _t("Delete usage history"));
     mmToolTip(purge_usage_button, _t("Deletes all stored usage history entries and\n"
         "compacts the settings database to reclaim disk space."));
-    usageStaticBoxSizer->Add(purge_usage_button, g_flagsH);
+    usageStaticBoxSizer->Add(purge_usage_button, g_flagsV);
 
     UpdateUsageInfo();
 
@@ -323,4 +323,3 @@ bool NetworkPref::SaveSettings()
 
     return true;
 }
-
