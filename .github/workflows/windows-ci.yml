@@ -21,7 +21,7 @@ env:
 jobs:
   preflight:
     # job-level `if` cannot access the matrix context, so pick the matrix
-    # here instead: PRs only build x64, master/tags/schedules build both
+    # here instead: PRs only build x64, master/tags/schedules build all
     runs-on: ubuntu-latest
     outputs:
       platforms: ${{ steps.set.outputs.platforms }}
@@ -33,7 +33,7 @@ jobs:
           if [ "$EVENT" = "pull_request" ]; then
             echo 'platforms=["x64"]' >> "$GITHUB_OUTPUT"
           else
-            echo 'platforms=["x64","Win32"]' >> "$GITHUB_OUTPUT"
+            echo 'platforms=["x64","Win32","ARM64"]' >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -42,6 +42,8 @@ jobs:
       fail-fast: false
       matrix:
         platform: ${{ fromJSON(needs.preflight.outputs.platforms) }}
+    # a failed ARM64 build must not hold back the other packages
+    continue-on-error: ${{ matrix.platform == 'ARM64' }}
     runs-on: windows-2022
     env:
       # stop Git Bash from rewriting MSBuild switches (/m, /verbosity:...) into paths
@@ -81,6 +83,10 @@ jobs:
         run: |
           if [ "${{ matrix.platform }}" = "x64" ]; then
             echo "cmake_arch=x64" >> $GITHUB_OUTPUT
+          elif [ "${{ matrix.platform }}" = "ARM64" ]; then
+            echo "cmake_arch=ARM64" >> $GITHUB_OUTPUT
+            # CMake only looks for x64 and Win32 builds of wxWidgets
+            echo "wx_lib_dir=-DwxWidgets_LIB_DIR=D:/mmexdeps/wxWidgets/lib/vc_arm64_lib" >> $GITHUB_OUTPUT
           else
             echo "cmake_arch=Win32" >> $GITHUB_OUTPUT
           fi
@@ -184,7 +190,7 @@ jobs:
           mkdir -p build && cd build
           cmake .. -G "Visual Studio 17 2022" -A ${{ steps.init.outputs.cmake_arch }} \
             -DCMAKE_PREFIX_PATH=D:/mmexdeps/curl \
-            -DwxWidgets_USE_REL_AND_DBG=0
+            -DwxWidgets_USE_REL_AND_DBG=0 ${{ steps.init.outputs.wx_lib_dir }}
 
       - name: Build MoneyManagerEx
         id: mmex-build
@@ -198,16 +204,30 @@ jobs:
           mkdir -p pkg
           cd build
           shopt -s nullglob
+          # user-facing arch token; keeps the family-wide <platform>-<arch> naming
+          # (macos-arm64 / win-x64 / ...) instead of naming the platform twice
+          case "${{ matrix.platform }}" in
+            Win32) arch=x86 ;;
+            ARM64) arch=arm64 ;;
+            *) arch=x64 ;;
+          esac
           for f in *.exe; do
-            cp "$f" "../pkg/$(basename "$f" .exe)-${{ matrix.platform }}.exe"
+            base="$(basename "$f" .exe)"
+            case "$base" in
+              *-win32|*-win64|*-winarm64) base="${base%-*}" ;;
+            esac
+            cp "$f" "../pkg/${base}-win-${arch}.exe"
           done
           for f in *.zip; do
-            name="$(basename "$f" .zip)"
+            base="$(basename "$f" .zip)"
+            case "$base" in
+              *-win32|*-win64|*-winarm64) base="${base%-*}" ;;
+            esac
             # add an empty mmexini.db3 so the portable build starts with a clean profile
             touch mmexini.db3
             7z a -tzip "$f" mmexini.db3 > /dev/null
             rm mmexini.db3
-            cp "$f" "../pkg/${name}-${{ matrix.platform }}-portable.zip"
+            cp "$f" "../pkg/${base}-win-${arch}-portable.zip"
           done
 
       - name: Upload artifacts
@@ -277,7 +297,7 @@ jobs:
           SHA=${{ github.sha }}
 
           # checksums for the Windows assets (separate file: Linux CI owns SHA256SUMS).
-          # artifact files are named mmex-<version>-<platform>[.exe|-portable.zip],
+          # artifact files are named mmex-<version>-win-<arch>[.exe|-portable.zip],
           # so checksum everything downloaded except the sums file itself
           (cd dist && find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -exec sha256sum {} + > SHA256SUMS-windows.txt)
 

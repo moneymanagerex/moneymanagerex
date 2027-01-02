@@ -458,6 +458,11 @@ else()
 endif()
 
 
+# fmt ships install rules (include/fmt, lib/libfmt.a, cmake/pkgconfig files) that
+# default to ON even when fmt is used as a subproject. They leak into the
+# CMake install tree and therefore into CPack macOS DMGs as stray include/ and
+# lib/ folders next to MMEX.app. fmt is only needed at build/link time here.
+set(FMT_INSTALL OFF CACHE BOOL "" FORCE)
 add_subdirectory(3rd/fmt)
 
 # --------- Collect sources and targets ---------
@@ -872,6 +877,10 @@ elseif(APPLE)
 elseif(WIN32)
     # With using http://nsis.sourceforge.net/Main_Page
     set(CPACK_GENERATOR NSIS ZIP)
+    if(CMAKE_CXX_COMPILER_ARCHITECTURE_ID STREQUAL "ARM64")
+        # the default is win64, the same as for x64
+        set(CPACK_SYSTEM_NAME winarm64)
+    endif()
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "Money Manager EX")
     set(CPACK_PACKAGE_ICON "${PROJECT_SOURCE_DIR}/resources\\\\mmex.ico")
     set(CPACK_NSIS_MUI_ICON "${CPACK_PACKAGE_ICON}")

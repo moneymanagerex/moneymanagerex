@@ -225,8 +225,24 @@ if(NOT wxSQLite3_FOUND OR NOT (WXSQLITE3_HAVE_CODEC OR MMEX_ENCRYPTION_OPTIONAL)
     endif()
 
     if(NOT MSVC) # wxSQLite3 security ext doesn't require C 99 for MSVC
-        if((NOT LINUX) OR (";x86;x86_64;" MATCHES ";${CMAKE_HOST_SYSTEM_PROCESSOR};"))
-            set (CMAKE_C_FLAGS "-msse4.2 -maes")
+        # x86-only SIMD/AES flags must never reach an arm64 slice: scope them to the
+        # SQLite3 target and apply them only when an x86_64 slice is actually built.
+        set(_MMEX_SQLITE_X86_FLAGS "")
+        if(APPLE)
+            if(DEFINED CMAKE_OSX_ARCHITECTURES)
+                if(CMAKE_OSX_ARCHITECTURES MATCHES "x86_64")
+                    # universal (or x86_64-including) build: keep the flags x86-only
+                    set(_MMEX_SQLITE_X86_FLAGS "-Xarch_x86_64 -msse4.2 -Xarch_x86_64 -maes")
+                endif()
+            elseif(CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "x86_64")
+                set(_MMEX_SQLITE_X86_FLAGS "-msse4.2 -maes")
+            endif()
+        elseif(";x86;x86_64;" MATCHES ";${CMAKE_HOST_SYSTEM_PROCESSOR};")
+            set(_MMEX_SQLITE_X86_FLAGS "-msse4.2 -maes")
+        endif()
+        if(_MMEX_SQLITE_X86_FLAGS)
+            separate_arguments(_MMEX_SQLITE_X86_FLAGS)
+            target_compile_options(SQLite3 PRIVATE ${_MMEX_SQLITE_X86_FLAGS})
         endif()
         if(";${CMAKE_C_COMPILE_FEATURES};" MATCHES ";c_std_99;")
             target_compile_features(SQLite3 PRIVATE c_std_99)

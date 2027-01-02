@@ -18,8 +18,29 @@ env:
   wxVer: 3.3.4
 
 jobs:
+  preflight:
+    # job-level `if` cannot access the matrix context, so pick the matrix
+    # here instead: PRs only build arm64, master/tags/schedules build both
+    # slices as separate artifacts (cf. windows-ci.yml preflight).
+    runs-on: ubuntu-latest
+    outputs:
+      archs: ${{ steps.set.outputs.archs }}
+    steps:
+      - id: set
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo 'archs=["arm64"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'archs=["arm64","x86_64"]' >> "$GITHUB_OUTPUT"
+          fi
+
   build:
-    runs-on: macos-15  # arm64; x86_64 slice is cross-compiled for a universal binary (macos-14 image retired 2026-11-02)
+    needs: preflight
+    strategy:
+      matrix:
+        arch: ${{ fromJSON(needs.preflight.outputs.archs) }}
+      fail-fast: false
+    runs-on: macos-15  # one slice per job; x86_64 is cross-compiled on the arm64 image (macos-14 image retired 2026-11-02)
     env:
       DEPS: /Users/runner/mmexdeps  # fixed path: actions/cache rejects patterns containing ".."
     defaults:
@@ -44,7 +65,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /Users/runner/mmexdeps/wx-install
-          key: wxWidgets-${{ env.wxVer }}-macos-universal-v3
+          key: wxWidgets-${{ env.wxVer }}-macos-${{ matrix.arch }}-v1
 
       - name: Build wxWidgets
         if: steps.restore-cache-wx.outputs.cache-hit != 'true'
@@ -64,7 +85,7 @@ jobs:
             --disable-sys-libs \
             --with-macosx-version-min=12.0 \
             --without-libtiff \
-            --enable-universal_binary=arm64,x86_64 \
+            --enable-universal_binary=${{ matrix.arch }} \
             --without-libwebp
           make -j"$(sysctl -n hw.ncpu)"
           make install
@@ -74,7 +95,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: /Users/runner/mmexdeps/wx-install
-          key: wxWidgets-${{ env.wxVer }}-macos-universal-v3
+          key: wxWidgets-${{ env.wxVer }}-macos-${{ matrix.arch }}-v1
 
       - name: Generate database headers
         working-directory: src/table
@@ -89,16 +110,29 @@ jobs:
           mkdir -p build && cd build
           cmake .. \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}" \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 \
             -DwxWidgets_CONFIG_EXECUTABLE="$DEPS/wx-install/bin/wx-config"
           cmake --build . --target package --parallel "$(sysctl -n hw.ncpu)"
+
+      - name: Rename DMG with platform and architecture
+        run: |
+          cd build
+          for f in mmex-*.dmg; do
+            [ -e "$f" ] || continue
+            base="${f%.dmg}"
+            case "$base" in
+              *-Darwin) base="${base%-Darwin}" ;;
+            esac
+            mv "$f" "${base}-macos-${{ matrix.arch }}.dmg"
+          done
+          ls -1 mmex-*.dmg
 
       - name: Upload DMG
         if: github.event_name != 'pull_request' && github.repository == 'moneymanagerex/moneymanagerex'
         uses: actions/upload-artifact@v4
         with:
-          name: mmex-macos
+          name: mmex-macos-${{ matrix.arch }}
           path: build/mmex*.dmg
 
   release:
@@ -111,8 +145,15 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: mmex-macos
+          name: mmex-macos-arm64
           path: dist
+      - name: Download artifacts (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: mmex-macos-x86_64
+          path: dist
+      - name: Flatten artifact directories
+        run: find dist -mindepth 2 -name '*.dmg' -exec mv {} dist/ \;
 
       - name: Create draft pre-release
         uses: softprops/action-gh-release@v2
@@ -141,8 +182,15 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: mmex-macos
+          name: mmex-macos-arm64
           path: dist
+      - name: Download artifacts (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: mmex-macos-x86_64
+          path: dist
+      - name: Flatten artifact directories
+        run: find dist -mindepth 2 -name '*.dmg' -exec mv {} dist/ \;
 
       - name: Publish to nightly release
         env:
