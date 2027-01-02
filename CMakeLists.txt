@@ -458,6 +458,11 @@ else()
 endif()
 
 
+# fmt ships install rules (include/fmt, lib/libfmt.a, cmake/pkgconfig files) that
+# default to ON even when fmt is used as a subproject. They leak into the
+# CMake install tree and therefore into CPack macOS DMGs as stray include/ and
+# lib/ folders next to MMEX.app. fmt is only needed at build/link time here.
+set(FMT_INSTALL OFF CACHE BOOL "" FORCE)
 add_subdirectory(3rd/fmt)
 
 # --------- Collect sources and targets ---------
