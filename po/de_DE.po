@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moneymanagerex\n"
 "Report-Msgid-Bugs-To: developer@moneymanagerex.org\n"
-"POT-Creation-Date: 2026-12-17 22:58+0800\n"
-"PO-Revision-Date: 2026-12-18 03:22\n"
+"POT-Creation-Date: 2027-01-02 10:39+0000\n"
+"PO-Revision-Date: 2027-01-02 10:42\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -39,461 +39,461 @@ msgstr "Automatische wiederkehrende Buchungen"
 msgid "Cash Ledger"
 msgstr "Kassenbuch"
 
-#: app/mmFrame.cpp:1544 app/mmFrame.cpp:2833 app/mmFrame.cpp:2900
-#: app/mmFrame.cpp:2918 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
+#: app/mmFrame.cpp:1545 app/mmFrame.cpp:2836 app/mmFrame.cpp:2903
+#: app/mmFrame.cpp:2921 dialog/FieldDialog.cpp:244 dialog/FieldDialog.cpp:265
 #: dialog/TrxFilterDialog.cpp:1383 import_export/univcsvdialog.cpp:2557
 #: manager/CategoryManager.cpp:571 manager/PayeeManager.cpp:797
 #: manager/TagManager.cpp:366 model/SchedModel.cpp:140
-#: util/mmTrxDialogBase.cpp:1214 util/mmTrxDialogBase.cpp:1238
+#: util/mmTrxDialogBase.cpp:1245 util/mmTrxDialogBase.cpp:1269
 msgid "Do you want to continue?"
 msgstr "Möchten Sie fortfahren?"
 
-#: app/mmFrame.cpp:1544
+#: app/mmFrame.cpp:1545
 msgid "The selected item will be deleted."
 msgstr "Das ausgewählte Element wird gelöscht."
 
-#: app/mmFrame.cpp:1545 dialog/TrxFilterDialog.cpp:1384
+#: app/mmFrame.cpp:1546 dialog/TrxFilterDialog.cpp:1384
 msgid "Settings item deletion"
 msgstr "Einstellungselement löschen"
 
-#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
+#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
 msgid "Please Enter"
 msgstr "Bitte eingeben"
 
-#: app/mmFrame.cpp:1573 dialog/TrxFilterDialog.cpp:2218
+#: app/mmFrame.cpp:1574 dialog/TrxFilterDialog.cpp:2217
 msgid "Setting Name"
 msgstr "Einstellungsname"
 
-#: app/mmFrame.cpp:1579
+#: app/mmFrame.cpp:1580
 msgid "A setting with this name already exists"
 msgstr "Eine Einstellung mit diesem Namen existiert bereits"
 
-#: app/mmFrame.cpp:1581
+#: app/mmFrame.cpp:1582
 msgid "Please specify a new name for the setting"
 msgstr "Bitte geben Sie einen neuen Namen für die Einstellung ein"
 
-#: app/mmFrame.cpp:1582
+#: app/mmFrame.cpp:1583
 msgid "Name in use"
 msgstr "Name wird benutzt"
 
-#: app/mmFrame.cpp:1603 app/mmFrame.cpp:1623 app/mmFrame.cpp:2150
-#: app/mmFrame.cpp:3325 util/mmNavigatorList.cpp:69
+#: app/mmFrame.cpp:1604 app/mmFrame.cpp:1624 app/mmFrame.cpp:2151
+#: app/mmFrame.cpp:3328 util/mmNavigatorList.cpp:69
 msgid "Transaction Report"
 msgstr "Buchungsbericht"
 
-#: app/mmFrame.cpp:1643
+#: app/mmFrame.cpp:1644
 msgid "Do you want to delete the account?"
 msgstr "Möchten Sie das Konto löschen?"
 
-#: app/mmFrame.cpp:1647
+#: app/mmFrame.cpp:1648
 msgid "This will also delete any associated Shares."
 msgstr "Dies löscht auch alle verbundenen Wertpapiere."
 
-#: app/mmFrame.cpp:1651 app/mmFrame.cpp:4121
+#: app/mmFrame.cpp:1652 app/mmFrame.cpp:4124
 msgid "Confirm Account Deletion"
 msgstr "Kontolöschung bestätigen"
 
-#: app/mmFrame.cpp:1665 app/mmFrame.cpp:1875
+#: app/mmFrame.cpp:1666 app/mmFrame.cpp:1876
 msgid "&Import from"
 msgstr "&Importieren von"
 
-#: app/mmFrame.cpp:1666
+#: app/mmFrame.cpp:1667
 msgid "&CSV Files…"
 msgstr "&CSV-Dateien…"
 
-#: app/mmFrame.cpp:1667
+#: app/mmFrame.cpp:1668
 msgid "&XML Files…"
 msgstr "&XML-Dateien…"
 
-#: app/mmFrame.cpp:1667 app/mmFrame.cpp:1877
+#: app/mmFrame.cpp:1668 app/mmFrame.cpp:1878
 msgid "Import from XML file (Excel format)"
 msgstr "Import aus XML-Datei (Excel Format)"
 
-#: app/mmFrame.cpp:1669
+#: app/mmFrame.cpp:1670
 msgid "&QIF Files…"
 msgstr "&QIF Dateien…"
 
-#: app/mmFrame.cpp:1672 app/mmFrame.cpp:1886
+#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1887
 msgid "&Export as"
 msgstr "&Exportieren als"
 
-#: app/mmFrame.cpp:1673 app/mmFrame.cpp:1876 app/mmFrame.cpp:1887
+#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
 msgid "&CSV File…"
 msgstr "&CSV-Datei…"
 
-#: app/mmFrame.cpp:1674 app/mmFrame.cpp:1877 app/mmFrame.cpp:1888
+#: app/mmFrame.cpp:1675 app/mmFrame.cpp:1878 app/mmFrame.cpp:1889
 msgid "&XML File…"
 msgstr "&XML-Datei…"
 
-#: app/mmFrame.cpp:1676 app/mmFrame.cpp:1890
+#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
 msgid "&MMEX CSV File…"
 msgstr "&MMEX CSV Datei…"
 
-#: app/mmFrame.cpp:1677 app/mmFrame.cpp:1891
+#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1892
 msgid "&JSON File…"
 msgstr "&JSON-Datei…"
 
-#: app/mmFrame.cpp:1678 app/mmFrame.cpp:1879 app/mmFrame.cpp:1892
+#: app/mmFrame.cpp:1679 app/mmFrame.cpp:1880 app/mmFrame.cpp:1893
 msgid "&QIF File…"
 msgstr "&QIF-Datei…"
 
-#: app/mmFrame.cpp:1704
+#: app/mmFrame.cpp:1705
 msgid "&Customize Report…"
 msgstr "Bericht &anpassen…"
 
-#: app/mmFrame.cpp:1705
+#: app/mmFrame.cpp:1706
 msgid "&Rename Report…"
 msgstr "&Bericht umbenennen…"
 
-#: app/mmFrame.cpp:1706
+#: app/mmFrame.cpp:1707
 msgid "&Delete Report…"
 msgstr "&Bericht löschen…"
 
-#: app/mmFrame.cpp:1722 app/mmFrame.cpp:1741
+#: app/mmFrame.cpp:1723 app/mmFrame.cpp:1742
 msgid "&Reconcile Account"
 msgstr "Konto abgleichen"
 
-#: app/mmFrame.cpp:1724 app/mmFrame.cpp:1743
+#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
 msgid "&Launch Account Website"
 msgstr "Konto-Webseite &öffnen"
 
-#: app/mmFrame.cpp:1725 app/mmFrame.cpp:1744
+#: app/mmFrame.cpp:1726 app/mmFrame.cpp:1745
 msgid "&Attachment Manager…"
 msgstr "&Anlagenverwaltung…"
 
-#: app/mmFrame.cpp:1727 app/mmFrame.cpp:1748 app/mmFrame.cpp:1771
-#: app/mmFrame.cpp:2056
+#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1749 app/mmFrame.cpp:1772
+#: app/mmFrame.cpp:2057
 msgid "&Edit Account…"
 msgstr "&Konto bearbeiten…"
 
-#: app/mmFrame.cpp:1728 app/mmFrame.cpp:1751 app/mmFrame.cpp:1777
-#: app/mmFrame.cpp:2070
+#: app/mmFrame.cpp:1729 app/mmFrame.cpp:1752 app/mmFrame.cpp:1778
+#: app/mmFrame.cpp:2071
 msgid "&Delete Account…"
 msgstr "Konto &löschen…"
 
-#: app/mmFrame.cpp:1749 app/mmFrame.cpp:2063
+#: app/mmFrame.cpp:1750 app/mmFrame.cpp:2064
 msgid "&Change Account Type…"
 msgstr "Kontotyp ändern…"
 
-#: app/mmFrame.cpp:1767 app/mmFrame.cpp:2049
+#: app/mmFrame.cpp:1768 app/mmFrame.cpp:2050
 msgid "&New Account…"
 msgstr "&Neues Konto…"
 
-#: app/mmFrame.cpp:1773
+#: app/mmFrame.cpp:1774
 msgid "Account &List"
 msgstr "&Kontenliste"
 
-#: app/mmFrame.cpp:1787
+#: app/mmFrame.cpp:1788
 msgid "&All"
 msgstr "&Alle"
 
-#: app/mmFrame.cpp:1791
+#: app/mmFrame.cpp:1792
 msgid "&Favorites"
 msgstr "&Favoriten"
 
-#: app/mmFrame.cpp:1795
+#: app/mmFrame.cpp:1796
 msgid "&Open"
 msgstr "&Offen"
 
-#: app/mmFrame.cpp:1799
+#: app/mmFrame.cpp:1800
 msgid "&Closed"
 msgstr "&Geschlossen"
 
-#: app/mmFrame.cpp:1801
+#: app/mmFrame.cpp:1802
 msgid "Accounts &Visible"
 msgstr "Sichtbare Konten"
 
-#: app/mmFrame.cpp:1804
+#: app/mmFrame.cpp:1805
 msgid "Co&llapse All"
 msgstr "Alles &einklappen"
 
-#: app/mmFrame.cpp:1814
+#: app/mmFrame.cpp:1815
 msgid "&Expand All"
 msgstr "&Alles aufklappen"
 
-#: app/mmFrame.cpp:1815
+#: app/mmFrame.cpp:1816
 msgid "&Collapse All"
 msgstr "Alles &einklappen"
 
-#: app/mmFrame.cpp:1817
+#: app/mmFrame.cpp:1818
 msgid "&Navigator configuration…"
 msgstr "&Navigator Konfiguration…"
 
-#: app/mmFrame.cpp:1818 app/mmFrame.cpp:2142
+#: app/mmFrame.cpp:1819 app/mmFrame.cpp:2143
 msgid "T&heme Manager…"
 msgstr "&Themen verwalten…"
 
-#: app/mmFrame.cpp:1860
+#: app/mmFrame.cpp:1861
 msgid "&New Database…"
 msgstr "&Neue Datenbank…"
 
-#: app/mmFrame.cpp:1860 wizard/wizard_newdb.cpp:143
+#: app/mmFrame.cpp:1861 wizard/wizard_newdb.cpp:143
 msgid "New Database"
 msgstr "Neue Datenbank"
 
-#: app/mmFrame.cpp:1861
+#: app/mmFrame.cpp:1862
 msgid "&Open Database…"
 msgstr "&Datenbank Öffnen…"
 
-#: app/mmFrame.cpp:1861
+#: app/mmFrame.cpp:1862
 msgid "Open Database"
 msgstr "Datenbank Öffnen"
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1863
 msgid "Save Database &As…"
 msgstr "Datenbank speichern &unter…"
 
-#: app/mmFrame.cpp:1862
+#: app/mmFrame.cpp:1863
 msgid "Save Database As"
 msgstr "Datenbank speichern unter"
 
-#: app/mmFrame.cpp:1869
+#: app/mmFrame.cpp:1870
 msgid "&Recent Files"
 msgstr "&Zuletzt verwendete Dateien"
 
-#: app/mmFrame.cpp:1870
+#: app/mmFrame.cpp:1871
 msgid "&Clear Recent Files"
 msgstr "&Lösche zuletzt geöffnete Dateien"
 
-#: app/mmFrame.cpp:1876 import_export/univcsvdialog.cpp:139
+#: app/mmFrame.cpp:1877 import_export/univcsvdialog.cpp:139
 msgid "Import from CSV file"
 msgstr "Aus CSV-Datei importieren"
 
-#: app/mmFrame.cpp:1879 import_export/qif_import_gui.cpp:1283
+#: app/mmFrame.cpp:1880 import_export/qif_import_gui.cpp:1283
 #: import_export/qif_import_gui.h:52
 msgid "Import from QIF file"
 msgstr "Aus QIF-Datei importieren"
 
-#: app/mmFrame.cpp:1881
+#: app/mmFrame.cpp:1882
 msgid "&OFX File…"
 msgstr "&OFX-Datei"
 
-#: app/mmFrame.cpp:1881
+#: app/mmFrame.cpp:1882
 msgid "Import from OFX file"
 msgstr "Aus OFX-Datei importieren"
 
-#: app/mmFrame.cpp:1883
+#: app/mmFrame.cpp:1884
 msgid "&WebApp…"
 msgstr "&WebApp…"
 
-#: app/mmFrame.cpp:1883
+#: app/mmFrame.cpp:1884
 msgid "Import from the WebApp"
 msgstr "Aus der WebApp importieren"
 
-#: app/mmFrame.cpp:1887 import_export/qif_export.cpp:55
+#: app/mmFrame.cpp:1888 import_export/qif_export.cpp:55
 #: import_export/univcsvdialog.cpp:142
 msgid "Export as CSV file"
 msgstr "Als CSV-Datei exportieren"
 
-#: app/mmFrame.cpp:1888 import_export/univcsvdialog.cpp:148
+#: app/mmFrame.cpp:1889 import_export/univcsvdialog.cpp:148
 msgid "Export as XML file"
 msgstr "Als XML-Datei exportieren"
 
-#: app/mmFrame.cpp:1890
+#: app/mmFrame.cpp:1891
 msgid "Export as fixed CSV file"
 msgstr "Als feste CSV-Datei exportieren"
 
-#: app/mmFrame.cpp:1891 import_export/qif_export.cpp:54
+#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:54
 msgid "Export as JSON file"
 msgstr "Als JSON-Datei exportieren"
 
-#: app/mmFrame.cpp:1892 import_export/qif_export.cpp:53
+#: app/mmFrame.cpp:1893 import_export/qif_export.cpp:53
 #: import_export/qif_export.cpp:734
 msgid "Export as QIF file"
 msgstr "Als QIF-Datei exportieren"
 
-#: app/mmFrame.cpp:1894
+#: app/mmFrame.cpp:1895
 msgid "&HTML File…"
 msgstr "&HTML-Datei…"
 
-#: app/mmFrame.cpp:1894
+#: app/mmFrame.cpp:1895
 msgid "Export as HTML file"
 msgstr "Als HTML-Datei exportieren"
 
-#: app/mmFrame.cpp:1899
+#: app/mmFrame.cpp:1900
 msgid "&Print…"
 msgstr "&Drucken…"
 
-#: app/mmFrame.cpp:1899
+#: app/mmFrame.cpp:1900
 msgid "Print current view"
 msgstr "Aktuelle Ansicht drucken"
 
-#: app/mmFrame.cpp:1905
+#: app/mmFrame.cpp:1906
 msgid "E&xit"
 msgstr "Beenden"
 
-#: app/mmFrame.cpp:1905
+#: app/mmFrame.cpp:1906
 msgid "Quit this program"
 msgstr "Dieses Programm beenden"
 
-#: app/mmFrame.cpp:1913
+#: app/mmFrame.cpp:1914
 msgid "&Toolbar"
 msgstr "&Symbolleiste"
 
-#: app/mmFrame.cpp:1914
+#: app/mmFrame.cpp:1915
 msgid "Show/Hide the toolbar"
 msgstr "Symbolleiste ein-/ausblenden"
 
-#: app/mmFrame.cpp:1920
+#: app/mmFrame.cpp:1921
 msgid "&Navigator"
 msgstr "&Navigator"
 
-#: app/mmFrame.cpp:1921
+#: app/mmFrame.cpp:1922
 msgid "Show/Hide Navigator"
 msgstr "Navigator ein-/ausblenden"
 
-#: app/mmFrame.cpp:1927
+#: app/mmFrame.cpp:1928
 msgid "&Display Share Accounts"
 msgstr "&Wertpapierkonten anzeigen"
 
-#: app/mmFrame.cpp:1928
+#: app/mmFrame.cpp:1929
 msgid "Show/Hide Share Accounts in Navigator"
 msgstr "Ein-/ausblenden der Wertpapierkonten im Navigationsbaum"
 
-#: app/mmFrame.cpp:1934
+#: app/mmFrame.cpp:1935
 msgid "&Display Deleted Transactions"
 msgstr "&Gelöschte Buchungen anzeigen"
 
-#: app/mmFrame.cpp:1935
+#: app/mmFrame.cpp:1936
 msgid "Show/Hide Deleted Transactions in Navigator"
 msgstr "Gelöschte Buchungen im Navigationsbaum ein-/ausblenden"
 
-#: app/mmFrame.cpp:1941
+#: app/mmFrame.cpp:1942
 msgid "Budgets: As Financial &Years"
 msgstr "Budgets: Als Geschäftsjahre"
 
-#: app/mmFrame.cpp:1942
+#: app/mmFrame.cpp:1943
 msgid "Display Budgets in Financial Year Format"
 msgstr "Zeige Budgets im Finanzjahr Format"
 
-#: app/mmFrame.cpp:1948
+#: app/mmFrame.cpp:1949
 msgid "Budgets: &Include Transfers in Totals"
 msgstr "Budgets: schliesse Überweisungen in den Summen mit ein"
 
-#: app/mmFrame.cpp:1949
+#: app/mmFrame.cpp:1950
 msgid "Include the transfer transactions in the Budget Totals"
 msgstr "Überweisungen mit in die Budgetsummen einschliessen"
 
-#: app/mmFrame.cpp:1955
+#: app/mmFrame.cpp:1956
 msgid "Budget Category Report: with &Summaries"
 msgstr "Budget-Kategoriebericht: mit &Zusammenfassungen"
 
-#: app/mmFrame.cpp:1956
+#: app/mmFrame.cpp:1957
 msgid "Include the category summaries in the Budget Category Summary"
 msgstr "Einbeziehen der Kategorie Zusammenfassungen in die Budgetkategorien Übersicht"
 
-#: app/mmFrame.cpp:1962
+#: app/mmFrame.cpp:1963
 msgid "Ignore F&uture Transactions"
 msgstr "Z&ukünftige Buchungen ignorieren"
 
-#: app/mmFrame.cpp:1963 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:247
+#: app/mmFrame.cpp:1964 pref/DashboardPref.cpp:126 pref/TrxPref.cpp:282
 msgid "Ignore Future Transactions"
 msgstr "Zukünftige Buchungen ignorieren"
 
-#: app/mmFrame.cpp:1969
+#: app/mmFrame.cpp:1970
 msgid "Show T&ooltips"
 msgstr "T&ooltips anzeigen"
 
-#: app/mmFrame.cpp:1970 pref/ViewPref.cpp:138
+#: app/mmFrame.cpp:1971 pref/ViewPref.cpp:138
 msgid "Show Tooltips"
 msgstr "Anwendungstipps anzeigen"
 
-#: app/mmFrame.cpp:1976
+#: app/mmFrame.cpp:1977
 msgid "Show &Money Tips"
 msgstr "&Geldtipps anzeigen"
 
-#: app/mmFrame.cpp:1977 pref/ViewPref.cpp:142
+#: app/mmFrame.cpp:1978 pref/ViewPref.cpp:142
 msgid "Show Money Tips"
 msgstr "Geld-Tipps anzeigen"
 
-#: app/mmFrame.cpp:2001
+#: app/mmFrame.cpp:2002
 msgid "&Full Screen"
 msgstr "Vollbild-Ansicht"
 
-#: app/mmFrame.cpp:2002
+#: app/mmFrame.cpp:2003
 msgid "Toggle full screen"
 msgstr "Vollbild ein-/ausschalten"
 
-#: app/mmFrame.cpp:2011
+#: app/mmFrame.cpp:2012
 msgid "&Reset View"
 msgstr "&Ansicht zurücksetzen"
 
-#: app/mmFrame.cpp:2012
+#: app/mmFrame.cpp:2013
 msgid "Reset view and dock tools"
 msgstr "Ansichts- und Dock- Werkzeuge zurücksetzen"
 
-#: app/mmFrame.cpp:2020 dialog/StartupDialog.cpp:133
+#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:133
 msgid "User Interface &Language"
 msgstr "&Sprache der Benutzeroberfläche"
 
-#: app/mmFrame.cpp:2021 dialog/StartupDialog.cpp:134
+#: app/mmFrame.cpp:2022 dialog/StartupDialog.cpp:134
 #: dialog/StartupDialog.cpp:244 pref/GeneralPref.cpp:119
 msgid "Change user interface language"
 msgstr "Sprache der Benutzeroberfläche ändern"
 
-#: app/mmFrame.cpp:2042
+#: app/mmFrame.cpp:2043
 msgid "Dash&board"
 msgstr "Übersicht"
 
-#: app/mmFrame.cpp:2043
+#: app/mmFrame.cpp:2044
 msgid "Open Dashboard"
 msgstr "Übersicht öffnen"
 
-#: app/mmFrame.cpp:2050 dialog/AccountDialog.h:66
+#: app/mmFrame.cpp:2051 dialog/AccountDialog.h:66
 #: wizard/wizard_newaccount.cpp:86 wizard/wizard_newaccount.cpp:93
 #: wizard/wizard_newaccount.cpp:174
 msgid "New Account"
 msgstr "Neues Konto"
 
-#: app/mmFrame.cpp:2057 dialog/AccountDialog.cpp:102
+#: app/mmFrame.cpp:2058 dialog/AccountDialog.cpp:102
 msgid "Edit Account"
 msgstr "Konto bearbeiten"
 
-#: app/mmFrame.cpp:2064
+#: app/mmFrame.cpp:2065
 msgid "Change the account type of an account"
 msgstr "Kontotyp eines Kontos ändern"
 
-#: app/mmFrame.cpp:2071
+#: app/mmFrame.cpp:2072
 msgid "Delete Account from database"
 msgstr "Konto aus Datenbank löschen"
 
-#: app/mmFrame.cpp:2085
+#: app/mmFrame.cpp:2086
 msgid "Do&wnload Rates"
 msgstr "Kurse herunterladen"
 
-#: app/mmFrame.cpp:2085
+#: app/mmFrame.cpp:2086
 msgid "Download Currency and Stock Rates"
 msgstr "Wechsel- und Wertpapierkurse herunterladen"
 
-#: app/mmFrame.cpp:2091
+#: app/mmFrame.cpp:2092
 msgid "&Payee Manager…"
 msgstr "Zahlungsempfänger verwalten…"
 
-#: app/mmFrame.cpp:2091 manager/PayeeManager.cpp:521
+#: app/mmFrame.cpp:2092 manager/PayeeManager.cpp:521
 msgid "Payee Manager"
 msgstr "Zahlungsempfängerverwaltung"
 
-#: app/mmFrame.cpp:2095
+#: app/mmFrame.cpp:2096
 msgid "&Category Manager…"
 msgstr "Kategorien verwalten…"
 
-#: app/mmFrame.cpp:2095 manager/CategoryManager.h:71
+#: app/mmFrame.cpp:2096 manager/CategoryManager.h:71
 msgid "Category Manager"
 msgstr "Kategorienverwaltung"
 
-#: app/mmFrame.cpp:2099
+#: app/mmFrame.cpp:2100
 msgid "&Tag Manager…"
 msgstr "&Schlagwörter verwalten…"
 
-#: app/mmFrame.cpp:2099 manager/TagManager.h:70
+#: app/mmFrame.cpp:2100 manager/TagManager.h:70
 msgid "Tag Manager"
 msgstr "Schlagwörterverwaltung"
 
-#: app/mmFrame.cpp:2103
+#: app/mmFrame.cpp:2104
 msgid "Curre&ncy Manager…"
 msgstr "&Währungen verwalten…"
 
-#: app/mmFrame.cpp:2103 dialog/CurrencyChoiceDialog.cpp:391
+#: app/mmFrame.cpp:2104 dialog/CurrencyChoiceDialog.cpp:391
 #: dialog/CurrencyChoiceDialog.cpp:470 dialog/CurrencyChoiceDialog.cpp:723
 #: dialog/CurrencyChoiceDialog.cpp:856 dialog/CurrencyChoiceDialog.cpp:875
 #: dialog/CurrencyChoiceDialog.h:102 manager/CurrencyManager.h:71
@@ -501,413 +501,412 @@ msgstr "&Währungen verwalten…"
 msgid "Currency Manager"
 msgstr "Währungsverwaltung"
 
-#: app/mmFrame.cpp:2107
+#: app/mmFrame.cpp:2108
 msgid "&Categories…"
 msgstr "&Kategorien…"
 
-#: app/mmFrame.cpp:2108
+#: app/mmFrame.cpp:2109
 msgid "Merge categories"
 msgstr "Kategorien zusammenfügen"
 
-#: app/mmFrame.cpp:2110
+#: app/mmFrame.cpp:2111
 msgid "&Payees…"
 msgstr "&Zahlungsempfänger…"
 
-#: app/mmFrame.cpp:2111
+#: app/mmFrame.cpp:2112
 msgid "Merge payees"
 msgstr "Zahlungsempfänger zusammenführen"
 
-#: app/mmFrame.cpp:2113
+#: app/mmFrame.cpp:2114
 msgid "&Tags…"
 msgstr "&Schlagwörter…"
 
-#: app/mmFrame.cpp:2114
+#: app/mmFrame.cpp:2115
 msgid "Merge tags"
 msgstr "Schlagwörter zusammenführen"
 
-#: app/mmFrame.cpp:2116 dialog/MergeCategoryDialog.cpp:136
+#: app/mmFrame.cpp:2117 dialog/MergeCategoryDialog.cpp:136
 #: dialog/MergePayeeDialog.cpp:135 dialog/MergeTagDialog.cpp:152
 msgid "&Merge"
 msgstr "Z&usammenführen"
 
-#: app/mmFrame.cpp:2117
+#: app/mmFrame.cpp:2118
 msgid "Merge categories, payees, and tags"
 msgstr "Kategorien, Zahler und Tags zusammenführen"
 
-#: app/mmFrame.cpp:2128
+#: app/mmFrame.cpp:2129
 msgid "&Budget Planner…"
 msgstr "&Budgetplaner…"
 
-#: app/mmFrame.cpp:2128 app/mmFrame.cpp:3347 util/mmNavigatorList.cpp:68
+#: app/mmFrame.cpp:2129 app/mmFrame.cpp:3350 util/mmNavigatorList.cpp:68
 msgid "Budget Planner"
 msgstr "Budgetplaner"
 
-#: app/mmFrame.cpp:2132
+#: app/mmFrame.cpp:2133
 msgid "&Scheduled Transactions"
 msgstr "&Geplante Buchungen"
 
-#: app/mmFrame.cpp:2132
+#: app/mmFrame.cpp:2133
 msgid "Bills and Deposits"
 msgstr "Zahlungen und Gutschriften"
 
-#: app/mmFrame.cpp:2136
+#: app/mmFrame.cpp:2137
 msgid "&Assets"
 msgstr "&Vermögenswerte"
 
-#: app/mmFrame.cpp:2136 app/mmFrame.cpp:3965
+#: app/mmFrame.cpp:2137 app/mmFrame.cpp:3968
 #: manager/GeneralReportManager.cpp:1241 panel/AssetPanel.h:73
-#: panel/DashboardWidget.cpp:580 panel/DashboardWidget.cpp:611
-#: pref/OtherPref.cpp:106 report/BalanceReport.cpp:193
-#: util/mmNavigatorList.cpp:66
+#: panel/DashboardWidget.cpp:595 panel/DashboardWidget.cpp:626
+#: report/BalanceReport.cpp:193 util/mmNavigatorList.cpp:66
 msgid "Assets"
 msgstr "Vermögenswerte"
 
-#: app/mmFrame.cpp:2142 manager/ThemeManager.cpp:148
+#: app/mmFrame.cpp:2143 manager/ThemeManager.cpp:148
 msgid "Theme Manager"
 msgstr "Designs verwalten"
 
-#: app/mmFrame.cpp:2145
+#: app/mmFrame.cpp:2146
 msgid "Date Range Manager"
 msgstr "Datumsbereichsverwaltung"
 
-#: app/mmFrame.cpp:2145
+#: app/mmFrame.cpp:2146
 msgid "Date Range Manager…"
 msgstr "Datumsbereiche verwalten…"
 
-#: app/mmFrame.cpp:2150
+#: app/mmFrame.cpp:2151
 msgid "Tra&nsaction Report…"
 msgstr "Buchungsbericht…"
 
-#: app/mmFrame.cpp:2156
+#: app/mmFrame.cpp:2157
 msgid "&General Report Manager…"
 msgstr "&Allgemeiner Bericht Manager…"
 
-#: app/mmFrame.cpp:2156 manager/GeneralReportManager.cpp:754
+#: app/mmFrame.cpp:2157 manager/GeneralReportManager.cpp:754
 #: manager/GeneralReportManager.cpp:906 manager/GeneralReportManager.cpp:984
 #: manager/GeneralReportManager.cpp:1051 manager/GeneralReportManager.cpp:1211
 #: manager/GeneralReportManager.h:78 util/mmNavigatorList.cpp:71
 msgid "General Report Manager"
 msgstr "Allgemeiner Berichtsmanager"
 
-#: app/mmFrame.cpp:2160
+#: app/mmFrame.cpp:2161
 msgid "C&ustom Field Manager…"
 msgstr "Benutzerdefinierte Felder verwalten…"
 
-#: app/mmFrame.cpp:2160 manager/FieldManager.cpp:67
+#: app/mmFrame.cpp:2161 manager/FieldManager.cpp:67
 msgid "Custom Field Manager"
 msgstr "Benutzerdefinierte Felder verwalten"
 
-#: app/mmFrame.cpp:2166
+#: app/mmFrame.cpp:2167
 msgid "Refresh &WebApp…"
 msgstr "WebApp aktualisieren…"
 
-#: app/mmFrame.cpp:2166 app/mmFrame.cpp:3453 app/mmFrame.cpp:3461
+#: app/mmFrame.cpp:2167 app/mmFrame.cpp:3456 app/mmFrame.cpp:3464
 msgid "Refresh WebApp"
 msgstr "WebApp aktualisieren"
 
-#: app/mmFrame.cpp:2171
+#: app/mmFrame.cpp:2172
 msgid "&Settings…"
 msgstr "&Einstellungen…"
 
-#: app/mmFrame.cpp:2171 app/mmFrame.cpp:3398 dialog/ReconcileDialog.cpp:167
+#: app/mmFrame.cpp:2172 app/mmFrame.cpp:3401 dialog/ReconcileDialog.cpp:167
 #: dialog/TrxFilterDialog.cpp:813 manager/PrefManager.cpp:227
 #: manager/PrefManager.h:48
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: app/mmFrame.cpp:2178
+#: app/mmFrame.cpp:2179
 msgid "&Decrypt Encrypted Database…"
 msgstr "Verschlüsselte Datenbank &entschlüsseln…"
 
-#: app/mmFrame.cpp:2179
+#: app/mmFrame.cpp:2180
 msgid "Convert encrypted database to unencrypted database"
 msgstr "Verschlüsselte Datenbank in unverschlüsselte Datenbank konvertieren"
 
-#: app/mmFrame.cpp:2181
+#: app/mmFrame.cpp:2182
 msgid "Change Encrypted &Password…"
 msgstr "Verschlüsseltes &Passwort ändern…"
 
-#: app/mmFrame.cpp:2182
+#: app/mmFrame.cpp:2183
 msgid "Change the password of an encrypted database"
 msgstr "Passwort einer verschlüsselten Datenbank ändern"
 
-#: app/mmFrame.cpp:2184
+#: app/mmFrame.cpp:2185
 msgid "&Optimize Database…"
 msgstr "&Optimiere Datenbank…"
 
-#: app/mmFrame.cpp:2185
+#: app/mmFrame.cpp:2186
 msgid "Optimize database for space and performance"
 msgstr "Speicherplatz und Leistung der Datenbank optimieren"
 
-#: app/mmFrame.cpp:2187
+#: app/mmFrame.cpp:2188
 msgid "Database Check and De&bug…"
 msgstr "Datenbankprüfung und De&bugging…"
 
-#: app/mmFrame.cpp:2188
+#: app/mmFrame.cpp:2189
 msgid "Generate database report or fix errors"
 msgstr "Datenbankbericht generieren oder Fehler beheben"
 
-#: app/mmFrame.cpp:2190
+#: app/mmFrame.cpp:2191
 msgid "Reset Web API Cookies…"
 msgstr "Web API Cookies zurücksetzen…"
 
-#: app/mmFrame.cpp:2191
+#: app/mmFrame.cpp:2192
 msgid "Used to reset stored cookies for web API access"
 msgstr "Verwendet um die gespeicherten Web-API Zugriffs Cookies zurückzusetzen"
 
-#: app/mmFrame.cpp:2197
+#: app/mmFrame.cpp:2198
 msgid "&Database"
 msgstr "&Datenbank"
 
-#: app/mmFrame.cpp:2198
+#: app/mmFrame.cpp:2199
 msgid "Database management"
 msgstr "Datenbankmanagement"
 
-#: app/mmFrame.cpp:2205 app/mmFrame.cpp:2300
+#: app/mmFrame.cpp:2206 app/mmFrame.cpp:2301
 msgid "&Help"
 msgstr "&Hilfe"
 
-#: app/mmFrame.cpp:2205
+#: app/mmFrame.cpp:2206
 msgid "Show Help"
 msgstr "Hilfe anzeigen"
 
-#: app/mmFrame.cpp:2210 dialog/StartupDialog.cpp:141
+#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:141
 msgid "&Website"
 msgstr "&Webseite"
 
-#: app/mmFrame.cpp:2211 dialog/StartupDialog.cpp:143
+#: app/mmFrame.cpp:2212 dialog/StartupDialog.cpp:143
 msgid "Visit MMEX website for the latest news and updates"
 msgstr "Besuchen Sie die MMEX Website für die neuesten Nachrichten und Updates"
 
-#: app/mmFrame.cpp:2213
+#: app/mmFrame.cpp:2214
 msgid "Face&book"
 msgstr "Face&book"
 
-#: app/mmFrame.cpp:2213
+#: app/mmFrame.cpp:2214
 msgid "Visit MMEX Facebook page"
 msgstr "MMEX Facebook-Seite besuchen"
 
-#: app/mmFrame.cpp:2215
+#: app/mmFrame.cpp:2216
 msgid "&Crowdin"
 msgstr "&Crowdin"
 
-#: app/mmFrame.cpp:2215
+#: app/mmFrame.cpp:2216
 msgid "Help translate MMEX on Crowdin"
 msgstr "Hilf mit, MMEX auf Crowdin zu übersetzen"
 
-#: app/mmFrame.cpp:2217
+#: app/mmFrame.cpp:2218
 msgid "&X"
 msgstr "&X"
 
-#: app/mmFrame.cpp:2217
+#: app/mmFrame.cpp:2218
 msgid "Follow MMEX on X"
 msgstr "MMEX auf X folgen"
 
-#: app/mmFrame.cpp:2219
+#: app/mmFrame.cpp:2220
 msgid "&YouTube"
 msgstr "&YouTube"
 
-#: app/mmFrame.cpp:2219
+#: app/mmFrame.cpp:2220
 msgid "Watch MMEX videos on YouTube"
 msgstr "MMEX Videos auf YouTube ansehen"
 
-#: app/mmFrame.cpp:2221
+#: app/mmFrame.cpp:2222
 msgid "&Slack"
 msgstr "&Slack"
 
-#: app/mmFrame.cpp:2221
+#: app/mmFrame.cpp:2222
 msgid "Communicate with the MMEX team online"
 msgstr "Mit dem MMEX-Team online kommunizieren"
 
-#: app/mmFrame.cpp:2223
+#: app/mmFrame.cpp:2224
 msgid "&GitHub"
 msgstr "&GitHub"
 
-#: app/mmFrame.cpp:2223
+#: app/mmFrame.cpp:2224
 msgid "Access open source code repository and track reported bug statuses"
 msgstr "Greifen Sie auf das Open-Source-Code-Repository zu und protokollieren Sie die gemeldeten Fehlerstatus"
 
-#: app/mmFrame.cpp:2225
+#: app/mmFrame.cpp:2226
 msgid "Read and update MMEX wiki"
 msgstr "MMEX Wiki lesen und aktualisieren"
 
-#: app/mmFrame.cpp:2225
+#: app/mmFrame.cpp:2226
 msgid "Wi&ki"
 msgstr "Wi&ki"
 
-#: app/mmFrame.cpp:2227 dialog/StartupDialog.cpp:147
+#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:147
 msgid "&Forum"
 msgstr "&Forum"
 
-#: app/mmFrame.cpp:2228 dialog/StartupDialog.cpp:149
+#: app/mmFrame.cpp:2229 dialog/StartupDialog.cpp:149
 msgid "Visit MMEX forum to read and post comments and for support"
 msgstr "Besuchen Sie das MMEX Forum, um Kommentare zu lesen und zu schreiben und um Unterstützung zu erhalten"
 
-#: app/mmFrame.cpp:2230
+#: app/mmFrame.cpp:2231
 msgid "MMEX for &iOS"
 msgstr "MMEX für &iOS"
 
-#: app/mmFrame.cpp:2231
+#: app/mmFrame.cpp:2232
 msgid "Install MMEX on iPads and iPhones"
 msgstr "MMEX auf iPads und iPhones installieren"
 
-#: app/mmFrame.cpp:2233
+#: app/mmFrame.cpp:2234
 msgid "MMEX for &Android"
 msgstr "MMEX für &Android"
 
-#: app/mmFrame.cpp:2234
+#: app/mmFrame.cpp:2235
 msgid "Install MMEX for Android based smartphones and tablets"
 msgstr "MMEX für Android-basierte Smartphones und Tablets installieren"
 
-#: app/mmFrame.cpp:2236
+#: app/mmFrame.cpp:2237
 msgid "&Newsletter"
 msgstr "&Newsletter"
 
-#: app/mmFrame.cpp:2237
+#: app/mmFrame.cpp:2238
 msgid "Visit the MMEX blog to view announcements"
 msgstr "Besuchen Sie den MMEX Blog, um Ankündigungen zu sehen"
 
-#: app/mmFrame.cpp:2239
+#: app/mmFrame.cpp:2240
 msgid "&RSS Feed"
 msgstr "&RSS-Feed"
 
-#: app/mmFrame.cpp:2239
+#: app/mmFrame.cpp:2240
 msgid "Connect RSS web feed to news aggregator"
 msgstr "Verbinden Sie den RSS Web Feed mit dem News Aggregator"
 
-#: app/mmFrame.cpp:2241
+#: app/mmFrame.cpp:2242
 msgid "Make a &Donation"
 msgstr "möchten Sie eine Spende machen"
 
-#: app/mmFrame.cpp:2242
+#: app/mmFrame.cpp:2243
 msgid "Donate to the MMEX team to support infrastructure and development"
 msgstr "Spenden an das MMEX-Team um Infrastruktur und Entwicklung zu unterstützen"
 
-#: app/mmFrame.cpp:2244
+#: app/mmFrame.cpp:2245
 msgid "&Buy us a Coffee"
 msgstr "Kauf uns einen Kaffee"
 
-#: app/mmFrame.cpp:2245
+#: app/mmFrame.cpp:2246
 msgid "Buy a key developer a coffee"
 msgstr "Spendiere dem Entwickler einen Kaffee"
 
-#: app/mmFrame.cpp:2248
+#: app/mmFrame.cpp:2249
 msgid "&Community"
 msgstr "&Community"
 
-#: app/mmFrame.cpp:2249
+#: app/mmFrame.cpp:2250
 msgid "Stay in touch with MMEX community"
 msgstr "Bleib mit der MMEX Community in Verbindung"
 
-#: app/mmFrame.cpp:2274
+#: app/mmFrame.cpp:2275
 msgid "Report a &Bug"
 msgstr "Einen Fehler melden"
 
-#: app/mmFrame.cpp:2275
+#: app/mmFrame.cpp:2276
 msgid "Report an error in application to the developers"
 msgstr "Melde den Entwicklern einen Fehler in der Anwendung"
 
-#: app/mmFrame.cpp:2279
+#: app/mmFrame.cpp:2280
 msgid "View &Diagnostics"
 msgstr "&Diagnosebericht anzeigen"
 
-#: app/mmFrame.cpp:2280
+#: app/mmFrame.cpp:2281
 msgid "Help provide information to the developers"
 msgstr "Hilf und stelle den Entwicklern Informationen zur Verfügung"
 
-#: app/mmFrame.cpp:2284
+#: app/mmFrame.cpp:2285
 msgid "&Show App Start Dialog"
 msgstr "&App-Startdialog anzeigen"
 
-#: app/mmFrame.cpp:2284
+#: app/mmFrame.cpp:2285
 msgid "App Start Dialog"
 msgstr "App-Startdialog"
 
-#: app/mmFrame.cpp:2288
+#: app/mmFrame.cpp:2289
 msgid "Check For Updates"
 msgstr "Nach Updates suchen"
 
-#: app/mmFrame.cpp:2288
+#: app/mmFrame.cpp:2289
 msgid "Check for &Updates"
 msgstr "Prüfe auf neue &Version"
 
-#: app/mmFrame.cpp:2292
+#: app/mmFrame.cpp:2293
 msgid "&About"
 msgstr "&Über"
 
-#: app/mmFrame.cpp:2292
+#: app/mmFrame.cpp:2293
 msgid "About dialog"
 msgstr "Über Dialog"
 
-#: app/mmFrame.cpp:2296
+#: app/mmFrame.cpp:2297
 msgid "&File"
 msgstr "&Datei"
 
-#: app/mmFrame.cpp:2297
+#: app/mmFrame.cpp:2298
 msgid "&Accounts"
 msgstr "&Konten"
 
-#: app/mmFrame.cpp:2298
+#: app/mmFrame.cpp:2299
 msgid "&Tools"
 msgstr "&Extras"
 
-#: app/mmFrame.cpp:2299
+#: app/mmFrame.cpp:2300
 msgid "&View"
 msgstr "&Ansicht"
 
-#: app/mmFrame.cpp:2345 app/mmFrame.cpp:2348 app/mmFrame.cpp:3525
-#: pref/NetworkPref.cpp:134
+#: app/mmFrame.cpp:2348 app/mmFrame.cpp:2351 app/mmFrame.cpp:3528
+#: pref/NetworkPref.cpp:166
 msgid "News"
 msgstr "Nachrichten"
 
-#: app/mmFrame.cpp:2442
+#: app/mmFrame.cpp:2445
 #, c-format
 msgid "Please enter password for Database\n\n"
 "%s"
 msgstr "Bitte geben Sie das Passwort für Datenbank\n\n"
 "%s ein"
 
-#: app/mmFrame.cpp:2446 app/mmFrame.cpp:2749 app/mmFrame.cpp:2977
+#: app/mmFrame.cpp:2449 app/mmFrame.cpp:2752 app/mmFrame.cpp:2980
 msgid "MMEX: Encrypted Database"
 msgstr "MMEX: Verschlüsselte Datenbank"
 
-#: app/mmFrame.cpp:2452 db/dbwrapper.cpp:126
+#: app/mmFrame.cpp:2455 db/dbwrapper.cpp:126
 msgid "Opening MMEX Database – Error"
 msgstr "MMEX-Datenbank öffnen – Fehler"
 
-#: app/mmFrame.cpp:2486
+#: app/mmFrame.cpp:2489
 msgid "Have MMEX support provided a debug/patch file?"
 msgstr "Hat der MMEX-Support Ihnen eine Debug-/Patch-Datei zur Verfügung gestellt?"
 
-#: app/mmFrame.cpp:2486
+#: app/mmFrame.cpp:2489
 msgid "MMEX upgrade"
 msgstr "MMEX-Upgrade"
 
-#: app/mmFrame.cpp:2510 app/mmFrame.cpp:2589
+#: app/mmFrame.cpp:2513 app/mmFrame.cpp:2592
 msgid "No File opened"
 msgstr "Keine Datei geöffnet"
 
-#: app/mmFrame.cpp:2512
+#: app/mmFrame.cpp:2515
 msgid "Sorry. The Database version is too old or Database password is incorrect"
 msgstr "Die Datenbankversion ist zu alt oder das Datenbankpasswort ist falsch"
 
-#: app/mmFrame.cpp:2577
+#: app/mmFrame.cpp:2580
 msgid "&Next →"
 msgstr "&Weiter →"
 
-#: app/mmFrame.cpp:2593
+#: app/mmFrame.cpp:2596
 msgid "Unable to find previously opened database."
 msgstr "Kann die zuvor geöffnete Datenbank nicht finden"
 
-#: app/mmFrame.cpp:2595
+#: app/mmFrame.cpp:2598
 msgid "Password not entered for encrypted database."
 msgstr "Passwort für die verschlüsselte Datenbank wurde nicht eingegeben."
 
-#: app/mmFrame.cpp:2618
+#: app/mmFrame.cpp:2621
 msgid "portable mode"
 msgstr "Portabler Modus"
 
-#: app/mmFrame.cpp:2652
+#: app/mmFrame.cpp:2655
 msgid "Attempting to open a database that has been marked as opened by another instance of MMEX.\n"
 "To avoid data loss or conflict, it's strongly recommended that you close all other applications that may be using the database.\n\n"
 "If nothing else is running, it's possible that the database was left open as a result of a crash during previous usage of MMEX."
@@ -915,92 +914,92 @@ msgstr "Die Datenbank, die Sie zu öffnen versuchen, wurde von einer anderen Ins
 "Um Datenverluste oder Konflikte zu vermeiden, wird dringend empfohlen, alle anderen Anwendungen zu schließen, die möglicherweise die Datenbank verwenden.\n\n"
 "Wenn nichts anderes aktiv ist, ist es möglich, dass die Datenbank durch einen Absturz während einer früheren Verwendung von MMEX offen gelassen wurde."
 
-#: app/mmFrame.cpp:2656
+#: app/mmFrame.cpp:2659
 msgid "Do you want to open the database?"
 msgstr "Möchten Sie die Datenbank öffnen?"
 
-#: app/mmFrame.cpp:2657
+#: app/mmFrame.cpp:2660
 msgid "MMEX Instance Check"
 msgstr "MMEX Instanzprüfung"
 
-#: app/mmFrame.cpp:2680
+#: app/mmFrame.cpp:2683
 msgid "Choose database file to create"
 msgstr "Wählen Sie die zu erstellende Datenbank-Datei"
 
-#: app/mmFrame.cpp:2683 app/mmFrame.cpp:2710 app/mmFrame.cpp:2759
-#: app/mmFrame.cpp:2944
+#: app/mmFrame.cpp:2686 app/mmFrame.cpp:2713 app/mmFrame.cpp:2762
+#: app/mmFrame.cpp:2947
 msgid "MMEX Database"
 msgstr "MMEX-Datenbank"
 
-#: app/mmFrame.cpp:2707
+#: app/mmFrame.cpp:2710
 msgid "Choose database file to open"
 msgstr "Wählen Sie die zu öffnende Datenbank-Datei"
 
-#: app/mmFrame.cpp:2710 app/mmFrame.cpp:2739 app/mmFrame.cpp:2944
+#: app/mmFrame.cpp:2713 app/mmFrame.cpp:2742 app/mmFrame.cpp:2947
 msgid "Encrypted MMEX Database"
 msgstr "Verschlüsselte MMEX-Datenbank"
 
-#: app/mmFrame.cpp:2711
+#: app/mmFrame.cpp:2714
 msgid "MMEX Database Backup"
 msgstr "MMEX-Datenbankbackup"
 
-#: app/mmFrame.cpp:2712
+#: app/mmFrame.cpp:2715
 msgid "Encrypted MMEX Database Backup"
 msgstr "Verschlüsseltes MMEX-Datenbankbackup"
 
-#: app/mmFrame.cpp:2737
+#: app/mmFrame.cpp:2740
 msgid "Choose Encrypted database file to open"
 msgstr "Verschlüsselte Datenbankdatei zum Öffnen auswählen"
 
-#: app/mmFrame.cpp:2748
+#: app/mmFrame.cpp:2751
 msgid "Enter password for database"
 msgstr "Passwort für Datenbankdatei eingeben"
 
-#: app/mmFrame.cpp:2756
+#: app/mmFrame.cpp:2759
 msgid "Choose database file to Save As"
 msgstr "Datenbankdatei zum Speichern auswählen"
 
-#: app/mmFrame.cpp:2782
+#: app/mmFrame.cpp:2785
 msgid "Converted database!"
 msgstr "Konvertierte Datenbank!"
 
-#: app/mmFrame.cpp:2782
+#: app/mmFrame.cpp:2785
 msgid "MMEX message"
 msgstr "MMEX-Nachricht"
 
-#: app/mmFrame.cpp:2788
+#: app/mmFrame.cpp:2791
 msgid "MMEX: Encryption Password Change"
 msgstr "MMEX: Passwortänderung der Verschlüsselung"
 
-#: app/mmFrame.cpp:2790
+#: app/mmFrame.cpp:2793
 msgid "New password for database:"
 msgstr "Neues Passwort für Datenbank:"
 
-#: app/mmFrame.cpp:2799
+#: app/mmFrame.cpp:2802
 msgid "New password must not be empty."
 msgstr "Neues Passwort darf nicht leer sein."
 
-#: app/mmFrame.cpp:2807
+#: app/mmFrame.cpp:2810
 msgid "Please confirm new password"
 msgstr "Bitte bestätigen Sie das neue Passwort"
 
-#: app/mmFrame.cpp:2818
+#: app/mmFrame.cpp:2821
 msgid "Password change completed"
 msgstr "Passwortänderung abgeschlossen"
 
-#: app/mmFrame.cpp:2821
+#: app/mmFrame.cpp:2824
 msgid "Confirm password failed."
 msgstr "Das Kennwort konnte nicht bestätigt werden."
 
-#: app/mmFrame.cpp:2833
+#: app/mmFrame.cpp:2836
 msgid "Backup database before optimization."
 msgstr "Sicherung der Datenbank vor der Optimierung."
 
-#: app/mmFrame.cpp:2834 app/mmFrame.cpp:2847
+#: app/mmFrame.cpp:2837 app/mmFrame.cpp:2850
 msgid "DB Optimization"
 msgstr "DB-Optimierung"
 
-#: app/mmFrame.cpp:2842
+#: app/mmFrame.cpp:2845
 #, c-format
 msgid "Database Optimization Completed!\n\n"
 "Size before: %1$s\n"
@@ -1009,78 +1008,78 @@ msgstr "Datenbankoptimierung abgeschlossen!\n\n"
 "Größe vorher: %1$s\n"
 "Größe nachher: %2$s\n"
 
-#: app/mmFrame.cpp:2871 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
+#: app/mmFrame.cpp:2874 db/dbupgrade.cpp:227 db/dbupgrade.cpp:278
 msgid "Query error, please contact MMEX support!"
 msgstr "Abfragefehler, bitte kontaktieren Sie den MMEX-Support!"
 
-#: app/mmFrame.cpp:2872 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
+#: app/mmFrame.cpp:2875 db/dbupgrade.cpp:190 db/dbupgrade.cpp:227
 #: db/dbupgrade.cpp:234 db/dbupgrade.cpp:278 db/dbupgrade.cpp:289
 msgid "MMEX debug error"
 msgstr "MMEX Debug Fehler"
 
-#: app/mmFrame.cpp:2880
+#: app/mmFrame.cpp:2883
 msgid "Database Check"
 msgstr "Datenbankprüfung"
 
-#: app/mmFrame.cpp:2880
+#: app/mmFrame.cpp:2883
 msgid "Result of database integrity check:"
 msgstr "Ergebnis der Integritätsprüfung der Datenbank:"
 
-#: app/mmFrame.cpp:2899
+#: app/mmFrame.cpp:2902
 msgid "Please use this function only if requested by MMEX support and an .mmdbg debug file has been supplied."
 msgstr "Bitte verwenden Sie diese Funktion nur, wenn Sie MMEX Unterstützung benötigen und eine .mmdbg-Debug-Datei zur Verfügung gestellt wurde."
 
-#: app/mmFrame.cpp:2902
+#: app/mmFrame.cpp:2905
 msgid "Database Debug"
 msgstr "Datenbank Fehlerbehebung"
 
-#: app/mmFrame.cpp:2906
+#: app/mmFrame.cpp:2909
 msgid "&No"
 msgstr "&Nein"
 
-#: app/mmFrame.cpp:2906
+#: app/mmFrame.cpp:2909
 msgid "&Yes"
 msgstr "&Ja"
 
-#: app/mmFrame.cpp:2918
+#: app/mmFrame.cpp:2921
 msgid "Reset cookies used for Web API access."
 msgstr "Cookies zurücksetzen, die für den Zugriff auf die Web API verwendet werden."
 
-#: app/mmFrame.cpp:2919 app/mmFrame.cpp:2925
+#: app/mmFrame.cpp:2922 app/mmFrame.cpp:2928
 msgid "Cookie Reset"
 msgstr "Cookies zurücksetzen"
 
-#: app/mmFrame.cpp:2925
+#: app/mmFrame.cpp:2928
 msgid "Cookies have been reset"
 msgstr "Cookies wurden zurückgesetzt"
 
-#: app/mmFrame.cpp:2941 app/mmFrame.cpp:2964
+#: app/mmFrame.cpp:2944 app/mmFrame.cpp:2967
 msgid "Save database file as"
 msgstr "Datenbank speichern unter"
 
-#: app/mmFrame.cpp:2963
+#: app/mmFrame.cpp:2966
 msgid "Unable to copy file to itself"
 msgstr "Datei kann nicht auf sich selbst kopiert werden"
 
-#: app/mmFrame.cpp:2977
+#: app/mmFrame.cpp:2980
 msgid "Enter password for new database"
 msgstr "Passwort für neue Datenbank eingeben"
 
-#: app/mmFrame.cpp:3074 app/mmFrame.cpp:3102
+#: app/mmFrame.cpp:3077 app/mmFrame.cpp:3105
 msgid "No account available to import"
 msgstr "Kein Konto zum Importieren verfügbar"
 
-#: app/mmFrame.cpp:3075 app/mmFrame.cpp:3103 import_export/parsers.cpp:48
+#: app/mmFrame.cpp:3078 app/mmFrame.cpp:3106 import_export/parsers.cpp:48
 #: import_export/parsers.cpp:102 import_export/univcsvdialog.cpp:1474
 msgid "Universal CSV Import"
 msgstr "Universal CSV-Import"
 
-#: app/mmFrame.cpp:3133 app/mmFrame.cpp:3479 panel/HelpPanel.cpp:83
+#: app/mmFrame.cpp:3136 app/mmFrame.cpp:3482 panel/HelpPanel.cpp:83
 #: util/mmNavigatorList.cpp:73
 msgid "Help"
 msgstr "Hilfe"
 
-#: app/mmFrame.cpp:3158
+#: app/mmFrame.cpp:3161
 msgid "Asset Accounts hold Asset transactions\n\n"
 "Asset transactions are created within the Assets View\n"
 "after the selection of the Asset within that view.\n\n"
@@ -1089,11 +1088,11 @@ msgstr "Vermögenswertkonten beinhalten Vermögenswertbuchungen\n\n"
 "Vermögenswertbuchungen können in der Vermögenswertansicht erstellt werden, nachdem der entsprechende Vermögenswert in dieser Ansicht ausgewählt wurde.\n\n"
 "Vermögenswertkonten können auch normale Buchungen auf reguläre Konten beinhalten."
 
-#: app/mmFrame.cpp:3162
+#: app/mmFrame.cpp:3165
 msgid "Asset Account Creation"
 msgstr "Vermögenswertkonto erstellen"
 
-#: app/mmFrame.cpp:3167
+#: app/mmFrame.cpp:3170
 msgid "Share Accounts hold Share transactions\n\n"
 "Share transactions are created within the Stock Portfolio View\n"
 "after the selection of the Company Stock within the associated view.\n\n"
@@ -1105,234 +1104,234 @@ msgstr "Wertpapierkonten enthalten Wertpapierbuchungen\n\n"
 "Diese Konten werden erst sichtbar, wenn dem Wertpapierkonto ein Wertpapier zugeordnet wurde, oder die Anzeige über das Menü Ansicht -->'Wertpapierkonten anzeigen' aktiviert wurde.\n"
 "Wertpapierkonten können auch normale Buchungen auf ein reguläres Konto enthalten."
 
-#: app/mmFrame.cpp:3173
+#: app/mmFrame.cpp:3176
 msgid "Share Account Creation"
 msgstr "Wertpapierkonto erstellen"
 
-#: app/mmFrame.cpp:3254
+#: app/mmFrame.cpp:3257
 msgid "Transactions per payee"
 msgstr "Buchungen pro Zahlungsempfänger"
 
-#: app/mmFrame.cpp:3396
+#: app/mmFrame.cpp:3399
 msgid "Settings have been updated."
 msgstr "Die Einstellungen wurden aktualisiert."
 
-#: app/mmFrame.cpp:3397
+#: app/mmFrame.cpp:3400
 msgid "Some settings take effect only after an application restart."
 msgstr "Einige Einstellungen werden erst nach einem Neustart der Anwendung wirksam."
 
-#: app/mmFrame.cpp:3453
+#: app/mmFrame.cpp:3456
 msgid "Accounts, Payees, and Categories Updated"
 msgstr "Konten, Zahler und Kategorien aktualisiert"
 
-#: app/mmFrame.cpp:3460
+#: app/mmFrame.cpp:3463
 msgid "Issue encountered updating WebApp, check Web server and WebApp settings"
 msgstr "Beim Aktualisieren der WebApp ist ein Fehler aufgetreten. Überprüfen Sie die Webserver- und WebApp-Einstellungen"
 
-#: app/mmFrame.cpp:3532 app/mmFrame.cpp:4764 app/mmFrame.cpp:4788
+#: app/mmFrame.cpp:3535 app/mmFrame.cpp:4767 app/mmFrame.cpp:4791
 #: manager/GeneralReportManager.cpp:350 report/UsageReport.cpp:147
 #: report/UsageReport.cpp:164 util/mmNavigatorList.cpp:70
 msgid "Reports"
 msgstr "Berichte"
 
-#: app/mmFrame.cpp:3608
+#: app/mmFrame.cpp:3611
 msgid "Choose HTML file to export"
 msgstr "HTML-Datei für den Export auswählen"
 
-#: app/mmFrame.cpp:3751 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
+#: app/mmFrame.cpp:3754 panel/SchedPanel.h:81 util/mmNavigatorList.cpp:56
 msgid "Scheduled Transactions"
 msgstr "Geplante Buchungen"
 
-#: app/mmFrame.cpp:3990 app/mmFrame.cpp:3997
+#: app/mmFrame.cpp:3993 app/mmFrame.cpp:4000
 msgid "Downloading stock prices from Yahoo"
 msgstr "Kurse von Yahoo herunterladen"
 
-#: app/mmFrame.cpp:3991 import_export/qif_export.cpp:498
+#: app/mmFrame.cpp:3994 import_export/qif_export.cpp:498
 #: import_export/qif_import_gui.cpp:468 import_export/qif_import_gui.cpp:1109
 msgid "Please wait…"
 msgstr "Bitte warten…"
 
-#: app/mmFrame.cpp:4044 panel/StockPanel.cpp:666
+#: app/mmFrame.cpp:4047 panel/StockPanel.cpp:666
 #, c-format
 msgid "%1$s on %2$s"
 msgstr "%1$s am %2$s"
 
-#: app/mmFrame.cpp:4065
+#: app/mmFrame.cpp:4068
 msgid "No account available to edit!"
 msgstr "Kein Konto zum Bearbeiten vorhanden!"
 
-#: app/mmFrame.cpp:4066 app/mmFrame.cpp:4074 app/mmFrame.cpp:4099
-#: app/mmFrame.cpp:4107 import_export/qif_export.cpp:153
-#: panel/DashboardWidget.cpp:576 report/BalanceReport.cpp:42
+#: app/mmFrame.cpp:4069 app/mmFrame.cpp:4077 app/mmFrame.cpp:4102
+#: app/mmFrame.cpp:4110 import_export/qif_export.cpp:153
+#: panel/DashboardWidget.cpp:591 report/BalanceReport.cpp:42
 msgid "Accounts"
 msgstr "Konten"
 
-#: app/mmFrame.cpp:4073
+#: app/mmFrame.cpp:4076
 msgid "Choose Account to Edit"
 msgstr "Zu bearbeitendes Konto wählen"
 
-#: app/mmFrame.cpp:4098
+#: app/mmFrame.cpp:4101
 msgid "No account available to delete!"
 msgstr "Kein Konto zum Löschen vorhanden!"
 
-#: app/mmFrame.cpp:4106
+#: app/mmFrame.cpp:4109
 msgid "Choose Account to Delete"
 msgstr "Zu löschendes Konto wählen"
 
-#: app/mmFrame.cpp:4115
+#: app/mmFrame.cpp:4118
 #, c-format
 msgid "Do you you want to delete\n"
 "%1$s account: %2$s?"
 msgstr "Möchten Sie das Konto\n"
 "%1$s löschen: %2$s?"
 
-#: app/mmFrame.cpp:4136
+#: app/mmFrame.cpp:4139
 msgid "Select account"
 msgstr "Konto wählen"
 
-#: app/mmFrame.cpp:4137 app/mmFrame.cpp:4160
+#: app/mmFrame.cpp:4140 app/mmFrame.cpp:4163
 msgid "Change Account Type"
 msgstr "Kontotyp ändern"
 
-#: app/mmFrame.cpp:4159
+#: app/mmFrame.cpp:4162
 #, c-format
 msgid "Select new account type for %s"
 msgstr "Neuen Kontotyp für %s auswählen"
 
-#: app/mmFrame.cpp:4326 manager/CategoryManager.cpp:744
+#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:744
 msgid "Merge categories completed"
 msgstr "Zusammenführung der Kategorien ist abgeschlossen"
 
-#: app/mmFrame.cpp:4327 app/mmFrame.cpp:4341 app/mmFrame.cpp:4356
+#: app/mmFrame.cpp:4330 app/mmFrame.cpp:4344 app/mmFrame.cpp:4359
 #: manager/CategoryManager.cpp:745 manager/PayeeManager.cpp:869
 #, c-format
 msgid "Records have been updated in the database: %i"
 msgstr "%i Einträge wurden in der Datenbank aktualisiert"
 
-#: app/mmFrame.cpp:4329 manager/CategoryManager.cpp:747
+#: app/mmFrame.cpp:4332 manager/CategoryManager.cpp:747
 msgid "Merge categories result"
 msgstr "Ergebnis der Zusammenführung von Kategorien"
 
-#: app/mmFrame.cpp:4340 manager/PayeeManager.cpp:868
+#: app/mmFrame.cpp:4343 manager/PayeeManager.cpp:868
 msgid "Merge payees completed"
 msgstr "Zusammenführung von Kategorien abgeschlossen"
 
-#: app/mmFrame.cpp:4344 manager/PayeeManager.cpp:872
+#: app/mmFrame.cpp:4347 manager/PayeeManager.cpp:872
 msgid "Merge payees result"
 msgstr "Ergebnis der Zusammenführung von Kategorien"
 
-#: app/mmFrame.cpp:4355
+#: app/mmFrame.cpp:4358
 msgid "Merge tags completed"
 msgstr "Zusammenführung von Schlagwörtern abgeschlossen"
 
-#: app/mmFrame.cpp:4359
+#: app/mmFrame.cpp:4362
 msgid "Merge tags result"
 msgstr "Ergebnis der Zusammenführung von Schlagwörtern"
 
-#: app/mmFrame.cpp:4426
+#: app/mmFrame.cpp:4429
 #, c-format
 msgid "File %s not found."
 msgstr "Datei %s nicht gefunden."
 
-#: app/mmFrame.cpp:4427 dialog/CurrencyChoiceDialog.cpp:515
+#: app/mmFrame.cpp:4430 dialog/CurrencyChoiceDialog.cpp:515
 #: dialog/IconManagerDialog.cpp:540 dialog/IconManagerDialog.cpp:559
 #: dialog/IconManagerDialog.cpp:580 dialog/SchedDialog.cpp:750
-#: dialog/SplitDialog.cpp:411 import_export/ofx_import_gui.cpp:298
+#: dialog/SplitDialog.cpp:421 import_export/ofx_import_gui.cpp:298
 #: import_export/ofx_import_gui.cpp:338 import_export/ofx_import_gui.cpp:350
 #: import_export/ofx_import_gui.cpp:391 import_export/ofx_import_gui.cpp:1182
 #: import_export/ofx_import_gui.cpp:1188 import_export/ofx_import_gui.cpp:1196
 #: import_export/ofx_import_gui.cpp:1202 import_export/ofx_import_gui.cpp:1213
 #: import_export/univcsvdialog.cpp:1712 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 manager/ThemeManager.cpp:326
-#: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:143
+#: manager/ThemeManager.cpp:346 model/CategoryModel.cpp:144
 #: panel/StockPanel.cpp:563 panel/StockPanel.cpp:564 util/mmImage.cpp:577
 msgid "Error"
 msgstr "Fehler"
 
-#: app/mmFrame.cpp:4473 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
+#: app/mmFrame.cpp:4476 dialog/StartupDialog.cpp:255 pref/GeneralPref.cpp:412
 msgid "The language for this application has been changed. The change will take effect the next time the application is started."
 msgstr "Die Sprache für diese Anwendung wurde geändert. Die Änderung wird beim nächsten Start der Anwendung wirksam."
 
-#: app/mmFrame.cpp:4475 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
+#: app/mmFrame.cpp:4478 dialog/StartupDialog.cpp:258 pref/GeneralPref.cpp:414
 msgid "Language change"
 msgstr "Sprache geändert"
 
-#: app/mmFrame.cpp:4542
+#: app/mmFrame.cpp:4545
 msgid "Cash Flow"
 msgstr "Geldfluss"
 
-#: app/mmFrame.cpp:4545 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
+#: app/mmFrame.cpp:4548 data/_DataEnum.cpp:69 data/_DataEnum.cpp:110
 msgid "Daily"
 msgstr "Täglich"
 
-#: app/mmFrame.cpp:4548 app/mmFrame.cpp:4562 app/mmFrame.cpp:4590
-#: app/mmFrame.cpp:4617 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
+#: app/mmFrame.cpp:4551 app/mmFrame.cpp:4565 app/mmFrame.cpp:4593
+#: app/mmFrame.cpp:4620 data/_DataEnum.cpp:64 data/_DataEnum.cpp:114
 msgid "Monthly"
 msgstr "Monatlich"
 
-#: app/mmFrame.cpp:4551 import_export/parsers.cpp:230
+#: app/mmFrame.cpp:4554 import_export/parsers.cpp:230
 #: manager/PrefManager.cpp:42 pref/ViewPref.cpp:126
 msgid "Transactions"
 msgstr "Buchungen"
 
-#: app/mmFrame.cpp:4559 import_export/qif_export.cpp:147
+#: app/mmFrame.cpp:4562 import_export/qif_export.cpp:147
 #: manager/CategoryManager.cpp:208
 msgid "Categories"
 msgstr "Kategorien"
 
-#: app/mmFrame.cpp:4565 app/mmFrame.cpp:4667 panel/DashboardWidget.cpp:209
+#: app/mmFrame.cpp:4568 app/mmFrame.cpp:4670 panel/DashboardWidget.cpp:210
 msgid "Summary"
 msgstr "Zusammenfassung"
 
-#: app/mmFrame.cpp:4568 report/CategoryReport.cpp:331
+#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:331
 msgid "Where the Money Goes"
 msgstr "Wo das Geld hingeht"
 
-#: app/mmFrame.cpp:4571 report/CategoryReport.cpp:337
+#: app/mmFrame.cpp:4574 report/CategoryReport.cpp:337
 msgid "Where the Money Comes From"
 msgstr "Wo das Geld herkommt"
 
-#: app/mmFrame.cpp:4579
+#: app/mmFrame.cpp:4582
 msgid "Forecast Report"
 msgstr "Prognosebericht"
 
-#: app/mmFrame.cpp:4587 pref/DashboardPref.cpp:83
+#: app/mmFrame.cpp:4590 pref/DashboardPref.cpp:83
 msgid "Income vs. Expenses"
 msgstr "Einnahmen vs. Ausgaben"
 
-#: app/mmFrame.cpp:4598
+#: app/mmFrame.cpp:4601
 msgid "My Usage"
 msgstr "Meine Nutzung"
 
-#: app/mmFrame.cpp:4606 report/PayeeReport.cpp:172
+#: app/mmFrame.cpp:4609 report/PayeeReport.cpp:173
 msgid "Payees"
 msgstr "Zahlungsempfänger"
 
-#: app/mmFrame.cpp:4614
+#: app/mmFrame.cpp:4617
 msgid "Summary of Accounts"
 msgstr "Kontenübersicht"
 
-#: app/mmFrame.cpp:4625 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
+#: app/mmFrame.cpp:4628 data/_DataEnum.cpp:68 data/_DataEnum.cpp:121
 msgid "Yearly"
 msgstr "Jährlich"
 
-#: app/mmFrame.cpp:4638
+#: app/mmFrame.cpp:4641
 msgid "Budgets"
 msgstr "Budgets"
 
-#: app/mmFrame.cpp:4641
+#: app/mmFrame.cpp:4644
 msgid "Budget Performance"
 msgstr "Budget Performance"
 
-#: app/mmFrame.cpp:4644
+#: app/mmFrame.cpp:4647
 msgid "Budget Category Summary"
 msgstr "Budgetkategorie Zusammenfassung"
 
-#: app/mmFrame.cpp:4657
+#: app/mmFrame.cpp:4660
 msgid "Stocks Report"
 msgstr "Wertpapierbericht"
 
-#: app/mmFrame.cpp:4764 panel/ReportPanel.cpp:390
+#: app/mmFrame.cpp:4767 panel/ReportPanel.cpp:390
 msgid "Hide"
 msgstr "ausgeblendet"
 
@@ -1343,7 +1342,7 @@ msgid "OK"
 msgstr "OK"
 
 #: base/_constants.cpp:91 dialog/AboutDialog.cpp:252
-#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:308
+#: dialog/AccountDialog.cpp:304 dialog/AssetDialog.cpp:289
 #: dialog/AttachmentDialog.cpp:174 dialog/BudgetEntryDialog.cpp:181
 #: dialog/BudgetYearDialog.cpp:120 dialog/BudgetYearEntryDialog.cpp:152
 #: dialog/FieldDialog.cpp:202 dialog/StartupDialog.cpp:172
@@ -1352,7 +1351,7 @@ msgstr "OK"
 #: import_export/qif_import_gui.cpp:426 manager/CurrencyManager.cpp:265
 #: manager/PayeeManager.cpp:160 manager/PrefManager.cpp:169
 #: manager/TagManager.cpp:170 util/mmMultiChoice.cpp:48
-#: wizard/wizard_update.cpp:218
+#: wizard/wizard_update.cpp:220
 msgid "&OK "
 msgstr "&OK "
 
@@ -1360,7 +1359,7 @@ msgstr "&OK "
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: base/_constants.cpp:97 dialog/AssetDialog.cpp:309
+#: base/_constants.cpp:97 dialog/AssetDialog.cpp:290
 #: dialog/NavigatorEditDialog.cpp:122 dialog/ReconcileDialog.cpp:320
 #: dialog/TrxShareDialog.cpp:313
 msgid "&Cancel "
@@ -1633,7 +1632,7 @@ msgid "Other"
 msgstr "Andere"
 
 #: data/_DataEnum.cpp:50 data/_DataEnum.cpp:61 data/_DataEnum.cpp:140
-#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:148
+#: manager/CurrencyManager.cpp:205 pref/TrxPref.cpp:68 pref/TrxPref.cpp:183
 #: report/_ReportBase.cpp:161 util/_simple.cpp:118
 msgid "None"
 msgstr "Keines"
@@ -1698,10 +1697,10 @@ msgstr "Dezimalzahl"
 msgid "Boolean"
 msgstr "Wahrheitswert"
 
-#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:148
+#: data/_DataEnum.cpp:82 dialog/AssetDialog.cpp:147
 #: dialog/CurrencyChoiceDialog.cpp:273 dialog/CurrencyChoiceDialog.cpp:290
-#: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:232
-#: dialog/StockDialog.cpp:727 dialog/TrxFilterDialog.cpp:1009
+#: dialog/ReconcileDialog.cpp:178 dialog/StockDialog.cpp:239
+#: dialog/StockDialog.cpp:734 dialog/TrxFilterDialog.cpp:1009
 #: dialog/TrxFilterDialog.cpp:1020 dialog/TrxLinkDialog.cpp:114
 #: dialog/TrxUpdateDialog.cpp:139 import_export/ofx_import_gui.cpp:1936
 #: import_export/qif_export.cpp:674 import_export/qif_import_gui.cpp:108
@@ -1710,7 +1709,7 @@ msgstr "Wahrheitswert"
 #: panel/AssetList.cpp:62 panel/AssetPanel.cpp:558 panel/JournalList.cpp:100
 #: panel/StockPanel.cpp:324 report/BalanceReport.cpp:361
 #: report/FlowReport.cpp:284 report/FlowReport.cpp:413
-#: report/InExReport.cpp:256 report/TrxReport.cpp:226
+#: report/InExReport.cpp:264 report/TrxReport.cpp:226
 #: util/mmTrxDialogBase.cpp:93 wizard/wizard_update.cpp:141
 msgid "Date"
 msgstr "Datum"
@@ -1730,21 +1729,21 @@ msgid "Multi Choice"
 msgstr "Mehrfachauswahl"
 
 #: data/_DataEnum.cpp:89 dialog/TrxFilterDialog.cpp:673
-#: dialog/TrxFilterDialog.cpp:1678 dialog/TrxFilterDialog.cpp:1778
+#: dialog/TrxFilterDialog.cpp:1677 dialog/TrxFilterDialog.cpp:1777
 #: import_export/univcsvdialog.cpp:120 panel/JournalList.cpp:108
 #: panel/SchedList.cpp:82 report/ForecastReport.cpp:83
 msgid "Withdrawal"
 msgstr "Belastung"
 
 #: data/_DataEnum.cpp:90 dialog/TrxFilterDialog.cpp:674
-#: dialog/TrxFilterDialog.cpp:1680 dialog/TrxFilterDialog.cpp:1780
+#: dialog/TrxFilterDialog.cpp:1679 dialog/TrxFilterDialog.cpp:1779
 #: import_export/univcsvdialog.cpp:121 panel/JournalList.cpp:109
 #: panel/SchedList.cpp:83 report/ForecastReport.cpp:81
 msgid "Deposit"
 msgstr "Gutschrift"
 
 #: data/_DataEnum.cpp:91 dialog/TrxFilterDialog.cpp:932
-#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
+#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
 #: import_export/qif_import_gui.cpp:537 import_export/qif_import_gui.cpp:662
 #: table/CategoryTable.cpp:212
 msgid "Transfer"
@@ -1756,7 +1755,7 @@ msgid "Unreconciled"
 msgstr "Ungeprüft"
 
 #: data/_DataEnum.cpp:96 dialog/TrxFilterDialog.cpp:56
-#: panel/DashboardWidget.cpp:576 panel/DashboardWidget.cpp:755
+#: panel/DashboardWidget.cpp:591 panel/DashboardWidget.cpp:770
 msgid "Reconciled"
 msgstr "Überprüft"
 
@@ -1825,11 +1824,11 @@ msgstr "Alle %s Tage"
 msgid "Every %s Months"
 msgstr "Alle %s Monate"
 
-#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:128
+#: data/_DataEnum.cpp:129 pref/TrxPref.cpp:163
 msgid "Transaction"
 msgstr "Buchung"
 
-#: data/_DataEnum.cpp:130 panel/DashboardWidget.cpp:584
+#: data/_DataEnum.cpp:130 panel/DashboardWidget.cpp:599
 msgid "Stock"
 msgstr "Wertpapier"
 
@@ -1839,15 +1838,15 @@ msgstr "Vermögenswert"
 
 #: data/_DataEnum.cpp:132 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:587 dialog/TrxFilterDialog.cpp:996
-#: dialog/TrxFilterDialog.cpp:1878 dialog/TrxLinkDialog.cpp:118
+#: dialog/TrxFilterDialog.cpp:1877 dialog/TrxLinkDialog.cpp:118
 #: import_export/qif_export.cpp:677 import_export/qif_import_gui.cpp:107
 #: import_export/qif_import_gui.cpp:180 import_export/qif_import_gui.cpp:300
 #: import_export/univcsvdialog.cpp:110 import_export/webapp.cpp:598
 #: import_export/webappdialog.cpp:144 model/TrxFilter.cpp:205
 #: panel/AssetPanel.cpp:557 panel/JournalList.cpp:103 panel/SchedList.cpp:77
 #: report/FlowReport.cpp:414 report/TrxReport.cpp:232
-#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:437
-#: util/mmTrxDialogBase.cpp:442
+#: util/mmTrxDialogBase.cpp:151 util/mmTrxDialogBase.cpp:463
+#: util/mmTrxDialogBase.cpp:468
 msgid "Account"
 msgstr "Konto"
 
@@ -1857,16 +1856,17 @@ msgstr "Planung"
 
 #: data/_DataEnum.cpp:134 dialog/ReconcileDialog.cpp:180
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:624
-#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1921
+#: dialog/TrxFilterDialog.cpp:1033 dialog/TrxFilterDialog.cpp:1920
 #: dialog/TrxLinkDialog.cpp:196 dialog/TrxUpdateDialog.cpp:212
 #: import_export/qif_export.cpp:678 import_export/qif_import_gui.cpp:110
 #: import_export/qif_import_gui.cpp:313 import_export/univcsvdialog.cpp:111
 #: import_export/univcsvdialog.cpp:639 import_export/webappdialog.cpp:147
 #: manager/PayeeManager.cpp:84 manager/PayeeManager.cpp:207
 #: manager/PayeeManager.cpp:249 model/TrxFilter.cpp:206
-#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 report/FlowReport.cpp:415
-#: report/PayeeReport.cpp:189 report/TrxReport.cpp:234
-#: util/mmTrxDialogBase.cpp:188 util/mmTrxDialogBase.cpp:443
+#: panel/JournalList.cpp:104 panel/SchedList.cpp:78 pref/TrxPref.cpp:117
+#: report/FlowReport.cpp:415 report/PayeeReport.cpp:190
+#: report/TrxReport.cpp:234 util/mmTrxDialogBase.cpp:188
+#: util/mmTrxDialogBase.cpp:469
 msgid "Payee"
 msgstr "Auftraggeber / Begünstigter"
 
@@ -2025,11 +2025,11 @@ msgstr "Lizenz"
 msgid "Privacy"
 msgstr "Privatsphäre"
 
-#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:127
+#: dialog/AboutDialog.cpp:244 pref/NetworkPref.cpp:145
 msgid "Send anonymous statistics usage data"
 msgstr "Anonyme Nutzungsstatistiken senden"
 
-#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:129
+#: dialog/AboutDialog.cpp:245 pref/NetworkPref.cpp:147
 msgid "Enable to help us sending anonymous data about MMEX usage."
 msgstr "Das Senden von anonymisierten MMX Nutzungsdaten erlauben."
 
@@ -2095,10 +2095,10 @@ msgstr "Favorisiertes Konto"
 msgid "Select whether this is an account that is used often. This is used to filter accounts display view."
 msgstr "Aktivieren, falls das Konto oft benutzt wird. Diese Option filtert später die Kontenansicht."
 
-#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:247
+#: dialog/AccountDialog.cpp:189 dialog/AssetDialog.cpp:228
 #: dialog/BudgetEntryDialog.cpp:169 dialog/SplitDialog.cpp:101
-#: dialog/SplitDialog.cpp:357 dialog/StockDialog.cpp:199
-#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2009
+#: dialog/SplitDialog.cpp:367 dialog/StockDialog.cpp:206
+#: dialog/TrxFilterDialog.cpp:707 dialog/TrxFilterDialog.cpp:2008
 #: dialog/TrxLinkDialog.cpp:228 dialog/TrxShareDialog.cpp:248
 #: dialog/TrxUpdateDialog.cpp:269 import_export/qif_export.cpp:683
 #: import_export/qif_import_gui.cpp:115 import_export/univcsvdialog.cpp:118
@@ -2195,7 +2195,7 @@ msgstr "Untere Grenze Kontostand. Null zum Deaktivieren"
 msgid "Credit"
 msgstr "Kredit"
 
-#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1053
+#: dialog/AccountDialog.cpp:266 panel/JournalPanel.cpp:1043
 msgid "Credit Limit:"
 msgstr "Kreditlimit:"
 
@@ -2268,9 +2268,9 @@ msgstr "Eröffnungsdatum kann nicht in der Zukunft sein"
 
 #: dialog/AccountDialog.cpp:625 dialog/AccountDialog.cpp:638
 #: dialog/AccountDialog.cpp:648 dialog/AccountDialog.cpp:661
-#: dialog/StockDialog.cpp:533 dialog/TrxLinkDialog.cpp:527
-#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1132
-#: util/mmTrxDialogBase.cpp:1180
+#: dialog/StockDialog.cpp:540 dialog/TrxLinkDialog.cpp:527
+#: import_export/webapp.cpp:603 util/mmTrxDialogBase.cpp:1163
+#: util/mmTrxDialogBase.cpp:1211
 msgid "Invalid Date"
 msgstr "Ungültiges Datum"
 
@@ -2286,28 +2286,28 @@ msgstr "Wertpapierkäufe für dieses Konto bestehen bereits vor diesem Datum"
 msgid "Scheduled transactions for this account are scheduled before this date."
 msgstr "Wiederkehrende Buchungen für dieses Konto sind vor diesem Datum geplant."
 
-#: dialog/AssetDialog.cpp:61 dialog/AssetDialog.cpp:84 panel/AssetPanel.cpp:172
+#: dialog/AssetDialog.cpp:60 dialog/AssetDialog.cpp:83 panel/AssetPanel.cpp:172
 msgid "Add Asset Transaction"
 msgstr "Vermögenswertbuchung hinzufügen"
 
-#: dialog/AssetDialog.cpp:62 panel/AssetPanel.cpp:184
+#: dialog/AssetDialog.cpp:61 panel/AssetPanel.cpp:184
 msgid "Edit Asset"
 msgstr "Vermögenswert bearbeiten"
 
-#: dialog/AssetDialog.cpp:63 dialog/AssetDialog.cpp:531 dialog/AssetDialog.h:57
+#: dialog/AssetDialog.cpp:62 dialog/AssetDialog.cpp:507 dialog/AssetDialog.h:55
 #: panel/AssetPanel.cpp:166
 msgid "New Asset"
 msgstr "Neuer Vermögenswert"
 
-#: dialog/AssetDialog.cpp:83
+#: dialog/AssetDialog.cpp:82
 msgid "Edit Asset Transaction"
 msgstr "Vermögenswertbuchung bearbeiten"
 
-#: dialog/AssetDialog.cpp:129
+#: dialog/AssetDialog.cpp:128
 msgid "Asset Details"
 msgstr "Vermögenswertdetails"
 
-#: dialog/AssetDialog.cpp:139 dialog/CurrencyChoiceDialog.cpp:79
+#: dialog/AssetDialog.cpp:138 dialog/CurrencyChoiceDialog.cpp:79
 #: dialog/FieldDialog.cpp:141 dialog/NavigatorDialog.cpp:56
 #: dialog/NavigatorEditDialog.cpp:88 import_export/qif_import_gui.cpp:305
 #: import_export/qif_import_gui.cpp:318 import_export/qif_import_gui.cpp:328
@@ -2317,89 +2317,81 @@ msgstr "Vermögenswertdetails"
 msgid "Name"
 msgstr "Name"
 
-#: dialog/AssetDialog.cpp:144
+#: dialog/AssetDialog.cpp:143
 msgid "Enter the name of the asset"
 msgstr "Name des Vermögenswertes eingeben"
 
-#: dialog/AssetDialog.cpp:153
+#: dialog/AssetDialog.cpp:152
 msgid "Specify the date of purchase of asset"
 msgstr "Datum des Erwerbs des Vermögenswertes angeben"
 
-#: dialog/AssetDialog.cpp:156
+#: dialog/AssetDialog.cpp:155
 msgid "Asset Type"
 msgstr "Vermögensart"
 
-#: dialog/AssetDialog.cpp:169
+#: dialog/AssetDialog.cpp:168
 msgid "Select type of asset"
 msgstr "Art des Vermögens wählen"
 
-#: dialog/AssetDialog.cpp:173 panel/AssetList.cpp:64
-#: panel/DashboardWidget.cpp:612
+#: dialog/AssetDialog.cpp:172 panel/AssetList.cpp:64
+#: panel/DashboardWidget.cpp:627
 msgid "Initial Value"
 msgstr "Anfangswert"
 
-#: dialog/AssetDialog.cpp:181
+#: dialog/AssetDialog.cpp:180
 msgid "Enter the current value of the asset"
 msgstr "Aktuellen Wert des Vermögenswertes eingeben"
 
-#: dialog/AssetDialog.cpp:184 dialog/StockDialog.cpp:193 panel/AssetList.cpp:65
-#: panel/DashboardWidget.cpp:613 report/StocksReport.cpp:131
+#: dialog/AssetDialog.cpp:183 dialog/StockDialog.cpp:196 panel/AssetList.cpp:65
+#: panel/DashboardWidget.cpp:628 report/StocksReport.cpp:131
 msgid "Current Value"
 msgstr "Aktueller Wert"
 
-#: dialog/AssetDialog.cpp:193
+#: dialog/AssetDialog.cpp:192
 msgid "The current value of the asset"
 msgstr "Der aktuelle Wert des Vermögenswertes"
 
-#: dialog/AssetDialog.cpp:197
+#: dialog/AssetDialog.cpp:196
 msgid "Change in Value"
 msgstr "Wertänderung"
 
-#: dialog/AssetDialog.cpp:207
+#: dialog/AssetDialog.cpp:206
 msgid "Specify if the value of the asset changes over time"
 msgstr "Legen Sie fest, ob sich der Wert des Vermögenswertes im Laufe der Zeit ändert"
 
-#: dialog/AssetDialog.cpp:214
-msgid "Compounding Period"
-msgstr "Zinseszinsperiode"
+#: dialog/AssetDialog.cpp:213
+msgid "% Rate (yearly)"
+msgstr ""
 
-#: dialog/AssetDialog.cpp:221
-msgid "Select the compounding period for the appreciation/depreciation rate"
-msgstr "Wählen Sie den Zinsberechnungszeitraum für die Wertsteigerungs-/Wertminderungsrate aus"
+#: dialog/AssetDialog.cpp:222
+msgid "Enter the yearly rate at which the asset changes its value in percentage"
+msgstr ""
 
-#: dialog/AssetDialog.cpp:232
-msgid "% Rate"
-msgstr "% Satz"
-
-#: dialog/AssetDialog.cpp:241
-msgid "Enter the rate at which the asset changes its value in percentage per year"
-msgstr "Geben Sie die Rate in Prozent ein, mit der sich Wert des Vermögenswertes pro Jahr ändert"
-
-#: dialog/AssetDialog.cpp:258
+#: dialog/AssetDialog.cpp:239
 msgid "Organize attachments of this asset"
 msgstr "Anlagen für diesen Vermögenswert verwalten"
 
-#: dialog/AssetDialog.cpp:265
+#: dialog/AssetDialog.cpp:246
 msgid "Enter notes associated with this asset"
 msgstr "Notizen zu diesem Vermögenswert"
 
-#: dialog/AssetDialog.cpp:269
+#: dialog/AssetDialog.cpp:250
 msgid "New Transaction Details"
 msgstr "Alle Details zur neuen Buchung"
 
-#: dialog/AssetDialog.cpp:271 dialog/TrxShareDialog.cpp:282
+#: dialog/AssetDialog.cpp:252 dialog/TrxShareDialog.cpp:282
 msgid "Edit Transaction Details"
 msgstr "Buchungsdetails bearbeiten"
 
-#: dialog/AssetDialog.cpp:520 dialog/TrxShareDialog.cpp:524
+#: dialog/AssetDialog.cpp:496 dialog/TrxShareDialog.cpp:524
 msgid "Invalid Transaction"
 msgstr "Ungültige Buchung"
 
-#: dialog/AssetDialog.cpp:530
+#: dialog/AssetDialog.cpp:506
 msgid "Asset account not found."
 msgstr "Vermögenswertkonto nicht gefunden."
 
-#: dialog/AssetDialog.cpp:530
+#: dialog/AssetDialog.cpp:506
 msgid "Do you want to create one?"
 msgstr "Möchten Sie eine erstellen?"
 
@@ -2484,7 +2476,7 @@ msgid "Confirm Attachment Deletion"
 msgstr "Löschung der Anlage bestätigen"
 
 #: dialog/AttachmentDialog.cpp:419 dialog/CurrencyChoiceDialog.cpp:572
-#: dialog/StockDialog.cpp:279 import_export/univcsvdialog.cpp:376
+#: dialog/StockDialog.cpp:286 import_export/univcsvdialog.cpp:376
 #: manager/FieldManager.cpp:279 manager/PayeeManager.cpp:959
 #: manager/TagManager.cpp:151
 msgid "&Add "
@@ -2532,10 +2524,10 @@ msgstr "Typ:"
 msgid "Expense"
 msgstr "Ausgaben"
 
-#: dialog/BudgetEntryDialog.cpp:136 panel/DashboardWidget.cpp:464
+#: dialog/BudgetEntryDialog.cpp:136 panel/DashboardWidget.cpp:474
 #: report/CategoryReport.cpp:199 report/CategoryReport.cpp:223
-#: report/CategoryReport.cpp:461 report/InExReport.cpp:88
-#: report/InExReport.cpp:224 report/InExReport.cpp:257
+#: report/CategoryReport.cpp:461 report/InExReport.cpp:93
+#: report/InExReport.cpp:232 report/InExReport.cpp:265
 #: table/CategoryTable.cpp:206
 msgid "Income"
 msgstr "Einnahmen"
@@ -2585,7 +2577,7 @@ msgid "Add a new budget month"
 msgstr "Einen neuen Budgetmonat hinzufügen"
 
 #: dialog/BudgetYearDialog.cpp:107 dialog/CurrencyChoiceDialog.cpp:324
-#: dialog/StockDialog.cpp:277 manager/CategoryManager.cpp:349
+#: dialog/StockDialog.cpp:284 manager/CategoryManager.cpp:349
 #: manager/TagManager.cpp:160 panel/AssetPanel.cpp:188
 #: panel/JournalPanel.cpp:367 panel/SchedPanel.cpp:178 panel/StockPanel.cpp:209
 msgid "&Delete "
@@ -2681,21 +2673,21 @@ msgstr "&Wählen"
 msgid "Historical Currency Options"
 msgstr "Historische Wechselkurse"
 
-#: dialog/CurrencyChoiceDialog.cpp:278 dialog/StockDialog.cpp:239
-#: dialog/StockDialog.cpp:262 dialog/StockDialog.cpp:727
+#: dialog/CurrencyChoiceDialog.cpp:278 dialog/StockDialog.cpp:246
+#: dialog/StockDialog.cpp:269 dialog/StockDialog.cpp:734
 #: panel/StockPanel.cpp:328
 msgid "Price"
 msgstr "Kurs"
 
 #: dialog/CurrencyChoiceDialog.cpp:283 dialog/TrxFilterDialog.cpp:64
 #: dialog/TrxFilterDialog.cpp:668 dialog/TrxFilterDialog.cpp:1082
-#: dialog/TrxFilterDialog.cpp:1962 dialog/TrxLinkDialog.cpp:149
+#: dialog/TrxFilterDialog.cpp:1961 dialog/TrxLinkDialog.cpp:149
 #: dialog/TrxUpdateDialog.cpp:177 import_export/qif_export.cpp:135
 #: import_export/qif_export.cpp:676 import_export/qif_import_gui.cpp:111
 #: import_export/qif_import_gui.cpp:306 import_export/univcsvdialog.cpp:109
 #: import_export/webappdialog.cpp:146 manager/FieldManager.cpp:54
-#: model/TrxFilter.cpp:209 panel/AssetList.cpp:63 panel/DashboardWidget.cpp:460
-#: report/InExReport.cpp:111 report/TrxReport.cpp:242
+#: model/TrxFilter.cpp:209 panel/AssetList.cpp:63 panel/DashboardWidget.cpp:470
+#: report/InExReport.cpp:116 report/TrxReport.cpp:242
 #: util/mmTrxDialogBase.cpp:111
 msgid "Type"
 msgstr "Typ"
@@ -2771,17 +2763,17 @@ msgid "Online Update Currency Rate"
 msgstr "Wechselkurs aktualisieren"
 
 #: dialog/CurrencyChoiceDialog.cpp:669 dialog/ReconcileDialog.cpp:181
-#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:220
+#: dialog/SplitDialog.cpp:94 dialog/SplitDialog.cpp:223
 #: dialog/TrxFilterDialog.cpp:1112 dialog/TrxFilterDialog.cpp:1120
 #: dialog/TrxFilterDialog.cpp:1133 dialog/TrxLinkDialog.cpp:153
 #: dialog/TrxUpdateDialog.cpp:199 import_export/ofx_import_gui.cpp:1937
 #: import_export/qif_export.cpp:680 import_export/univcsvdialog.cpp:112
 #: import_export/webappdialog.cpp:149 model/TrxFilter.cpp:210
-#: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:382
-#: panel/DashboardWidget.cpp:462 panel/JournalList.cpp:1571
-#: report/CategoryReport.cpp:248 report/FlowReport.cpp:417
-#: report/InExReport.cpp:112 report/TrxReport.cpp:244
-#: util/mmTrxDialogBase.cpp:949
+#: panel/BudgetList.cpp:38 panel/DashboardWidget.cpp:387
+#: panel/DashboardWidget.cpp:472 panel/JournalList.cpp:1571
+#: pref/TrxPref.cpp:116 report/CategoryReport.cpp:248 report/FlowReport.cpp:417
+#: report/InExReport.cpp:117 report/TrxReport.cpp:244
+#: util/mmTrxDialogBase.cpp:975
 msgid "Amount"
 msgstr "Betrag"
 
@@ -2841,16 +2833,15 @@ msgstr "Neuer Datumsbereich"
 
 #: dialog/DateRangeDialog.cpp:68 dialog/TrxFilterDialog.cpp:239
 #: dialog/TrxFilterDialog.cpp:590 dialog/TrxFilterDialog.cpp:929
-#: dialog/TrxFilterDialog.cpp:2349 import_export/qif_export.cpp:80
+#: dialog/TrxFilterDialog.cpp:2348 import_export/qif_export.cpp:80
 #: import_export/qif_export.cpp:81 import_export/qif_export.cpp:155
-#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:58
-#: model/PrefModel.cpp:92 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
+#: manager/DateRangeManager.cpp:305 model/PrefModel.cpp:43
+#: model/PrefModel.cpp:77 panel/AssetPanel.cpp:118 panel/AssetPanel.cpp:405
 #: panel/AssetPanel.cpp:422 panel/StockPanel.cpp:109
 msgid "All"
 msgstr "Alle"
 
 #: dialog/DateRangeDialog.cpp:69 dialog/TrxFilterDialog.cpp:64
-#: model/PrefModel.cpp:46
 msgid "Year"
 msgstr "Jahr"
 
@@ -2859,15 +2850,14 @@ msgid "Quarter"
 msgstr "Quartal"
 
 #: dialog/DateRangeDialog.cpp:71 dialog/TrxFilterDialog.cpp:64
-#: model/PrefModel.cpp:45
 msgid "Month"
 msgstr "Monat"
 
-#: dialog/DateRangeDialog.cpp:72 model/PrefModel.cpp:44
+#: dialog/DateRangeDialog.cpp:72
 msgid "Week"
 msgstr "Woche"
 
-#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:67 model/PrefModel.cpp:102
+#: dialog/DateRangeDialog.cpp:73 model/PrefModel.cpp:52 model/PrefModel.cpp:87
 #: util/mmDateRange.cpp:83
 msgid "Today"
 msgstr "Heute"
@@ -2884,8 +2874,8 @@ msgstr "Name:"
 msgid "Range:"
 msgstr "Bereich:"
 
-#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:432
-#: util/mmTrxDialogBase.cpp:438
+#: dialog/DateRangeDialog.cpp:93 util/mmTrxDialogBase.cpp:458
+#: util/mmTrxDialogBase.cpp:464
 msgid "From"
 msgstr "Von"
 
@@ -2898,8 +2888,8 @@ msgid "Range code:"
 msgstr "Bereichsdefinition:"
 
 #: dialog/DateRangeDialog.cpp:121 dialog/SchedDialog.cpp:211
-#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:279
-#: dialog/TrxDialog.cpp:237 manager/DateRangeManager.cpp:164
+#: dialog/SplitDialog.cpp:110 dialog/SplitDialog.cpp:282
+#: dialog/TrxDialog.cpp:241 manager/DateRangeManager.cpp:164
 msgid "&Save"
 msgstr "&Speichern"
 
@@ -2930,8 +2920,8 @@ msgstr "Diagnose"
 
 #: dialog/DiagnosticsDialog.cpp:96 dialog/MergeCategoryDialog.cpp:137
 #: dialog/MergePayeeDialog.cpp:136 dialog/MergeTagDialog.cpp:153
-#: dialog/SplitDialog.cpp:283 dialog/TreeListDialog.cpp:110
-#: dialog/TrxDialog.cpp:250 manager/ThemeManager.cpp:200
+#: dialog/SplitDialog.cpp:286 dialog/TreeListDialog.cpp:110
+#: dialog/TrxDialog.cpp:254 manager/ThemeManager.cpp:200
 msgid "&Close"
 msgstr "&Schließen"
 
@@ -2987,7 +2977,7 @@ msgstr "Auto-Vervollständigung"
 msgid "Enables autocomplete on custom field"
 msgstr "Aktiviert die automatische Vervollständigung für ein benutzerdefiniertes Feld"
 
-#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:295 util/_util.cpp:172
+#: dialog/FieldDialog.cpp:173 pref/TrxPref.cpp:330 util/_util.cpp:172
 msgid "Default"
 msgstr "Standard"
 
@@ -3021,7 +3011,7 @@ msgstr "Wählen Sie einen Wert, um das Element auf einem Bedienfeld darzustellen
 
 #: dialog/FieldDialog.cpp:231 dialog/TrxFilterDialog.cpp:1033
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1097
-#: dialog/TrxFilterDialog.cpp:1735 import_export/webappdialog.cpp:189
+#: dialog/TrxFilterDialog.cpp:1734 import_export/webappdialog.cpp:189
 #: import_export/webappdialog.cpp:193 report/UsageReport.cpp:105
 msgid "Empty value"
 msgstr "Leerer Wert"
@@ -3247,13 +3237,13 @@ msgstr "Neuer Kontotyp"
 msgid "Show"
 msgstr "Anzeigen"
 
-#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:524
+#: dialog/NavigatorEditDialog.cpp:105 dialog/StockDialog.cpp:531
 #: import_export/univcsvdialog.cpp:125 panel/StockList.cpp:76
 #: report/StocksReport.cpp:123
 msgid "Symbol"
 msgstr "Kürzel"
 
-#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:292
+#: dialog/NavigatorEditDialog.cpp:121 dialog/StockDialog.cpp:299
 #: manager/GeneralReportManager.cpp:471
 msgid "&Save "
 msgstr "&Speichern "
@@ -3266,7 +3256,7 @@ msgstr "Konto abgleichen"
 msgid "Statement ending balance:"
 msgstr "Endsaldo der Abrechnung:"
 
-#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1284
+#: dialog/ReconcileDialog.cpp:139 util/mmTrxDialogBase.cpp:1315
 msgid "Open Calculator"
 msgstr "Rechner öffnen"
 
@@ -3275,7 +3265,7 @@ msgid "&All (un)cleared"
 msgstr "Alle (&un)bestätigen"
 
 #: dialog/ReconcileDialog.cpp:179 dialog/TrxFilterDialog.cpp:700
-#: dialog/TrxFilterDialog.cpp:1987 dialog/TrxLinkDialog.cpp:224
+#: dialog/TrxFilterDialog.cpp:1986 dialog/TrxLinkDialog.cpp:224
 #: import_export/qif_export.cpp:682 import_export/qif_import_gui.cpp:109
 #: import_export/univcsvdialog.cpp:117 model/TrxFilter.cpp:204
 #: panel/JournalList.cpp:102 panel/SchedList.cpp:88 report/TrxReport.cpp:230
@@ -3284,7 +3274,7 @@ msgid "Number"
 msgstr "Nummer"
 
 #: dialog/ReconcileDialog.cpp:182 dialog/TrxFilterDialog.cpp:656
-#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1953
+#: dialog/TrxFilterDialog.cpp:1077 dialog/TrxFilterDialog.cpp:1952
 #: dialog/TrxLinkDialog.cpp:192 dialog/TrxUpdateDialog.cpp:157
 #: import_export/qif_export.cpp:675 import_export/qif_import_gui.cpp:308
 #: import_export/qif_import_gui.cpp:319 import_export/qif_import_gui.cpp:329
@@ -3312,8 +3302,8 @@ msgstr "Eröffnungsbilanz:"
 msgid "Cleared balance:"
 msgstr "Ausgeglichener Saldo:"
 
-#: dialog/ReconcileDialog.cpp:300 panel/DashboardWidget.cpp:472
-#: report/InExReport.cpp:120
+#: dialog/ReconcileDialog.cpp:300 panel/DashboardWidget.cpp:482
+#: report/InExReport.cpp:125
 msgid "Difference:"
 msgstr "Differenz:"
 
@@ -3341,12 +3331,12 @@ msgstr "Ungültige Buchungen mit einschließen"
 msgid "Include &duplicate transactions"
 msgstr "Doppelte Buchungen mit einschließen"
 
-#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:259
+#: dialog/SchedDialog.cpp:225 dialog/TrxDialog.cpp:263
 #: dialog/TrxFilterDialog.cpp:850 dialog/TrxUpdateDialog.cpp:301
 msgid "Show/Hide custom fields window"
 msgstr "Fenster für benutzerdefinierte Felder anzeigen/ausblenden"
 
-#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:274
+#: dialog/SchedDialog.cpp:237 dialog/TrxDialog.cpp:278
 msgid "Configure this dialog"
 msgstr ""
 
@@ -3445,7 +3435,7 @@ msgstr "Das Zahlungsdatum liegt nach dem Fälligkeitsdatum. Ist das beabsichtigt
 msgid "Looks like a late payment"
 msgstr "Sieht aus wie eine verspätete Zahlung"
 
-#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:553
+#: dialog/SchedDialog.cpp:749 dialog/SplitDialog.cpp:626
 #: dialog/TrxFilterDialog.cpp:997 dialog/TrxFilterDialog.cpp:1010
 #: dialog/TrxFilterDialog.cpp:1021 dialog/TrxFilterDialog.cpp:1053
 #: dialog/TrxFilterDialog.cpp:1071 dialog/TrxFilterDialog.cpp:1077
@@ -3456,8 +3446,8 @@ msgstr "Sieht aus wie eine verspätete Zahlung"
 #: dialog/TrxUpdateDialog.cpp:382 dialog/TrxUpdateDialog.cpp:458
 #: import_export/univcsvdialog.cpp:1465 manager/PayeeManager.cpp:202
 #: manager/PayeeManager.cpp:207 pref/GeneralPref.cpp:335
-#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1196
-#: util/mmTrxDialogBase.cpp:1265
+#: pref/GeneralPref.cpp:367 util/_util.cpp:868 util/mmTrxDialogBase.cpp:1227
+#: util/mmTrxDialogBase.cpp:1296
 msgid "Invalid value"
 msgstr "Ungültiger Wert"
 
@@ -3465,21 +3455,21 @@ msgstr "Ungültiger Wert"
 msgid "Edit Split Detail"
 msgstr "Split-Detail bearbeiten"
 
-#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:218
+#: dialog/SplitDialog.cpp:87 dialog/SplitDialog.cpp:221
 #: dialog/TrxFilterDialog.cpp:64 dialog/TrxFilterDialog.cpp:633
 #: dialog/TrxFilterDialog.cpp:1066 dialog/TrxFilterDialog.cpp:1071
-#: dialog/TrxFilterDialog.cpp:1927 dialog/TrxLinkDialog.cpp:203
+#: dialog/TrxFilterDialog.cpp:1926 dialog/TrxLinkDialog.cpp:203
 #: dialog/TrxUpdateDialog.cpp:236 import_export/ofx_import_gui.cpp:1942
 #: import_export/qif_export.cpp:679 import_export/qif_import_gui.cpp:112
 #: import_export/qif_import_gui.cpp:324 import_export/univcsvdialog.cpp:114
 #: import_export/univcsvdialog.cpp:650 import_export/webappdialog.cpp:148
 #: manager/PayeeManager.cpp:202 model/TrxFilter.cpp:208 panel/BudgetList.cpp:36
-#: panel/DashboardWidget.cpp:209 panel/JournalList.cpp:106
+#: panel/DashboardWidget.cpp:210 panel/JournalList.cpp:106
 #: panel/SchedList.cpp:80 report/CategoryReport.cpp:247
 #: report/CategoryReport.cpp:491 report/FlowReport.cpp:416
 #: report/TrxReport.cpp:238 report/budgetcategorysummary.cpp:191
 #: report/budgetingperf.cpp:123 util/mmTrxDialogBase.cpp:205
-#: util/mmTrxDialogBase.cpp:1197
+#: util/mmTrxDialogBase.cpp:1228
 msgid "Category"
 msgstr "Kategorie"
 
@@ -3487,49 +3477,54 @@ msgstr "Kategorie"
 msgid "Enter notes to describe this split transaction"
 msgstr "Geben Sie Notizen zur Beschreibung dieser geteilten Buchung ein"
 
-#: dialog/SplitDialog.cpp:222 dialog/SplitDialog.cpp:553
+#: dialog/SplitDialog.cpp:225 dialog/SplitDialog.cpp:626
 #: dialog/TrxFilterDialog.cpp:649 dialog/TrxFilterDialog.cpp:1090
-#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1706
-#: dialog/TrxFilterDialog.cpp:1718 dialog/TrxFilterDialog.cpp:1810
-#: dialog/TrxFilterDialog.cpp:1825 dialog/TrxFilterDialog.cpp:1993
+#: dialog/TrxFilterDialog.cpp:1098 dialog/TrxFilterDialog.cpp:1705
+#: dialog/TrxFilterDialog.cpp:1717 dialog/TrxFilterDialog.cpp:1809
+#: dialog/TrxFilterDialog.cpp:1824 dialog/TrxFilterDialog.cpp:1992
 #: dialog/TrxUpdateDialog.cpp:247 dialog/TrxUpdateDialog.cpp:383
 #: import_export/qif_import_gui.cpp:113 import_export/univcsvdialog.cpp:116
 #: panel/JournalList.cpp:107 panel/SchedList.cpp:81 report/TrxReport.cpp:240
-#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1266
+#: util/mmTrxDialogBase.cpp:235 util/mmTrxDialogBase.cpp:1297
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: dialog/SplitDialog.cpp:245
+#: dialog/SplitDialog.cpp:248
 msgid "&Add Split"
 msgstr "Split hinzufügen"
 
-#: dialog/SplitDialog.cpp:249
+#: dialog/SplitDialog.cpp:252
 msgid "&Remove Split"
 msgstr "Split entfernen"
 
-#: dialog/SplitDialog.cpp:256 panel/DashboardWidget.cpp:159
-#: panel/DashboardWidget.cpp:676 panel/DashboardWidget.cpp:806
-#: report/InExReport.cpp:292 report/PayeeReport.cpp:222
+#: dialog/SplitDialog.cpp:259 panel/DashboardWidget.cpp:160
+#: panel/DashboardWidget.cpp:691 panel/DashboardWidget.cpp:821
+#: report/InExReport.cpp:300 report/PayeeReport.cpp:223
 #: report/StocksReport.cpp:175
 msgid "Total:"
 msgstr "Gesamt:"
 
-#: dialog/SplitDialog.cpp:411
+#: dialog/SplitDialog.cpp:421
 msgid "Invalid Total Amount"
 msgstr "Falscher Gesamtbetrag"
 
-#: dialog/SplitDialog.cpp:575 util/mmTextCtrl.cpp:223
+#: dialog/SplitDialog.cpp:462
+msgid "Are you sure you want to close the window? All data will not be saved."
+msgstr ""
+
+#: dialog/SplitDialog.cpp:463 dialog/SplitDialog.h:84
+#: dialog/TrxLinkDialog.cpp:288 dialog/TrxLinkDialog.cpp:600
+#: util/mmTrxDialogBase.cpp:1114
+msgid "Split Transaction"
+msgstr "Geteilte Buchung"
+
+#: dialog/SplitDialog.cpp:648 util/mmTextCtrl.cpp:223
 msgid "Invalid Value"
 msgstr "Ungültiger Wert"
 
-#: dialog/SplitDialog.cpp:575
+#: dialog/SplitDialog.cpp:648
 msgid "Please enter a valid monetary amount"
 msgstr "Bitte geben Sie einen gültigen Geldbetrag ein"
-
-#: dialog/SplitDialog.h:84 dialog/TrxLinkDialog.cpp:288
-#: dialog/TrxLinkDialog.cpp:600 util/mmTrxDialogBase.cpp:1083
-msgid "Split Transaction"
-msgstr "Geteilte Buchung"
 
 #: dialog/StartupDialog.cpp:122
 msgid "Open Last Opened &Database"
@@ -3559,7 +3554,7 @@ msgstr "&Benutzerhandbuch"
 msgid "Read MMEX user manual"
 msgstr "MMEX Benutzerhandbuch lesen"
 
-#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:212
+#: dialog/StartupDialog.cpp:157 wizard/wizard_update.cpp:214
 msgid "&Show this dialog box at startup"
 msgstr "&Dieses Dialogfenster beim Start anzeigen"
 
@@ -3576,233 +3571,233 @@ msgstr "Zuvor verwendete Datenbank öffnen: %s"
 msgid "User Interface Language"
 msgstr "Sprache der Benutzeroberfläche"
 
-#: dialog/StockDialog.cpp:120 dialog/TrxShareDialog.cpp:164
+#: dialog/StockDialog.cpp:123 dialog/TrxShareDialog.cpp:164
 msgid "Stock Investment Details"
 msgstr "Wertpapierdetails"
 
-#: dialog/StockDialog.cpp:131 dialog/TrxShareDialog.cpp:174
+#: dialog/StockDialog.cpp:134 dialog/TrxShareDialog.cpp:174
 #: import_export/univcsvdialog.cpp:124 panel/StockList.cpp:75
 msgid "Company Name"
 msgstr "Wertpapier"
 
-#: dialog/StockDialog.cpp:134 dialog/TrxShareDialog.cpp:178
+#: dialog/StockDialog.cpp:137 dialog/TrxShareDialog.cpp:178
 msgid "Enter the stock company name"
 msgstr "Firmenname / Wertpapierbezeichnung"
 
-#: dialog/StockDialog.cpp:137 dialog/TrxShareDialog.cpp:181
+#: dialog/StockDialog.cpp:140 dialog/TrxShareDialog.cpp:181
 msgid "Stock Symbol"
 msgstr "Wertpapiersymbol"
 
-#: dialog/StockDialog.cpp:144 dialog/TrxShareDialog.cpp:188
+#: dialog/StockDialog.cpp:147 dialog/TrxShareDialog.cpp:188
 msgid "Enter the stock symbol. (Optional) Include exchange. eg: IBM.BE"
 msgstr "Wertpapierkürzel angeben (z. B. CSCO oder GOOG)"
 
-#: dialog/StockDialog.cpp:147 panel/StockList.cpp:74
+#: dialog/StockDialog.cpp:150 panel/StockList.cpp:74
 msgid "*Date"
 msgstr "*Datum"
 
-#: dialog/StockDialog.cpp:152
+#: dialog/StockDialog.cpp:155
 msgid "Specify the initial date of the stock investment\n"
 "Used when creating the initial Share transaction."
 msgstr "Geben Sie das Anfangsdatum der Wertpapieranlage\n"
 "an. Wird beim Erstellen der ersten Wertpapierbuchung verwendet."
 
-#: dialog/StockDialog.cpp:156
+#: dialog/StockDialog.cpp:159
 msgid "*Share Number"
 msgstr "*Wertpapieranzahl"
 
-#: dialog/StockDialog.cpp:163
+#: dialog/StockDialog.cpp:166
 msgid "Enter number of shares.\n"
 "Used when creating the initial Share transaction."
 msgstr "Geben Sie die Anzahl der Wertpapiere ein.\n"
 "Wird beim Erstellen der ersten Wertpapierbuchung verwendet."
 
-#: dialog/StockDialog.cpp:167
+#: dialog/StockDialog.cpp:170
 msgid "*Share Price"
 msgstr "*Wertpapierkurs"
 
-#: dialog/StockDialog.cpp:174
+#: dialog/StockDialog.cpp:177
 msgid "Enter the initial price per share.\n"
 "Used when creating the initial Share transaction."
 msgstr "Geben Sie den ursprünglichen Kurs pro Wertpapier ein.\n"
 "Wird beim Erstellen der ersten Wertpapierbuchung verwendet."
 
-#: dialog/StockDialog.cpp:177 dialog/TrxShareDialog.cpp:228
+#: dialog/StockDialog.cpp:180 dialog/TrxShareDialog.cpp:228
 msgid "Deductible Comm."
 msgstr "Abziehbare Komm."
 
-#: dialog/StockDialog.cpp:182
+#: dialog/StockDialog.cpp:185
 msgid "Enter any commission paid.\n"
 "Used when creating the initial Share transaction."
 msgstr "Geben Sie die bezahlte Gebühren ein.\n"
 "Wird beim Erstellen der ersten Aktien-Transaktion verwendet."
 
-#: dialog/StockDialog.cpp:185 panel/StockList.cpp:82
+#: dialog/StockDialog.cpp:188 panel/StockList.cpp:82
 msgid "Curr. Share Price"
 msgstr "Akt. Kurs"
 
-#: dialog/StockDialog.cpp:189
+#: dialog/StockDialog.cpp:192
 msgid "Enter current stock/share price."
 msgstr "Aktuellen Wertpapierkurs eingeben."
 
-#: dialog/StockDialog.cpp:203 dialog/TrxShareDialog.cpp:255
+#: dialog/StockDialog.cpp:210 dialog/TrxShareDialog.cpp:255
 msgid "Manage stock attachments"
 msgstr "Anlagen zum Wertpapier verwalten"
 
-#: dialog/StockDialog.cpp:205 dialog/TrxShareDialog.cpp:263
+#: dialog/StockDialog.cpp:212 dialog/TrxShareDialog.cpp:263
 msgid "Display the web page for the specified Stock symbol"
 msgstr "Webseite für das angegebene Wertpapiersymbol anzeigen"
 
-#: dialog/StockDialog.cpp:212 dialog/TrxShareDialog.cpp:278
+#: dialog/StockDialog.cpp:219 dialog/TrxShareDialog.cpp:278
 msgid "Enter notes associated with this investment"
 msgstr "Bemerkungen zu dieser Kapitalanlage angeben"
 
-#: dialog/StockDialog.cpp:220
+#: dialog/StockDialog.cpp:227
 msgid "Stock History Options"
 msgstr "Historische Kurse"
 
-#: dialog/StockDialog.cpp:227
+#: dialog/StockDialog.cpp:234
 msgid "Stock Price History"
 msgstr "Kursverlauf"
 
-#: dialog/StockDialog.cpp:251 panel/StockList.cpp:84
+#: dialog/StockDialog.cpp:258 panel/StockList.cpp:84
 msgid "Price Date"
 msgstr "Kursdatum"
 
-#: dialog/StockDialog.cpp:259
+#: dialog/StockDialog.cpp:266
 msgid "Specify the stock/share price date."
 msgstr "Geben Sie das Kursdatum an."
 
-#: dialog/StockDialog.cpp:274
+#: dialog/StockDialog.cpp:281
 msgid "Download Stock Price history"
 msgstr "Historische Kurse herunterladen"
 
-#: dialog/StockDialog.cpp:276
+#: dialog/StockDialog.cpp:283
 msgid "Import Stock Price history (CSV Format)"
 msgstr "Historische Kurse importieren (CSV Format)"
 
-#: dialog/StockDialog.cpp:278
+#: dialog/StockDialog.cpp:285
 msgid "Delete selected Stock Price"
 msgstr "Ausgewählten Kurs löschen"
 
-#: dialog/StockDialog.cpp:280
+#: dialog/StockDialog.cpp:287
 msgid "Add Stock Price to history"
 msgstr "Kurs zum Verlauf hinzufügen"
 
-#: dialog/StockDialog.cpp:338 panel/StockPanel.cpp:205
+#: dialog/StockDialog.cpp:345 panel/StockPanel.cpp:205
 msgid "Edit Stock Investment"
 msgstr "Wertpapier bearbeiten"
 
-#: dialog/StockDialog.cpp:339 panel/StockPanel.cpp:191
+#: dialog/StockDialog.cpp:346 panel/StockPanel.cpp:191
 msgid "New Stock Investment"
 msgstr "Neues Wertpapier"
 
-#: dialog/StockDialog.cpp:517
+#: dialog/StockDialog.cpp:524
 msgid "Held At"
 msgstr "Geführt bei"
 
-#: dialog/StockDialog.cpp:532 dialog/TrxLinkDialog.cpp:526
+#: dialog/StockDialog.cpp:539 dialog/TrxLinkDialog.cpp:526
 #: import_export/univcsvdialog.cpp:1539 import_export/webapp.cpp:600
-#: util/mmTrxDialogBase.cpp:1131 util/mmTrxDialogBase.cpp:1179
+#: util/mmTrxDialogBase.cpp:1162 util/mmTrxDialogBase.cpp:1210
 msgid "The opening date for the account is later than the date of this transaction"
 msgstr "Das Kontoeröffnungsdatum ist nach dem Buchungsdatum"
 
-#: dialog/StockDialog.cpp:636 import_export/univcsvdialog.cpp:695
+#: dialog/StockDialog.cpp:643 import_export/univcsvdialog.cpp:695
 #: import_export/univcsvdialog.cpp:2592
 msgid "Choose CSV data file to import"
 msgstr "CSV Datei für den Import auswählen"
 
-#: dialog/StockDialog.cpp:649
+#: dialog/StockDialog.cpp:656
 msgid "Stock History CSV Import"
 msgstr "Kursverlauf CSV Import"
 
-#: dialog/StockDialog.cpp:650 dialog/StockDialog.cpp:670
+#: dialog/StockDialog.cpp:657 dialog/StockDialog.cpp:677
 msgid "Quotes imported from CSV: "
 msgstr "Kurse importiert aus CSV: "
 
-#: dialog/StockDialog.cpp:723 import_export/univcsvdialog.cpp:1606
+#: dialog/StockDialog.cpp:730 import_export/univcsvdialog.cpp:1606
 #, c-format
 msgid "Total lines: %ld"
 msgstr "Anzahl der Zeilen: %ld"
 
-#: dialog/StockDialog.cpp:725
+#: dialog/StockDialog.cpp:732
 #, c-format
 msgid "Total imported: %ld"
 msgstr "Insgesamt importiert: %ld"
 
-#: dialog/StockDialog.cpp:731 import_export/univcsvdialog.cpp:1620
+#: dialog/StockDialog.cpp:738 import_export/univcsvdialog.cpp:1620
 msgid "Please confirm saving"
 msgstr "Bitte bestätigen Sie die Speicherung"
 
-#: dialog/StockDialog.cpp:734
+#: dialog/StockDialog.cpp:741
 msgid "Importing CSV"
 msgstr "Importiere von CSV"
 
-#: dialog/StockDialog.cpp:763 dialog/StockDialog.cpp:795
+#: dialog/StockDialog.cpp:770 dialog/StockDialog.cpp:802
 msgid "5 Days"
 msgstr "5 Tage"
 
-#: dialog/StockDialog.cpp:764 dialog/StockDialog.cpp:797
+#: dialog/StockDialog.cpp:771 dialog/StockDialog.cpp:804
 msgid "1 Month"
 msgstr "1 Monat"
 
-#: dialog/StockDialog.cpp:765 dialog/StockDialog.cpp:798
+#: dialog/StockDialog.cpp:772 dialog/StockDialog.cpp:805
 msgid "3 Months"
 msgstr "3 Monate"
 
-#: dialog/StockDialog.cpp:766
+#: dialog/StockDialog.cpp:773
 msgid "6 Months"
 msgstr "6 Monate"
 
-#: dialog/StockDialog.cpp:767
+#: dialog/StockDialog.cpp:774
 msgid "1 Year"
 msgstr "1 Jahr"
 
-#: dialog/StockDialog.cpp:768
+#: dialog/StockDialog.cpp:775
 msgid "2 Years"
 msgstr "2 Jahre"
 
-#: dialog/StockDialog.cpp:769
+#: dialog/StockDialog.cpp:776
 msgid "5 Years"
 msgstr "5 Jahre"
 
-#: dialog/StockDialog.cpp:770
+#: dialog/StockDialog.cpp:777
 msgid "10 Years"
 msgstr "10 Jahre"
 
-#: dialog/StockDialog.cpp:771 util/mmDateRange.cpp:174
+#: dialog/StockDialog.cpp:778 util/mmDateRange.cpp:174
 msgid "Current Year to Date"
 msgstr "Aktuelles Jahr bis Datum"
 
-#: dialog/StockDialog.cpp:772
+#: dialog/StockDialog.cpp:779
 msgid "Max"
 msgstr "Max"
 
-#: dialog/StockDialog.cpp:779
+#: dialog/StockDialog.cpp:786
 msgid "Specify type frequency of stock history"
 msgstr "Legen sie die Datumsperiode für den Kursverlauf fest"
 
-#: dialog/StockDialog.cpp:780 dialog/StockDialog.cpp:806
+#: dialog/StockDialog.cpp:787 dialog/StockDialog.cpp:813
 msgid "Stock History Update"
 msgstr "Aktualisierung des Kursverlaufes"
 
-#: dialog/StockDialog.cpp:794
+#: dialog/StockDialog.cpp:801
 msgid "1 Day"
 msgstr "1 Tag"
 
-#: dialog/StockDialog.cpp:796
+#: dialog/StockDialog.cpp:803
 msgid "1 Week"
 msgstr "1 Woche"
 
-#: dialog/StockDialog.cpp:805
+#: dialog/StockDialog.cpp:812
 msgid "Specify interval of stock history"
 msgstr "Intervall des Kursverlaufes angeben"
 
-#: dialog/StockDialog.cpp:823 dialog/StockDialog.cpp:827
+#: dialog/StockDialog.cpp:830 dialog/StockDialog.cpp:834
 msgid "Stock history not found."
 msgstr "Kursverlauf nicht gefunden."
 
-#: dialog/StockDialog.cpp:824 dialog/StockDialog.cpp:931
+#: dialog/StockDialog.cpp:831 dialog/StockDialog.cpp:938
 msgid "Stock History Error"
 msgstr "Kursverlauf Fehler"
 
@@ -3864,27 +3859,27 @@ msgid "Do you really want to restore the default values?\n\n"
 msgstr "Wollen Sie wirklich die Standardwerte wiederherstellen?\n\n"
 "Alle Anpassungen gehen verloren!"
 
-#: dialog/TrxDialog.cpp:192 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
+#: dialog/TrxDialog.cpp:196 panel/JournalPanel.cpp:372 pref/TrxPref.cpp:61
 msgid "New Transaction"
 msgstr "Neue Buchung"
 
-#: dialog/TrxDialog.cpp:193
+#: dialog/TrxDialog.cpp:197
 msgid "Duplicate Transaction"
 msgstr "Buchung duplizieren"
 
-#: dialog/TrxDialog.cpp:194
+#: dialog/TrxDialog.cpp:198
 msgid "Enter Transaction"
 msgstr "Buchung eingeben"
 
-#: dialog/TrxDialog.cpp:195
+#: dialog/TrxDialog.cpp:199
 msgid "Edit Transaction"
 msgstr "Buchung bearbeiten"
 
-#: dialog/TrxDialog.cpp:196
+#: dialog/TrxDialog.cpp:200
 msgid "View Transaction"
 msgstr ""
 
-#: dialog/TrxDialog.cpp:243
+#: dialog/TrxDialog.cpp:247
 msgid "Save and &New"
 msgstr "Speichern und &Neu"
 
@@ -3892,11 +3887,11 @@ msgstr "Speichern und &Neu"
 msgid "Transactions Dialog"
 msgstr "Buchungsdialog"
 
-#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1951
+#: dialog/TrxFilterDialog.cpp:60 dialog/TrxFilterDialog.cpp:1950
 msgid "All Except Reconciled"
 msgstr "Alle anzeigen, ausser überprüfte Buchungen"
 
-#: dialog/TrxFilterDialog.cpp:64 model/PrefModel.cpp:43
+#: dialog/TrxFilterDialog.cpp:64
 msgid "Day"
 msgstr "Tag"
 
@@ -3952,21 +3947,21 @@ msgstr "Periodenbereich"
 msgid "Date Range"
 msgstr "Zeitraum"
 
-#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1940
+#: dialog/TrxFilterDialog.cpp:642 dialog/TrxFilterDialog.cpp:1939
 msgid "Include all subcategories"
 msgstr "Alle Unterkategorien miteinbeziehen"
 
-#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1286
+#: dialog/TrxFilterDialog.cpp:665 util/mmTrxDialogBase.cpp:1317
 msgid "Specify the status for the transaction"
 msgstr "Status der Buchung"
 
 #: dialog/TrxFilterDialog.cpp:675 dialog/TrxFilterDialog.cpp:923
-#: dialog/TrxFilterDialog.cpp:1684 dialog/TrxFilterDialog.cpp:1784
+#: dialog/TrxFilterDialog.cpp:1683 dialog/TrxFilterDialog.cpp:1783
 msgid "Transfer Out"
 msgstr "Abgehende Überweisung"
 
-#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1682
-#: dialog/TrxFilterDialog.cpp:1782
+#: dialog/TrxFilterDialog.cpp:676 dialog/TrxFilterDialog.cpp:1681
+#: dialog/TrxFilterDialog.cpp:1781
 msgid "Transfer In"
 msgstr "Ankommende Überweisung"
 
@@ -3996,7 +3991,7 @@ msgstr "Verwenden Sie den Stern (*), um eine beliebige Anzahl von Zeichen zu fin
 msgid "Use regex: to match using regular expressions."
 msgstr "Verwende Regex: um reguläre Ausdrücke zu verwenden."
 
-#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2015
+#: dialog/TrxFilterDialog.cpp:721 dialog/TrxFilterDialog.cpp:2014
 #: dialog/TrxUpdateDialog.cpp:260 dialog/TrxUpdateDialog.cpp:458
 #: import_export/qif_import_gui.cpp:400 import_export/univcsvdialog.cpp:586
 #: import_export/univcsvdialog.cpp:1464 model/TrxFilter.cpp:202
@@ -4022,12 +4017,12 @@ msgid "Presentation Options"
 msgstr "Präsentation-Optionen"
 
 #: dialog/TrxFilterDialog.cpp:771 dialog/TrxFilterDialog.cpp:1149
-#: dialog/TrxFilterDialog.cpp:1815 dialog/TrxFilterDialog.cpp:2043
+#: dialog/TrxFilterDialog.cpp:1814 dialog/TrxFilterDialog.cpp:2042
 msgid "Hide Columns"
 msgstr "Spalten ausblenden"
 
 #: dialog/TrxFilterDialog.cpp:780 dialog/TrxFilterDialog.cpp:1158
-#: dialog/TrxFilterDialog.cpp:2054
+#: dialog/TrxFilterDialog.cpp:2053
 msgid "Group By"
 msgstr "Gruppiere nach"
 
@@ -4036,7 +4031,7 @@ msgid "Specify how the report should be grouped"
 msgstr "Legen Sie fest, wie der Bericht gruppiert werden soll"
 
 #: dialog/TrxFilterDialog.cpp:791 dialog/TrxFilterDialog.cpp:1165
-#: dialog/TrxFilterDialog.cpp:2063
+#: dialog/TrxFilterDialog.cpp:2062
 msgid "Chart"
 msgstr "Diagramm"
 
@@ -4044,7 +4039,7 @@ msgstr "Diagramm"
 msgid "Specify which chart will be included in the report"
 msgstr "Legen Sie fest, welches Diagramm in den Bericht aufgenommen werden soll"
 
-#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2071
+#: dialog/TrxFilterDialog.cpp:802 dialog/TrxFilterDialog.cpp:2070
 msgid "Combine Splits"
 msgstr "Teilung zusammenführen"
 
@@ -4081,63 +4076,63 @@ msgstr "Berichtsspalten ausblenden"
 msgid "The selected item will be deleted"
 msgstr "Das ausgewählte Element wird gelöscht"
 
-#: dialog/TrxFilterDialog.cpp:1744
+#: dialog/TrxFilterDialog.cpp:1743
 msgid "Filtering Details: "
 msgstr "Filterdetails: "
 
-#: dialog/TrxFilterDialog.cpp:1872
+#: dialog/TrxFilterDialog.cpp:1871
 msgid "Label"
 msgstr "Bezeichnung"
 
-#: dialog/TrxFilterDialog.cpp:1900
+#: dialog/TrxFilterDialog.cpp:1899
 msgid "Since"
 msgstr "Seit"
 
-#: dialog/TrxFilterDialog.cpp:1902
+#: dialog/TrxFilterDialog.cpp:1901
 msgid "Before"
 msgstr "Vor"
 
-#: dialog/TrxFilterDialog.cpp:1912
+#: dialog/TrxFilterDialog.cpp:1911
 msgid "Period"
 msgstr "Zeitraum"
 
-#: dialog/TrxFilterDialog.cpp:1972
+#: dialog/TrxFilterDialog.cpp:1971
 msgid "Amount Min."
 msgstr "Min. Betrag."
 
-#: dialog/TrxFilterDialog.cpp:1979
+#: dialog/TrxFilterDialog.cpp:1978
 msgid "Amount Max."
 msgstr "Max. Betrag."
 
-#: dialog/TrxFilterDialog.cpp:2021 import_export/webapp.cpp:670
-#: panel/JournalPanel.cpp:1210 panel/JournalPanel.cpp:1228
+#: dialog/TrxFilterDialog.cpp:2020 import_export/webapp.cpp:670
+#: panel/JournalPanel.cpp:1200 panel/JournalPanel.cpp:1218
 msgid "Attachment"
 msgstr "Anlage"
 
-#: dialog/TrxFilterDialog.cpp:2242 import_export/univcsvdialog.cpp:1221
+#: dialog/TrxFilterDialog.cpp:2241 import_export/univcsvdialog.cpp:1221
 msgid "The entered name is already in use"
 msgstr "Der eingegebene Name ist bereits in Gebrauch"
 
-#: dialog/TrxFilterDialog.cpp:2242 import_export/qif_import_gui.cpp:819
+#: dialog/TrxFilterDialog.cpp:2241 import_export/qif_import_gui.cpp:819
 #: import_export/qif_import_gui.cpp:821 import_export/univcsvdialog.cpp:1222
 #: util/mmImage.cpp:349 util/mmImage.cpp:444 util/mmImage.cpp:459
 #: util/mmImage.cpp:496 util/mmImage.cpp:558 util/mmImage.cpp:569
 msgid "Warning"
 msgstr "Warnung"
 
-#: dialog/TrxFilterDialog.cpp:2271
+#: dialog/TrxFilterDialog.cpp:2270
 msgid "Do you want to save them before continuing?"
 msgstr "Möchten Sie sie speichern, bevor Sie fortfahren?"
 
-#: dialog/TrxFilterDialog.cpp:2271
+#: dialog/TrxFilterDialog.cpp:2270
 msgid "Filter settings have changed"
 msgstr "Filtereinstellungen haben sich geändert"
 
-#: dialog/TrxFilterDialog.cpp:2271
+#: dialog/TrxFilterDialog.cpp:2270
 msgid "Please confirm"
 msgstr "Bitte bestätigen"
 
-#: dialog/TrxFilterDialog.cpp:2321 report/_ReportBase.cpp:111
+#: dialog/TrxFilterDialog.cpp:2320 report/_ReportBase.cpp:111
 msgid "Choose Accounts"
 msgstr "Konten auswählen"
 
@@ -4145,7 +4140,7 @@ msgstr "Konten auswählen"
 msgid "Customize Transaction Report"
 msgstr "Buchungsbericht anpassen"
 
-#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1277
+#: dialog/TrxLinkDialog.cpp:109 util/mmTrxDialogBase.cpp:1308
 msgid "Specify the date of the transaction"
 msgstr "Datum der Buchung"
 
@@ -4169,7 +4164,7 @@ msgstr "&Überweisung"
 msgid "Funds transfer from/to this account. Uncheck to set as Expense/Income."
 msgstr "Überweisung von/auf dieses Konto. Deaktivieren Sie das Kontrollkästchen, um diese als Einnahme/Ausgabe zu kennzeichnen."
 
-#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1313
+#: dialog/TrxLinkDialog.cpp:159 util/mmTrxDialogBase.cpp:1344
 msgid "Specify the amount for this transaction"
 msgstr "Betrag für diese Buchung"
 
@@ -4197,15 +4192,15 @@ msgstr "Kategorie für diese Buchung"
 msgid "Specify a transaction code or associated check details"
 msgstr "Geben Sie einen Buchungscode oder zugehörige Überprüfungsdetails an"
 
-#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1291
+#: dialog/TrxLinkDialog.cpp:232 util/mmTrxDialogBase.cpp:1322
 msgid "Manage transaction attachments"
 msgstr "Buchungsanlagen verwalten"
 
-#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1289
+#: dialog/TrxLinkDialog.cpp:239 util/mmTrxDialogBase.cpp:1320
 msgid "Select one of the frequently used notes"
 msgstr "Wählen Sie einen der häufig verwendeten Hinweise"
 
-#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1292
+#: dialog/TrxLinkDialog.cpp:246 util/mmTrxDialogBase.cpp:1323
 msgid "Specify any text notes you want to add to this transaction."
 msgstr "Dieser Buchung eine Anmerkung hinzufügen."
 
@@ -4278,18 +4273,18 @@ msgstr "Überweisen nach"
 msgid "Append"
 msgstr "anfügen"
 
-#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1290
+#: dialog/TrxUpdateDialog.cpp:263 util/mmTrxDialogBase.cpp:1321
 msgid "User Colors"
 msgstr "Benutzer-Farben"
 
-#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1154
+#: dialog/TrxUpdateDialog.cpp:363 util/mmTrxDialogBase.cpp:1185
 #, c-format
 msgid "Payee name has not been used before. Is the name correct?\n"
 "%s"
 msgstr "Der Name des Zahlers wurde nicht bereits verwendet. Ist der Name korrekt?\n"
 "%s"
 
-#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1155
+#: dialog/TrxUpdateDialog.cpp:364 util/mmTrxDialogBase.cpp:1186
 msgid "Confirm payee name"
 msgstr "Namen des Zahlungsempfängers bestätigen"
 
@@ -4627,7 +4622,7 @@ msgstr "Parameter"
 msgid "Log"
 msgstr "Log"
 
-#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:173
+#: import_export/qif_export.cpp:137 pref/OtherPref.cpp:156
 msgid "CSV"
 msgstr "CSV"
 
@@ -4815,9 +4810,9 @@ msgstr "Dezimalzeichen:"
 #: import_export/univcsvdialog.cpp:2054 import_export/univcsvdialog.cpp:2055
 #: import_export/univcsvdialog.cpp:2066 import_export/univcsvdialog.cpp:2439
 #: import_export/webapp.cpp:456 import_export/webapp.cpp:465
-#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:990
-#: util/mmTrxDialogBase.cpp:993 util/mmTrxDialogBase.cpp:998
-#: util/mmTrxDialogBase.cpp:1035 util/mmTrxDialogBase.cpp:1039
+#: manager/ThemeManager.cpp:240 util/mmTrxDialogBase.cpp:1017
+#: util/mmTrxDialogBase.cpp:1020 util/mmTrxDialogBase.cpp:1025
+#: util/mmTrxDialogBase.cpp:1066 util/mmTrxDialogBase.cpp:1070
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -4983,8 +4978,8 @@ msgstr "Unterkategorie"
 msgid "Don't Care"
 msgstr "Ist mir egal"
 
-#: import_export/univcsvdialog.cpp:122 panel/DashboardWidget.cpp:587
-#: panel/DashboardWidget.cpp:757 panel/JournalList.cpp:110
+#: import_export/univcsvdialog.cpp:122 panel/DashboardWidget.cpp:602
+#: panel/DashboardWidget.cpp:772 panel/JournalList.cpp:110
 #: report/BalanceReport.cpp:207 report/FlowReport.cpp:418
 msgid "Balance"
 msgstr "Gesamt"
@@ -5153,7 +5148,7 @@ msgstr "Nach oben bewegen"
 msgid "Move Down"
 msgstr "Nach unten"
 
-#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:183
+#: import_export/univcsvdialog.cpp:705 pref/OtherPref.cpp:166
 msgid "Specify the delimiter to use when importing/exporting CSV files"
 msgstr "Trennzeichen für das Importieren/Exportieren von CSV-Dateien angeben"
 
@@ -5460,11 +5455,11 @@ msgstr "WebApp Buchungen importieren"
 msgid "Network status (click to refresh)"
 msgstr "Netzwerkstatus (zum Aktualisieren klicken)"
 
-#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:78
+#: import_export/webappdialog.cpp:99 pref/NetworkPref.cpp:96
 msgid "URL"
 msgstr "URL"
 
-#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:85
+#: import_export/webappdialog.cpp:106 pref/NetworkPref.cpp:103
 msgid "GUID"
 msgstr "GUID"
 
@@ -5816,7 +5811,7 @@ msgstr "Wollen Sie wirklich die Standardbereiche wiederherstellen?\n\n"
 msgid "Default date ranges"
 msgstr "Standard Datumsbereiche"
 
-#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1410
+#: manager/DateRangeManager.h:62 panel/JournalPanel.cpp:1400
 #: panel/ReportPanel.cpp:1096
 msgid "More date ranges…"
 msgstr "Weitere Datumsbereiche…"
@@ -6384,115 +6379,115 @@ msgstr "Vermögenswertfehler"
 msgid "Payee Error"
 msgstr "Zahlungsempfänger Fehler"
 
-#: model/PrefModel.cpp:59 model/PrefModel.cpp:93
+#: model/PrefModel.cpp:44 model/PrefModel.cpp:78
 msgid "All to week"
 msgstr "Alles in der Woche"
 
-#: model/PrefModel.cpp:60 model/PrefModel.cpp:94
+#: model/PrefModel.cpp:45 model/PrefModel.cpp:79
 msgid "All to month"
 msgstr "Alle zu Monat"
 
-#: model/PrefModel.cpp:61 model/PrefModel.cpp:96
+#: model/PrefModel.cpp:46 model/PrefModel.cpp:81
 msgid "All to year"
 msgstr "Bis zu diesem Jahr"
 
-#: model/PrefModel.cpp:62 model/PrefModel.cpp:97
+#: model/PrefModel.cpp:47 model/PrefModel.cpp:82
 msgid "Current year"
 msgstr "Laufendes Jahr"
 
-#: model/PrefModel.cpp:63 model/PrefModel.cpp:98
+#: model/PrefModel.cpp:48 model/PrefModel.cpp:83
 msgid "Current financial year"
 msgstr "Laufendes Geschäftsjahr"
 
-#: model/PrefModel.cpp:64 model/PrefModel.cpp:99
+#: model/PrefModel.cpp:49 model/PrefModel.cpp:84
 msgid "Current quarter"
 msgstr "Laufendes Quartal"
 
-#: model/PrefModel.cpp:65 model/PrefModel.cpp:100
+#: model/PrefModel.cpp:50 model/PrefModel.cpp:85
 msgid "Current month"
 msgstr "Aktueller Monat"
 
-#: model/PrefModel.cpp:66 model/PrefModel.cpp:101
+#: model/PrefModel.cpp:51 model/PrefModel.cpp:86
 msgid "Current week"
 msgstr "Diese Woche"
 
-#: model/PrefModel.cpp:68
+#: model/PrefModel.cpp:53
 msgid "From statement"
 msgstr "Von der Anweisung"
 
-#: model/PrefModel.cpp:69
+#: model/PrefModel.cpp:54
 msgid "From 1 day after statement"
 msgstr "Ab 1 Tag nach Abrechnung"
 
-#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
+#: model/PrefModel.cpp:56 model/PrefModel.cpp:89
 msgid "From current year to week"
 msgstr "Von aktuellem Jahr zu Woche"
 
-#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
+#: model/PrefModel.cpp:57 model/PrefModel.cpp:90
 msgid "From current year to month"
 msgstr "Vom laufenden Jahr zum Monat"
 
-#: model/PrefModel.cpp:73 model/PrefModel.cpp:106
+#: model/PrefModel.cpp:58 model/PrefModel.cpp:91
 msgid "From current month to week"
 msgstr "Vom aktuellem Monat zu Woche"
 
-#: model/PrefModel.cpp:74 model/PrefModel.cpp:107
+#: model/PrefModel.cpp:59 model/PrefModel.cpp:92
 msgid "Previous year"
 msgstr "Vorjahr"
 
-#: model/PrefModel.cpp:75 model/PrefModel.cpp:108
+#: model/PrefModel.cpp:60 model/PrefModel.cpp:93
 msgid "Previous month"
 msgstr "Vormonat"
 
-#: model/PrefModel.cpp:76 model/PrefModel.cpp:109
+#: model/PrefModel.cpp:61 model/PrefModel.cpp:94
 msgid "Previous week"
 msgstr "Vorherige Woche"
 
-#: model/PrefModel.cpp:77 model/PrefModel.cpp:110
+#: model/PrefModel.cpp:62 model/PrefModel.cpp:95
 msgid "From previous year"
 msgstr "Ab dem Vorjahr"
 
-#: model/PrefModel.cpp:78 model/PrefModel.cpp:111
+#: model/PrefModel.cpp:63 model/PrefModel.cpp:96
 msgid "From previous year to month"
 msgstr "Ab dem Vorjahr bis zum aktuellen Monat"
 
-#: model/PrefModel.cpp:79 model/PrefModel.cpp:112
+#: model/PrefModel.cpp:64 model/PrefModel.cpp:97
 msgid "From previous month"
 msgstr "Ab dem Vormonat"
 
-#: model/PrefModel.cpp:80 model/PrefModel.cpp:113
+#: model/PrefModel.cpp:65 model/PrefModel.cpp:98
 msgid "From previous month to week"
 msgstr "Ab dem Vormonat bis zur aktuellen Woche"
 
-#: model/PrefModel.cpp:81 model/PrefModel.cpp:114
+#: model/PrefModel.cpp:66 model/PrefModel.cpp:99
 msgid "From previous week"
 msgstr "Ab der Vorwoche"
 
-#: model/PrefModel.cpp:82 model/PrefModel.cpp:115
+#: model/PrefModel.cpp:67 model/PrefModel.cpp:100
 msgid "From previous to current week"
 msgstr "Von der vorherigen bis zur aktuellen Woche"
 
-#: model/PrefModel.cpp:83 model/PrefModel.cpp:116
+#: model/PrefModel.cpp:68 model/PrefModel.cpp:101
 msgid "From 1 year ago"
 msgstr "Letzten 12 Monate"
 
-#: model/PrefModel.cpp:84 model/PrefModel.cpp:117
+#: model/PrefModel.cpp:69 model/PrefModel.cpp:102
 msgid "From 1 quarter ago"
 msgstr "Vor 1 Quartal"
 
-#: model/PrefModel.cpp:85 model/PrefModel.cpp:118
+#: model/PrefModel.cpp:70 model/PrefModel.cpp:103
 msgid "From 1 month ago"
 msgstr "Vor 1 Monat"
 
-#: model/PrefModel.cpp:86 model/PrefModel.cpp:119
+#: model/PrefModel.cpp:71 model/PrefModel.cpp:104
 msgid "From 1 week ago"
 msgstr "Vor 1 Woche"
 
-#: model/PrefModel.cpp:87 model/PrefModel.cpp:120
+#: model/PrefModel.cpp:72 model/PrefModel.cpp:105
 msgid "Year before last"
 msgstr "Vorletztes Jahr"
 
-#: model/PrefModel.cpp:95
+#: model/PrefModel.cpp:80
 msgid "All to quarter"
 msgstr "Alles zum Quartal"
 
@@ -6520,7 +6515,7 @@ msgstr "Jahr:"
 msgid "Stock name:"
 msgstr "Wertpapiername:"
 
-#: model/ReportModel.cpp:64 pref/OtherPref.cpp:188
+#: model/ReportModel.cpp:64 pref/OtherPref.cpp:171
 msgid "Filter"
 msgstr "Filter"
 
@@ -6541,7 +6536,7 @@ msgstr "Das SQL-Skript:\n"
 " %s \n"
 "würde die Datenbank modifizieren! Vorgang abgebrochen!"
 
-#: model/ReportModel.cpp:401 panel/DashboardWidget.cpp:911
+#: model/ReportModel.cpp:401 panel/DashboardWidget.cpp:926
 #: report/GeneralGroupReport.cpp:107 report/bugreport.h:112
 msgid "Caught exception"
 msgstr "Abgefangene Ausnahme"
@@ -6577,7 +6572,7 @@ msgid "Stock Error"
 msgstr "Wertpapierfehler"
 
 #: model/TrxFilter.cpp:192 util/mmTrxDialogBase.cpp:80
-#: util/mmTrxDialogBase.cpp:418
+#: util/mmTrxDialogBase.cpp:444
 msgid "Transaction Details"
 msgstr "Buchungsdetails"
 
@@ -6801,102 +6796,102 @@ msgstr "Ausgaben: "
 msgid "Upcoming Transactions"
 msgstr "Anstehende Buchungen"
 
-#: panel/DashboardWidget.cpp:70 panel/DashboardWidget.cpp:95
+#: panel/DashboardWidget.cpp:71 panel/DashboardWidget.cpp:96
 #: pref/OtherPref.cpp:67
 msgid "Stocks"
 msgstr "Wertpapiere"
 
-#: panel/DashboardWidget.cpp:95
+#: panel/DashboardWidget.cpp:96
 msgid "Gain/Loss"
 msgstr "Gewinn/Verlust"
 
-#: panel/DashboardWidget.cpp:96
+#: panel/DashboardWidget.cpp:97
 msgid "Market Value"
 msgstr "Marktwert"
 
-#: panel/DashboardWidget.cpp:97 panel/DashboardWidget.cpp:614
+#: panel/DashboardWidget.cpp:98 panel/DashboardWidget.cpp:629
 msgid "Cash Balance"
 msgstr "Guthaben-Saldo"
 
-#: panel/DashboardWidget.cpp:98 panel/DashboardWidget.cpp:615
+#: panel/DashboardWidget.cpp:99 panel/DashboardWidget.cpp:630
 #: panel/StockPanel.cpp:330 report/CategoryReport.cpp:249
 #: report/CategoryReport.cpp:535 report/FlowReport.cpp:285
 #: report/budgetingperf.cpp:134
 msgid "Total"
 msgstr "Gesamt"
 
-#: panel/DashboardWidget.cpp:180
+#: panel/DashboardWidget.cpp:181
 #, c-format
 msgid "Top Withdrawals: %s"
 msgstr "Top Auszahlungen: %s"
 
-#: panel/DashboardWidget.cpp:325 panel/SchedPanel.cpp:360
+#: panel/DashboardWidget.cpp:330 panel/SchedPanel.cpp:360
 #, c-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d Tag"
 msgstr[1] "%d Tage"
 
-#: panel/DashboardWidget.cpp:327 panel/SchedPanel.cpp:356
+#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:356
 #, c-format
 msgid "%d day delay"
 msgid_plural "%d days delay"
 msgstr[0] "%d Tag verspätet  "
 msgstr[1] "%d Tage verspätet  "
 
-#: panel/DashboardWidget.cpp:332 panel/SchedPanel.cpp:351
+#: panel/DashboardWidget.cpp:337 panel/SchedPanel.cpp:351
 #, c-format
 msgid "%d day overdue"
 msgid_plural "%d days overdue"
 msgstr[0] "%d Tag überfällig"
 msgstr[1] "%d Tage überfällig"
 
-#: panel/DashboardWidget.cpp:382
+#: panel/DashboardWidget.cpp:387
 msgid "Account/Payee"
 msgstr "Konto / Zahlungsempfänger"
 
-#: panel/DashboardWidget.cpp:382 panel/SchedList.cpp:87
+#: panel/DashboardWidget.cpp:387 panel/SchedList.cpp:87
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: panel/DashboardWidget.cpp:456
+#: panel/DashboardWidget.cpp:466
 #, c-format
 msgid "Income vs. Expenses: %s"
 msgstr "Einnahmen vs. Ausgaben: %s"
 
-#: panel/DashboardWidget.cpp:468 report/CategoryReport.cpp:185
+#: panel/DashboardWidget.cpp:478 report/CategoryReport.cpp:185
 #: report/CategoryReport.cpp:218 report/CategoryReport.cpp:460
-#: report/CategoryReport.cpp:534 report/InExReport.cpp:91
-#: report/InExReport.cpp:225 report/InExReport.cpp:258
-#: report/PayeeReport.cpp:191
+#: report/CategoryReport.cpp:534 report/InExReport.cpp:96
+#: report/InExReport.cpp:233 report/InExReport.cpp:266
+#: report/PayeeReport.cpp:192
 msgid "Expenses"
 msgstr "Ausgaben"
 
-#: panel/DashboardWidget.cpp:476
+#: panel/DashboardWidget.cpp:486
 msgid "Income/Expenses"
 msgstr "Einnahmen/Ausgaben"
 
-#: panel/DashboardWidget.cpp:500
+#: panel/DashboardWidget.cpp:510
 msgid "Transaction Statistics"
 msgstr "Buchungsstatistik"
 
-#: panel/DashboardWidget.cpp:553
+#: panel/DashboardWidget.cpp:568
 msgid "Follow Up On Transactions: "
 msgstr "Anstehende Buchungen: "
 
-#: panel/DashboardWidget.cpp:557
+#: panel/DashboardWidget.cpp:572
 msgid "Total Transactions: "
 msgstr "Buchungen insgesamt: "
 
-#: panel/DashboardWidget.cpp:573
+#: panel/DashboardWidget.cpp:588
 msgid "Total Net Worth"
 msgstr "Nettogesamtvermögen"
 
-#: panel/DashboardWidget.cpp:667
+#: panel/DashboardWidget.cpp:682
 msgid "Other Assets"
 msgstr "Sonstige Vermögenswerte"
 
-#: panel/DashboardWidget.cpp:900
+#: panel/DashboardWidget.cpp:915
 msgid "Currency Exchange Rates"
 msgstr "Wechselkurse"
 
@@ -6958,8 +6953,8 @@ msgid "Locked transaction to date: %s\n\n"
 msgstr "Buchungen gesperrt bis zum: %s\n\n"
 "Bestätigte Buchungen."
 
-#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1216
-#: util/mmTrxDialogBase.cpp:1239
+#: panel/JournalList.cpp:1206 util/mmTrxDialogBase.cpp:1247
+#: util/mmTrxDialogBase.cpp:1270
 msgid "MMEX Transaction Check"
 msgstr "MMEX Buchungsprüfung"
 
@@ -7270,75 +7265,75 @@ msgstr "Geben Sie eine beliebige Zeichenkette ein, um sie in Buchungstexten zu f
 msgid "Click to copy to clipboard"
 msgstr "Mit einem Klick in die Zwischenablage kopieren"
 
-#: panel/JournalPanel.cpp:1029
+#: panel/JournalPanel.cpp:1019
 msgid "Account Bal: "
 msgstr "Kontostand: "
 
-#: panel/JournalPanel.cpp:1033
+#: panel/JournalPanel.cpp:1023
 msgid "Reconciled Bal: "
 msgstr "Überprüfter Stand: "
 
-#: panel/JournalPanel.cpp:1038
+#: panel/JournalPanel.cpp:1028
 msgid "Diff: "
 msgstr "Differenz: "
 
-#: panel/JournalPanel.cpp:1045
+#: panel/JournalPanel.cpp:1035
 msgid "Filtered Flow: "
 msgstr "Angezeigte Differenz: "
 
-#: panel/JournalPanel.cpp:1066
+#: panel/JournalPanel.cpp:1056
 msgid "Market Value: "
 msgstr "Marktwert: "
 
-#: panel/JournalPanel.cpp:1073
+#: panel/JournalPanel.cpp:1063
 msgid "Invested: "
 msgstr "Investiert: "
 
-#: panel/JournalPanel.cpp:1112 panel/JournalPanel.cpp:1120
+#: panel/JournalPanel.cpp:1102 panel/JournalPanel.cpp:1110
 #: panel/ReportPanel.cpp:693 panel/ReportPanel.cpp:701
 msgid "Date range"
 msgstr "Datumsbereich"
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Click to show scheduled transactions. This feature works best with filter choices that extend into the future (e.g., Current Month)."
 msgstr "Klicken Sie hier, um die geplanten Buchungen anzuzeigen. Diese Funktion funktioniert am besten mit Filtereinstellungen, die sich in die Zukunft erstrecken (z.B. Aktueller Monat)."
 
-#: panel/JournalPanel.cpp:1159
+#: panel/JournalPanel.cpp:1149
 msgid "Scheduled transactions are not available, because the current filter ends in the past"
 msgstr "Geplante Buchungen können nicht angezeigt werden, da der aktuelle Filter in der Vergangenheit endet"
 
-#: panel/JournalPanel.cpp:1160
+#: panel/JournalPanel.cpp:1150
 msgid "Click to hide scheduled transactions."
 msgstr "Klicken, um die geplanten Buchungen auszublenden."
 
-#: panel/JournalPanel.cpp:1291
+#: panel/JournalPanel.cpp:1281
 #, c-format
 msgid "Transactions selected: %zu"
 msgstr "Ausgewählte Buchungen: %zu"
 
-#: panel/JournalPanel.cpp:1294
+#: panel/JournalPanel.cpp:1284
 #, c-format
 msgid "Selected transactions total: %s"
 msgstr "Ausgewählter Buchungen: %s"
 
-#: panel/JournalPanel.cpp:1299
+#: panel/JournalPanel.cpp:1289
 #, c-format
 msgid "Days between selected transactions: %d"
 msgstr "Tage zwischen ausgewählten Buchungen: %d"
 
-#: panel/JournalPanel.cpp:1417 panel/ReportPanel.cpp:1103
+#: panel/JournalPanel.cpp:1407 panel/ReportPanel.cpp:1103
 msgid "Edit date ranges…"
 msgstr "Datumsbereiche bearbeiten…"
 
-#: panel/JournalPanel.cpp:1584 panel/SchedPanel.cpp:508
+#: panel/JournalPanel.cpp:1574 panel/SchedPanel.cpp:508
 msgid "&New Withdrawal…"
 msgstr "&Neue Auszahlung…"
 
-#: panel/JournalPanel.cpp:1585 panel/SchedPanel.cpp:509
+#: panel/JournalPanel.cpp:1575 panel/SchedPanel.cpp:509
 msgid "&New Deposit…"
 msgstr "&Neue Einzahlung…"
 
-#: panel/JournalPanel.cpp:1586 panel/SchedPanel.cpp:510
+#: panel/JournalPanel.cpp:1576 panel/SchedPanel.cpp:510
 msgid "&New Transfer…"
 msgstr "&Neue Überweisung…"
 
@@ -7615,7 +7610,7 @@ msgstr ""
 #: pocketbase/PocketBaseSync.cpp:462
 #, c-format
 msgid "Uploading %s"
-msgstr ""
+msgstr "%s hochgeladen"
 
 #: pocketbase/PocketBaseSync.cpp:498
 msgid "Uploading transaction group"
@@ -7841,85 +7836,158 @@ msgstr "Wechselkurs Beispiel: %s"
 msgid "Bad locale name"
 msgstr "Falsches Gebietsschema"
 
-#: pref/NetworkPref.cpp:70
+#: pref/NetworkPref.cpp:42
+#, c-format
+msgid "%lld B"
+msgstr ""
+
+#: pref/NetworkPref.cpp:44
+#, c-format
+msgid "%.1f KiB"
+msgstr ""
+
+#: pref/NetworkPref.cpp:45
+#, c-format
+msgid "%.1f MiB"
+msgstr ""
+
+#: pref/NetworkPref.cpp:88
 msgid "WebApp"
 msgstr "WebApp"
 
-#: pref/NetworkPref.cpp:82
+#: pref/NetworkPref.cpp:100
 msgid "Specify the Web App URL without final slash"
 msgstr "Web APP URL ohne Schrägstrich am Ende angeben"
 
-#: pref/NetworkPref.cpp:89
+#: pref/NetworkPref.cpp:107
 msgid "Specify the Web App GUID"
 msgstr "Geben Sie den Web-App GUID ein"
 
-#: pref/NetworkPref.cpp:93
+#: pref/NetworkPref.cpp:111
 msgid "More information about WebApp"
 msgstr "Weitere Informationen über die WebApp"
 
-#: pref/NetworkPref.cpp:97 pref/NetworkPref.cpp:114
+#: pref/NetworkPref.cpp:115 pref/NetworkPref.cpp:132
 msgid "Proxy"
 msgstr "Proxy"
 
-#: pref/NetworkPref.cpp:104
+#: pref/NetworkPref.cpp:122
 msgid "Specify the proxy IP address"
 msgstr "Proxy IP-Adresse eingeben"
 
-#: pref/NetworkPref.cpp:110
+#: pref/NetworkPref.cpp:128
 msgid "Specify proxy port number"
 msgstr "Proxy Port Nummer eingeben"
 
-#: pref/NetworkPref.cpp:116
+#: pref/NetworkPref.cpp:134
 msgid "Port"
 msgstr "Port"
 
-#: pref/NetworkPref.cpp:122
+#: pref/NetworkPref.cpp:140
 msgid "Usage Statistics"
 msgstr "Nutzungsstatistiken"
 
-#: pref/NetworkPref.cpp:139
+#: pref/NetworkPref.cpp:153
+msgid "Number of stored usage history entries and\n"
+"current size of the settings database (mmexini.db3)."
+msgstr ""
+
+#: pref/NetworkPref.cpp:158 pref/NetworkPref.cpp:275 pref/NetworkPref.cpp:285
+#: pref/NetworkPref.cpp:299
+msgid "Delete usage history"
+msgstr ""
+
+#: pref/NetworkPref.cpp:159
+msgid "Deletes all stored usage history entries and\n"
+"compacts the settings database to reclaim disk space."
+msgstr ""
+
+#: pref/NetworkPref.cpp:171
 msgid "Check for latest news on startup"
 msgstr "Nach neuesten Nachrichten beim Start suchen"
 
-#: pref/NetworkPref.cpp:141
+#: pref/NetworkPref.cpp:173
 msgid "Enable to allow news to be checked on application start"
 msgstr "Aktivieren, damit Nachrichten beim Anwendungsstart überprüft werden können"
 
-#: pref/NetworkPref.cpp:146
+#: pref/NetworkPref.cpp:178
 msgid "Timeout"
 msgstr "Zeitüberschreitung"
 
-#: pref/NetworkPref.cpp:154
+#: pref/NetworkPref.cpp:186
 msgid "Specify a network communication timeout value to use."
 msgstr "Geben Sie einen Zeitüberschreitungswert für die Netzwerkkommunikation an, der verwendet werden soll."
 
-#: pref/NetworkPref.cpp:157
+#: pref/NetworkPref.cpp:189
 msgid "Seconds"
 msgstr "Sekunden"
 
-#: pref/NetworkPref.cpp:163
+#: pref/NetworkPref.cpp:195
 msgid "Updates"
 msgstr "Aktualisierungen"
 
-#: pref/NetworkPref.cpp:168
+#: pref/NetworkPref.cpp:200
 msgid "Check for updates at StartUp"
 msgstr "Beim Start auf Aktualisierungen überprüfen"
 
-#: pref/NetworkPref.cpp:170
+#: pref/NetworkPref.cpp:202
 msgid "Enable to automatically check if new MMEX version is available at StartUp"
 msgstr "Automatische Überprüfung auf neue MMEX Versionen beim Programmstart aktivieren"
 
-#: pref/NetworkPref.cpp:173 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:205 wizard/wizard_update.cpp:114
 msgid "Stable"
 msgstr "Stabil"
 
-#: pref/NetworkPref.cpp:174 wizard/wizard_update.cpp:114
+#: pref/NetworkPref.cpp:206 wizard/wizard_update.cpp:114
 msgid "Unstable"
 msgstr "Instabil"
 
-#: pref/NetworkPref.cpp:179
+#: pref/NetworkPref.cpp:211
 msgid "Updates source"
 msgstr "Quelle der Updates"
+
+#: pref/NetworkPref.cpp:254
+#, c-format
+msgid "%lld usage history entry stored; settings database size: %s"
+msgid_plural "%lld usage history entries stored; settings database size: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pref/NetworkPref.cpp:269
+#, c-format
+msgid "This will delete %lld usage history entry from the settings database"
+msgid_plural "This will delete %lld usage history entries from the settings database"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pref/NetworkPref.cpp:273
+msgid "Current size: "
+msgstr ""
+
+#: pref/NetworkPref.cpp:274
+msgid "\n"
+"The database will be compacted afterwards.\n\n"
+"Do you want to continue?"
+msgstr ""
+
+#: pref/NetworkPref.cpp:284
+msgid "Failed to delete the usage history. See the error log for details."
+msgstr ""
+
+#: pref/NetworkPref.cpp:294
+#, c-format
+msgid "Deleted %lld usage history entry."
+msgid_plural "Deleted %lld usage history entries."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pref/NetworkPref.cpp:297
+msgid "Size before: "
+msgstr ""
+
+#: pref/NetworkPref.cpp:298
+msgid ", size after: "
+msgstr ""
 
 #: pref/OtherPref.cpp:72
 msgid "Stock Quote Web Page"
@@ -7941,69 +8009,61 @@ msgstr "Genauigkeit der Wertpapierkurse festlegen"
 msgid "Refresh at Startup"
 msgstr "Beim Start aktualisieren"
 
-#: pref/OtherPref.cpp:111
-msgid "Asset Compounding Period"
-msgstr "Vermögenswertzinseszinsperiode"
-
-#: pref/OtherPref.cpp:117
-msgid "Select the compounding period for the appreciation/depreciation rate of assets"
-msgstr "Wählen Sie den Zinsberechnungszeitraum für die Wertsteigerungs-/Wertminderungsrate von Vermögenswerten aus"
-
-#: pref/OtherPref.cpp:131
+#: pref/OtherPref.cpp:114
 msgid "Database"
 msgstr "Datenbank"
 
-#: pref/OtherPref.cpp:136
+#: pref/OtherPref.cpp:119
 msgid "Backup database on startup"
 msgstr "Datenbank beim Start sichern"
 
-#: pref/OtherPref.cpp:138
+#: pref/OtherPref.cpp:121
 msgid "When MMEX starts,\n"
 "create the backup database: dbFile_start_YYYY-MM-DD.bak"
 msgstr "Wenn MMEX gestartet wird, \n"
 "wird eine Sicherung der Datenbank erstellt: dbFile.mmb_start_YYYY-MM-DD.bak"
 
-#: pref/OtherPref.cpp:143
+#: pref/OtherPref.cpp:126
 msgid "Backup database on exit"
 msgstr "Datenbank beim Beenden sichern"
 
-#: pref/OtherPref.cpp:145
+#: pref/OtherPref.cpp:128
 msgid "When MMEX shuts down and changes were made to the database,\n"
 "create or update the backup database: dbFile_update_YYYY-MM-DD.bak"
 msgstr "Wenn MMEX beendet wird und Änderungen an Datenbank, \n"
 " vorhanden sind, wird die Backup-Datenbank aktualisiert: dbFile_update_YYYY-MM-DD.bak"
 
-#: pref/OtherPref.cpp:153
+#: pref/OtherPref.cpp:136
 msgid "Specify max number of backup files"
 msgstr "Geben Sie die maximale Anzahl von Backup-Dateien ein"
 
-#: pref/OtherPref.cpp:156
+#: pref/OtherPref.cpp:139
 msgid "Max Files"
 msgstr "Maximale Anzahl an Dateien"
 
-#: pref/OtherPref.cpp:164
+#: pref/OtherPref.cpp:147
 msgid "Specify number of days to retain deleted transactions. Transactions older than this will be automatically purged upon database open."
 msgstr "Geben Sie die Anzahl der Tage an, für die gelöschte Buchungen gespeichert werden sollen. Buchungen, die älter sind, werden automatisch gelöscht, sobald die Datenbank geöffnet wird."
 
-#: pref/OtherPref.cpp:166
+#: pref/OtherPref.cpp:149
 msgid "Days to retain deleted transactions"
 msgstr "Tage für die Aufbewahrung gelöschter Buchungen"
 
-#: pref/OtherPref.cpp:180
+#: pref/OtherPref.cpp:163
 msgid "Delimiter"
 msgstr "Trennzeichen"
 
-#: pref/OtherPref.cpp:194
+#: pref/OtherPref.cpp:177
 msgid "Enable date range filter per account or report"
 msgstr "Individuelle Datumsfilter für jedes Konto und Bericht aktivieren"
 
-#: pref/OtherPref.cpp:196
+#: pref/OtherPref.cpp:179
 msgid "Store filter values per account or report and not globally"
 msgstr "Filtereinstellungen werden individuell per Konto und Bericht abgespeichert und nicht global"
 
 #: pref/PocketBasePref.cpp:24
 msgid "Failed"
-msgstr ""
+msgstr "Fehlgeschlagen"
 
 #: pref/PocketBasePref.cpp:25
 msgid "Partial success"
@@ -8015,7 +8075,7 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:54 pref/PocketBasePref.cpp:59
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: pref/PocketBasePref.cpp:55
 msgid "already listed under an earlier step."
@@ -8023,11 +8083,11 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:61
 msgid "Local:"
-msgstr ""
+msgstr "Lokal:"
 
 #: pref/PocketBasePref.cpp:63
 msgid "Remote:"
-msgstr ""
+msgstr "Remote:"
 
 #: pref/PocketBasePref.cpp:64
 msgid "Resolution:"
@@ -8051,7 +8111,7 @@ msgstr ""
 
 #: pref/PocketBasePref.cpp:107
 msgid "Password"
-msgstr ""
+msgstr "Passwort"
 
 #: pref/PocketBasePref.cpp:112 pref/PocketBasePref.cpp:289
 msgid "Check connection"
@@ -8267,125 +8327,153 @@ msgstr "zuletzt als Zahlungsempfänger eingesetzt"
 msgid "Use default for payee"
 msgstr "Standard für Zahler verwenden"
 
-#: pref/TrxPref.cpp:116
+#: pref/TrxPref.cpp:115
+msgid "First field (Date)"
+msgstr ""
+
+#: pref/TrxPref.cpp:124
+msgid "Field that gets the focus when a new transaction is entered"
+msgstr ""
+
+#: pref/TrxPref.cpp:129
 msgid "Default Date"
 msgstr "Standard Datum"
 
-#: pref/TrxPref.cpp:118
+#: pref/TrxPref.cpp:131
 msgid "Default Payee"
 msgstr "Standard-Zahlungsempfänger/Zahler"
 
-#: pref/TrxPref.cpp:120
+#: pref/TrxPref.cpp:133
 msgid "Default Deposit/Withdrawal Category"
 msgstr "Standard Einzahlung/Auszahlungskategorie"
 
-#: pref/TrxPref.cpp:122
+#: pref/TrxPref.cpp:135
 msgid "Default Transfer Category"
 msgstr "Standard-Überweisungskategorie"
 
-#: pref/TrxPref.cpp:124
+#: pref/TrxPref.cpp:137
 msgid "Default Status"
 msgstr "Standardstatus"
 
-#: pref/TrxPref.cpp:132
+#: pref/TrxPref.cpp:139
+msgid "Initial Focus"
+msgstr ""
+
+#: pref/TrxPref.cpp:143
+msgid "Category search: match text anywhere in the name"
+msgstr ""
+
+#: pref/TrxPref.cpp:148
+msgid "When checked, typing in a category field lists all categories containing the text; otherwise only those starting with it"
+msgstr ""
+
+#: pref/TrxPref.cpp:153
+msgid "Payee search: match text anywhere in the name"
+msgstr ""
+
+#: pref/TrxPref.cpp:158
+msgid "When checked, typing in a payee field lists all payees containing the text; otherwise only those starting with it"
+msgstr ""
+
+#: pref/TrxPref.cpp:167
 msgid "Use Original Date when Pasting Transactions"
 msgstr "Beim Einfügen von Buchungen das ursprüngliche Datum verwenden"
 
-#: pref/TrxPref.cpp:134
+#: pref/TrxPref.cpp:169
 msgid "Select whether to use the original transaction date or current date when copying/pasting transactions"
 msgstr "Wählen Sie hier aus, ob das aktuelle oder das Original-Datum beim Kopieren/Einfügen einer Buchung verwendet werden soll"
 
-#: pref/TrxPref.cpp:137
+#: pref/TrxPref.cpp:172
 msgid "Use Original Date when Duplicating Transactions"
 msgstr "Originaldatum bei der Duplizierung von Buchungen verwenden"
 
-#: pref/TrxPref.cpp:139
+#: pref/TrxPref.cpp:174
 msgid "Select whether to use the original transaction date or current date when duplicating transactions"
 msgstr "Wählen Sie hier aus, ob das aktuelle oder das Original-Datum beim Kopieren/Einfügen einer Buchung verwendet werden soll"
 
-#: pref/TrxPref.cpp:142
+#: pref/TrxPref.cpp:177
 msgid "Use Original State when Duplicating or Pasting Transactions"
 msgstr "Originalstatus beim Duplizieren oder Kopieren und Einfügen einer Buchung verwenden"
 
-#: pref/TrxPref.cpp:144
+#: pref/TrxPref.cpp:179
 msgid "Select whether to use the original state or default state when duplicating or copy and paste transactions"
 msgstr "Wählen Sie hier aus, ob der Buchungsstatus oder der Standardstatus beim Kopieren/Einfügen einer Buchung verwendet werden soll"
 
-#: pref/TrxPref.cpp:154
+#: pref/TrxPref.cpp:189
 msgid "Transaction Sound"
 msgstr "Buchungston"
 
-#: pref/TrxPref.cpp:159
+#: pref/TrxPref.cpp:194
 msgid "Select whether to use sounds when entering transactions"
 msgstr "Wählen Sie, ob bei der Buchungseingabe ein Ton abgespielt werden soll"
 
-#: pref/TrxPref.cpp:167
+#: pref/TrxPref.cpp:202
 msgid "Transaction/Budget"
 msgstr "Buchungen/Budget"
 
-#: pref/TrxPref.cpp:174
+#: pref/TrxPref.cpp:209
 msgid "View Budgets as Financial Years"
 msgstr "Budgets als Geschäftsjahr anzeigen"
 
-#: pref/TrxPref.cpp:182
+#: pref/TrxPref.cpp:217
 msgid "View Budgets with 'transfer' transactions"
 msgstr "Budgets mit 'Überweisungen' anzeigen"
 
-#: pref/TrxPref.cpp:190
+#: pref/TrxPref.cpp:225
 msgid "View Budget Category Report with Summaries"
 msgstr "Budget-Kategorie-Bericht mit Zusammenfassungen anzeigen"
 
-#: pref/TrxPref.cpp:199
+#: pref/TrxPref.cpp:234
 msgid "Override yearly budget with monthly budget"
 msgstr "Jahresbudget mit monatlichem Budget überschreiben"
 
-#: pref/TrxPref.cpp:202
+#: pref/TrxPref.cpp:237
 msgid "If monthly budget exists then use this to override the yearly budget; otherwise combine them"
 msgstr "Wenn ein monatliches Budget vorhanden ist, wird das Jahresbudget damit überschrieben; andernfalls werden sie zusammengeführt"
 
-#: pref/TrxPref.cpp:209
+#: pref/TrxPref.cpp:244
 msgid "Subtract monthly budgets from yearly budget in reporting"
 msgstr "Subtraktion der monatlichen Budgets vom Jahresbudget in der Berichterstattung"
 
-#: pref/TrxPref.cpp:212
+#: pref/TrxPref.cpp:247
 msgid "Yearly budget will be reduced by the amount budgeted monthly.\n"
 "Total estimate for the year will be reported as either the yearly budget OR the sum of the monthly budgets, whichever is greater."
 msgstr "Das Jahresbudget wird um den monatlich veranschlagten Betrag gekürzt.\n"
 "Der Gesamtvoranschlag für das Jahr wird entweder als Jahresbudget ODER als Summe der Monatsbudgets angegeben, je nachdem, welcher Betrag höher ist."
 
-#: pref/TrxPref.cpp:219
+#: pref/TrxPref.cpp:254
 msgid "Budget Offset (days)"
 msgstr "Budget-Offset (Tage)"
 
-#: pref/TrxPref.cpp:224
+#: pref/TrxPref.cpp:259
 msgid "Adjusts the first day of month (normally 1st) for budget calculations"
 msgstr "Passt den ersten Tag des Monats (normalerweise der 1.) für Budgetberechnungen an"
 
-#: pref/TrxPref.cpp:228
+#: pref/TrxPref.cpp:263
 msgid "First Day of Month"
 msgstr "Erster Tag des Monats"
 
-#: pref/TrxPref.cpp:233
+#: pref/TrxPref.cpp:268
 msgid "Adjusts the first day of month for reporting"
 msgstr "Richtet den ersten Tag des Monats für die Berichterstattung ein"
 
-#: pref/TrxPref.cpp:237
+#: pref/TrxPref.cpp:272
 msgid "First Weekday"
 msgstr "Erster Wochentag"
 
-#: pref/TrxPref.cpp:242
+#: pref/TrxPref.cpp:277
 msgid "Adjusts the first day of week for filtering and reporting"
 msgstr "Stellt den ersten Wochentag zum Filtern und Reporting fest"
 
-#: pref/TrxPref.cpp:253
+#: pref/TrxPref.cpp:288
 msgid "Use 'Time' in transaction recording/reporting"
 msgstr "Verwende 'Zeit' in der Aufzeichnung/Berichterstattung von Buchungen"
 
-#: pref/TrxPref.cpp:257
+#: pref/TrxPref.cpp:292
 msgid "Sort Date identically to Sequence Number (SN)"
 msgstr "Sortiere nach Datum identisch mit Sequenznummer (SN)"
 
-#: pref/TrxPref.cpp:262
+#: pref/TrxPref.cpp:297
 msgid "Transaction Colors"
 msgstr "Buchungsfarben"
 
@@ -8568,7 +8656,7 @@ msgid "Category Income/Expenses"
 msgstr "Kategorie Einnahmen/Ausgaben"
 
 #: report/CategoryReport.cpp:459 report/FlowReport.cpp:286
-#: report/InExReport.cpp:223 report/InExReport.cpp:259
+#: report/InExReport.cpp:231 report/InExReport.cpp:267
 msgid "Difference"
 msgstr "Differenz"
 
@@ -8576,7 +8664,7 @@ msgstr "Differenz"
 msgid "Overall"
 msgstr "Gesamtergebnis"
 
-#: report/CategoryReport.cpp:533 report/PayeeReport.cpp:190
+#: report/CategoryReport.cpp:533 report/PayeeReport.cpp:191
 msgid "Incomes"
 msgstr "Einnahmen"
 
@@ -8611,31 +8699,31 @@ msgstr "Verlauf"
 msgid "General Group Report"
 msgstr "Allgemeiner Gruppenbericht"
 
-#: report/InExReport.cpp:34
+#: report/InExReport.cpp:35
 msgid "Income vs. Expenses Summary"
 msgstr "Einkommen vs. Ausgaben Zusammenfassung"
 
-#: report/InExReport.cpp:118
+#: report/InExReport.cpp:123
 msgid "Income:"
 msgstr "Einnahmen:"
 
-#: report/InExReport.cpp:119
+#: report/InExReport.cpp:124
 msgid "Expenses:"
 msgstr "Ausgaben:"
 
-#: report/InExReport.cpp:136
+#: report/InExReport.cpp:141
 msgid "Income vs. Expenses Monthly"
 msgstr "Monatliche Einnahmen vs. Ausgaben"
 
-#: report/InExReport.cpp:222 report/InExReport.cpp:260
+#: report/InExReport.cpp:230 report/InExReport.cpp:268
 msgid "Cumulative"
 msgstr "Kumulativ"
 
-#: report/PayeeReport.cpp:43
+#: report/PayeeReport.cpp:44
 msgid "Payee Report"
 msgstr "Zahlungsempfänger Bericht"
 
-#: report/PayeeReport.cpp:192
+#: report/PayeeReport.cpp:193
 msgid "Net flow"
 msgstr "Nettofluss"
 
@@ -9926,12 +10014,12 @@ msgstr "Geben Sie Suchtags ein, optional getrennt durch die Operatoren '&' und '
 msgid "The default operator between consecutive tags is AND, use '|' to change the operator to OR."
 msgstr "Der Standard-Operator zwischen aufeinanderfolgenden Tags ist AND, verwenden Sie '|', um den Operator auf OR zu ändern."
 
-#: util/_simple.cpp:977
+#: util/_simple.cpp:951
 #, c-format
 msgid "Create new tag '%s'?"
 msgstr "Neues Schlagwort '%s' erstellen?"
 
-#: util/_simple.cpp:978
+#: util/_simple.cpp:952
 msgid "New tag entered"
 msgstr "Neues Schlagwort eingegeben"
 
@@ -9968,7 +10056,7 @@ msgstr "Währung 'USD' konnte nicht gefunden werden, benötigt um historische Pr
 msgid "Unable to parse price in asset history"
 msgstr "Kurs im Vermögenswertkursverlauf kann nicht analysiert werden"
 
-#: util/_util.cpp:1586 wizard/wizard_update.cpp:183
+#: util/_util.cpp:1586 wizard/wizard_update.cpp:185
 #, c-format
 msgid "Version: %s"
 msgstr "Version: %s"
@@ -10289,159 +10377,159 @@ msgstr "Tipp: Für die Berechnungen, geben Sie Ausdrücke wie (2 +2)*(2 +2)\n"
 msgid "&Advanced"
 msgstr "&Erweitert"
 
-#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:433
+#: util/mmTrxDialogBase.cpp:174 util/mmTrxDialogBase.cpp:459
 msgid "To"
 msgstr "Zu"
 
-#: util/mmTrxDialogBase.cpp:537
+#: util/mmTrxDialogBase.cpp:563
 #, c-format
 msgid "Should the selected category \n\n"
 "'%s'\n\n"
 " be used as standard category for payee '%s' ?"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:538
+#: util/mmTrxDialogBase.cpp:564
 msgid "Set standard category"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:680
+#: util/mmTrxDialogBase.cpp:706
 msgid "Show type selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:681
+#: util/mmTrxDialogBase.cpp:707
 msgid "Show extended type checkbox"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:682
+#: util/mmTrxDialogBase.cpp:708
 msgid "Show own account"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:683
+#: util/mmTrxDialogBase.cpp:709
 msgid "Show tag selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:684
+#: util/mmTrxDialogBase.cpp:710
 msgid "Show status selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:685
+#: util/mmTrxDialogBase.cpp:711
 msgid "Show number selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:686
+#: util/mmTrxDialogBase.cpp:712
 msgid "Show notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:687
+#: util/mmTrxDialogBase.cpp:713
 msgid "Show frequently used notes"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:688
+#: util/mmTrxDialogBase.cpp:714
 msgid "Show color selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:689
+#: util/mmTrxDialogBase.cpp:715
 msgid "Show attachment selection"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:691
+#: util/mmTrxDialogBase.cpp:717
 msgid "&Show amount last"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:692
+#: util/mmTrxDialogBase.cpp:718
 msgid "Always extend custom fields"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:694
+#: util/mmTrxDialogBase.cpp:720
 msgid "Set to default"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1214
+#: util/mmTrxDialogBase.cpp:1245
 #, c-format
 msgid "Lock transaction to date: %s"
 msgstr "Sperren der Buchung bis zum: %s"
 
-#: util/mmTrxDialogBase.cpp:1237
+#: util/mmTrxDialogBase.cpp:1268
 msgid "The transaction will exceed the account limit."
 msgstr "Die Buchung überschreitet das Konto-Limit."
 
-#: util/mmTrxDialogBase.cpp:1254
+#: util/mmTrxDialogBase.cpp:1285
 msgid "The two accounts have different currencies, but no advanced transaction is defined. Is this correct?"
 msgstr "Die beiden Konten haben unterschiedliche Währungen, aber es ist keine erweiterte Buchung definiert. Ist das richtig?"
 
-#: util/mmTrxDialogBase.cpp:1255
+#: util/mmTrxDialogBase.cpp:1286
 msgid "Currencies are different"
 msgstr "Währungen sind verschieden"
 
-#: util/mmTrxDialogBase.cpp:1278
+#: util/mmTrxDialogBase.cpp:1309
 msgid "Set date to today (Ctrl+t)"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1281
+#: util/mmTrxDialogBase.cpp:1312
 msgid "Specify the type of transactions to be created."
 msgstr "Geben Sie den Typ des zu erstellenden Kontos an."
 
-#: util/mmTrxDialogBase.cpp:1282
+#: util/mmTrxDialogBase.cpp:1313
 msgid "Allows the setting of different amounts in the FROM and TO accounts."
 msgstr "Erlaubt die Einstellung unterschiedlicher Beträge in den \"VON\" und \"ZU\" Konten."
 
-#: util/mmTrxDialogBase.cpp:1283 util/mmTrxDialogBase.cpp:1310
+#: util/mmTrxDialogBase.cpp:1314 util/mmTrxDialogBase.cpp:1341
 msgid "Specify the transfer amount in the To Account"
 msgstr "Geben Sie den Überweisungsbetrag ins Zielkonto ein"
 
-#: util/mmTrxDialogBase.cpp:1285
+#: util/mmTrxDialogBase.cpp:1316
 msgid "Exchange to and from accounts"
 msgstr "Umtausch zu und von Konten"
 
-#: util/mmTrxDialogBase.cpp:1287
+#: util/mmTrxDialogBase.cpp:1318
 msgid "Specify any associated check number or transaction number"
 msgstr "Scheck- oder Buchungsnummer angeben"
 
-#: util/mmTrxDialogBase.cpp:1288
+#: util/mmTrxDialogBase.cpp:1319
 msgid "Populate Transaction #"
 msgstr "Ausfüllen von Buchung #"
 
-#: util/mmTrxDialogBase.cpp:1293
+#: util/mmTrxDialogBase.cpp:1324
 msgid "Assign one or more tags to this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1294
+#: util/mmTrxDialogBase.cpp:1325
 msgid "Select a category for this transaction."
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1306
+#: util/mmTrxDialogBase.cpp:1337
 msgid "Specify the transfer amount in the From Account."
 msgstr "Geben Sie den Überweisungsbetrag ein."
 
-#: util/mmTrxDialogBase.cpp:1307
+#: util/mmTrxDialogBase.cpp:1338
 msgid "Specify account the money is taken from"
 msgstr "Konto wählen, von welchem das Geld geholt werden soll"
 
-#: util/mmTrxDialogBase.cpp:1308
+#: util/mmTrxDialogBase.cpp:1339
 msgid "Specify account the money is moved to"
 msgstr "Geben Sie das Konto an, auf dass das Geld überwiesen werden soll"
 
-#: util/mmTrxDialogBase.cpp:1314
+#: util/mmTrxDialogBase.cpp:1345
 msgid "Specify account for the transaction"
 msgstr "Betrag für diese Buchung"
 
-#: util/mmTrxDialogBase.cpp:1316
+#: util/mmTrxDialogBase.cpp:1347
 msgid "Specify to whom the transaction is going to"
 msgstr "Legen Sie fest an wen die Buchung gehen soll"
 
-#: util/mmTrxDialogBase.cpp:1318
+#: util/mmTrxDialogBase.cpp:1349
 msgid "Specify where the transaction is coming from"
 msgstr "Woher soll die Buchung kommen"
 
-#: util/mmTrxDialogBase.cpp:1330
+#: util/mmTrxDialogBase.cpp:1361
 msgid "Use split Categories"
 msgstr "Unterschiedliche Kategorien verwenden"
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1366
 msgid "Hint"
 msgstr ""
 
-#: util/mmTrxDialogBase.cpp:1335
+#: util/mmTrxDialogBase.cpp:1366
 msgid "Restart dialog to use the new setting"
 msgstr ""
 
@@ -10576,15 +10664,15 @@ msgstr "Eine neue Version von MMEX ist verfügbar."
 msgid "MMEX is up to date."
 msgstr "MMEX ist auf dem neuesten Stand."
 
-#: wizard/wizard_update.cpp:329 wizard/wizard_update.cpp:343
+#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:345
 msgid "Unable to check for updates!"
 msgstr "Überprüfung auf Updates nicht möglich!"
 
-#: wizard/wizard_update.cpp:330 wizard/wizard_update.cpp:344
+#: wizard/wizard_update.cpp:332 wizard/wizard_update.cpp:346
 msgid "Error: "
 msgstr "Fehler "
 
-#: wizard/wizard_update.cpp:331 wizard/wizard_update.cpp:346
+#: wizard/wizard_update.cpp:333 wizard/wizard_update.cpp:348
 msgid "MMEX Update Check"
 msgstr "MMEX Update Überprüfung"
 
