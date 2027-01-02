@@ -3,10 +3,25 @@ Version 1.9.6 Beta 1
 Released: 2026-12-14
 
 Features:
-* None
+* #8677 Pocket base support
+* #8687 New option to search anywhere in category fields
+* #8688 Confirm cancel in split dialog to prevent data loss
+* #8689 New option to selected which field is intially focused in the tranaction dialog
+* #8721 Settings: New option dipto cleanup usage history
 
 Bugfixes:
-* None
+* #8115 Zero values 0.00 should show without a minus/negative sign
+* #8663 tag/label combo not work (also #8708)
+* #8664 Deposit amounts missing
+* #8667 fix(stocks): show full current value in stock investment dialog
+* #8676 fix(trx): reset splits on Save and New ( by #8685)
+* #8683 Fix/split first row autocomplete
+* #8684 fix(split): crash when pressing Remove Split repeatedly
+* #8685 fix(trx): reset splits on Save and New
+* #8686 fix(split): select the amount when moving to it with Tab
+* #8693 fix windows specifc errors and warnings
+* #8725 Remove unreachable Code warnings
+* #8734 fix(trx): crash when editing a transaction with a deleted payee
 
 Version 1.9.5
 ~~~~~~~~~~~~~~~~~~~~
@@ -146,7 +161,7 @@ Features:
 * #7911 Updated documentation: expanded Tags section, added screenshots and GIFs
 * #7913 Documentation Update: Complete rewrite of the Tags section with images and GIF + Improved translation: Adding Initial Shares to Stock
 * #7824 Fix Arch Linux support
-* #7940 New Features: Navigator expand/collapse all popup menu - Reconcile dialog 
+* #7940 New Features: Navigator expand/collapse all popup menu - Reconcile dialog
 * #7923 Header of MMEX
 
 Bugfixes:
@@ -438,7 +453,7 @@ Bugfixes:
 * #5330 MacOS window refresh UI client area corruption
 * #5328 bad string (translations issue)
 * #5215 Transaction Filter dialog loses its saved display location on the screen
-* #1691 Stock errors                                               
+* #1691 Stock errors
 
 
 Version 1.6.4
@@ -577,7 +592,7 @@ Released: 2022-12-18
 
 Notes:
 * Your database will be updated once you run this version. You will then not be able to open your database with earlier versions of the software or run Android versions with the same database. As ever, it is recommended to take a copy of your database prior to installing any new software version.
-* #1477 changes the DB schema for the storage of categories. Whilst this will not affected basic usage of MMEX if you have created GRM reports that use categories then you may need to update them. The standard GRM templates have been updated to accommodate the new schema and can be used as examples. 
+* #1477 changes the DB schema for the storage of categories. Whilst this will not affected basic usage of MMEX if you have created GRM reports that use categories then you may need to update them. The standard GRM templates have been updated to accommodate the new schema and can be used as examples.
 
 Features:
 * #1477 Nested Categories

@@ -59,6 +59,9 @@ DashboardPanel::~DashboardPanel()
 {
     w_frame->menuPrintingEnable(false);
     clearVFprintedFiles("hp");
+    if (w_browser) {
+        w_browser->Destroy();
+    }
 }
 
 wxString DashboardPanel::getHomePageText() const
