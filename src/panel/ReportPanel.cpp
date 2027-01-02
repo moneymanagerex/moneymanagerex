@@ -131,8 +131,10 @@ ReportPanel::~ReportPanel()
     if (m_cleanup && m_rb) {
         delete m_rb;
     }
-
     clearVFprintedFiles("rep");
+    if (w_browser) {
+        w_browser->Destroy();
+    }
 }
 
 bool ReportPanel::create(
@@ -829,7 +831,7 @@ void ReportPanel::onNewWindow(wxWebViewEvent& evt)
                 const AccountData* account_n = AccountModel::instance().get_idN_data_n(
                     trx_n->m_account_id
                 );
-                if (account_n) 
+                if (account_n)
                 {
                     wxCommandEvent event(wxEVT_COMMAND_MENU_SELECTED, MENU_GOTOACCOUNT);
                     event.SetInt(mmNavigatorItem::TYPE_ID_CHECKING);
